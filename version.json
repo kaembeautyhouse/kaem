@@ -1,8 +1,24 @@
 {
-  "app": "2026-11-27-45",
-  "servidor": "2026.10.79",
-  "fecha": "2026-11-27",
+  "app": "2026-11-28-46",
+  "servidor": "2026.10.80",
+  "fecha": "2026-11-28",
   "novedades": [
+    {
+      "titulo": "Celular y tablet más cómodos, y descuentos con el precio tachado",
+      "icono": "celular",
+      "para": [
+        "equipo"
+      ],
+      "texto": "Sin zoom en la interfaz: en iPhone ya no se acerca la pantalla al tocar un campo ni se puede pellizcar. Al crear un producto puedes pasar de un campo a otro sin cerrar el teclado. En la vitrina, la foto ampliada ahora cabe siempre en la pantalla de la tablet (ya no se corta el nombre ni el precio). Y cuando hay descuento, cada producto muestra su valor sin descuento tachado y debajo el valor con descuento, en el pedido y también en la remisión PDF."
+    },
+    {
+      "titulo": "Contadores de uso de Google y despertador más liviano",
+      "icono": "servidor",
+      "para": [
+        "equipo"
+      ],
+      "texto": "En Ajustes → Versión y mantenimiento ahora ves cuánto gasta la App de lo que Google permite al día: minutos de tareas automáticas (tope 90) y llamadas a otros servicios (tope 20.000), con barras, qué tarea gastó más y los últimos 7 días. Avisa cuando pasa del 70 %. También aparece en Salud del sistema. Además el despertador del servidor ahora recalcula menos veces, así gasta menos de ese tope."
+    },
     {
       "titulo": "Ofertas más completas: fechas, letra pequeña y descuentos por producto",
       "icono": "precio",

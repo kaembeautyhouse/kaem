@@ -34,7 +34,7 @@
   </script>
   <!-- viewport SIN maximum-scale: bloquear el zoom impide ampliar el texto y es
        una barrera de accesibilidad (guía: texto escalable / Dynamic Type). -->
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 
   <!-- GitHub Pages sirve el HTML con caché de 10 min: por eso la pestaña normal
        se quedaba con una versión vieja y solo funcionaba en incógnito. Estas
@@ -48,7 +48,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-11-27-45';
+    const APP_VERSION = '2026-11-28-46';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -513,7 +513,7 @@
       // ——— Versión mínima del servidor que esta app necesita ———
       // La app y el servidor se publican por separado: si la app es nueva y el servidor sigue viejo,
       // algunas funciones fallarían con "Acción no reconocida". Se avisa una vez, con claridad.
-      var SRV_MINIMA = '2026.10.79', __avisoSrv = false;
+      var SRV_MINIMA = '2026.10.80', __avisoSrv = false;
       window.__kaemSrvMinima = SRV_MINIMA;
       function avisarServidorViejo(v) {
         window.__kaemSrvVersion = v;
@@ -526,7 +526,7 @@
 
       var SOLO_LECTURA = {
         getInitialData:1, listProducts:1, estadoFaltantes:1, listarFaltantes:1, estadoPush:1, listarEmpacadosHoy:1, obtenerHistorial:1, listarPedidosPendientes:1, obtenerAjustes:1, obtenerCarteraPendiente:1,
-        estadoColaSync:1, getNextRemision:1, ping:1, exportarGanchos:1, estadoPin:1, estadoRespaldo:1, estadoCatalogo:1, opcionesOferta:1,
+        estadoColaSync:1, getNextRemision:1, ping:1, exportarGanchos:1, estadoPin:1, estadoRespaldo:1, estadoCatalogo:1, opcionesOferta:1, usoGas:1,
         obtenerAlertas:1, obtenerEstadisticas:1, obtenerBI:1, sugerenciaReposicion:1, obtenerClientes:1,
         listarClientes:1, obtenerAbonos:1, obtenerPagosRecientes:1, obtenerAuditoria:1, obtenerPedido:1,
         listarUbicacionesShopify:1, listarObligaciones:1, listarPedidosCatalogo:1, obtenerDevoluciones:1, estadoSesiones:1,
@@ -4406,6 +4406,30 @@
 @media (max-width:480px){.of-add-3{grid-template-columns:1fr 64px}.of-add-3 select:first-child{grid-column:1 / -1}.of-add-3 .btn-ghost{grid-column:1 / -1}}
 #cfgOfLetra{width:100%;border-radius:12px;border:1px solid var(--linea,#d9d0c3);padding:10px;font:inherit;background:var(--blanco,#fff);color:inherit;resize:vertical}
 #cfgOfDesde,#cfgOfHasta{min-width:0;width:100%}
+/* Uso de Google (Apps Script) */
+.uso-panel{font-size:13.5px;line-height:1.4}
+.uso-msg{margin:0 0 10px;padding:9px 12px;border-radius:12px;background:rgba(143,160,142,.18);font-weight:500}
+.uso-msg.atencion{background:rgba(214,160,60,.2)}.uso-msg.alto{background:rgba(169,75,54,.18)}
+.uso-fila{margin:10px 0}
+.uso-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:5px}.uso-top span{color:var(--suave,#6B5B52);font-size:12.5px;text-align:right}
+.uso-bar{height:10px;border-radius:999px;background:rgba(44,33,30,.1);overflow:hidden}
+.uso-bar i{display:block;height:100%;border-radius:999px;background:var(--salvia-txt,#5E7160);transition:width .5s var(--ease,ease)}
+.uso-bar.atencion i{background:#C98B1F}.uso-bar.alto i{background:#A94B36}
+.uso-sub{margin:14px 0 4px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--suave,#6B5B52)}
+.uso-lista{list-style:none;margin:0;padding:0}.uso-lista li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--linea,#e4dccf);font-size:12.5px}.uso-lista span{color:var(--suave,#6B5B52);text-align:right}
+@media (prefers-reduced-motion:reduce){.uso-bar i{transition:none}}
+/* Celular y tablet: los campos siempre a 16 px, así el iPhone no hace zoom al tocarlos */
+@media (hover:none) and (pointer:coarse){ input,select,textarea{font-size:16px !important} }
+/* Foto grande de la vitrina: al ampliar cabe SIEMPRE en la pantalla (antes, en tablet, el nombre y el precio quedaban cortados abajo) */
+.fv-sheet.grande{max-height:96vh;max-height:96dvh;overflow-y:auto;overscroll-behavior:contain}
+.fv-sheet.grande .fv-img{aspect-ratio:auto;height:calc(96vh - 190px);height:calc(96dvh - 190px);max-height:none}
+.fv-sheet.grande .fv-img img{max-width:100%;max-height:100%}
+.fv-img img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+/* Descuento por producto: valor sin descuento tachado */
+.cart-sub{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}
+.cart-sub .cart-tach{font-size:11.5px;font-weight:400;opacity:.65;text-decoration:line-through}
+.cart-sub b{font-weight:700}
+.cart-sub .cart-pct{font-style:normal;font-size:10.5px;font-weight:600;color:var(--terracota-txt,#9E5842)}
   </style>
 </head>
 <body>
@@ -6442,6 +6466,10 @@
       <div class="ver-estado" id="verEstado"></div>
       <button class="btn-solid" id="cfgVerBtn" type="button" style="width:100%">Buscar actualización</button>
       <p class="cfg-hint">Cuando hay una versión nueva la app te lo avisa sola con las novedades. Este botón lo revisa ya.</p>
+      <p class="cfg-sub">Uso de Google (Apps Script)</p>
+      <div class="uso-panel" id="usoPanel">Toca «Ver uso de hoy» para cargarlo.</div>
+      <button class="btn-ghost" id="cfgUsoBtn" type="button" style="width:100%;margin-top:8px">Ver uso de hoy</button>
+      <p class="cfg-hint">Google deja <b>90 minutos al día</b> de tareas automáticas y <b>20.000 llamadas</b> a otros servicios (Shopify, avisos). Esto es lo que la App mide por dentro, una <b>estimación</b>: el número oficial está en Apps Script → Ejecuciones. Se guardan 15 días.</p>
       <p class="cfg-sub">Revisiones</p>
       <div class="cfg-2col">
         <button class="btn-ghost" id="cfgConexionBtn" type="button">Probar conexión completa</button>
@@ -9934,9 +9962,21 @@
       if(r.sinCosto) notas.push(r.sinCosto+(r.sinCosto===1?' producto no tiene':' productos no tienen')+' costo registrado: la ganancia real es menor.');
       $('rNota').textContent = notas.join(' ');
     }
+    /* Con descuento, cada producto del pedido muestra su valor SIN descuento tachado y el valor con descuento (por marca: el % de su marca; si no, el % general). */
+    function pintarTachados(t){
+      var rows=document.querySelectorAll('#cartList .cart-row'); if(!rows.length) return;
+      Array.prototype.forEach.call(rows, function(row){
+        var b=row.querySelector('[data-idx]'), sub=row.querySelector('.cart-sub'); if(!b || !sub) return;
+        var it=CART.items[parseInt(b.getAttribute('data-idx'),10)]; if(!it) return;
+        var pct=descPorMarcaActivo() ? descMarcaDe(it) : (t.descuentoPct||0), bruto=subCarrito(it);
+        var d=pct>0 ? Math.round(bruto*pct/100) : 0;
+        sub.innerHTML = d>0 ? '<s class="cart-tach">'+cop(bruto)+'</s><b>'+cop(bruto-d)+'</b><em class="cart-pct">−'+pct+' %</em>' : cop(bruto);
+      });
+    }
     function updateTotals(){
       try{ aplicarFletePolitica(); }catch(e){ console.error('Política de envío:', e); }
       var t=computeTotals();
+      try{ pintarTachados(t); }catch(e){}
       try{ pintarRentabilidad(t); }catch(e){ console.error('Rentabilidad:', e); }
       $('tSubtotal').textContent=cop(t.subtotal);
       $('tFlete').textContent= t.flete ? cop(t.flete) : (PGD.flete==='gratis' ? 'Gratis' : 'Por definir');
@@ -10817,6 +10857,7 @@
     #kaem-remision-root .rem-table tbody tr:nth-child(even){ background:#FBF8F4; }
     #kaem-remision-root .rem-table td.c{ text-align:center; white-space:nowrap; }
     #kaem-remision-root .rem-table td.r{ text-align:right; }
+    #kaem-remision-root .rem-tach{ color:#9A8C80; font-size:10.5px; font-weight:400; text-decoration:line-through; }
     #kaem-remision-root .rem-pname{ color:#2C211E; font-weight:600; line-height:1.28; }
     #kaem-remision-root .rem-pmarca{ color:#8A7A6C; font-weight:400; }
     #kaem-remision-root .rem-psku{ color:#A3968A; font-size:10px; font-weight:400; letter-spacing:.02em; white-space:nowrap; }
@@ -11263,6 +11304,20 @@
       R.nProd = nProd; R.nUni = nUni;
       R.subtotal = (d.subtotal != null) ? toNum(d.subtotal) : calcSub;
       R.descuento = toNum(kaemFirst(d.descuento, d.descuentos, 0));
+      // Con descuento, cada producto muestra su valor SIN descuento tachado y el valor con descuento (el % de su marca/línea; si no, el % general del pedido)
+      if (R.descuento > 0){
+        var pctG = toNum(kaemFirst(d.descuentoPct, 0)), hayLinea = items.some(function(it){ return it && !it.esProbador && toNum(it.descPct) > 0; });
+        if (!hayLinea && !(pctG > 0)){ var base0 = (d.subtotal != null) ? toNum(d.subtotal) : calcSub; if (base0 > 0) pctG = R.descuento * 100 / base0; }
+        var ult = -1, sumD = 0;
+        R.filas.forEach(function(f, i){
+          if (f.prob) return;
+          var pct = hayLinea ? toNum((items[i] || {}).descPct) : pctG;
+          f.pct = pct; f.dscto = pct > 0 ? Math.round(f.tot * pct / 100) : 0;
+          if (f.dscto > 0){ sumD += f.dscto; ult = i; }
+        });
+        var dif = R.descuento - sumD;   // que las líneas sumen EXACTO el descuento del pedido (un peso de redondeo va a la última línea con descuento)
+        if (ult >= 0 && dif !== 0 && Math.abs(dif) <= Math.max(5, R.filas.length)) R.filas[ult].dscto += dif;
+      }
       R.envio = toNum(kaemFirst(d.envio, d.flete, d.costoEnvio, 0));
       R.total = (d.total != null) ? toNum(d.total) : Math.max(0, R.subtotal - R.descuento + R.envio);
       var cond = String(kaemFirst(d.metodoPago, d.condicion, d.condicionPago, 'Contado'));
@@ -11308,7 +11363,7 @@
         titulo = escHTML(f.nombre) + ' <span class="rem-prob-tag">' + (f.prob === 'half' ? 'Probador ½ · mitad de precio' : 'Probador · cortesía de la casa') + '</span>';
         num = '<span class="rem-prob-arrow">&#8627;</span>'; cls = ' class="rem-prob"';
       } else { titulo = escHTML(f.nombre) + (f.marca ? ' <span class="rem-pmarca">· ' + escHTML(f.marca) + '</span>' : ''); num = f.n; }
-      return '<tr' + cls + '><td class="c">' + num + '</td><td><div class="rem-pname">' + titulo + ((f.sku && !f.prob) ? ' <span class="rem-psku">· ' + escHTML(f.sku) + '</span>' : '') + '</div></td><td class="c">' + f.cant + '</td><td class="r">' + formatCOP(f.pu) + '</td><td class="r">' + formatCOP(f.tot) + '</td></tr>';
+      return '<tr' + cls + '><td class="c">' + num + '</td><td><div class="rem-pname">' + titulo + ((f.sku && !f.prob) ? ' <span class="rem-psku">· ' + escHTML(f.sku) + '</span>' : '') + '</div></td><td class="c">' + f.cant + '</td><td class="r">' + (f.dscto > 0 ? '<span class="rem-tach">' + formatCOP(f.pu) + '</span><br>' + formatCOP(Math.round(f.pu * (100 - f.pct) / 100)) : formatCOP(f.pu)) + '</td><td class="r">' + (f.dscto > 0 ? '<span class="rem-tach">' + formatCOP(f.tot) + '</span><br><b>' + formatCOP(f.tot - f.dscto) + '</b>' : formatCOP(f.tot)) + '</td></tr>';
     }
     function rpUnidades_(R){ return R.nProd ? '<div class="rp-uni">' + R.nProd + ' ' + (R.nProd === 1 ? 'producto' : 'productos') + ' · ' + R.nUni + ' ' + (R.nUni === 1 ? 'unidad' : 'unidades') + '</div>' : ''; }
     function rpNotas_(R){ return R.notas ? '<div class="rem-card notas-box rp-gap"><div class="rem-cardtitle">Notas / Observaciones</div><p class="rem-notatext">' + escHTML(R.notas).replace(/\n/g, '<br>') + '</p></div>' : ''; }
@@ -14651,7 +14706,11 @@
        La app nunca usa ese desplazamiento (cada pantalla tiene su propio scroll), así que
        se devuelve a su sitio; eso mantiene la barra inferior siempre visible. */
     (function(){
-      var reubicar=function(){ if(window.scrollY || window.scrollX) window.scrollTo(0,0); };
+      var reubicar=function(){
+        var a=document.activeElement;
+        if(a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) return;   // con el teclado abierto NO se toca la página: moverla en pleno cambio de campo hacía que el iPhone cerrara el teclado
+        if(window.scrollY || window.scrollX) window.scrollTo(0,0);
+      };
       document.addEventListener('focusout', function(){ setTimeout(reubicar, 60); });
       window.addEventListener('resize', function(){ setTimeout(reubicar, 60); });
       window.addEventListener('orientationchange', function(){ setTimeout(reubicar, 300); });
@@ -17987,6 +18046,42 @@
         return;
       }
     });
+    /* ═══════ USO DE GOOGLE (Apps Script) · contadores del servidor, para revisar día a día ═══════
+       Google limita (cuenta normal) a 90 min diarios de disparadores y 20.000 llamadas a otros servicios. El servidor anota lo que mide por dentro
+       (estimación, no el número oficial de Google) y aquí se muestra con avisos antes de llegar al tope. Solo para el equipo (Bodega no lo ve). */
+    var USO = { r:null, cargando:false };
+    function usoMin(seg){ var m=(Number(seg)||0)/60; return (m<10 ? m.toFixed(1) : String(Math.round(m))).replace('.',','); }
+    function usoNum(n){ return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
+    function usoNivelPct(p){ return p>=90 ? 'alto' : (p>=70 ? 'atencion' : 'ok'); }
+    function usoFechaCorta(f){ var p=String(f||'').split('-'); return p.length===3 ? p[2]+'/'+p[1] : f; }
+    function usoBarra(titulo, detalle, pct){
+      return '<div class="uso-fila"><div class="uso-top"><b>'+safe(titulo)+'</b><span>'+safe(detalle)+'</span></div>'
+        +'<div class="uso-bar '+usoNivelPct(pct)+'" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.min(100,pct)+'"><i style="width:'+Math.max(2,Math.min(100,pct))+'%"></i></div></div>';
+    }
+    function usoPintar(){
+      var box=$('usoPanel'), r=USO.r; if(!box || !r) return;
+      var h=r.hoy, T=r.topes, msg={ ok:'✅ Todo tranquilo: el uso de hoy está lejos del tope.', atencion:'⚠️ Cuidado: ya pasó del 70 % de un tope de Google.', alto:'🔴 Alto: está por llegar al tope de Google. Si se pasa, Apps Script frena hasta mañana.' }[r.nivel]||'';
+      var html='<p class="uso-msg '+safe(r.nivel)+'">'+msg+'</p>'
+        + usoBarra('Disparadores automáticos hoy', usoMin(h.seg)+' de '+usoMin(T.trigSeg)+' min · '+h.pctTrig+' %', h.pctTrig)
+        + usoBarra('Llamadas a otros servicios hoy', usoNum(h.fetch)+' de '+usoNum(T.fetch)+' · '+h.pctFetch+' %', h.pctFetch);
+      var fns=Object.keys(h.fn||{}).sort(function(a,b){ return h.fn[b][1]-h.fn[a][1]; });
+      if(fns.length) html+='<p class="uso-sub">Qué gastó hoy</p><ul class="uso-lista">'+fns.map(function(k){ var v=h.fn[k]; return '<li><b>'+safe(k)+'</b><span>'+usoNum(v[0])+' veces · '+usoMin(v[1])+' min'+(v[0]?' · '+(v[1]/v[0]).toFixed(1).replace('.',',')+' s c/u':'')+'</span></li>'; }).join('')+'</ul>';
+      var dias=(r.dias||[]).filter(function(x){ return x.fecha!==h.fecha; }).slice(0,7);
+      if(dias.length) html+='<p class="uso-sub">Últimos días'+(r.promedioSeg!=null?' · promedio '+usoMin(r.promedioSeg)+' min':'')+'</p><ul class="uso-lista">'+dias.map(function(x){ var p=Math.round(100*x.seg/T.trigSeg); return '<li><b>'+usoFechaCorta(x.fecha)+'</b><span>'+usoMin(x.seg)+' min ('+p+' %) · '+usoNum(x.fetch)+' llamadas</span></li>'; }).join('')+'</ul>';
+      box.innerHTML=html;
+    }
+    function usoCargar(){
+      if(USO.cargando || window.KAEM_ROL==='bodega') return;
+      USO.cargando=true;
+      google.script.run.withSuccessHandler(function(r){
+        USO.cargando=false;
+        if(r && r.ok){ USO.r=r; window.__kaemUso=r; usoPintar(); try{ if($('saludModal').classList.contains('show')) saludPintar(); }catch(e){} }
+        else if($('usoPanel')) $('usoPanel').textContent=(r&&r.message)||'No se pudo leer el uso.';
+      }).withFailureHandler(function(){ USO.cargando=false; if($('usoPanel')) $('usoPanel').textContent='Sin conexión con el servidor.'; }).usoGas();
+    }
+    $('cfgUsoBtn').addEventListener('click', function(){ haptic(8); $('usoPanel').textContent='Leyendo…'; usoCargar(); });
+    (function(){ var d=$('usoPanel').closest('details'); if(d) d.addEventListener('toggle', function(){ if(d.open && !USO.r) usoCargar(); }); })();
+    window.KAEM.uso = { cargar:usoCargar, pintar:usoPintar };
     /* ═══════ SALUD DEL SISTEMA · se abre al tocar el estado (🟢 Al día · hora) ═══════ */
     var SAL = { t:null, prueba:'' };
     function saludFila(nivel, k, v){ return '<div class="sl-row '+nivel+(String(v).length>24?' ancho':'')+'"><i></i><div><small>'+safe(k)+'</small><b>'+safe(v)+'</b></div></div>'; }
@@ -18008,11 +18103,13 @@
       f.push(saludFila(pend?'aviso':'', 'En este equipo', ((STATE.products||[]).length+' productos en caché')+(pend?(' · '+hubPlural(pend,'pedido sin enviar','pedidos sin enviar')):' · sin pedidos pendientes')));
       var cola=null; try{ cola=window.__kaemCola?window.__kaemCola():null; }catch(e){}
       if(cola) f.push(saludFila('', 'Fila de peticiones', (cola.enCurso.length?('En curso: '+cola.enCurso.join(', ')):'Libre')+(cola.espera?(' · '+cola.espera+' en espera'):'')));
+      var us=window.__kaemUso;
+      if(us && us.hoy) f.push(saludFila(us.nivel==='alto'?'error':(us.nivel==='atencion'?'aviso':''), 'Uso de Google hoy', usoMin(us.hoy.seg)+' de 90 min de tareas · '+usoNum(us.hoy.fetch)+' llamadas'+(us.nivel!=='ok'?' (cerca del tope)':'')));
       var ue=window.__kaemUltimoError;
       f.push(saludFila(ue?'aviso':'', 'Último error', ue?(ue.hora+' · '+ue.accion+': '+ue.texto):'Ninguno'));
       var h=f.join(''); if($('slGrid').getAttribute('data-sig')!==h){ $('slGrid').innerHTML=h; $('slGrid').setAttribute('data-sig', h); }
     }
-    function abrirSalud(){ $('saludModal').classList.add('show'); SAL.prueba=''; saludPintar(); saludInst(); clearInterval(SAL.t); SAL.t=setInterval(saludPintar, 1000); }
+    function abrirSalud(){ $('saludModal').classList.add('show'); try{ usoCargar(); }catch(e){} SAL.prueba=''; saludPintar(); saludInst(); clearInterval(SAL.t); SAL.t=setInterval(saludPintar, 1000); }
     function cerrarSalud(){ $('saludModal').classList.remove('show'); clearInterval(SAL.t); SAL.t=null; }
     /* — Instalar como app (PWA) — */
     var INST = { ev:null };
