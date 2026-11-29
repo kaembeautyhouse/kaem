@@ -48,7 +48,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-11-28-46';
+    const APP_VERSION = '2026-11-28-47';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -215,6 +215,8 @@
         var rol = (window.KAEM_ROL === 'bodega') ? 'bodega' : 'equipo';
         var items = (info.novedades || []).map(function (x) { return nvNormalizar(x, rol); }).filter(Boolean).slice(0, 8);
         var ver = modo === 'nueva' ? info.app : APP_VERSION, fecha = nvFecha(info.fecha);
+        // «Actualizar» solo aparece si de verdad hay una versión más nueva que la instalada (antes salía siempre y recargaba la misma)
+        var hayNueva = modo === 'nueva' || (!!info.app && window.verCmp && window.verCmp(info.app, APP_VERSION) > 0);
         var titulo = modo === 'nueva' ? 'Hay una versión nueva' : (modo === 'manual' ? 'Novedades de esta versión' : 'Tu app se actualizó');
         var d = document.createElement('div');
         d.id = 'kaemAvisoVer'; d.className = 'nv-fondo'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', titulo);
@@ -228,11 +230,11 @@
           + '<div class="nv-top"><span class="nv-badge">' + nvSvg(modo === 'nueva' ? 'actualizar' : 'diseno') + '</span>'
           +   '<div class="nv-tit"><h2>' + esc(titulo) + '</h2><p>' + (modo === 'nueva' ? 'Instalada: ' + esc(APP_VERSION) + ' · nueva: <b>' + esc(info.app) + '</b>' : 'Versión <b>' + esc(APP_VERSION) + '</b>') + (fecha ? ' · ' + esc(fecha) : '') + '</p></div>'
           +   '<button type="button" class="nv-x" data-a="' + (modo === 'nueva' ? 'tarde' : 'ok') + '" aria-label="Cerrar">' + nvSvg('cerrar') + '</button></div>'
-          + '<button type="button" class="nv-act' + (modo === 'nueva' ? ' fuerte' : '') + '" data-a="ya">' + nvSvg('actualizar') + '<span>' + (modo === 'nueva' ? 'Actualizar ahora' : 'Actualizar la app') + '</span></button>'
+          + (hayNueva ? '<button type="button" class="nv-act fuerte" data-a="ya">' + nvSvg('actualizar') + '<span>Actualizar ahora</span></button>' : '')
           + (items.length ? '<p class="nv-sec">' + (modo === 'nueva' ? 'Qué trae' : 'Qué hay de nuevo') + '</p><ul class="nv-lista">' + visibles.map(item).join('') + '</ul>'
               + (ocultas.length ? '<ul class="nv-lista nv-ant" hidden>' + ocultas.map(item).join('') + '</ul><button type="button" class="nv-ver" data-nv="ant">Ver anteriores (' + ocultas.length + ')</button>' : '')
             : '<p class="nv-vacio">' + (modo === 'nueva' ? 'Hay mejoras disponibles para que la app funcione mejor.' : 'Todo está al día.') + '</p>')
-          + '<p class="nv-pie">' + (modo === 'nueva' ? 'Los pedidos sin enviar se conservan.' : 'Si algo se ve raro, toca «Actualizar la app» para cargar la última versión.') + '</p>'
+          + '<p class="nv-pie">' + (hayNueva ? 'Los pedidos sin enviar se conservan.' : 'Tienes la última versión instalada.') + '</p>'
           + (modo === 'nueva' ? '' : '<button type="button" class="nv-ok" data-a="ok">Entendido</button>') + '</div>';
         var cerrar = function (a) {
           if (a === 'ok') { try { localStorage.setItem('kaem_ver_vista', APP_VERSION); } catch (e) {} }

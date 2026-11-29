@@ -1,8 +1,18 @@
 {
-  "app": "2026-11-28-46",
+  "app": "2026-11-28-47",
   "servidor": "2026.10.80",
   "fecha": "2026-11-28",
   "novedades": [
+    {
+      "titulo": "El botón «Actualizar» solo aparece si hay una versión nueva",
+      "icono": "actualizar",
+      "para": [
+        "equipo",
+        "bodega"
+      ],
+      "texto": "En la ventana de novedades ya no sale el botón de actualizar cuando tienes la última versión: solo aparece si de verdad hay una versión más nueva por instalar.",
+      "textoBodega": "La ventana de novedades ya no te muestra el botón de actualizar cuando ya tienes la última versión."
+    },
     {
       "titulo": "Celular y tablet más cómodos, y descuentos con el precio tachado",
       "icono": "celular",
