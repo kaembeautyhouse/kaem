@@ -1,8 +1,16 @@
 {
-  "app": "2026-11-28-47",
-  "servidor": "2026.10.80",
+  "app": "2026-11-28-48",
+  "servidor": "2026.10.81",
   "fecha": "2026-11-28",
   "novedades": [
+    {
+      "titulo": "Medición de velocidad: qué acciones son lentas",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "En Ajustes → Versión y mantenimiento ahora ves «Velocidad en este equipo»: cuánto tarda cada consulta o guardado de punta a punta en tu celular, ordenado por el tiempo total que te hizo esperar. Y en «Uso de Google» aparece la lista de acciones lentas del servidor (más de 1,5 s). Sirve para saber con datos qué mejorar primero. Con el botón «Copiar datos para enviar» sacas todo en un texto para pegarlo en el chat."
+    },
     {
       "titulo": "El botón «Actualizar» solo aparece si hay una versión nueva",
       "icono": "actualizar",

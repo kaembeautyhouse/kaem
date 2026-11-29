@@ -48,7 +48,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-11-28-47';
+    const APP_VERSION = '2026-11-28-48';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -515,7 +515,7 @@
       // ——— Versión mínima del servidor que esta app necesita ———
       // La app y el servidor se publican por separado: si la app es nueva y el servidor sigue viejo,
       // algunas funciones fallarían con "Acción no reconocida". Se avisa una vez, con claridad.
-      var SRV_MINIMA = '2026.10.80', __avisoSrv = false;
+      var SRV_MINIMA = '2026.10.81', __avisoSrv = false;
       window.__kaemSrvMinima = SRV_MINIMA;
       function avisarServidorViejo(v) {
         window.__kaemSrvVersion = v;
@@ -525,6 +525,29 @@
         var mostrar = function () { if (typeof toast === 'function') toast(msg, 'error'); else setTimeout(mostrar, 1500); };
         setTimeout(mostrar, 2500);
       }
+
+      // ——— RENDIMIENTO EN ESTE EQUIPO ———
+      // Cada petición al servidor anota cuánto tardó de punta a punta (red + arranque en frío de Google + ejecución). Solo se guarda en este equipo
+      // (localStorage) y se ve en Ajustes → Versión y mantenimiento → «Velocidad en este equipo». No viaja a ningún lado.
+      window.__kaemRend = (function () {
+        var K = 'kaem_rend', MAX_ACC = 60;
+        function leer() { try { return JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) { return {}; } }
+        function guardar(o) { try { localStorage.setItem(K, JSON.stringify(o)); } catch (e) {} }
+        return {
+          medir: function (accion, ms, ok) {
+            try {
+              if (!accion || !(ms >= 0)) return;
+              var o = leer(), a = o[accion] || (o[accion] = { n: 0, ms: 0, max: 0, lentas: 0, err: 0, ult: [] });
+              if (ok === false) { a.err += 1; guardar(o); return; }
+              a.n += 1; a.ms += ms; if (ms > a.max) a.max = ms; if (ms >= 3000) a.lentas += 1; a.ult.push(Math.round(ms)); if (a.ult.length > 20) a.ult.shift();
+              var ks = Object.keys(o); if (ks.length > MAX_ACC) ks.sort(function (x, y) { return o[x].ms - o[y].ms; }).slice(0, ks.length - MAX_ACC).forEach(function (k) { delete o[k]; });
+              guardar(o);
+            } catch (e) {}
+          },
+          leer: leer,
+          reiniciar: function () { try { localStorage.removeItem(K); } catch (e) {} }
+        };
+      })();
 
       var SOLO_LECTURA = {
         getInitialData:1, listProducts:1, estadoFaltantes:1, listarFaltantes:1, estadoPush:1, listarEmpacadosHoy:1, obtenerHistorial:1, listarPedidosPendientes:1, obtenerAjustes:1, obtenerCarteraPendiente:1,
@@ -769,6 +792,7 @@
         var maxIntentos = function () { return esLectura ? 3 : (puedeReintentarEscritura() ? 3 : 1); };
         var TIMEOUT_MS = esLectura ? 50000 : 30000, esperasEnCurso = 0;      // un arranque en frío puede tardar 20-40 s: no se abandona antes de tiempo
         ledIni(esLectura ? 'Actualizando…' : 'Guardando…');
+        var t0Rend = Date.now();
         var avisoLento = setTimeout(function () {
           if (deFondo) return;
           window.kaemLed('sync', 'Esperando al servidor…');
@@ -824,6 +848,7 @@
               __ledArranque = false;
               __salud.caido = false;
               ledFinal(true);
+              try { window.__kaemRend.medir(action, Date.now() - t0Rend, true); } catch (eR) {}
               if (huella && !(parsed && parsed.enCurso)) idemSoltar(huella);   // respuesta definitiva: la llave ya cumplió
               if (parsed && parsed.pinRequerido) {
                 if (window.kaemPedirPin) window.kaemPedirPin();
@@ -6472,6 +6497,14 @@
       <div class="uso-panel" id="usoPanel">Toca «Ver uso de hoy» para cargarlo.</div>
       <button class="btn-ghost" id="cfgUsoBtn" type="button" style="width:100%;margin-top:8px">Ver uso de hoy</button>
       <p class="cfg-hint">Google deja <b>90 minutos al día</b> de tareas automáticas y <b>20.000 llamadas</b> a otros servicios (Shopify, avisos). Esto es lo que la App mide por dentro, una <b>estimación</b>: el número oficial está en Apps Script → Ejecuciones. Se guardan 15 días.</p>
+      <p class="cfg-sub">Velocidad en este equipo</p>
+      <div class="uso-panel" id="velPanel">Aún no hay mediciones: se llenan solas mientras usas la App.</div>
+      <div class="cfg-2col" style="margin-top:8px">
+        <button class="btn-ghost" id="cfgVelBtn" type="button">Ver velocidad</button>
+        <button class="btn-ghost" id="cfgVelReset" type="button">Empezar de cero</button>
+      </div>
+      <button class="btn-solid" id="cfgVelCopiar" type="button" style="width:100%;margin-top:8px">Copiar datos para enviar</button>
+      <p class="cfg-hint">Mide cuánto tarda cada consulta o guardado <b>de punta a punta</b> en ESTE celular (internet + arranque de Google + servidor). Se ordena por el tiempo total que te hizo esperar. Una acción con promedio alto o con muchas «lentas» (más de 3 s) es la que conviene mejorar. Solo se guarda en este equipo.</p>
       <p class="cfg-sub">Revisiones</p>
       <div class="cfg-2col">
         <button class="btn-ghost" id="cfgConexionBtn" type="button">Probar conexión completa</button>
@@ -18070,8 +18103,67 @@
       if(fns.length) html+='<p class="uso-sub">Qué gastó hoy</p><ul class="uso-lista">'+fns.map(function(k){ var v=h.fn[k]; return '<li><b>'+safe(k)+'</b><span>'+usoNum(v[0])+' veces · '+usoMin(v[1])+' min'+(v[0]?' · '+(v[1]/v[0]).toFixed(1).replace('.',',')+' s c/u':'')+'</span></li>'; }).join('')+'</ul>';
       var dias=(r.dias||[]).filter(function(x){ return x.fecha!==h.fecha; }).slice(0,7);
       if(dias.length) html+='<p class="uso-sub">Últimos días'+(r.promedioSeg!=null?' · promedio '+usoMin(r.promedioSeg)+' min':'')+'</p><ul class="uso-lista">'+dias.map(function(x){ var p=Math.round(100*x.seg/T.trigSeg); return '<li><b>'+usoFechaCorta(x.fecha)+'</b><span>'+usoMin(x.seg)+' min ('+p+' %) · '+usoNum(x.fetch)+' llamadas</span></li>'; }).join('')+'</ul>';
+      var L=r.lentas||[];
+      if(L.length) html+='<p class="uso-sub">Acciones lentas en el servidor (más de 1,5 s)</p><ul class="uso-lista">'+L.map(function(x){ return '<li><b>'+safe(x.accion)+'</b><span>'+usoNum(x.veces)+' veces · prom. '+(x.promMs/1000).toFixed(1).replace('.',',')+' s · peor '+(x.maxMs/1000).toFixed(1).replace('.',',')+' s</span></li>'; }).join('')+'</ul><p class="cfg-hint" style="margin:4px 0 0">Tiempo de ejecución en el servidor (sin red ni arranque en frío).</p>';
       box.innerHTML=html;
     }
+    /* Velocidad medida en ESTE equipo (cada petición, de punta a punta) */
+    function velPintar(){
+      var box=$('velPanel'); if(!box) return;
+      var o={}; try{ o=window.__kaemRend.leer(); }catch(e){}
+      var ks=Object.keys(o).filter(function(k){ return o[k].n>0; }).sort(function(a,b){ return o[b].ms-o[a].ms; }).slice(0,10);
+      if(!ks.length){ box.textContent='Aún no hay mediciones: se llenan solas mientras usas la App.'; return; }
+      var tot=0, lentas=0, n=0; Object.keys(o).forEach(function(k){ tot+=o[k].ms; n+=o[k].n; lentas+=o[k].lentas; });
+      var s=function(ms){ return (ms/1000).toFixed(1).replace('.',',')+' s'; };
+      box.innerHTML='<p class="uso-msg '+(lentas/Math.max(1,n)>0.1?'atencion':'ok')+'">'+usoNum(n)+' peticiones · '+s(tot/Math.max(1,n))+' en promedio · '+usoNum(lentas)+' tardaron más de 3 s'+(n?' ('+Math.round(100*lentas/n)+' %)':'')+'.</p>'
+        +'<ul class="uso-lista">'+ks.map(function(k){ var a=o[k], u=a.ult||[]; var ultimas=u.length?u.slice(-3).map(function(x){ return s(x); }).join(' · '):''; return '<li><b>'+safe(k)+'</b><span>'+usoNum(a.n)+' veces · prom. '+s(a.ms/a.n)+' · peor '+s(a.max)+(a.lentas?' · '+a.lentas+' lentas':'')+(a.err?' · '+a.err+' fallas':'')+'</span></li>'; }).join('')+'</ul>';
+    }
+    /* Informe en texto para copiar y pegar: velocidad de este equipo + acciones lentas del servidor + uso de Google. Sin datos de clientes ni de pedidos. */
+    function usoInforme(){
+      var o={}; try{ o=window.__kaemRend.leer(); }catch(e){}
+      var s=function(ms){ return (ms/1000).toFixed(1).replace('.',',')+' s'; }, L=[];
+      var ua=String(navigator.userAgent||'').replace(/\s+/g,' ').slice(0,160);
+      L.push('INFORME DE VELOCIDAD KAÉM · '+new Date().toLocaleString('es-CO'));
+      L.push('App '+APP_VERSION+' · servidor '+(window.__kaemSrvVersion||'—')+' · rol '+(window.KAEM_ROL||'equipo')+' · pantalla '+window.innerWidth+'x'+window.innerHeight+' · '+(navigator.onLine===false?'sin conexión':'con conexión'));
+      L.push('Equipo: '+ua);
+      var ks=Object.keys(o).filter(function(k){ return o[k].n>0; }).sort(function(a,b){ return o[b].ms-o[a].ms; });
+      var n=0, tot=0, len=0; ks.forEach(function(k){ n+=o[k].n; tot+=o[k].ms; len+=o[k].lentas; });
+      L.push(''); L.push('— EN ESTE EQUIPO (de punta a punta) —');
+      L.push(n ? (n+' peticiones · promedio '+s(tot/n)+' · '+len+' tardaron más de 3 s ('+Math.round(100*len/n)+' %)') : 'Sin mediciones todavía.');
+      ks.forEach(function(k){ var a=o[k]; L.push(k+' | veces '+a.n+' | prom '+s(a.ms/a.n)+' | peor '+s(a.max)+' | lentas(>3s) '+a.lentas+' | fallas '+(a.err||0)+' | últimas: '+(a.ult||[]).slice(-6).map(function(x){ return (x/1000).toFixed(1); }).join(', ')); });
+      var r=USO.r;
+      if(r){
+        L.push(''); L.push('— ACCIONES LENTAS EN EL SERVIDOR (más de 1,5 s de ejecución) —');
+        if((r.lentas||[]).length) r.lentas.forEach(function(x){ L.push(x.accion+' | veces '+x.veces+' | prom '+(x.promMs/1000).toFixed(1)+' s | peor '+(x.maxMs/1000).toFixed(1)+' s'); }); else L.push('Ninguna anotada.');
+        L.push(''); L.push('— USO DE GOOGLE (Apps Script) —');
+        L.push('Hoy '+r.hoy.fecha+': disparadores '+usoMin(r.hoy.seg)+' de '+usoMin(r.topes.trigSeg)+' min ('+r.hoy.pctTrig+' %) · llamadas externas '+r.hoy.fetch+' de '+r.topes.fetch+' ('+r.hoy.pctFetch+' %)');
+        Object.keys(r.hoy.fn||{}).forEach(function(k){ var v=r.hoy.fn[k]; L.push('  '+k+' | veces '+v[0]+' | '+usoMin(v[1])+' min | '+(v[0]?(v[1]/v[0]).toFixed(1):'0')+' s c/u'); });
+        (r.dias||[]).filter(function(x){ return x.fecha!==r.hoy.fecha; }).slice(0,7).forEach(function(x){ L.push(x.fecha+' | disparadores '+usoMin(x.seg)+' min | llamadas '+x.fetch); });
+      } else { L.push(''); L.push('(El uso del servidor no se pudo leer en este momento.)'); }
+      return L.join('\n');
+    }
+    function usoCopiarTexto(txt){
+      return new Promise(function(res){
+        var viejo=function(){ try{ var t=document.createElement('textarea'); t.value=txt; t.setAttribute('readonly',''); t.style.cssText='position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(t); t.select(); t.setSelectionRange(0,txt.length); var ok=document.execCommand('copy'); t.remove(); res(!!ok); }catch(e){ res(false); } };
+        try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ res(true); }, viejo); return; } }catch(e){}
+        viejo();
+      });
+    }
+    $('cfgVelCopiar').addEventListener('click', function(){
+      haptic(8); var b=$('cfgVelCopiar'), t0=b.textContent; b.disabled=true; b.textContent='Preparando…';
+      var fin=function(){
+        var txt=usoInforme();
+        usoCopiarTexto(txt).then(function(ok){
+          b.disabled=false; b.textContent=t0;
+          if(ok) toast('Copiado ✓ pégalo en el chat','success');
+          else { window.prompt('No se pudo copiar solo. Copia este texto:', txt); }
+        });
+      };
+      if(USO.r || window.KAEM_ROL==='bodega'){ fin(); return; }
+      google.script.run.withSuccessHandler(function(r){ if(r && r.ok){ USO.r=r; window.__kaemUso=r; usoPintar(); } fin(); }).withFailureHandler(function(){ fin(); }).usoGas();
+    });
+    $('cfgVelBtn').addEventListener('click', function(){ haptic(8); velPintar(); });
+    $('cfgVelReset').addEventListener('click', function(){ haptic(8); try{ window.__kaemRend.reiniciar(); }catch(e){} velPintar(); try{ google.script.run.withSuccessHandler(function(){ usoCargar(); }).reiniciarLentas(); }catch(e){} toast('Velocidad medida desde cero ✓','success'); });
     function usoCargar(){
       if(USO.cargando || window.KAEM_ROL==='bodega') return;
       USO.cargando=true;
@@ -18082,8 +18174,8 @@
       }).withFailureHandler(function(){ USO.cargando=false; if($('usoPanel')) $('usoPanel').textContent='Sin conexión con el servidor.'; }).usoGas();
     }
     $('cfgUsoBtn').addEventListener('click', function(){ haptic(8); $('usoPanel').textContent='Leyendo…'; usoCargar(); });
-    (function(){ var d=$('usoPanel').closest('details'); if(d) d.addEventListener('toggle', function(){ if(d.open && !USO.r) usoCargar(); }); })();
-    window.KAEM.uso = { cargar:usoCargar, pintar:usoPintar };
+    (function(){ var d=$('usoPanel').closest('details'); if(d) d.addEventListener('toggle', function(){ if(d.open){ velPintar(); if(!USO.r) usoCargar(); } }); })();
+    window.KAEM.uso = { cargar:usoCargar, pintar:usoPintar, velocidad:velPintar, informe:usoInforme };
     /* ═══════ SALUD DEL SISTEMA · se abre al tocar el estado (🟢 Al día · hora) ═══════ */
     var SAL = { t:null, prueba:'' };
     function saludFila(nivel, k, v){ return '<div class="sl-row '+nivel+(String(v).length>24?' ancho':'')+'"><i></i><div><small>'+safe(k)+'</small><b>'+safe(v)+'</b></div></div>'; }
