@@ -48,7 +48,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-11-28-48';
+    const APP_VERSION = '2026-11-28-49';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -515,7 +515,7 @@
       // ——— Versión mínima del servidor que esta app necesita ———
       // La app y el servidor se publican por separado: si la app es nueva y el servidor sigue viejo,
       // algunas funciones fallarían con "Acción no reconocida". Se avisa una vez, con claridad.
-      var SRV_MINIMA = '2026.10.81', __avisoSrv = false;
+      var SRV_MINIMA = '2026.10.82', __avisoSrv = false;
       window.__kaemSrvMinima = SRV_MINIMA;
       function avisarServidorViejo(v) {
         window.__kaemSrvVersion = v;
@@ -4457,6 +4457,14 @@
 .cart-sub .cart-tach{font-size:11.5px;font-weight:400;opacity:.65;text-decoration:line-through}
 .cart-sub b{font-weight:700}
 .cart-sub .cart-pct{font-style:normal;font-size:10.5px;font-weight:600;color:var(--terracota-txt,#9E5842)}
+/* Flete contraentrega */
+.hist-ce{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 2px;padding:8px 10px;border-radius:12px;background:rgba(143,160,142,.16);font-size:13px}
+.hist-ce.pend{background:rgba(214,160,60,.2);box-shadow:inset 0 0 0 1px rgba(201,139,31,.45)}
+.hist-ce-b{display:flex;gap:6px;flex-wrap:wrap}.hist-ce button{border:1px solid var(--linea,#d9d0c3);background:var(--blanco,#fff);border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:600;min-height:34px;cursor:pointer}
+.hist-ce button.ce-reg{background:var(--espresso,#2C211E);color:#fff;border-color:transparent}
+.fce-info{margin:0 0 10px;font-size:14px;line-height:1.45}
+.pg-ce-hint{margin:6px 2px 0}
+.pkb-ce{box-shadow:inset 0 0 0 2px rgba(201,139,31,.55)}
   </style>
 </head>
 <body>
@@ -5053,7 +5061,8 @@
         <div class="ped-card ped-cond">
         <h3 class="section-title">Condiciones del pedido</h3>
 
-<div class="field row-field pg-row" id="pgFleteRow"><label class="lbl inline">Flete / Envío</label><div class="segmented" id="pgFlete" role="group" aria-label="Flete / Envío"><button type="button" class="seg" data-v="gratis">Gratis</button><button type="button" class="seg" data-v="valor">Con valor</button></div></div>
+<div class="field row-field pg-row" id="pgFleteRow"><label class="lbl inline">Flete / Envío</label><div class="segmented" id="pgFlete" role="group" aria-label="Flete / Envío"><button type="button" class="seg" data-v="gratis">Gratis</button><button type="button" class="seg" data-v="valor">Con valor</button><button type="button" class="seg" data-v="ce">Contraentrega</button></div></div>
+<p class="cfg-hint pg-ce-hint" id="pgCeHint" style="display:none">🚚 <b>Contraentrega</b> (solo crédito de Distribuidor o Mayorista, sin abono inicial): al cliente el flete le sale $0. Él paga la transportadora al recibir y ese valor se le descuenta de su total cuando nos pague. El valor lo registras al despachar (Historial → «Registrar flete»). Imprime el «Papel para la caja» para pegarlo por fuera.</p>
         <div class="field row-field" id="fleteRow" style="display:none">
           <label class="lbl inline" for="fleteInput">Valor del flete</label>
           <div class="cost-wrap cost-compact"><span class="sign">$</span><input id="fleteInput" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
@@ -6099,6 +6108,9 @@
         <p class="cfg-hint">Queda registrado en cada pedido.</p></div>
       <div class="field"><label class="lbl" for="cfgNotaPDF">Nota al pie de la remisión (PDF)</label>
         <textarea id="cfgNotaPDF" rows="2" placeholder="Ej. Garantía de 8 días. ¡Gracias por tu compra!"></textarea></div>
+      <div class="field"><label class="lbl" for="cfgNotaFleteCE">Texto del papel de flete contraentrega (va pegado por fuera de la caja)</label>
+        <textarea id="cfgNotaFleteCE" rows="4" maxlength="700" placeholder="Déjalo vacío para usar el texto de siempre"></textarea>
+        <p class="cfg-hint">Explica al cliente cómo funciona el flete cuando el pedido va «Contraentrega». Si lo dejas vacío se usa el texto estándar.</p></div>
       <div class="field row-field">
         <label class="lbl inline">Sonidos y vibración</label>
         <div class="segmented" id="cfgSonidosSeg" role="group">
@@ -6622,6 +6634,32 @@
   </div>
 
   <!-- Modal anular remisión -->
+  <div class="modal" id="fleteCeModal">
+    <div class="sheet">
+      <h3>Flete contraentrega</h3>
+      <p id="fceInfo" class="fce-info"></p>
+      <div class="field"><label class="lbl" for="fceValor">¿Cuánto le cobró la transportadora al cliente?</label>
+        <div class="cost-wrap"><span class="sign">$</span><input id="fceValor" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej. 24.800"></div></div>
+      <p id="fcePrev" class="cfg-hint" style="margin:6px 0 0"></p>
+      <div class="field" style="margin-top:12px"><label class="lbl" for="fceRecibio">¿Cuándo lo recibió el cliente? <span style="text-transform:none;letter-spacing:0">(opcional · confirma la entrega y de ahí corre su plazo)</span></label>
+        <input id="fceRecibio" type="date"></div>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="fceCancelar" type="button">Cancelar</button>
+        <button class="btn-solid" id="fceGuardar" type="button">Guardar flete</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="fleteCeListoModal">
+    <div class="sheet">
+      <h3>Flete registrado ✓</h3>
+      <p id="fceListoTxt"></p>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="fceListoCerrar" type="button">Ahora no</button>
+        <button class="btn-solid" id="fceListoWA" type="button">Enviar por WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal" id="orderDeleteModal">
     <div class="sheet">
       <h3>Anular remisión</h3>
@@ -7074,7 +7112,7 @@
     }
 
     var AJUSTES_DEF = { shopifyDominio:'', shopifyWebhook:'', shopifyActivo:false, descuentoDefecto:0,
-                        inventarioEstricto:false, operador:'', notaPDF:'', sonidos:true, escaner:false,
+                        inventarioEstricto:false, operador:'', notaPDF:'', notaFleteCE:'', sonidos:true, escaner:false,
                         plazoCredito:30, alertaDias:5, coberturaDias:14, waCobro:'', waPedido:'', waCampos:'', waTextos:'',
                         metaVentas:0, costoEnvioNac:21200, costoEnvioAm:0, llavesPago:'', avisoPagos:true, finanzasCfg:'' };
     /* Parámetros de finanzas (cupos, presupuesto de viáticos, caja): un solo ajuste JSON, con valores por defecto */
@@ -7151,6 +7189,7 @@
       waEditarDesde(AJUSTES.waCampos, AJUSTES.waTextos); pintarWaMensajes();
       $('cfgVerCosto').checked   = VER_COSTO;
       $('cfgNotaPDF').value     = AJUSTES.notaPDF||'';
+      $('cfgNotaFleteCE').value = AJUSTES.notaFleteCE||'';
       var bc = bodegaCfg(); $('cfgWaKevin').value = bc.waKevin; $('cfgWaCamilo').value = bc.waCamilo; $('cfgWaBodega').value = bc.waBodega;
       segEstado('cfgBodCheckSeg','bodcheck', bc.checklist.activo); $('cfgBodCheckItems').value = bc.checklist.items.join('\n');
       $('cfgShopDominio').value = AJUSTES.shopifyDominio||'';
@@ -7257,6 +7296,7 @@
         waCampos:           waCanonico(WA_EDIT),
         waTextos:           waTextosCanonico(),
         notaPDF:            textoDe('cfgNotaPDF'),
+        notaFleteCE:        textoDe('cfgNotaFleteCE'),
         bodegaCfg:          { waKevin:textoDe('cfgWaKevin'), waCamilo:textoDe('cfgWaCamilo'), waBodega:textoDe('cfgWaBodega'), checklist:{ activo:segValor('cfgBodCheckSeg','bodcheck'), items:String($('cfgBodCheckItems').value||'').split(/\r?\n/) } },
         sonidos:            segValor('cfgSonidosSeg','sonidos'),
         escaner:            segValor('cfgEscanerSeg','escaner'),
@@ -9857,7 +9897,7 @@
       c.innerHTML=''; c.appendChild(frag);
       updateTotals(); markDirty();
     }
-    function getFlete(){ if(PGD.flete==='gratis') return 0; var d=String($('fleteInput').value).replace(/[^0-9]/g,''); return d?parseInt(d,10):0; }
+    function getFlete(){ if(PGD.flete==='gratis' || PGD.flete==='ce') return 0; var d=String($('fleteInput').value).replace(/[^0-9]/g,''); return d?parseInt(d,10):0; }
 
     // ═══ POLÍTICA DE ENVÍO (fija · manual v5.1) — misma regla que el catálogo y el servidor ═══
     //   Área Metropolitana (Bucaramanga, Floridablanca, Girón, Piedecuesta): Detal, Mayorista y Distribuidor SIEMPRE gratis;
@@ -9954,7 +9994,7 @@
       });
       var base=Math.max(0, t.subtotal-t.descuento), bruta=base-costo;
       var ciudad=String(($('cliCiudad')||{}).value||'').trim(), am=ciudad?esAreaMetro(ciudad):null;
-      var envioReal = ciudad ? costoEnvio_(am?'am':'nac') : 0;
+      var envioReal = (ciudad && PGD.flete!=='ce') ? costoEnvio_(am?'am':'nac') : 0;   // contraentrega: el flete lo paga el cliente, no se resta el envío
       var neta=bruta+t.flete-envioReal, margen=base>0?Math.round(100*neta/base):0;
       return { costo:costo, base:base, bruta:bruta, envioReal:envioReal, envioNeto:t.flete-envioReal, neta:neta, margen:margen, sinCosto:sinCosto, conCiudad:!!ciudad, am:am };
     }
@@ -10009,12 +10049,13 @@
       });
     }
     function updateTotals(){
+      try{ pgCeRevisar(); }catch(eCe){}
       try{ aplicarFletePolitica(); }catch(e){ console.error('Política de envío:', e); }
       var t=computeTotals();
       try{ pintarTachados(t); }catch(e){}
       try{ pintarRentabilidad(t); }catch(e){ console.error('Rentabilidad:', e); }
       $('tSubtotal').textContent=cop(t.subtotal);
-      $('tFlete').textContent= t.flete ? cop(t.flete) : (PGD.flete==='gratis' ? 'Gratis' : 'Por definir');
+      $('tFlete').textContent= t.flete ? cop(t.flete) : (PGD.flete==='ce' ? 'Contraentrega' : (PGD.flete==='gratis' ? 'Gratis' : 'Por definir'));
       $('tTotal').textContent=cop(t.total);
       // La fila queda siempre visible — 'Sin descuento' en reposo, el monto real
       // en cuanto se escribe un %. Antes el campo estaba escondido del todo
@@ -10120,6 +10161,7 @@
         flete:t.flete, total:t.total, metodoPago:CART.metodo,
         abono:t.abono, saldo:t.saldo, fechaVencimiento:(CART.metodo==='Crédito'?vencDateStr():''),
         notas:$('orderNotes').value.trim(),
+        fleteCE: PGD.flete==='ce',
         urgente: bodUrgenteForm(), notaBodega: String($('bodNotaInput').value||'').trim(),   // para Bodega: no sale en la remisión
         operador:String(AJUSTES.operador||'').trim(),
         estado:(t.saldo<=0?'Pagado':'Pendiente'),
@@ -10412,6 +10454,8 @@
       lastOrder=null; orderCommitted=false;
       $('orderSaveBtn').disabled=false; $('orderSaveLabel').textContent=saveLabelText();
       pgInferir();
+      CART.fleteCERegistrado = !!(o.fleteCE && o.fleteCE.estado==='REGISTRADO');
+      if(o.fleteCE){ PGD.flete='ce'; try{ pgPintar(); }catch(eCe){} }   // el pedido ya iba contraentrega
       setActionsEnabled(false); renderCart();
     }
     function loadOrderIntoForm(ref){
@@ -10520,12 +10564,13 @@
         venta+=sub; costo+=cu*cant; uds+=cant;
         lineas.push({ nombre:it.nombre||it.sku, tono:it.tono||'', cant:cant, venta:sub, cu:cu, actual:actual, congelado:fijo>0 });
       });
-      var desc=toNum(o.descuento), flete=toNum(o.flete);
+      var ceReg=(o.fleteCE && o.fleteCE.estado==='REGISTRADO') ? toNum(o.fleteCE.valor) : 0, cePend=!!(o.fleteCE && o.fleteCE.estado==='PENDIENTE');
+      var desc=Math.max(0, toNum(o.descuento)-ceReg), flete=toNum(o.flete);   // el flete contraentrega registrado NO es descuento: es el gasto de envío real
       var ciudad=String((o.cliente&&o.cliente.ciudad)||'').trim();
-      var am=esAreaMetro(ciudad), envio=costoEnvio_(am?'am':'nac');
+      var am=esAreaMetro(ciudad), envio=o.fleteCE ? ceReg : costoEnvio_(am?'am':'nac');   // contraentrega: el flete lo paga el cliente (ya está descontado del pedido), no se resta el envío
       var base=Math.max(0, venta-desc), bruta=base-costo, neta=bruta+flete-envio;
       return { lineas:lineas, venta:venta, desc:desc, base:base, costo:costo, bruta:bruta, flete:flete, envio:envio, neta:neta,
-               margen:base>0?Math.round(100*neta/base):0, sinCosto:sinCosto, aprox:aprox, sinCiudad:!ciudad, am:am, uds:uds };
+               margen:base>0?Math.round(100*neta/base):0, sinCosto:sinCosto, aprox:aprox, sinCiudad:!ciudad, am:am, uds:uds, ce:(ceReg>0?'reg':(cePend?'pend':'')) };
     }
     function gananciaChipHTML(g){
       var est=g.neta<0?'late':(g.margen<10?'soon':'ok');
@@ -10537,14 +10582,15 @@
       var notas=[];
       if(g.sinCosto) notas.push(g.sinCosto+(g.sinCosto===1?' producto sin costo registrado':' productos sin costo registrado')+': la ganancia real es menor.');
       if(g.aprox) notas.push('Pedido anterior al registro de costos: se usó el costo actual del catálogo.');
-      if(g.sinCiudad) notas.push('Sin ciudad: el envío se calculó como nacional.');
+      if(g.sinCiudad && !g.ce) notas.push('Sin ciudad: el envío se calculó como nacional.');
+      if(g.ce==='pend') notas.push('Flete contraentrega aún sin registrar: la ganancia es «hasta el momento» (cuando registres el valor se descuenta como gasto de envío).');
       return '<div class="hd-gan-box">'
         + f('Venta de productos', cop(g.venta))
         + (g.desc>0 ? f('Descuento', '− '+cop(g.desc)) : '')
         + f('Costo de lo entregado ('+g.uds+' un.)', '− '+cop(g.costo))
         + f('Ganancia en productos', (g.bruta<0?'− ':'')+cop(Math.abs(g.bruta)))
         + f('Envío cobrado al cliente', '+ '+cop(g.flete))
-        + f('Envío que te cuesta ('+(g.am?'área metropolitana':'nacional')+')', '− '+cop(g.envio))
+        + (g.ce ? f(g.ce==='reg' ? 'Flete contraentrega (lo pagó el cliente y se le descontó)' : 'Flete contraentrega (por registrar)', g.ce==='reg' ? '− '+cop(g.envio) : '—') : f('Envío que te cuesta ('+(g.am?'área metropolitana':'nacional')+')', '− '+cop(g.envio)))
         + f('Ganancia neta · '+g.margen+'%', (g.neta<0?'− ':'')+cop(Math.abs(g.neta)), 'tot')
         + (notas.length?('<p class="hd-gan-nota">'+notas.join(' ')+'</p>'):'')
         + gananciaLineasHTML(g)
@@ -10581,7 +10627,7 @@
       var ref=safe(o.clientRef||o.remision||'');
       return '<div class="hist-row" data-ref="'+ref+'">'
         +'<div class="hist-top"><div class="hist-id"><b>'+safe(o.remision||o.id||'—')+'</b><span>'+safe(o.fecha||'')+(o.synced===false?' <em class="hist-pend">(sin sincronizar)</em>':'')+'</span></div>'+pagoBadge(o.metodoPago,o.saldo)+'</div>'
-        +'<div class="hist-cli">'+safe((o.cliente&&o.cliente.nombre)||'Sin nombre')+'</div>'
+        +'<div class="hist-cli">'+safe((o.cliente&&o.cliente.nombre)||'Sin nombre')+'</div>'+fleteCeChipHTML(o, ref)
         +(function(){ var c=o.cliente||{}, u=0; items.forEach(function(it){ u+=Math.floor(toNum(it.cantidad))||0; }); var m=[c.ciudad,o.nivel,u?(u+(u===1?' unidad':' unidades')):''].filter(Boolean).join(' · '); return m?'<div class="hist-meta">'+safe(m)+'</div>':''; })()
         +'<div class="hist-money"><div class="hist-total"><small>Total</small><b>'+cop(o.total)+'</b></div>'
         +(function(){ try{ return gananciaChipHTML(gananciaPedido(o)); }catch(e){ return ''; } })()+'</div>'
@@ -11339,6 +11385,9 @@
       R.nProd = nProd; R.nUni = nUni;
       R.subtotal = (d.subtotal != null) ? toNum(d.subtotal) : calcSub;
       R.descuento = toNum(kaemFirst(d.descuento, d.descuentos, 0));
+      // Flete contraentrega ya registrado: línea aparte («lo pagó usted a la transportadora») y se saca del descuento, que lo trae sumado
+      R.fleteCE = (d.fleteCE && typeof d.fleteCE === 'object' && d.fleteCE.estado === 'REGISTRADO') ? toNum(d.fleteCE.valor) : 0;
+      if (R.fleteCE > 0) R.descuento = Math.max(0, R.descuento - R.fleteCE);
       // Con descuento, cada producto muestra su valor SIN descuento tachado y el valor con descuento (el % de su marca/línea; si no, el % general del pedido)
       if (R.descuento > 0){
         var pctG = toNum(kaemFirst(d.descuentoPct, 0)), hayLinea = items.some(function(it){ return it && !it.esProbador && toNum(it.descPct) > 0; });
@@ -11354,7 +11403,7 @@
         if (ult >= 0 && dif !== 0 && Math.abs(dif) <= Math.max(5, R.filas.length)) R.filas[ult].dscto += dif;
       }
       R.envio = toNum(kaemFirst(d.envio, d.flete, d.costoEnvio, 0));
-      R.total = (d.total != null) ? toNum(d.total) : Math.max(0, R.subtotal - R.descuento + R.envio);
+      R.total = (d.total != null) ? toNum(d.total) : Math.max(0, R.subtotal - R.descuento - R.fleteCE + R.envio);
       var cond = String(kaemFirst(d.metodoPago, d.condicion, d.condicionPago, 'Contado'));
       R.credito = /cr[eé]dito/i.test(cond);
       R.abono = toNum(kaemFirst(d.abono, d.abonoInicial, 0));
@@ -11410,6 +11459,7 @@
       var mostrarSaldo = R.credito || R.abono > 0 || R.saldo > 0;
       var tot = '<div class="rem-trow"><span>Subtotal</span><span>' + formatCOP(R.subtotal) + '</span></div>'
         + (R.descuento > 0 ? '<div class="rem-trow rem-desc"><span>Descuento</span><span>- ' + formatCOP(R.descuento) + '</span></div>' : '')
+        + (R.fleteCE > 0 ? '<div class="rem-trow rem-desc"><span>Flete contraentrega (lo pagó usted a la transportadora)</span><span>- ' + formatCOP(R.fleteCE) + '</span></div>' : '')
         + '<div class="rem-trow"><span>Envío / Flete</span><span>' + (R.envio > 0 ? formatCOP(R.envio) : 'GRATIS') + '</span></div>'
         + '<div class="rem-trow rem-grand"><span>TOTAL</span><span>' + formatCOP(R.total) + '</span></div>'
         + (mostrarSaldo ? '<div class="rem-trow rem-abono"><span>Abono / Anticipo</span><span>' + formatCOP(R.abono) + '</span></div><div class="rem-trow rem-saldo' + (R.saldo > 0 ? ' due' : '') + '"><span>SALDO PENDIENTE</span><span>' + formatCOP(R.saldo) + '</span></div>' : '');
@@ -12038,7 +12088,7 @@
 
     // ——— Nuevo pedido ———
     function newOrder(silencio){
-      CART.items=[]; CART.marcaOrden=[]; lastOrder=null; orderCommitted=false; editingRef=null; editingTs=''; pedState.catalogoId=null; PED_ERA_EDICION=false;
+      CART.items=[]; CART.marcaOrden=[]; CART.fleteCERegistrado=false; lastOrder=null; orderCommitted=false; editingRef=null; editingTs=''; pedState.catalogoId=null; PED_ERA_EDICION=false;
       try{ pedBorradorBorrar(); cartSugOcultar(); }catch(eB){}
       $('pedEditBadge').style.display='none';
       $('cliNombre').value=''; $('clientNit').value=''; $('cliTel').value=''; $('cliDir').value=''; $('cliCiudad').value=''; try{ if(window.cliExisteOcultar) window.cliExisteOcultar(); }catch(e){}
@@ -12165,8 +12215,9 @@
       if(act==='edit'){ loadOrderIntoForm(ref); return; }
       if(act==='del'){ openOrderDelete(ref); return; }
       if(act==='devol'){ abrirDevolucion(ref); return; }
+      if(act==='ce'){ fleteCeAbrir(ref); return; }
       var o=findHistByRef(ref); if(!o){ toast('No se encontró ese pedido. Actualiza e intenta de nuevo.','error'); return; }
-      if(act==='pdf') pdfFor(o); else if(act==='wa') enviarPDFCliente(o);
+      if(act==='pdf') pdfFor(o); else if(act==='wa') enviarPDFCliente(o); else if(act==='ceaviso') avisoFleteCE(o);
     });
     window.addEventListener('online', function(){ if(loadPending().length) syncPending(); });
     // Reintento automático: el celular a veces dice «conectado» sin datos y, cuando vuelven, no avisa (no hay evento «online»).
@@ -12395,6 +12446,7 @@
         + '<div class="pkb-bloque"><div class="pkb-head"><span class="pkb-ti">'+I('pdf')+'<b>Remisión</b></span></div>'
         +   '<p class="pkb-hint">Es la misma que recibe el cliente: descárgala o imprímela y métela dentro de la caja.</p>'
         +   '<button type="button" class="pkb-pdf" data-bod="pdf">'+I('pdf')+'<span>Descargar remisión en PDF</span></button></div>'
+        + (o.fleteCE ? '<div class="pkb-bloque pkb-ce"><div class="pkb-head"><span class="pkb-ti">'+I('pdf')+'<b>Flete contraentrega</b></span></div><p class="pkb-hint">Este pedido va con flete contraentrega. Imprime este papel y pégalo <b>por fuera de la caja</b>: le explica al cliente cómo funciona el flete.</p><button type="button" class="pkb-pdf" data-bod="ce">'+I('pdf')+'<span>Imprimir papel de flete contraentrega</span></button></div>' : '')
         + '<button type="button" class="pkb-wa" data-bod="wa">'+I('chat')+'<span>¿Dudas? Escribir a '+dest+' por WhatsApp</span></button>';
       el.style.display = 'block';
     }
@@ -12402,6 +12454,7 @@
       var b = e.target.closest ? e.target.closest('#packBodega [data-bod]') : null; if(!b || !PACK.pedido) return;
       var a = b.getAttribute('data-bod');
       if(a === 'pdf'){ haptic(12); pdfFor(PACK.pedido); }
+      else if(a === 'ce'){ haptic(12); avisoFleteCE(PACK.pedido); }
       else if(a === 'wa'){ haptic(10); var d = bodegaDestinos(PACK.pedido), c = PACK.pedido.cliente || {}; waAbrir(d[0].tel, 'Hola 👋 Soy Bodega. Sobre el pedido ' + (PACK.pedido.remision||'') + ' de ' + (c.nombre||'') + ': '); }
     });
     // resalta en la cola (escritorio) el pedido que se está empacando
@@ -14692,7 +14745,7 @@
                    payload:currentOrderPayload, rentabilidad:function(){ return rentabilidadCarrito(computeTotals()); } },
       whatsapp:  { pedido:waTextoPedido, cobro:waTextoCobro, catalogo:waTextoCatalogo, catalogoBreve:waTextoCatalogoBreve, abrir:waAbrir,
                    mensajes:WA_MSGS, mensaje:waMensaje, llenar:waLlenar, numero:waNumero },
-      documentos:{ remision:descargarPDFRemision, enviar:enviarPDFCliente, recibo:function(id,i){ prepararRecibo(id, i==null?-1:i, generarReciboPago); } },
+      documentos:{ avisoFlete:function(o){ return avisoFleteCE(o); }, remision:descargarPDFRemision, enviar:enviarPDFCliente, recibo:function(id,i){ prepararRecibo(id, i==null?-1:i, generarReciboPago); } },
       ui:        { tab:switchTab, toast:toast, vibrar:haptic, beep:beep },
       packing:   { estado:PACK, cargar:packCargarPendientes, seleccionar:packSeleccionar,
                    procesar:packProcesar, resumen:packResumen, finalizar:packFinalizar,
@@ -14836,6 +14889,7 @@
     function lockBorrarLocal(){ try{ localStorage.removeItem('kaem_pin_local'); }catch(e){} }
     function lockEntrar(token, rol){
       if(rol) aplicarRol(rol);   // el servidor dice qué perfil es: queda en este equipo
+      LOCK.entroEn = Date.now();
       try{ if(token) localStorage.setItem('kaem_pin_token', token); localStorage.setItem('kaem_ultimo_perfil', LOCK.perfil);
            sessionStorage.setItem('kaem_desbloqueado','1'); }catch(e){}
       opFijar(LOCK.perfil); lockCerrar(); haptic(20);
@@ -14942,7 +14996,10 @@
       else if(e.key==='Escape' && LOCK.modo!=='entrar') lockCerrar();
     });
     // El motor de conexión llama esto si el servidor rechaza el pase (PIN cambiado en otro equipo, etc.)
-    window.kaemPedirPin = function(){ lockBorrarLocal(); if(!LOCK.abierto){ try{ sessionStorage.removeItem('kaem_desbloqueado'); }catch(e){} lockAbrir('entrar', true); } };
+    window.kaemPedirPin = function(){
+      // Una respuesta «pase rechazado» que llega justo DESPUÉS de haber entrado con el PIN es de una petición que salió antes (con el pase viejo): no se vuelve a bloquear
+      if(LOCK.entroEn && Date.now()-LOCK.entroEn < 6000) return;
+      lockBorrarLocal(); if(!LOCK.abierto){ try{ sessionStorage.removeItem('kaem_desbloqueado'); }catch(e){} lockAbrir('entrar', true); } };
     // Vuelve a bloquear si la app estuvo en segundo plano más de LOCK_RELOCK_MIN minutos
     var _lockOculta=0;
     document.addEventListener('visibilitychange', function(){
@@ -15750,6 +15807,7 @@
       h+='<p class="fin-sec">Resultado del mes</p><div class="bi-card"><table class="fin-tabla">'
         +'<tr><td>Margen de los productos vendidos</td><td>'+biSig(M.margen)+'</td></tr>'
         +(M.descCobro>0?'<tr><td>↳ incluye descuentos por pronto pago o redondeo al cobrar ('+M.nDescCobro+(M.nDescCobro===1?' remisión':' remisiones')+')</td><td class="neg">'+biSig(-M.descCobro)+'</td></tr>':'')
+        +(M.fleteCE>0?'<tr><td>↳ incluye fletes contraentrega que pagaron los clientes ('+M.nFleteCE+(M.nFleteCE===1?' pedido':' pedidos')+')</td><td class="neg">'+biSig(-M.fleteCE)+'</td></tr>':'')
         +'<tr><td>Fletes cobrados menos lo que cuesta enviar</td><td class="'+(M.fleteNeto<0?'neg':'')+'">'+biSig(M.fleteNeto)+'</td></tr>'
         +'<tr><td>Ahorro por descuentos de proveedores</td><td class="pos">'+biSig(M.ahorro)+'</td></tr>'
         +'<tr><td>Operación (útiles, empaques…)</td><td>'+biSig(-M.egr.operacion)+'</td></tr>'
@@ -16715,7 +16773,7 @@
       var al=(window.ALERTAS&&window.ALERTAS.datos)||null; D.al=al; D.alN=0; D.alRes={};
       if(al){ D.alN=(al.alertas||[]).filter(function(a){ return a.urgencia<=2; }).length; D.alRes=al.resumen||{}; }
       var hist=[]; try{ hist=loadHistory(); }catch(e){}
-      D.hist=hist; D.vm=0; D.nv=0; var ahora=new Date();
+      D.hist=hist; D.ce=hist.filter(function(o){ return o.fleteCE && o.fleteCE.estado==='PENDIENTE' && String(o.estado||'').toUpperCase()!=='ELIMINADO'; }).length; D.vm=0; D.nv=0; var ahora=new Date();
       hist.forEach(function(o){ var f=kaemParseFecha(o.fecha); if(f && f.getMonth()===ahora.getMonth() && f.getFullYear()===ahora.getFullYear() && String(o.estado||'').toUpperCase()!=='ELIMINADO'){ D.vm+=Math.max(0,toNum(o.total)-toNum(o.flete)); D.nv++; } });
       D.nCli=(CLIENTES&&CLIENTES.lista)?CLIENTES.lista.length:0;
       // Gastos y cupos: lo que ya se cargó en memoria (sin pedir nada)
@@ -16738,7 +16796,7 @@
       N.alertas = D.alN ? { t:D.alN+' por reponer', urg:1 } : { t:'' };
       N.pagos = D.pgVen ? { t:hubPlural(D.pgVen,'vencido','vencidos'), urg:1 } : { t:D.pgSem?(D.pgSem+' esta semana'):'' };
       N.cupos = mora ? { t:mora+' en mora', urg:1 } : { t:(cr&&cr.sinAsignar)?(cr.sinAsignar+' sin cupo'):'' };
-      N.historial = { t:D.hist.length?hubPlural(D.hist.length,'remisión','remisiones'):'' };
+      N.historial = D.ce ? { t:hubPlural(D.ce,'flete por registrar','fletes por registrar'), urg:1 } : { t:D.hist.length?hubPlural(D.hist.length,'remisión','remisiones'):'' };
       var nCli=D.nCli||loadClients().length; N.clientes = { t:nCli?hubPlural(nCli,'cliente','clientes'):'' };
       return N;
     }
@@ -17145,6 +17203,7 @@
       else chip.style.display='none';
       $('nivelSeg').classList.toggle('pg-pend', !PGD.nivel);
       pgSeg('pgFlete', PGD.flete); $('fleteRow').style.display = PGD.flete==='valor' ? '' : 'none';
+      if($('pgCeHint')) $('pgCeHint').style.display = PGD.flete==='ce' ? 'block' : 'none';
       $('pagoSeg').classList.toggle('pg-pend', !PGD.pago);
       $('creditoBox').style.display = (PGD.pago && CART.metodo==='Crédito') ? 'block' : 'none';
       pgSeg('pgAbono', PGD.abono); $('abonoRow').style.display = PGD.abono==='si' ? '' : 'none';
@@ -17225,7 +17284,7 @@
     $('pgFlete').addEventListener('click', function(e){
       var s=e.target.closest('.seg'); if(!s) return; var v=s.getAttribute('data-v'); haptic(10);
       PGD.flete=v; FLETE_MANUAL=true;
-      if(v==='gratis') $('fleteInput').value='';
+      if(v==='gratis' || v==='ce') $('fleteInput').value='';
       else if(!getFlete()){
         var sub=0; CART.items.forEach(function(it){ sub+=subCarrito(it); });
         var f=fletePolitica(CART.nivel, $('cliCiudad').value, sub); if(f && f.valor) $('fleteInput').value=String(f.valor);
@@ -18176,6 +18235,138 @@
     $('cfgUsoBtn').addEventListener('click', function(){ haptic(8); $('usoPanel').textContent='Leyendo…'; usoCargar(); });
     (function(){ var d=$('usoPanel').closest('details'); if(d) d.addEventListener('toggle', function(){ if(d.open){ velPintar(); if(!USO.r) usoCargar(); } }); })();
     window.KAEM.uso = { cargar:usoCargar, pintar:usoPintar, velocidad:velPintar, informe:usoInforme };
+    /* ═══════ FLETE CONTRAENTREGA ═══════
+       Se despacha sin cobrar el flete: el cliente lo paga a la transportadora al recibir y ese valor se descuenta de lo que debe a KAÉM.
+       · Al montar el pedido: «Flete / Envío → Contraentrega» (al cliente le sale $0).
+       · Al despachar se conoce el valor: Historial → «Registrar flete». Baja el total (y el saldo si es a crédito) y cuenta en el mes de la venta.
+       · Papel aparte para pegar por fuera de la caja (explica la modalidad): «Papel para la caja». Bodega lo imprime en el paso 3.
+       · La remisión impresa de la caja va normal; la remisión corregida (con el flete como línea aparte) se manda al cliente por WhatsApp. */
+    var FC_TEXTO_DEF = 'Tu pedido NO tiene costo de flete. La transportadora te cobrará el flete cuando recibas el paquete: guárdalo y avísanos por WhatsApp con la foto del recibo. KAÉM te descuenta ese valor del total de tu pedido cuando nos hagas el pago, así que al final el envío te sale gratis.';
+    function fcTexto(){ var t=''; try{ t=String((AJUSTES&&AJUSTES.notaFleteCE)||'').trim(); }catch(e){} return t || FC_TEXTO_DEF; }
+    function fcEstado(o){ return (o && o.fleteCE && o.fleteCE.estado) || ''; }
+
+    /* ¿Se puede ofrecer «Contraentrega»? Solo pedidos a CRÉDITO de Distribuidor o Mayorista SIN abono inicial: Detal y quienes pagan de una ya tienen el dinero para el flete. */
+    function pgCeDisponible(){
+      if(CART.fleteCERegistrado) return true;   // un pedido que ya tiene su flete registrado se queda como está
+      var abono=parseInt(String(($('abonoInput')||{}).value||'').replace(/\D/g,''),10)||0;
+      return CART.nivel!=='Detal' && CART.metodo==='Crédito' && abono===0;
+    }
+    function pgCeRevisar(){
+      var b=document.querySelector('#pgFlete [data-v="ce"]'), ok=pgCeDisponible();
+      if(b) b.style.display = ok ? '' : 'none';
+      if(PGD.flete==='ce' && !ok){ PGD.flete='gratis'; $('fleteInput').value=''; try{ pgPintar(); }catch(e){} toast('Se quitó «Contraentrega»: es solo para pedidos a crédito de Distribuidor o Mayorista sin abono inicial.','info',6000); }
+    }
+
+    /* Franja del Historial: estado del flete y sus botones */
+    function fleteCeChipHTML(o, ref){
+      var f=o && o.fleteCE; if(!f) return '';
+      var papel='<button type="button" data-hact="ceaviso" data-ref="'+ref+'">Papel para la caja</button>';
+      if(f.estado==='PENDIENTE') return '<div class="hist-ce pend"><span>🚚 Flete contraentrega · <b>por registrar</b></span><div class="hist-ce-b"><button type="button" class="ce-reg" data-hact="ce" data-ref="'+ref+'">Registrar flete</button>'+papel+'</div></div>';
+      return '<div class="hist-ce"><span>🚚 Flete contraentrega registrado: <b>'+cop(f.valor)+'</b></span><div class="hist-ce-b"><button type="button" data-hact="ce" data-ref="'+ref+'">Corregir</button>'+papel+'</div></div>';
+    }
+
+    /* ——— Registrar el valor ——— */
+    var FCR = { o:null, ref:'', guardando:false };
+    function fcNum(){ return parseInt(String($('fceValor').value).replace(/\D/g,''),10)||0; }
+    function fcPintar(){
+      var o=FCR.o; if(!o) return;
+      var prev=(o.fleteCE&&o.fleteCE.valor)||0, v=fcNum(), total=toNum(o.total), nuevo=total+prev-v, abono=toNum(o.abono);
+      $('fceInfo').innerHTML='<b>'+safe((o.cliente&&o.cliente.nombre)||'')+'</b> · '+safe(o.remision||o.id||'')+'<br>Total ahora: <b>'+cop(total)+'</b>'+(prev?' (ya incluye un flete de '+cop(prev)+')':'');
+      var txt = v>0 ? ('Nuevo total del pedido: <b>'+cop(nuevo)+'</b>'+(nuevo<0?' · el flete es mayor que el total':'')+(abono>nuevo && nuevo>=0?' · el cliente ya había pagado de más: quedarían <b>'+cop(abono-nuevo)+'</b> a su favor':(String(o.metodoPago||'')==='Crédito' && nuevo>=0 ? ' · saldo que debe: <b>'+cop(Math.max(0,nuevo-abono))+'</b>' : ''))) : (prev ? 'Con 0 el flete vuelve a quedar «por registrar» y el pedido recupera su total.' : 'Escribe cuánto le cobró la transportadora.');
+      $('fcePrev').innerHTML=txt;
+      $('fceGuardar').disabled = FCR.guardando || nuevo<0 || (!v && !prev);
+    }
+    function fleteCeAbrir(ref){
+      var o=findHistByRef(ref); if(!o){ toast('No se encontró ese pedido. Actualiza e intenta de nuevo.','error'); return; }
+      if(!o.fleteCE){ toast('Ese pedido no va con flete contraentrega.','error'); return; }
+      FCR.o=o; FCR.ref=ref; FCR.guardando=false;
+      $('fceRecibio').value = (o.entregaConfirmada && o.entregaConfirmadaFecha) ? o.entregaConfirmadaFecha : '';
+      $('fceRecibio').max = isoOf(new Date());
+      $('fceValor').value = o.fleteCE.valor ? formatMiles(o.fleteCE.valor) : '';
+      fcPintar(); $('fleteCeModal').classList.add('show'); haptic(8);
+      setTimeout(function(){ try{ $('fceValor').focus(); $('fceValor').select(); }catch(e){} }, 120);
+    }
+    function fleteCeCerrar(){ $('fleteCeModal').classList.remove('show'); FCR.o=null; }
+    function fcMensajeWA(o2, valor){
+      var primer=String((o2.cliente&&o2.cliente.nombre)||'').trim().split(/\s+/)[0]||''; primer=primer.charAt(0).toUpperCase()+primer.slice(1).toLowerCase();
+      return 'Hola'+(primer?' '+primer:'')+' 🤎 El flete de tu pedido '+(o2.remision||'')+' fue de '+cop(valor)+' (lo pagaste a la transportadora al recibir). Ya lo descontamos: el nuevo total de tu pedido es '+cop(o2.total)
+        +((o2.saldo>0 && String(o2.metodoPago||'')==='Crédito')?' y tu saldo pendiente es '+cop(o2.saldo):'')+'. Te envío la remisión corregida. ¡Gracias por tu compra!';
+    }
+    function fleteCeGuardar(){
+      var o=FCR.o; if(!o || FCR.guardando) return;
+      var v=fcNum(), prev=(o.fleteCE&&o.fleteCE.valor)||0;
+      FCR.guardando=true; $('fceGuardar').disabled=true; $('fceGuardar').textContent='Guardando…';
+      google.script.run.withSuccessHandler(function(r){
+        FCR.guardando=false; $('fceGuardar').textContent='Guardar flete';
+        if(!r || !r.ok){ toast((r&&r.message)||'No se pudo registrar el flete.','error'); fcPintar(); return; }
+        var diff=v-prev;
+        var o2={}; for(var k in o){ if(Object.prototype.hasOwnProperty.call(o,k)) o2[k]=o[k]; }
+        o2.total=r.total; o2.saldo=r.saldo; o2.descuento=toNum(o.descuento)+diff; o2.fleteCE={ estado:r.estado, valor:v, fecha:'' };
+        var recibio=$('fceRecibio').value||'';
+        fleteCeCerrar(); toast(r.message,'success',6000); beep('success');
+        if(recibio && !(o.entregaConfirmada && o.entregaConfirmadaFecha===recibio)){
+          // El cliente avisó que recibió: se confirma la entrega con esa fecha (el crédito corre desde ahí y las estadísticas quedan reales)
+          try{ entGuardarServidor(o, recibio, true, 0, function(rr){ if(rr && (rr.ok||rr.success)){ try{ entAplicarLocal(o, recibio, true, rr); entRefrescarResto(); }catch(e){} toast('Entrega confirmada el '+entDMY(recibio)+' ✓','success'); } else toast('El flete quedó, pero no se pudo confirmar la entrega. Hazlo desde Entregas.','error',6000); }); }catch(eE){}
+        }
+        try{ renderHistory(); }catch(e){}
+        if(v>0){ FCL.o=o2; FCL.valor=v; $('fceListoTxt').textContent='Total corregido: '+cop(r.total)+'. ¿Le mandas la remisión corregida al cliente?'; $('fleteCeListoModal').classList.add('show'); }
+      }).withFailureHandler(function(){
+        FCR.guardando=false; $('fceGuardar').textContent='Guardar flete'; fcPintar(); toast('No hay conexión con el servidor · no se guardó.','error');
+      }).registrarFleteCE({ remision:o.remision||o.id, valor:v, operador:String((AJUSTES&&AJUSTES.operador)||'').trim() });
+    }
+    var FCL = { o:null, valor:0 };
+    $('fceValor').addEventListener('input', function(e){ var n=parseInt(String(e.target.value).replace(/\D/g,''),10)||0; e.target.value = n ? formatMiles(n) : ''; fcPintar(); });
+    $('fceGuardar').addEventListener('click', fleteCeGuardar);
+    $('fceCancelar').addEventListener('click', fleteCeCerrar);
+    $('fleteCeModal').addEventListener('click', function(e){ if(e.target===this) fleteCeCerrar(); });
+    $('fceListoWA').addEventListener('click', function(){ var o2=FCL.o; $('fleteCeListoModal').classList.remove('show'); if(o2) pdfFor(o2, { enviar:true, texto:fcMensajeWA(o2, FCL.valor), telefono:(o2.cliente||{}).telefono }); });
+    $('fceListoCerrar').addEventListener('click', function(){ $('fleteCeListoModal').classList.remove('show'); });
+
+    /* ——— Papel para pegar por fuera de la caja (PDF carta, mitad superior) ——— */
+    function fcAvisoHTML(o){
+      var c=o.cliente||{}, f=o.fleteCE||{}, base=toNum(o.total)+toNum(f.valor), ej=25000, rem=safe(o.remision||o.id||'');
+      var css='.fca{width:816px;height:1056px;background:#fff;position:relative;font-family:Jost,Arial,sans-serif;color:#2C211E;box-sizing:border-box}'
+        +'.fca *{box-sizing:border-box}.fca-card{position:absolute;left:44px;right:44px;top:40px;border:3px solid #2C211E;border-radius:24px;padding:30px 36px 26px;background:#FBF8F4}'
+        +'.fca-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #D9CDB8;padding-bottom:12px}.fca-brand{font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:600;letter-spacing:.02em}.fca-brand i{font-weight:400}.fca-rem{font-size:22px;font-weight:700;letter-spacing:.04em}'
+        +'.fca h1{margin:20px 0 4px;font-family:Fraunces,Georgia,serif;font-size:36px;line-height:1.12;letter-spacing:.01em;color:#B86B53}.fca-para{margin:0 0 16px;font-size:16px;color:#6B5B52;text-transform:uppercase;letter-spacing:.08em}'
+        +'.fca-txt{margin:0 0 18px;font-size:24px;line-height:1.38;font-weight:500}.fca-ej{background:#fff;border:2px dashed #C9A56A;border-radius:14px;padding:14px 18px;margin:0 0 16px;font-size:19px;line-height:1.4}.fca-ej b{color:#B86B53}'
+        +'.fca-pasos{margin:0 0 16px;padding:0;list-style:none;counter-reset:p}.fca-pasos li{counter-increment:p;position:relative;padding:5px 0 5px 44px;font-size:19px;line-height:1.35}.fca-pasos li::before{content:counter(p);position:absolute;left:0;top:3px;width:32px;height:32px;border-radius:50%;background:#2C211E;color:#F7F4EE;font-weight:700;font-size:18px;text-align:center;line-height:32px}'
+        +'.fca-pie{border-top:2px solid #D9CDB8;padding-top:12px;font-size:18px;color:#6B5B52;text-align:center}.fca-pie b{color:#2C211E}'
+        +'.fca-corte{position:absolute;left:44px;right:44px;bottom:0;display:none}';
+      var pasos=['Recibe tu pedido.','Paga el flete a la transportadora y <b>guarda el recibo</b>.','Envíanos la foto del recibo por WhatsApp.','Cuando nos pagues, <b>descontamos ese valor</b> de tu total.'];
+      return '<style>'+css+'</style><div class="fca"><div class="fca-card">'
+        +'<div class="fca-top"><span class="fca-brand">KAÉM <i>Beauty House</i></span><span class="fca-rem">'+rem+'</span></div>'
+        +'<h1>Envío con flete contraentrega</h1><p class="fca-para">Para: '+safe(String(c.nombre||'').toUpperCase())+(c.ciudad?' · '+safe(String(c.ciudad).toUpperCase()):'')+'</p>'
+        +'<p class="fca-txt">'+safe(fcTexto()).replace(/\n/g,'<br>')+'</p>'
+        +'<div class="fca-ej"><b>Ejemplo:</b> total de tu pedido '+cop(base)+'. Si la transportadora te cobra '+cop(ej)+' de flete, <b>pagas '+cop(base-ej)+'</b> a KAÉM.</div>'
+        +'<ol class="fca-pasos">'+pasos.map(function(p){ return '<li>'+p+'</li>'; }).join('')+'</ol>'
+        +'<div class="fca-pie">¿Dudas? Escríbenos por WhatsApp <b>311 207 9880</b> · Instagram <b>@kaembeautyhouse</b></div>'
+        +'</div></div>';
+    }
+    async function avisoFleteCE(o){
+      if(!o){ toast('No se encontró el pedido.','error'); return; }
+      var Ctor=obtenerJsPDF_(), H2C=window.html2canvas;
+      if(typeof Ctor!=='function' || typeof H2C!=='function'){ toast('El generador de PDF aún se está cargando. Intenta de nuevo en unos segundos.','error'); return; }
+      haptic(12); toast('Preparando el papel…','info',2500);
+      var stage=document.createElement('div'); stage.setAttribute('aria-hidden','true'); stage.style.cssText='position:fixed;left:-10000px;top:0;margin:0;padding:0;background:#fff;z-index:-1;';
+      stage.innerHTML=fcAvisoHTML(o); document.body.appendChild(stage);
+      try{
+        if(document.fonts && document.fonts.ready){ try{ await document.fonts.ready; }catch(e){} }
+        await new Promise(function(r){ setTimeout(r,80); });
+        var el=stage.querySelector('.fca'), canvas;
+        try{ canvas=await H2C(el,{ scale:2.5, useCORS:true, backgroundColor:'#ffffff', width:816, height:1056, windowWidth:900, windowHeight:1100, scrollX:0, scrollY:0 }); }
+        catch(e1){ canvas=await H2C(el,{ scale:1.6, useCORS:true, backgroundColor:'#ffffff', width:816, height:1056, windowWidth:900, windowHeight:1100, scrollX:0, scrollY:0 }); }
+        var pdf=new Ctor({ unit:'mm', format:'letter', orientation:'portrait', compress:true });
+        pdf.setProperties({ title:'Flete contraentrega '+(o.remision||'')+' · KAÉM Beauty House', author:'KAÉM Beauty House', subject:'Aviso de flete contraentrega' });
+        pdf.addImage(canvas.toDataURL('image/jpeg',0.95),'JPEG',0,0,215.9,279.4,undefined,'FAST');
+        canvas.width=canvas.height=0;
+        await entregarArchivo_(pdf.output('blob'), nombreDoc_('Flete', o.remision||o.id, (o.cliente&&o.cliente.nombre)||'', 'pdf'), 'Papel de flete contraentrega '+(o.remision||''), {});
+      }catch(err){
+        console.error('Error al generar el papel de flete contraentrega:', err);
+        toast('No se pudo crear el PDF. Intenta de nuevo.','error');
+      }finally{ if(stage.parentNode) stage.parentNode.removeChild(stage); }
+    }
+    window.KAEM.flete = { disponible:pgCeDisponible, chip:fleteCeChipHTML, abrir:fleteCeAbrir, aviso:avisoFleteCE, html:fcAvisoHTML, texto:fcTexto };
     /* ═══════ SALUD DEL SISTEMA · se abre al tocar el estado (🟢 Al día · hora) ═══════ */
     var SAL = { t:null, prueba:'' };
     function saludFila(nivel, k, v){ return '<div class="sl-row '+nivel+(String(v).length>24?' ancho':'')+'"><i></i><div><small>'+safe(k)+'</small><b>'+safe(v)+'</b></div></div>'; }

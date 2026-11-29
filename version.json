@@ -1,8 +1,18 @@
 {
-  "app": "2026-11-28-48",
-  "servidor": "2026.10.81",
+  "app": "2026-11-28-49",
+  "servidor": "2026.10.82",
   "fecha": "2026-11-28",
   "novedades": [
+    {
+      "titulo": "Flete contraentrega",
+      "icono": "entrega",
+      "para": [
+        "equipo",
+        "bodega"
+      ],
+      "texto": "Para pedidos a crédito de Distribuidor o Mayorista sin abono inicial (Detal y quienes pagan de una ya tienen el dinero para el flete): en «Flete / Envío» elige «Contraentrega». Al cliente el flete le sale $0: él paga la transportadora al recibir y ese valor se le descuenta de su total cuando nos pague. Cuando sabes el valor, en Historial tocas «Registrar flete» (y, si ya te avisó que recibió, pones la fecha y queda confirmada la entrega): baja el total y el saldo, y la App te ofrece mandarle la remisión corregida por WhatsApp. El flete real cuenta como gasto de envío en las estadísticas (no baja las ventas ni el margen de los productos); mientras no lo registres, la ganancia del pedido es «hasta el momento». Hay un «Papel para la caja» que explica la modalidad al cliente (el texto se edita en Ajustes), y en Inicio ves cuántos fletes faltan por registrar.",
+      "textoBodega": "Los pedidos con flete contraentrega traen un botón «Imprimir papel de flete contraentrega» en el paso 3: imprímelo y pégalo por fuera de la caja. La remisión de la caja va normal."
+    },
     {
       "titulo": "Medición de velocidad: qué acciones son lentas",
       "icono": "rapido",
