@@ -1,8 +1,16 @@
 {
-  "app": "2026-11-28-49",
-  "servidor": "2026.10.82",
-  "fecha": "2026-11-28",
+  "app": "2026-11-29-50",
+  "servidor": "2026.10.83",
+  "fecha": "2026-11-29",
   "novedades": [
+    {
+      "titulo": "Pagos y Gastos rediseñados, y nuevos avisos al celular",
+      "icono": "pagos",
+      "para": [
+        "equipo"
+      ],
+      "texto": "Pagos ahora abre con una sola cifra («Esta semana debes pagar»), una franja roja si hay vencidos y una agenda por fechas (Vencidos, Hoy, Esta semana, Resto del mes y Más adelante) con un botón grande de Pagar en cada tarjeta; «+ Nuevo pago» pregunta primero qué vas a registrar (factura de proveedor, cuotas, pago fijo u otro pago). Gastos abre con lo que llevas en el mes y en qué, y se registra en tres toques: tocas la categoría, escribes el valor y guardas. Además, el equipo puede recibir en el celular el pedido nuevo del catálogo y un resumen de la mañana (pagos que vencen, cobros vencidos, productos por reponer y ofertas que terminan); se elige en Ajustes → Avisos al celular."
+    },
     {
       "titulo": "Flete contraentrega",
       "icono": "entrega",

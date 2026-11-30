@@ -48,7 +48,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-11-28-49';
+    const APP_VERSION = '2026-11-29-50';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -515,7 +515,7 @@
       // ——— Versión mínima del servidor que esta app necesita ———
       // La app y el servidor se publican por separado: si la app es nueva y el servidor sigue viejo,
       // algunas funciones fallarían con "Acción no reconocida". Se avisa una vez, con claridad.
-      var SRV_MINIMA = '2026.10.82', __avisoSrv = false;
+      var SRV_MINIMA = '2026.10.83', __avisoSrv = false;
       window.__kaemSrvMinima = SRV_MINIMA;
       function avisarServidorViejo(v) {
         window.__kaemSrvVersion = v;
@@ -4465,6 +4465,73 @@
 .fce-info{margin:0 0 10px;font-size:14px;line-height:1.45}
 .pg-ce-hint{margin:6px 2px 0}
 .pkb-ce{box-shadow:inset 0 0 0 2px rgba(201,139,31,.55)}
+/* ═══ Gastos rediseñado: resumen del mes, registro en 3 toques ═══ */
+.gs-hero{background:var(--blanco);border:1px solid var(--linea);border-radius:20px;padding:18px 18px 16px;margin-bottom:14px;box-shadow:var(--sombra)}
+.gs-hero-l{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-suave)}
+.gs-hero>b{display:block;font-family:'Fraunces',serif;font-size:36px;line-height:1.1;margin:4px 0 2px;font-weight:600}
+.gs-hero small{display:block;font-size:13px;color:var(--texto-suave)}
+.gs-stack{display:flex;height:12px;border-radius:999px;overflow:hidden;margin:14px 0 10px;background:rgba(44,33,30,.08);gap:2px}
+.gs-stack i{display:block;min-width:6px}.gs-stack i.vacio{background:transparent}
+.gs-leyenda{display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.gs-leyenda span{display:flex;align-items:center;gap:8px}.gs-leyenda span i{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.gs-leyenda b{margin-left:auto;font-weight:600}.gs-leyenda small{width:42px;text-align:right;color:var(--texto-suave)}
+.gs-leyenda .gs-vacio{color:var(--texto-suave)}
+.gs-pregunta{margin:4px 2px 8px;font-family:'Fraunces',serif;font-size:19px;font-weight:600}
+.gs-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gs-tiles button{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;text-align:left;padding:14px 14px;min-height:72px;border-radius:16px;border:1px solid var(--linea);background:var(--blanco);color:var(--espresso);font:inherit;box-shadow:var(--sombra);cursor:pointer}
+.gs-tiles button:active{transform:scale(.98)}
+.gs-tiles svg{width:26px;height:26px;fill:none;stroke:currentColor;flex:0 0 auto}
+.gs-tiles span{display:flex;flex-direction:column;gap:2px;min-width:0}.gs-tiles b{font-size:15px;font-weight:600}.gs-tiles small{font-size:11.5px;color:var(--texto-suave);line-height:1.25}
+.gs-tiles button[data-t="VIATICOS"]{border-left:4px solid #B86B53}.gs-tiles button[data-t="OPERACION"]{border-left:4px solid #C9985F}.gs-tiles button[data-t="MERCANCIA"]{border-left:4px solid #8A6F9E}.gs-tiles button[data-t="PERSONAL"]{border-left:4px solid #8FA08E}
+.gs-completo{display:block;width:100%;margin:10px 0 14px;padding:10px;border:0;background:transparent;color:var(--texto-suave);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.gs-ruta{margin:0 0 14px;background:var(--blanco);border:1px solid var(--linea);border-radius:16px;padding:0 14px}
+.gs-ruta>summary{list-style:none;cursor:pointer;padding:13px 0;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.gs-ruta>summary::-webkit-details-marker{display:none}.gs-ruta>summary::after{content:'▾';color:var(--texto-suave)}.gs-ruta[open]>summary::after{content:'▴'}
+.gs-via-kpi{display:flex;align-items:baseline;gap:10px;padding:0 0 10px}.gs-via-kpi span{color:var(--texto-suave);font-size:13px}.gs-via-kpi b{font-family:'Fraunces',serif;font-size:20px}.gs-via-kpi small{color:var(--texto-suave);font-size:12.5px}
+.gs-ruta .gs-card{border:0;box-shadow:none;padding:0 0 12px;margin:0}
+.gs-titulo{margin:14px 2px 8px;font-family:'Fraunces',serif;font-size:19px;font-weight:600}
+.gs-filtro,.gs-periodo{margin-bottom:8px}
+.gs-rap{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.gs-rap-hint{margin:0 0 10px;font-size:13px;color:var(--texto-suave);line-height:1.4}
+.gs-rap-monto{display:flex;align-items:center;gap:8px;border:2px solid var(--linea);border-radius:16px;padding:6px 14px;margin-bottom:12px;background:var(--crema-2,#f1ebe0)}
+.gs-rap-monto:focus-within{border-color:var(--terracota)}
+.gs-rap-monto span{font-family:'Fraunces',serif;font-size:28px;color:var(--texto-suave)}
+.gs-rap-monto input{border:0 !important;background:transparent !important;border-radius:0 !important;font-family:'Fraunces',serif;font-size:34px;font-weight:600;width:100%;padding:8px 0;outline:none;box-shadow:none !important}
+.gs-rap-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.gs-rap-chips .chip{min-height:42px;padding:8px 16px;font-size:14px}
+.gs-rap-cancel{display:block;width:100%;margin-top:8px;padding:10px;border:0;background:transparent;color:var(--texto-suave);font:inherit;font-size:14px;cursor:pointer}
+@media (max-width:380px){.gs-tiles{grid-template-columns:1fr}}
+.gs-filtro{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.gs-filtro::-webkit-scrollbar{display:none}.gs-filtro .seg{flex:0 0 auto;padding-left:16px;padding-right:16px;white-space:nowrap}
+.gs-leyenda b{font-family:inherit;font-size:15px}
+/* ═══ Pagos rediseñado: agenda con una sola cifra y botón grande de Pagar ═══ */
+.pg-hero{background:var(--blanco);border:1px solid var(--linea);border-radius:20px;padding:18px 18px 14px;margin-bottom:14px;box-shadow:var(--sombra)}
+.pg-hero-l{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-suave)}
+.pg-hero>b{display:block;font-family:'Fraunces',serif;font-size:38px;line-height:1.1;margin:4px 0 2px;font-weight:600}
+.pg-hero>small{display:block;font-size:13.5px;color:var(--texto-suave)}
+.pg-venc-banda{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-top:12px;padding:11px 14px;border-radius:12px;border:1px solid var(--st-late-border);background:var(--st-late-bg);color:var(--st-late-text);font:inherit;font-weight:600;font-size:14px;cursor:pointer;text-align:left}
+.pg-venc-banda i{font-style:normal;font-weight:500;white-space:nowrap}
+.pg-hero-pie{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--linea);font-size:12.5px;color:var(--texto-suave)}
+.pg-hero-pie b{color:var(--espresso);font-weight:600}
+#pgCats{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px;scrollbar-width:none}#pgCats::-webkit-scrollbar{display:none}
+#pgCats button{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:96px;padding:9px 14px;border-radius:14px;border:1px solid var(--linea);background:var(--blanco);color:var(--espresso);font:inherit;cursor:pointer;text-align:left}
+#pgCats button small{font-size:11px;color:var(--texto-suave);letter-spacing:.04em}
+#pgCats button b{font-size:15px;font-weight:600}
+#pgCats button .ahorro{font-size:10.5px;color:var(--st-wa-text)}
+#pgCats button.on{background:var(--espresso);border-color:var(--espresso);color:var(--crema)}#pgCats button.on small,#pgCats button.on .ahorro{color:rgba(247,244,238,.8)}
+#pgCats .pg-chip-todas{justify-content:center;min-width:64px;font-weight:600;font-size:14px}
+.pg-card{padding:14px 15px}
+.pg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pg-info{min-width:0}.pg-nom{display:block;font-size:16px;font-weight:600;line-height:1.25}.pg-info small{display:block;margin-top:2px;font-size:12px;color:var(--texto-suave);line-height:1.35}
+.pg-monto{text-align:right;flex:0 0 auto}.pg-monto b{display:block;font-family:'Fraunces',serif;font-size:20px;font-weight:600}.pg-monto span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--texto-suave)}
+.pg-cuando{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:13px}
+.pg-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pg-acts{display:flex;align-items:center;gap:6px;margin-top:12px}
+.pg-acts .pg-pagar{flex:1 1 auto;min-height:46px;font-size:15px}
+.pg-link{flex:0 0 auto;border:0;background:transparent;color:var(--texto-suave);font:inherit;font-size:13px;padding:10px 8px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.pg-mas>summary{list-style:none;cursor:pointer}.pg-mas>summary::-webkit-details-marker{display:none}.pg-mas>summary::after{content:' ▾';color:var(--texto-suave)}.pg-mas[open]>summary::after{content:' ▴'}
+.pg-elegir{display:flex;flex-direction:column;gap:10px}
+.pg-op{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--linea);background:var(--blanco);color:var(--espresso);font:inherit;cursor:pointer;box-shadow:var(--sombra)}
+.pg-op:active{transform:scale(.99)}.pg-op b{display:block;font-size:15.5px;font-weight:600}.pg-op small{display:block;margin-top:3px;font-size:12.5px;color:var(--texto-suave);line-height:1.35}
+.cfg-check{display:flex;align-items:flex-start;gap:10px;margin:6px 0;font-size:14px;line-height:1.35}.cfg-check input{width:20px;height:20px;margin:1px 0 0;flex:0 0 auto}
   </style>
 </head>
 <body>
@@ -4748,47 +4815,28 @@
 
       <!-- ————— PAGOS (compromisos por pagar) ————— -->
       <section class="screen" id="screen-pagos">
-        <div class="car-kpis">
-          <div class="car-kpi total">
-            <span class="car-kpi-lbl">Por pagar este mes</span>
-            <b id="pgKpiMes">$0</b>
-            <small id="pgKpiMesSub">—</small>
-          </div>
-          <div class="car-kpi danger">
-            <span class="car-kpi-lbl">Vencidos</span>
-            <b id="pgKpiVenc">0</b>
-            <small id="pgKpiVencSub">$0</small>
-          </div>
-          <div class="car-kpi warn">
-            <span class="car-kpi-lbl">Próximos 7 días</span>
-            <b id="pgKpiSemana">0</b>
-            <small id="pgKpiSemanaSub">$0</small>
-          </div>
-          <div class="car-kpi">
-            <span class="car-kpi-lbl">Pagado este mes</span>
-            <b id="pgKpiPagado">$0</b>
-            <small id="pgKpiPagadoSub">0 pagos</small>
-          </div>
+        <div class="pg-hero" id="pgHero">
+          <span class="pg-hero-l">Esta semana debes pagar</span>
+          <b id="pgHeroSem">$0</b>
+          <small id="pgHeroSemSub">—</small>
+          <button type="button" class="pg-venc-banda" id="pgVencBanda" style="display:none"><span id="pgVencTxt"></span><i>Ver ›</i></button>
+          <div class="pg-hero-pie"><span>Este mes por pagar <b id="pgHeroMes">$0</b></span><span id="pgHeroPag"></span></div>
+        </div>
+
+        <button class="btn-solid" id="pgNuevoBtn" type="button" style="width:100%;margin-bottom:12px">+ Nuevo pago</button>
+
+        <div class="segmented segmented-3" id="pgVistaSeg" role="group" aria-label="Vista" style="margin-bottom:10px">
+          <button type="button" class="seg active" data-vista="lista">Agenda</button>
+          <button type="button" class="seg" data-vista="calendario">Calendario</button>
+          <button type="button" class="seg" data-vista="archivo">Archivo</button>
         </div>
 
         <div class="pg-cats" id="pgCats" role="group" aria-label="Categorías"></div>
-        <button class="btn-solid" id="pgNuevoBtn" type="button" style="width:100%;margin-bottom:12px">+ Nuevo compromiso de pago</button>
-
-        <div class="segmented" id="pgVistaSeg" role="group" aria-label="Vista" style="margin-bottom:10px">
-          <button type="button" class="seg active" data-vista="lista">Lista</button>
-          <button type="button" class="seg" data-vista="calendario">Calendario</button>
-        </div>
 
         <div id="pgVistaLista">
-          <div class="search-bar" style="box-shadow:none;border:1px solid var(--linea);margin-bottom:10px">
+          <div class="search-bar" id="pgBuscarBox" style="box-shadow:none;border:1px solid var(--linea);margin-bottom:10px;display:none">
             <svg class="lupa" viewBox="0 0 24 24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input id="pgSearch" type="text" autocomplete="off" placeholder="Nombre, marca o a quién se debe…">
-          </div>
-          <div class="segmented segmented-3" id="pgFiltro" role="group" aria-label="Filtro de pagos">
-            <button type="button" class="seg active" data-filtro="activos">Activos</button>
-            <button type="button" class="seg" data-filtro="vencidos">Vencidos</button>
-            <button type="button" class="seg" data-filtro="semana">7 días</button>
-            <button type="button" class="seg" data-filtro="archivo">Archivo</button>
+            <input id="pgSearch" type="text" autocomplete="off" placeholder="Buscar: nombre, marca o a quién se debe…">
           </div>
           <div id="pgList"></div>
         </div>
@@ -4808,50 +4856,40 @@
         <p id="pgEmpty" class="cart-empty" style="display:none"></p>
       </section>
 
-      <!-- ————— GASTOS Y VIÁTICOS ————— -->
       <section class="screen" id="screen-gastos">
-        <div class="car-kpis">
-          <div class="car-kpi total">
-            <span class="car-kpi-lbl">Gastado hoy</span>
-            <b id="gsKpiHoy">$0</b>
-            <small id="gsKpiHoySub">—</small>
-          </div>
-          <div class="car-kpi">
-            <span class="car-kpi-lbl">Esta semana</span>
-            <b id="gsKpiSem">$0</b>
-            <small id="gsKpiSemSub">—</small>
-          </div>
-          <div class="car-kpi warn">
-            <span class="car-kpi-lbl">Viáticos de la semana</span>
-            <b id="gsKpiVia">$0</b>
-            <small id="gsKpiViaSub">sin presupuesto</small>
-          </div>
-          <div class="car-kpi">
-            <span class="car-kpi-lbl">Este mes</span>
-            <b id="gsKpiMes">$0</b>
-            <small id="gsKpiMesSub">—</small>
-          </div>
+        <div class="gs-hero" id="gsHero">
+          <span class="gs-hero-l">Este mes llevas gastado</span>
+          <b id="gsHeroMes">$0</b>
+          <small id="gsHeroSub">hoy $0 · esta semana $0</small>
+          <div class="gs-stack" id="gsStack" aria-hidden="true"></div>
+          <div class="gs-leyenda" id="gsLeyenda"></div>
         </div>
 
-        <button class="btn-solid" id="gsNuevoBtn" type="button" style="width:100%;margin-bottom:10px">+ Registrar gasto</button>
-        <div class="gs-quick" id="gsQuick" role="group" aria-label="Registro rápido">
-          <button type="button" data-t="VIATICOS"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Viáticos</span></button>
-          <button type="button" data-t="PERSONAL"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Personal</span></button>
-          <button type="button" data-t="OPERACION"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Operación</span></button>
-          <button type="button" data-t="MERCANCIA"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span>Mercancía</span></button>
+        <p class="gs-pregunta">¿En qué gastaste?</p>
+        <div class="gs-quick gs-tiles" id="gsQuick" role="group" aria-label="Registrar un gasto">
+          <button type="button" data-t="VIATICOS"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span><b>Viáticos</b><small>ruta, transporte, comidas</small></span></button>
+          <button type="button" data-t="OPERACION"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span><b>Operación</b><small>empaques, útiles, envíos</small></span></button>
+          <button type="button" data-t="MERCANCIA"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span><b>Mercancía</b><small>compra a una marca</small></span></button>
+          <button type="button" data-t="PERSONAL"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span><b>Personal</b><small>gastos propios</small></span></button>
         </div>
+        <button class="gs-completo" id="gsNuevoBtn" type="button">Registro completo · con fecha, método y más campos</button>
 
-        <div id="gsPresupuesto"></div>
-        <div id="gsCiudades"></div>
+        <details class="gs-ruta" id="gsRutaBox">
+          <summary>Viáticos de la ruta</summary>
+          <div class="gs-via-kpi"><span>Esta semana</span><b id="gsKpiVia">$0</b><small id="gsKpiViaSub">—</small></div>
+          <div id="gsPresupuesto"></div>
+          <div id="gsCiudades"></div>
+        </details>
 
-        <div class="segmented segmented-3" id="gsFiltro" role="group" aria-label="Filtro de gastos" style="margin-top:12px">
+        <p class="gs-titulo">Últimos gastos</p>
+        <div class="segmented segmented-3 gs-filtro" id="gsFiltro" role="group" aria-label="Filtro de gastos">
           <button type="button" class="seg active" data-f="">Todos</button>
           <button type="button" class="seg" data-f="VIATICOS">Viáticos</button>
           <button type="button" class="seg" data-f="PERSONAL">Personal</button>
           <button type="button" class="seg" data-f="OPERACION">Operación</button>
           <button type="button" class="seg" data-f="MERCANCIA">Mercancía</button>
         </div>
-        <div class="segmented" id="gsPeriodo" role="group" aria-label="Periodo" style="margin:8px 0 10px">
+        <div class="segmented gs-periodo" id="gsPeriodo" role="group" aria-label="Periodo">
           <button type="button" class="seg" data-p="semana">Semana</button>
           <button type="button" class="seg active" data-p="mes">Mes</button>
           <button type="button" class="seg" data-p="todo">120 días</button>
@@ -5560,6 +5598,22 @@
   </div>
 
   <!-- Modal · registrar / editar un gasto o viático -->
+  <div class="modal" id="gsRapidoModal">
+    <div class="sheet gs-rap">
+      <h3 id="gsRapTitulo">Registrar gasto</h3>
+      <p class="gs-rap-hint" id="gsRapHint"></p>
+      <div class="gs-rap-monto"><span>$</span><input id="gsRapMonto" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="Valor del gasto"></div>
+      <div class="gs-rap-chips" id="gsRapSubs" role="group" aria-label="Tipo de gasto"></div>
+      <div class="field" id="gsRapCiudadBox"><label class="lbl" for="gsRapCiudad">Ciudad</label><input id="gsRapCiudad" type="text" list="gsCiudadList" autocomplete="off" placeholder="Ej. Socorro, Aguachica, Duitama…"></div>
+      <div class="field"><label class="lbl" for="gsRapNota">Nota <span style="text-transform:none;letter-spacing:0">(opcional)</span></label><input id="gsRapNota" type="text" autocomplete="off" maxlength="120" placeholder="Ej. almuerzo del equipo"></div>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="gsRapMas" type="button">Más opciones</button>
+        <button class="btn-solid" id="gsRapGuardar" type="button">Guardar gasto</button>
+      </div>
+      <button class="gs-rap-cancel" id="gsRapCancelar" type="button">Cancelar</button>
+    </div>
+  </div>
+
   <div class="modal" id="gsModal">
     <div class="sheet">
       <h3 id="gsTitulo">Registrar gasto</h3>
@@ -6442,6 +6496,27 @@
         <button class="btn-ghost" id="cfgPushOff" type="button">Desactivar en este celular</button>
         <button class="btn-ghost" id="cfgPushTest" type="button">Enviar aviso de prueba</button>
       </div>
+      <div id="cfgAvisosEquipo">
+        <p class="cfg-sub">Qué avisos recibe el equipo (Kevin y Camilo)</p>
+        <div class="field row-field"><label class="lbl inline">Pedido nuevo del catálogo</label>
+          <div class="segmented" id="cfgAvCatSeg" role="group"><button type="button" class="seg" data-avcat="off">Apagado</button><button type="button" class="seg active" data-avcat="on">Activo</button></div></div>
+        <div class="field row-field"><label class="lbl inline">Resumen de la mañana</label>
+          <div class="segmented" id="cfgAvResSeg" role="group"><button type="button" class="seg" data-avres="off">Apagado</button><button type="button" class="seg active" data-avres="on">Activo</button></div></div>
+        <div id="cfgAvResCampos">
+          <div class="field"><label class="lbl" for="cfgAvHora">Hora del resumen</label>
+            <select id="cfgAvHora"><option value="6">6:00 a. m.</option><option value="7">7:00 a. m.</option><option value="8">8:00 a. m.</option><option value="9">9:00 a. m.</option><option value="10">10:00 a. m.</option></select></div>
+          <p class="lbl" style="margin:8px 0 4px">Qué incluye</p>
+          <label class="cfg-check"><input type="checkbox" id="cfgAvPagos" checked> Pagos que vencen hoy o mañana, o ya vencidos</label>
+          <label class="cfg-check"><input type="checkbox" id="cfgAvCobros" checked> Cobros vencidos o por vencer</label>
+          <label class="cfg-check"><input type="checkbox" id="cfgAvStock" checked> Productos por reponer</label>
+          <label class="cfg-check"><input type="checkbox" id="cfgAvOfertas" checked> Ofertas del catálogo que terminan hoy o mañana</label>
+        </div>
+        <div class="seg-btns">
+          <button class="btn-solid" id="cfgAvGuardar" type="button">Guardar avisos</button>
+          <button class="btn-ghost" id="cfgAvProbar" type="button">Enviar el resumen ahora</button>
+        </div>
+        <p class="cfg-hint">Los avisos solo traen <b>conteos</b> (nunca montos ni nombres de clientes), porque se ven en la pantalla bloqueada. Llegan a los celulares del equipo que activaron los avisos.</p>
+      </div>
       <p class="cfg-hint">Cada celular lo activa una vez (Kevin, Camilo y Bodega). <b>Pedido nuevo</b> avisa a Bodega; <b>faltante</b> avisa a Kevin y a Camilo; cuando se decide el reparto, avisa a Bodega. Los avisos no llevan datos del cliente. En iPhone funciona con la app instalada en la pantalla de inicio. Si un aviso no llega, el WhatsApp sigue como respaldo.</p>
         </div>
       </details>
@@ -6657,6 +6732,17 @@
         <button class="btn-ghost" id="fceListoCerrar" type="button">Ahora no</button>
         <button class="btn-solid" id="fceListoWA" type="button">Enviar por WhatsApp</button>
       </div>
+    </div>
+  </div>
+
+  <div class="modal" id="pgElegirModal">
+    <div class="sheet pg-elegir" id="pgElegir">
+      <h3>¿Qué vas a registrar?</h3>
+      <button type="button" class="pg-op" data-pre="prov"><b>Factura de un proveedor</b><small>Lo que le debes a una marca (con descuento y factura PDF)</small></button>
+      <button type="button" class="pg-op" data-pre="prest"><b>Préstamo o crédito en cuotas</b><small>Banco, familiar o amigo: lleva la cuenta de las cuotas</small></button>
+      <button type="button" class="pg-op" data-pre="fijo"><b>Pago fijo que se repite</b><small>Arriendo, servicios, nómina… salta solo al siguiente mes</small></button>
+      <button type="button" class="pg-op" data-pre="otro"><b>Otro pago único</b><small>Una deuda o pago puntual</small></button>
+      <button type="button" class="gs-rap-cancel" id="pgElegirCancel">Cancelar</button>
     </div>
   </div>
 
@@ -13330,21 +13416,23 @@
       $('pgEmpty').style.display='none';
       var hoy=pgHoy(), ym=hoy.slice(0,7), rango=pgMesRango(ym);
       var enSemana=pgIso(new Date(pgDate(hoy).getTime()+7*864e5));
-      var mesTot=0, mesN=0, vencN=0, vencTot=0, semN=0, semTot=0, pagTot=0, pagN=0, badge=0;
+      var mesTot=0, vencN=0, vencTot=0, semN=0, semTot=0, pagTot=0, pagN=0, badge=0, prox=null;
       PG.lista.forEach(function(o){
         (o.historial||[]).forEach(function(h){ if(String(h.fecha).slice(0,7)===ym){ pagTot+=Number(h.monto)||0; pagN++; } });
         if(o.estado!=='ACTIVO') return;
         var d=pgDias(o.proximoVenc);
-        if(d<0){ vencN++; vencTot+=o.saldoCiclo; mesTot+=o.saldoCiclo; mesN++; }
+        if(d<0){ vencN++; vencTot+=o.saldoCiclo; mesTot+=o.saldoCiclo; }
         if(d<=(o.avisarDias||0)) badge++;
-        pgOcurrencias(o, hoy, rango.hasta).forEach(function(oc){ mesTot+=oc.monto; mesN++; });
-        pgOcurrencias(o, hoy, enSemana).forEach(function(oc){ semTot+=oc.monto; semN++; });
+        pgOcurrencias(o, hoy, rango.hasta).forEach(function(oc){ mesTot+=oc.monto; });
+        pgOcurrencias(o, hoy, enSemana).forEach(function(oc){ semTot+=oc.monto; semN++; if(!prox || oc.fecha<prox.fecha) prox={ fecha:oc.fecha, nombre:o.nombre }; });
       });
-      $('pgKpiMes').textContent=cop(mesTot);
-      $('pgKpiMesSub').textContent=mesN+(mesN===1?' pago':' pagos')+(vencN?' · con vencidos':'');
-      $('pgKpiVenc').textContent=vencN; $('pgKpiVencSub').textContent=cop(vencTot);
-      $('pgKpiSemana').textContent=semN; $('pgKpiSemanaSub').textContent=cop(semTot);
-      $('pgKpiPagado').textContent=cop(pagTot); $('pgKpiPagadoSub').textContent=pagN+(pagN===1?' pago':' pagos'); $('pgKpiPagado').parentNode.style.display=pagN?'':'none';
+      // Arriba: UNA cifra (lo de esta semana), lo vencido aparte y lo del mes en letra pequeña
+      $('pgHeroSem').textContent=cop(semTot);
+      $('pgHeroSemSub').textContent = semN ? (semN+(semN===1?' pago':' pagos')+(prox?(' · el primero: '+prox.nombre+' ('+(pgDias(prox.fecha)===0?'hoy':pgCorta(prox.fecha))+')'):'')) : (vencN ? 'Nada más vence esta semana' : 'No tienes pagos esta semana 🎉');
+      var bv=$('pgVencBanda'); bv.style.display = vencN ? '' : 'none';
+      $('pgVencTxt').textContent = '⚠ '+vencN+(vencN===1?' pago vencido':' pagos vencidos')+' · '+cop(vencTot);
+      $('pgHeroMes').textContent=cop(mesTot);
+      $('pgHeroPag').textContent = pagN ? ('Pagado este mes '+cop(pagTot)) : '';
       var b=$('pagosBadge'); if(b){ b.textContent=badge; b.classList.toggle('show', badge>0); }
       pgRenderCats();
       if(PG.vista==='calendario') pgRenderCal(); else pgRenderLista();
@@ -13366,65 +13454,61 @@
         if(o.categoria==='Préstamo' && o.tipo!=='UNICO') k.cuota+=pgCuotaMes(o);
       });
       var el=$('pgCats'); if(!el) return;
-      el.innerHTML=[['Proveedores','Proveedores', C.Proveedores.n+(C.Proveedores.n===1?' factura':' facturas'), C.Proveedores.ahorro?('Ahorro por descuentos '+cop(C.Proveedores.ahorro)):'Deuda con las marcas'],
-        ['Préstamo','Préstamos', C['Préstamo'].n+(C['Préstamo'].n===1?' préstamo':' préstamos'), C['Préstamo'].cuota?('Cuotas ~'+cop(C['Préstamo'].cuota)+' al mes'):'Sin cuotas activas'],
-        ['Personal','Personal', C.Personal.n+(C.Personal.n===1?' deuda':' deudas'), 'Deudas propias']].map(function(x){
-        var d=C[x[0]].deuda;
-        return '<button type="button" class="pg-cat'+(PG.cat===x[0]?' on':'')+'" data-cat="'+x[0]+'"><small>'+x[1]+'</small><b>'+cop(d)+'</b><span>'+x[2]+'</span><span'+(C[x[0]].ahorro?' class="ahorro"':'')+'>'+x[3]+'</span></button>';
+      // Chips en una sola fila: Todas + 3 categorías con lo que se debe en cada una
+      el.innerHTML='<button type="button" class="pg-chip-todas'+(PG.cat?'':' on')+'" data-cat="">Todas</button>'+[['Proveedores','Proveedores'],['Préstamo','Préstamos'],['Personal','Personal']].map(function(x){
+        var k=C[x[0]];
+        return '<button type="button" class="pg-cat'+(PG.cat===x[0]?' on':'')+'" data-cat="'+x[0]+'"><small>'+x[1]+(k.n?' · '+k.n:'')+'</small><b>'+cop(k.deuda)+'</b>'+(x[0]==='Proveedores' && k.ahorro?'<span class="ahorro">ahorro '+cop(k.ahorro)+'</span>':'')+'</button>';
       }).join('');
     }
 
     function pgTarjeta(o){
       var archivo=o.estado!=='ACTIVO', d=pgDias(o.proximoVenc), st=archivo?'':pgEstadoDe(o);
+      var sub=[]; if(o.acreedor && o.acreedor!==o.nombre) sub.push(safe(o.acreedor));
+      sub.push(safe(o.categoria)+(o.marca?(' · '+safe(o.marca)):''));
+      if(o.tipo==='CUOTAS') sub.push('cuota '+Math.min(o.cuotasPagadas+1,o.cuotasTotal)+' de '+o.cuotasTotal);
+      if(o.tipo!=='UNICO') sub.push((PG_FREC_TXT[o.frecuencia]||o.frecuencia).toLowerCase());
       var tags=[];
-      if(o.tipo==='CUOTAS') tags.push('<span class="pg-tag">Cuota '+Math.min(o.cuotasPagadas+1,o.cuotasTotal)+' de '+o.cuotasTotal+'</span>');
-      if(o.tipo!=='UNICO') tags.push('<span class="pg-tag">'+safe(PG_FREC_TXT[o.frecuencia]||o.frecuencia)+'</span>');
-      else tags.push('<span class="pg-tag">Pago único</span>');
-      tags.push('<span class="pg-tag cat">'+safe(o.categoria)+(o.marca?(' · '+safe(o.marca)):'')+'</span>');
       if(o.categoria==='Proveedores' && o.descuentoValor>0) tags.push('<span class="pg-tag" style="background:var(--st-wa-bg);color:var(--st-wa-text)">−'+(Number(o.descuentoPct)||0)+' % · ahorro '+cop(o.descuentoValor)+'</span>');
       if(o.facturaUrl) tags.push('<a class="pg-tag" href="'+safe(o.facturaUrl)+'" target="_blank" rel="noopener">📎 Factura PDF</a>');
       if(o.categoria==='Préstamo' && o.principal>0) tags.push('<span class="pg-tag">Capital '+cop(o.principal)+'</span>');
       if(o.responsable) tags.push('<span class="pg-tag cat">'+safe(o.responsable)+'</span>');
       var parcial = !archivo && o.saldoCiclo < o.monto;
       var barra = o.tipo==='CUOTAS' ? '<div class="car-bar"><div class="car-bar-fill" style="width:'+Math.round(100*o.cuotasPagadas/Math.max(1,o.cuotasTotal))+'%"></div></div>' : '';
-      var meta = archivo
+      var cuando = archivo
         ? '<span class="car-dias">'+(o.estado==='PAGADO'?'✓ Saldado':'Archivado')+'</span><span class="car-venc">'+((o.historial||[]).length)+' pagos registrados</span>'
         : '<span class="car-dias">'+pgTextoDias(d)+'</span><span class="car-venc">'+pgCorta(o.proximoVenc)+(parcial?' · abonado '+cop(o.monto-o.saldoCiclo):'')+'</span>';
       var acts = archivo
-        ? '<button class="car-btn" type="button" data-act="hist" data-id="'+safe(o.id)+'">Ver historial</button>'
-        : '<button class="car-btn" type="button" data-act="hist" data-id="'+safe(o.id)+'">Historial</button>'
-         +'<button class="car-btn" type="button" data-act="edit" data-id="'+safe(o.id)+'">Editar</button>'
-         +'<button class="car-btn pay" type="button" data-act="pay" data-id="'+safe(o.id)+'">Pagar</button>';
+        ? '<button class="pg-link" type="button" data-act="hist" data-id="'+safe(o.id)+'">Ver historial</button>'
+        : '<button class="car-btn pay pg-pagar" type="button" data-act="pay" data-id="'+safe(o.id)+'">Pagar</button>'
+         +'<button class="pg-link" type="button" data-act="hist" data-id="'+safe(o.id)+'">Historial</button>'
+         +'<button class="pg-link" type="button" data-act="edit" data-id="'+safe(o.id)+'">Editar</button>';
       return '<div class="car-card pg-card '+(archivo?'archivo':st)+'">'
-        +'<div class="car-top"><div><div class="car-cli">'+safe(o.nombre)+'</div>'
-        +'<div class="car-rem">'+safe(o.acreedor||o.id)+'</div></div>'
-        +'<div class="car-saldo"><b>'+cop(archivo?o.monto:o.saldoCiclo)+'</b><span>'+(archivo?'monto':(parcial?'faltan':'a pagar'))+'</span></div></div>'
-        +'<div class="pg-tags">'+tags.join('')+'</div>'+barra
-        +'<div class="car-meta" style="margin-top:9px">'+meta+'</div>'
-        +'<div class="car-acts">'+acts+'</div></div>';
+        +'<div class="pg-top"><div class="pg-info"><b class="pg-nom">'+safe(o.nombre)+'</b><small>'+sub.join(' · ')+'</small></div>'
+        +'<div class="pg-monto"><b>'+cop(archivo?o.monto:o.saldoCiclo)+'</b><span>'+(archivo?'monto':(parcial?'faltan':'a pagar'))+'</span></div></div>'
+        +barra
+        +'<div class="pg-cuando">'+cuando+'</div>'
+        +(tags.length?'<div class="pg-tags">'+tags.join('')+'</div>':'')
+        +'<div class="pg-acts">'+acts+'</div></div>';
     }
 
     function pgRenderLista(){
       var q=PG.busqueda.trim().toLowerCase(), hoy=pgHoy(), finMes=pgMesRango(hoy.slice(0,7)).hasta;
+      var archivo=PG.vista==='archivo';
       var lista=PG.lista.filter(function(o){
         if(q && (o.nombre+' '+o.acreedor+' '+o.categoria+' '+(o.marca||'')+' '+o.notas).toLowerCase().indexOf(q)<0) return false;
         if(PG.cat && o.categoria!==PG.cat) return false;
-        if(PG.filtro==='archivo') return o.estado!=='ACTIVO';
-        if(o.estado!=='ACTIVO') return false;
-        var d=pgDias(o.proximoVenc);
-        if(PG.filtro==='vencidos') return d<0;
-        if(PG.filtro==='semana') return d>=0 && d<=7;
-        return true;
+        return archivo ? o.estado!=='ACTIVO' : o.estado==='ACTIVO';
       });
       lista.sort(function(a,b){ return a.proximoVenc<b.proximoVenc?-1:(a.proximoVenc>b.proximoVenc?1:0); });
+      $('pgBuscarBox').style.display = (PG.lista.length>5 || q) ? '' : 'none';
       if(!lista.length){
         $('pgList').innerHTML='';
-        $('pgEmpty').textContent = !PG.lista.length ? (PG.ts ? 'Aún no hay compromisos. Crea el primero con el botón de arriba: un proveedor, un crédito, el arriendo…' : '⏳ Conectando con el servidor… los pagos aparecerán solos en cuanto responda.')
-          : (PG.filtro==='vencidos' ? '✓ No hay pagos vencidos.' : (PG.filtro==='semana' ? 'Nada vence en los próximos 7 días.' : 'Sin resultados.'));
+        $('pgEmpty').textContent = !PG.lista.length ? (PG.ts ? 'Aún no hay pagos. Toca «+ Nuevo pago» y registra el primero: una factura de proveedor, el arriendo, una cuota…' : '⏳ Conectando con el servidor… los pagos aparecerán solos en un momento.')
+          : (archivo ? 'No hay pagos archivados ni saldados.' : (q || PG.cat ? 'Sin resultados con ese filtro.' : '✓ No tienes pagos pendientes.'));
         $('pgEmpty').style.display='block'; return;
       }
-      if(PG.filtro==='archivo'){ $('pgList').innerHTML=lista.map(pgTarjeta).join(''); return; }
-      var grupos=[['late','Vencidos'],['hoy','Hoy'],['sem','Próximos 7 días'],['mes','Resto del mes'],['mas','Más adelante']], html='';
+      if(archivo){ $('pgList').innerHTML=lista.map(pgTarjeta).join(''); return; }
+      var grupos=[['late','Vencidos'],['hoy','Hoy'],['sem','Esta semana'],['mes','Resto del mes'],['mas','Más adelante']], html='';
       grupos.forEach(function(g){
         var items=lista.filter(function(o){
           var d=pgDias(o.proximoVenc);
@@ -13432,7 +13516,9 @@
         });
         if(!items.length) return;
         var tot=items.reduce(function(s,o){ return s+o.saldoCiclo; },0);
-        html+='<p class="pg-grupo'+(g[0]==='late'?' late':'')+'"><span>'+g[1]+' · '+items.length+'</span><span>'+cop(tot)+'</span></p>'+items.map(pgTarjeta).join('');
+        var cab='<span>'+g[1]+' · '+items.length+'</span><span>'+cop(tot)+'</span>';
+        if(g[0]==='mas') html+='<details class="pg-mas"><summary class="pg-grupo">'+cab+'</summary>'+items.map(pgTarjeta).join('')+'</details>';
+        else html+='<p class="pg-grupo'+(g[0]==='late'?' late':'')+'" id="'+(g[0]==='late'?'pgGrupoLate':'pgGrupo'+g[0])+'">'+cab+'</p>'+items.map(pgTarjeta).join('');
       });
       $('pgList').innerHTML=html;
     }
@@ -13557,11 +13643,11 @@
       $('pgFacturaInfo').textContent = PG.archivo ? ('📎 '+PG.archivo.nombre+' · '+Math.max(1,Math.round(PG.archivo.size/1024))+' KB · se guardará en tu Drive al tocar Guardar.')
         : (PG.facturaUrl ? 'Ya hay una factura guardada. Si eliges otro PDF, reemplaza el enlace (el archivo anterior sigue en Drive).' : 'Se guarda en tu Drive, en la carpeta «KAÉM · Facturas de compra». Máximo 6 MB.');
     }
-    function pgAbrirForm(o){
+    function pgAbrirForm(o, pre){
       PG.editId = o ? o.id : null;
-      PG.tipo = o ? o.tipo : 'UNICO';
-      PG.catForm = o ? o.categoria : (PG.cat || 'Proveedores');
-      if(!o && PG.catForm==='Préstamo') PG.tipo='CUOTAS';
+      PG.tipo = o ? o.tipo : ((pre && pre.tipo) || 'UNICO');
+      PG.catForm = o ? o.categoria : ((pre && pre.cat) || PG.cat || 'Proveedores');
+      if(!o && !pre && PG.catForm==='Préstamo') PG.tipo='CUOTAS';
       $('pgEditTitulo').textContent = o ? 'Editar compromiso' : 'Nuevo compromiso';
       $('pgNombre').value = o ? o.nombre : '';
       $('pgAcreedor').value = o ? o.acreedor : '';
@@ -13715,7 +13801,12 @@
       $(id).addEventListener('input', pgResumenForm); $(id).addEventListener('change', pgResumenForm);
     });
     ['pgCuotasTotal','pgCuotasPagadas'].forEach(function(id){ $(id).addEventListener('input', function(){ this.value=this.value.replace(/\D+/g,'').slice(0,3); pgCalcProv(); }); });
-    $('pgNuevoBtn').addEventListener('click', function(){ pgAbrirForm(null); });
+    /* «+ Nuevo pago»: primero se elige qué se va a registrar (arma el formulario ya con el tipo y la categoría correctos) */
+    var PG_PRE = { prov:{ cat:'Proveedores', tipo:'UNICO' }, prest:{ cat:'Préstamo', tipo:'CUOTAS' }, fijo:{ cat:'Personal', tipo:'RECURRENTE' }, otro:{ cat:'Personal', tipo:'UNICO' } };
+    $('pgNuevoBtn').addEventListener('click', function(){ $('pgElegirModal').classList.add('show'); haptic(8); });
+    $('pgElegir').addEventListener('click', function(e){ var b=e.target.closest?e.target.closest('[data-pre]'):null; if(!b) return; $('pgElegirModal').classList.remove('show'); pgAbrirForm(null, PG_PRE[b.getAttribute('data-pre')]); });
+    $('pgElegirCancel').addEventListener('click', function(){ $('pgElegirModal').classList.remove('show'); });
+    $('pgElegirModal').addEventListener('click', function(e){ if(e.target===this) this.classList.remove('show'); });
     Array.prototype.forEach.call($('pgTipoSeg').querySelectorAll('.seg'), function(b){
       b.addEventListener('click', function(){ PG.tipo=b.getAttribute('data-tipo'); pgPintarTipo(); haptic(8); });
     });
@@ -13749,19 +13840,14 @@
       b.addEventListener('click', function(){
         PG.vista=b.getAttribute('data-vista');
         Array.prototype.forEach.call($('pgVistaSeg').querySelectorAll('.seg'), function(x){ x.classList.toggle('active', x===b); });
-        $('pgVistaLista').style.display = PG.vista==='lista' ? 'block' : 'none';
+        $('pgVistaLista').style.display = (PG.vista==='lista' || PG.vista==='archivo') ? 'block' : 'none';
         $('pgVistaCal').style.display = PG.vista==='calendario' ? 'block' : 'none';
         if(PG.vista==='calendario' && !PG.diaSel) PG.diaSel=pgHoy();
         pgRender(); haptic(8);
       });
     });
-    Array.prototype.forEach.call($('pgFiltro').querySelectorAll('.seg'), function(b){
-      b.addEventListener('click', function(){
-        PG.filtro=b.getAttribute('data-filtro');
-        Array.prototype.forEach.call($('pgFiltro').querySelectorAll('.seg'), function(x){ x.classList.toggle('active', x===b); });
-        pgRenderLista(); haptic(8);
-      });
-    });
+    // «Ver ›» en la franja de vencidos: baja directo a ese grupo de la agenda
+    $('pgVencBanda').addEventListener('click', function(){ var g=$('pgGrupoLate'); if(g){ try{ g.scrollIntoView({ block:'start', behavior:'smooth' }); }catch(e){} } haptic(8); });
     $('pgSearch').addEventListener('input', function(){ PG.busqueda=this.value; pgRenderLista(); });
     function pgMoverMes(delta){
       var p=(PG.mes||pgHoy().slice(0,7)).split('-'), d=new Date(+p[0], +p[1]-1+delta, 1);
@@ -16210,12 +16296,19 @@
       var hoy=gsIso(new Date()), lunes=gsIso(gsLunes(new Date())), ym=hoy.slice(0,7);
       var deHoy=GS.lista.filter(function(g){ return g.fecha===hoy; }), sem=GS.lista.filter(function(g){ return g.fecha>=lunes; }), mes=GS.lista.filter(function(g){ return g.fecha.slice(0,7)===ym; });
       var via=sem.filter(function(g){ return g.tipo==='VIATICOS'; }), pres=gsCfgViaticos(), presTot=pres.Transporte+pres.Alojamiento+pres.Comidas+pres.Extras;
-      $('gsKpiHoy').textContent=cop(gsSuma(deHoy)); $('gsKpiHoySub').textContent=deHoy.length+(deHoy.length===1?' gasto':' gastos');
-      $('gsKpiSem').textContent=cop(gsSuma(sem)); $('gsKpiSemSub').textContent='desde el lunes · '+sem.length+(sem.length===1?' gasto':' gastos');
+      // Arriba: lo del mes, una sola cifra grande y una barra simple por categoría
+      var totMes=gsSuma(mes);
+      $('gsHeroMes').textContent=cop(totMes);
+      $('gsHeroSub').textContent='hoy '+cop(gsSuma(deHoy))+' · esta semana '+cop(gsSuma(sem))+(mes.length?(' · '+mes.length+(mes.length===1?' gasto':' gastos')):'');
+      var por={}; mes.forEach(function(g){ por[g.tipo]=(por[g.tipo]||0)+(Number(g.monto)||0); });
+      var orden=Object.keys(GS_TIPOS).filter(function(k){ return por[k]>0; }).sort(function(a,b){ return por[b]-por[a]; });
+      $('gsStack').innerHTML = orden.length ? orden.map(function(k){ return '<i style="flex:'+por[k]+';background:'+GS_TIPOS[k].color+'" title="'+safe(GS_TIPOS[k].n)+'"></i>'; }).join('') : '<i class="vacio" style="flex:1"></i>';
+      $('gsLeyenda').innerHTML = orden.length ? orden.map(function(k){ return '<span><i style="background:'+GS_TIPOS[k].color+'"></i>'+safe(GS_TIPOS[k].n)+' <b>'+cop(por[k])+'</b> <small>'+Math.round(100*por[k]/totMes)+' %</small></span>'; }).join('') : '<span class="gs-vacio">Aún no hay gastos este mes. Toca una categoría para anotar el primero.</span>';
+      // Viáticos de la ruta: dentro de un desplegable (solo si hay viáticos o presupuesto)
       var vt=gsSuma(via); $('gsKpiVia').textContent=cop(vt);
-      var kv=$('gsKpiVia'); if(kv && kv.parentNode) kv.parentNode.style.display = presTot>0 ? '' : 'none';   // sin presupuesto repetiría «Esta semana»
       $('gsKpiViaSub').textContent = presTot>0 ? ('de '+cop(presTot)+' · '+Math.round(100*vt/presTot)+' %') : 'sin presupuesto (Ajustes → Finanzas)';
-      $('gsKpiMes').textContent=cop(gsSuma(mes)); $('gsKpiMesSub').textContent=mes.length+(mes.length===1?' gasto':' gastos');
+      var hayRuta = presTot>0 || GS.lista.some(function(g){ return g.tipo==='VIATICOS'; });
+      $('gsRutaBox').style.display = hayRuta ? '' : 'none';
       gsPintarPresupuesto(via, pres, presTot); gsPintarCiudades(mes); gsPintarLista();
       Array.prototype.forEach.call($('gsFiltro').querySelectorAll('.seg'), function(b){ b.classList.toggle('active', b.getAttribute('data-f')===GS.filtro); });
       Array.prototype.forEach.call($('gsPeriodo').querySelectorAll('.seg'), function(b){ b.classList.toggle('active', b.getAttribute('data-p')===GS.periodo); });
@@ -16275,6 +16368,51 @@
       box.innerHTML=orden.map(function(f){
         return '<p class="pg-grupo"><span>'+gsEtiquetaDia(f)+'</span><span>'+cop(gsSuma(grupos[f]))+'</span></p>'+grupos[f].map(gsFila).join('');
       }).join('');
+    }
+
+    /* — Registro rápido: categoría → valor → listo (fecha de hoy; lo demás, opcional) — */
+    var GSR = { tipo:'VIATICOS', sub:'', guardando:false };
+    function gsUlt(){ try{ return JSON.parse(localStorage.getItem('kaem_gs_ult')||'{}')||{}; }catch(e){ return {}; } }
+    function gsUltGuardar(k, v){ try{ var u=gsUlt(); u[k]=v; localStorage.setItem('kaem_gs_ult', JSON.stringify(u)); }catch(e){} }
+    function gsRapPintarSubs(){
+      var T=GS_TIPOS[GSR.tipo];
+      $('gsRapSubs').innerHTML = T.sub.length>1 ? T.sub.map(function(x){ return '<button type="button" class="chip'+(x===GSR.sub?' on':'')+'" data-s="'+safe(x)+'">'+safe(x)+'</button>'; }).join('') : '';
+      $('gsRapSubs').style.display = T.sub.length>1 ? '' : 'none';
+    }
+    function gsRapAbrir(tipo){
+      if(tipo==='MERCANCIA'){ gsAbrirForm(null, 'MERCANCIA'); return; }   // la compra a una marca lleva factura, descuento y plazo: va con su formulario completo
+      var T=GS_TIPOS[tipo], u=gsUlt();
+      GSR.tipo=tipo; GSR.guardando=false; GSR.sub = (u['sub_'+tipo] && T.sub.indexOf(u['sub_'+tipo])>=0) ? u['sub_'+tipo] : T.sub[0];
+      $('gsRapTitulo').textContent=T.n; $('gsRapHint').textContent=T.hint;
+      $('gsRapMonto').value=''; $('gsRapNota').value='';
+      $('gsRapCiudadBox').style.display = tipo==='VIATICOS' ? '' : 'none';
+      $('gsRapCiudad').value = tipo==='VIATICOS' ? (u.ciudad||'') : '';
+      gsLlenarCiudades(); gsRapPintarSubs();
+      $('gsRapGuardar').disabled=false; $('gsRapGuardar').textContent='Guardar gasto';
+      $('gsRapidoModal').classList.add('show'); haptic(10);
+      setTimeout(function(){ try{ $('gsRapMonto').focus(); }catch(e){} }, 220);
+    }
+    function gsRapCerrar(){ $('gsRapidoModal').classList.remove('show'); }
+    function gsRapGuardar(){
+      if(GSR.guardando) return;
+      var tipo=GSR.tipo, monto=pgNum($('gsRapMonto').value), ciudad=$('gsRapCiudad').value.trim().toUpperCase();
+      if(!monto){ toast('Escribe cuánto fue.','error'); try{ $('gsRapMonto').focus(); }catch(e){} return; }
+      if(tipo==='VIATICOS' && !ciudad){ toast('Indica la ciudad de este viático.','error'); try{ $('gsRapCiudad').focus(); }catch(e){} return; }
+      var d={ tipo:tipo, subtipo:GSR.sub, monto:monto, fecha:gsIso(new Date()), metodo:'Efectivo', nota:$('gsRapNota').value.trim(),
+              responsable:String((AJUSTES&&AJUSTES.operador)||'').trim().split(' ')[0].replace(/^./,function(c){ return c.toUpperCase(); }),
+              ciudad: tipo==='VIATICOS' ? ciudad : '', departamento: tipo==='VIATICOS' ? (GS_CIUDADES[ciudad]||'') : '', ruta: tipo==='VIATICOS' ? gsRutaPorDefecto() : '',
+              operador:String((AJUSTES&&AJUSTES.operador)||'').trim() };
+      GSR.guardando=true; var b=$('gsRapGuardar'); b.disabled=true; b.textContent='Guardando…';
+      google.script.run.withSuccessHandler(function(r){
+        GSR.guardando=false; b.disabled=false; b.textContent='Guardar gasto';
+        if(r && r.ok){ gsUltGuardar('sub_'+tipo, GSR.sub); if(tipo==='VIATICOS') gsUltGuardar('ciudad', ciudad); gsRapCerrar(); gsFin(r.message); }
+        else { toast((r&&r.message)||'No se pudo guardar.','error'); beep('error'); }
+      }).withFailureHandler(function(){ GSR.guardando=false; b.disabled=false; b.textContent='Guardar gasto'; toast('Sin conexión · el gasto NO quedó guardado.','error'); }).guardarGasto(d);
+    }
+    function gsRapMasOpciones(){
+      var monto=$('gsRapMonto').value, ciudad=$('gsRapCiudad').value, nota=$('gsRapNota').value, tipo=GSR.tipo, sub=GSR.sub;
+      gsRapCerrar(); gsAbrirForm(null, tipo);
+      GS.sub=sub; gsPintarTipo(); $('gsMonto').value=monto; $('gsNota').value=nota; if(tipo==='VIATICOS'){ $('gsCiudad').value=ciudad; var dd=GS_CIUDADES[String(ciudad).trim().toUpperCase()]; if(dd) $('gsDepto').value=dd; }
     }
 
     /* — formulario — */
@@ -16449,7 +16587,14 @@
     (function(){
       pgMoneyInput($('gsMonto')); pgMoneyInput($('gsBruto')); forzarMayusculas('gsCiudad');
       $('gsNuevoBtn').addEventListener('click', function(){ gsAbrirForm(null, GS.filtro||'VIATICOS'); });
-      $('gsQuick').addEventListener('click', function(e){ var b=e.target.closest?e.target.closest('[data-t]'):null; if(b) gsAbrirForm(null, b.getAttribute('data-t')); });
+      $('gsQuick').addEventListener('click', function(e){ var b=e.target.closest?e.target.closest('[data-t]'):null; if(b) gsRapAbrir(b.getAttribute('data-t')); });
+      pgMoneyInput($('gsRapMonto')); forzarMayusculas('gsRapCiudad');
+      $('gsRapSubs').addEventListener('click', function(e){ var b=e.target.closest?e.target.closest('[data-s]'):null; if(!b) return; GSR.sub=b.getAttribute('data-s'); haptic(8); gsRapPintarSubs(); });
+      $('gsRapGuardar').addEventListener('click', gsRapGuardar);
+      $('gsRapMas').addEventListener('click', gsRapMasOpciones);
+      $('gsRapCancelar').addEventListener('click', gsRapCerrar);
+      $('gsRapidoModal').addEventListener('click', function(e){ if(e.target===this) gsRapCerrar(); });
+      $('gsRapMonto').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); gsRapGuardar(); } });
       $('gsTipoSeg').addEventListener('click', function(e){ var b=e.target.closest?e.target.closest('[data-t]'):null; if(!b) return; GS.tipo=b.getAttribute('data-t'); GS.sub=GS_TIPOS[GS.tipo].sub[0]; haptic(8); gsPintarTipo(); });
       $('gsSubChips').addEventListener('click', function(e){ var b=e.target.closest?e.target.closest('[data-s]'):null; if(!b) return; GS.sub=b.getAttribute('data-s'); haptic(8); gsPintarTipo(); });
       $('gsDescChips').addEventListener('click', function(e){ var b=e.target.closest?e.target.closest('[data-d]'):null; if(!b) return; GS.pct=+b.getAttribute('data-d'); GS.sn='si'; $('gsDescOtro').value=''; haptic(8); gsCalcMerc(); });
@@ -17920,6 +18065,40 @@
       }
     }
     window.pushPintar = pushPintar;
+    /* Qué avisos recibe el equipo: pedido del catálogo y resumen de la mañana (se guarda en el servidor, vale para todos) */
+    function avisosPintarCfg(c){
+      if(!c) return;
+      segEstado('cfgAvCatSeg','avcat', c.catalogo); segEstado('cfgAvResSeg','avres', c.resumen);
+      $('cfgAvResCampos').style.display = c.resumen ? '' : 'none';
+      if(document.activeElement!==$('cfgAvHora')) $('cfgAvHora').value = String(c.hora||7);
+      $('cfgAvPagos').checked=!!c.pagos; $('cfgAvCobros').checked=!!c.cobros; $('cfgAvStock').checked=!!c.stock; $('cfgAvOfertas').checked=!!c.ofertas;
+    }
+    function avisosCargar(){
+      var box=$('cfgAvisosEquipo'); if(!box) return;
+      box.style.display = (window.KAEM_ROL==='bodega') ? 'none' : '';
+      if(window.KAEM_ROL==='bodega') return;
+      pushServidor('estadoPush').then(function(r){ if(r && r.ok) avisosPintarCfg(r.cfg); }).catch(function(){});
+    }
+    function avisosLeer(){
+      return { catalogo:segValor('cfgAvCatSeg','avcat'), resumen:segValor('cfgAvResSeg','avres'), hora:parseInt($('cfgAvHora').value,10)||7,
+               pagos:$('cfgAvPagos').checked, cobros:$('cfgAvCobros').checked, stock:$('cfgAvStock').checked, ofertas:$('cfgAvOfertas').checked,
+               operador:String((AJUSTES&&AJUSTES.operador)||'').trim() };
+    }
+    function avisosInit(){
+      if(!$('cfgAvCatSeg')) return;
+      ['cfgAvCatSeg','cfgAvResSeg'].forEach(function(id){ $(id).addEventListener('click', function(e){ var b=e.target.closest?e.target.closest('.seg'):null; if(!b) return; Array.prototype.forEach.call($(id).querySelectorAll('.seg'), function(x){ x.classList.toggle('active', x===b); }); $('cfgAvResCampos').style.display = segValor('cfgAvResSeg','avres') ? '' : 'none'; haptic(8); }); });
+      $('cfgAvGuardar').addEventListener('click', function(){
+        var b=$('cfgAvGuardar'); b.disabled=true;
+        pushServidor('configurarAvisos', avisosLeer()).then(function(r){ b.disabled=false; if(r && r.ok){ avisosPintarCfg(r.cfg); toast('Avisos guardados ✓','success'); } else toast((r&&r.message)||'No se pudo guardar.','error'); })
+          .catch(function(){ b.disabled=false; toast('Sin conexión · no se guardó.','error'); });
+      });
+      $('cfgAvProbar').addEventListener('click', function(){
+        var b=$('cfgAvProbar'); b.disabled=true;
+        pushServidor('probarResumen').then(function(r){ b.disabled=false; toast((r&&r.message)||'No se pudo enviar.', r&&r.ok?'success':'error', 7000); }).catch(function(){ b.disabled=false; toast('Sin conexión.','error'); });
+      });
+      var d=$('cfgPushEstado') && $('cfgPushEstado').closest('details'); if(d) d.addEventListener('toggle', function(){ if(d.open) avisosCargar(); });
+    }
+    avisosInit();
     document.addEventListener('click', function(e){
       var t = e.target; if(!t || !t.closest) return;
       if(t.closest('#cfgPushOn') || t.closest('#pushBannerBtn')){ haptic(10); pushActivar(); }
