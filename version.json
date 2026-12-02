@@ -1,8 +1,17 @@
 {
-  "app": "2026-11-29-50",
+  "app": "2026-12-02-51",
   "servidor": "2026.10.83",
-  "fecha": "2026-11-29",
+  "fecha": "2026-12-02",
   "novedades": [
+    {
+      "titulo": "Rótulos de envío desde la app",
+      "icono": "envio",
+      "para": [
+        "equipo",
+        "bodega"
+      ],
+      "texto": "En Empaque hay un botón nuevo, «Rótulos de envío»: eliges los pedidos y sale una hoja A4 con dos rótulos, con los datos del cliente en grande, «Frágil» y nuestros datos. Si el pedido va con flete contraentrega, el aviso sale en el mismo recorte. Imprime en A4 al 100 %."
+    },
     {
       "titulo": "Pagos y Gastos rediseñados, y nuevos avisos al celular",
       "icono": "pagos",

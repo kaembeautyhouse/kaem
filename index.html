@@ -48,7 +48,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-11-29-50';
+    const APP_VERSION = '2026-12-02-51';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -4532,6 +4532,21 @@
 .pg-op{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--linea);background:var(--blanco);color:var(--espresso);font:inherit;cursor:pointer;box-shadow:var(--sombra)}
 .pg-op:active{transform:scale(.99)}.pg-op b{display:block;font-size:15.5px;font-weight:600}.pg-op small{display:block;margin-top:3px;font-size:12.5px;color:var(--texto-suave);line-height:1.35}
 .cfg-check{display:flex;align-items:flex-start;gap:10px;margin:6px 0;font-size:14px;line-height:1.35}.cfg-check input{width:20px;height:20px;margin:1px 0 0;flex:0 0 auto}
+/* ═══ Rótulos de envío ═══ */
+.rot-sheet #rotBuscar{width:100%;margin:10px 0 8px}
+.rot-lista{max-height:38vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.rot-grupo{margin:10px 0 4px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+.rot-it{display:flex;gap:11px;align-items:flex-start;padding:10px 12px;margin-bottom:6px;border:1px solid var(--linea,#D2C2B2);border-radius:12px;cursor:pointer;text-align:left}
+.rot-it input,.rot-abajo input{width:20px;height:20px;flex:0 0 auto;margin:1px 0 0;accent-color:#B86B53}
+.rot-it span{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}.rot-it b{font-size:14px}.rot-it small{font-size:12px;opacity:.7}.rot-it em{font-style:normal;font-weight:700}
+.rot-it .rot-falta{opacity:1;font-weight:600}
+.rot-vacio{padding:18px 4px;font-size:13px;opacity:.7;text-align:center}
+.rot-abajo{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:13px;text-align:left;cursor:pointer}
+.rot-cancelar{width:100%;margin-top:8px;padding:11px;background:none;border:0;font:inherit;color:inherit;opacity:.7;cursor:pointer}
+#rotCrear:disabled{opacity:.5}
+#screen-packing.con-pedido #packRotulosBtn{display:none}
+html[data-rol="bodega"] #screen-packing:not([data-paso="1"]) #packRotulosBtn{display:none}
+html[data-rol="bodega"] #packRotulosBtn{display:flex;margin-top:0}
   </style>
 </head>
 <body>
@@ -4698,6 +4713,11 @@
         <button class="pack-hist-btn" id="packHistBtn" type="button" aria-label="Ver fechas de entrega de pedidos empacados" title="Fechas de entrega">
           <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           <span><b>Fechas de entrega <em id="packHistBadge" class="pack-hist-badge" style="display:none"></em></b><small id="packHistSub">Confirmar o corregir cuándo recibió cada cliente</small></span>
+          <i aria-hidden="true">›</i>
+        </button>
+        <button class="pack-hist-btn" id="packRotulosBtn" type="button">
+          <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span><b>Rótulos de envío</b><small>Elige pedidos e imprime 2 por hoja A4</small></span>
           <i aria-hidden="true">›</i>
         </button>
         <p id="packAntig" class="pack-antig"></p>
@@ -6709,6 +6729,19 @@
   </div>
 
   <!-- Modal anular remisión -->
+  <div class="modal" id="rotulosModal">
+    <div class="sheet rot-sheet">
+      <h3>Rótulos de envío</h3>
+      <p class="cfg-hint">Hoja A4 autoadhesiva: salen 2 pedidos por hoja. Corta por la mitad y pega cada uno en su caja.</p>
+      <input id="rotBuscar" type="search" autocomplete="off" placeholder="Buscar por nombre, remisión o ciudad" aria-label="Buscar pedido">
+      <div id="rotLista" class="rot-lista"></div>
+      <label class="rot-abajo"><input type="checkbox" id="rotAbajo"><span>Empezar en la mitad de abajo (para usar una hoja que ya cortaste o a medias)</span></label>
+      <p class="cfg-hint">Al imprimir: tamaño A4 y escala 100 % («tamaño real»).</p>
+      <button type="button" class="btn-primary" id="rotCrear" disabled>Elige los pedidos</button>
+      <button type="button" class="rot-cancelar" id="rotCancelar">Cerrar</button>
+    </div>
+  </div>
+
   <div class="modal" id="fleteCeModal">
     <div class="sheet">
       <h3>Flete contraentrega</h3>
@@ -12526,13 +12559,13 @@
       var dest = (typeof bodegaDestinos === 'function') ? bodegaDestinos(o)[0].quien : 'Kevin';
       el.innerHTML =
           '<div class="pkb-bloque"><div class="pkb-head"><span class="pkb-ti">'+I('pin')+'<b>Datos para el rótulo</b></span></div>'
-        +   '<p class="pkb-hint">Escríbelos a mano en el rótulo que va pegado a la caja.</p>'
+        +   '<p class="pkb-hint">Revisa que estén bien: así salen en el rótulo que va pegado a la caja.</p>'
         +   fila('user', 'Nombre', c.nombre) + fila('tel', 'Teléfono', c.telefono) + fila('pin', 'Dirección', c.direccion) + fila('ciudad', 'Ciudad', c.ciudad) + fila('id', 'NIT / CC', nit)
-        +   (o.notas ? '<div class="pkb-notas">'+I('nota')+'<div><span>Notas del pedido</span><b>'+safe(o.notas)+'</b></div></div>' : '') + '</div>'
+        +   (o.notas ? '<div class="pkb-notas">'+I('nota')+'<div><span>Notas del pedido</span><b>'+safe(o.notas)+'</b></div></div>' : '')
+        +   '<button type="button" class="pkb-pdf" data-bod="rotulo">'+I('pdf')+'<span>Imprimir rótulo'+(o.fleteCE?' (incluye flete contraentrega)':'')+'</span></button></div>'
         + '<div class="pkb-bloque"><div class="pkb-head"><span class="pkb-ti">'+I('pdf')+'<b>Remisión</b></span></div>'
         +   '<p class="pkb-hint">Es la misma que recibe el cliente: descárgala o imprímela y métela dentro de la caja.</p>'
         +   '<button type="button" class="pkb-pdf" data-bod="pdf">'+I('pdf')+'<span>Descargar remisión en PDF</span></button></div>'
-        + (o.fleteCE ? '<div class="pkb-bloque pkb-ce"><div class="pkb-head"><span class="pkb-ti">'+I('pdf')+'<b>Flete contraentrega</b></span></div><p class="pkb-hint">Este pedido va con flete contraentrega. Imprime este papel y pégalo <b>por fuera de la caja</b>: le explica al cliente cómo funciona el flete.</p><button type="button" class="pkb-pdf" data-bod="ce">'+I('pdf')+'<span>Imprimir papel de flete contraentrega</span></button></div>' : '')
         + '<button type="button" class="pkb-wa" data-bod="wa">'+I('chat')+'<span>¿Dudas? Escribir a '+dest+' por WhatsApp</span></button>';
       el.style.display = 'block';
     }
@@ -12540,7 +12573,7 @@
       var b = e.target.closest ? e.target.closest('#packBodega [data-bod]') : null; if(!b || !PACK.pedido) return;
       var a = b.getAttribute('data-bod');
       if(a === 'pdf'){ haptic(12); pdfFor(PACK.pedido); }
-      else if(a === 'ce'){ haptic(12); avisoFleteCE(PACK.pedido); }
+      else if(a === 'rotulo'){ haptic(12); window.KAEM.rotulos.abrir(String(PACK.pedido.remision || PACK.pedido.id || PACK.pedido.clientRef || '')); }
       else if(a === 'wa'){ haptic(10); var d = bodegaDestinos(PACK.pedido), c = PACK.pedido.cliente || {}; waAbrir(d[0].tel, 'Hola 👋 Soy Bodega. Sobre el pedido ' + (PACK.pedido.remision||'') + ' de ' + (c.nombre||'') + ': '); }
     });
     // resalta en la cola (escritorio) el pedido que se está empacando
@@ -18155,7 +18188,7 @@
     var BOD_PASOS = {
       1: { t:'Pedidos por preparar', ic:'caja' },
       2: { t:'Empaca los productos', ic:'lista', s:function(){ return (window.escanerActivo && window.escanerActivo() ? 'Escanea o toca' : 'Toca') + ' cada producto al meterlo a la caja. Si de alguno no alcanza, toca «Reportar faltante».'; } },
-      3: { t:'Rótulo, remisión y entrega', ic:'envio', s:'Copia los datos al rótulo, descarga la remisión para meterla en la caja y elige cuándo la recibe el cliente. Luego toca «Pedido listo».' }
+      3: { t:'Rótulo, remisión y entrega', ic:'envio', s:'Imprime el rótulo y pégalo en la caja, descarga la remisión para meterla en la caja y elige cuándo la recibe el cliente. Luego toca «Pedido listo».' }
     };
     function bodIrPaso(n){
       var sc = $('screen-packing'); if(!sc) return;
@@ -18546,6 +18579,152 @@
       }finally{ if(stage.parentNode) stage.parentNode.removeChild(stage); }
     }
     window.KAEM.flete = { disponible:pgCeDisponible, chip:fleteCeChipHTML, abrir:fleteCeAbrir, aviso:avisoFleteCE, html:fcAvisoHTML, texto:fcTexto };
+
+    /* ═══════ RÓTULOS DE ENVÍO ═══════
+       Se eligen los pedidos y sale una hoja A4 autoadhesiva partida en dos: un rótulo por mitad (se corta y se pega en la caja).
+       Si el pedido va con flete contraentrega, el aviso del flete va en la misma mitad (sin valores). */
+    var ROT = { lista:[], sel:{}, creando:false };
+    var ROT_REM = { nit:'1005339178-8', dir:'Cra. 40C #106-26, Floridablanca', tel:'311 207 9880', ig:'@kaembeautyhouse' };
+
+    function rotRef(o){ return String(o.remision || o.id || o.clientRef || ''); }
+    function rotNit(c){ var n=String((c&&c.nit)||'').trim(); return /^2+$/.test(n) ? '' : n; }
+    function rotFaltan(c){ c=c||{}; return [['telefono','celular'],['direccion','dirección'],['ciudad','ciudad']].filter(function(x){ return !String(c[x[0]]||'').trim(); }).map(function(x){ return x[1]; }); }
+    /** Junta sin repetir: por empacar, empacados hoy y (equipo) el resto del historial para reimprimir. */
+    function rotJuntar(hoy){
+      var vistos={}, out=[];
+      var meter=function(l, grupo){ (l||[]).forEach(function(o){
+        var r=o && rotRef(o); if(!r || vistos[r]) return; vistos[r]=1;
+        if(String(o.estado||'').trim().toUpperCase()==='ELIMINADO' || !o.cliente || !String(o.cliente.nombre||'').trim()) return;
+        out.push({ ref:r, o:o, grupo:grupo });
+      }); };
+      meter(PACK.pendientes, 'pend'); meter(hoy, 'hoy');
+      if(window.KAEM_ROL !== 'bodega'){ try{ meter(loadHistory(), 'otros'); }catch(e){} }
+      return out;
+    }
+    function rotPintar(){
+      var el=$('rotLista'); if(!el) return;
+      var q=String($('rotBuscar').value||'').trim().toLowerCase();
+      var grupos=[['pend','Por empacar'],['hoy','Empacados hoy'],['otros','Otros pedidos']], html='';
+      grupos.forEach(function(g){
+        var l=ROT.lista.filter(function(x){
+          if(x.grupo!==g[0]) return false;
+          var c=x.o.cliente||{}, texto=(x.ref+' '+(c.nombre||'')+' '+(c.ciudad||'')+' '+(c.telefono||'')).toLowerCase();
+          if(q) return texto.indexOf(q)>=0;
+          return g[0]!=='otros' || !!ROT.sel[x.ref];   // los antiguos solo salen al buscarlos
+        }).slice(0,40);
+        if(!l.length) return;
+        html+='<p class="rot-grupo">'+g[1]+'</p>'+l.map(function(x){
+          var c=x.o.cliente||{}, falta=rotFaltan(c);
+          return '<label class="rot-it"><input type="checkbox" data-rot="'+safe(x.ref)+'"'+(ROT.sel[x.ref]?' checked':'')+'><span><b>'+safe(c.nombre)+'</b><small>'+safe(x.ref)+(c.ciudad?' · '+safe(c.ciudad):'')+(x.o.fleteCE?' · <em>Flete contraentrega</em>':'')+'</small>'
+            +(falta.length?'<small class="rot-falta">⚠️ Falta '+falta.join(', ')+'</small>':'')+'</span></label>';
+        }).join('');
+      });
+      el.innerHTML=html || '<p class="rot-vacio">'+(q?'No encontré pedidos con eso.':'No hay pedidos por enviar. Escribe un nombre o remisión para buscar.')+'</p>';
+      rotResumen();
+    }
+    function rotElegidos(){ return ROT.lista.filter(function(x){ return ROT.sel[x.ref]; }).map(function(x){ return x.o; }); }
+    function rotHojas(n, abajo){ return n ? Math.ceil((n+(abajo?1:0))/2) : 0; }
+    function rotResumen(){
+      var n=rotElegidos().length, h=rotHojas(n, $('rotAbajo').checked), b=$('rotCrear');
+      b.disabled=!n || ROT.creando;
+      b.textContent=ROT.creando ? 'Preparando…' : (n ? 'Crear PDF · '+n+(n===1?' rótulo':' rótulos')+' en '+h+(h===1?' hoja':' hojas') : 'Elige los pedidos');
+    }
+    function rotAbrir(preRef){
+      ROT.sel={}; if(preRef) ROT.sel[preRef]=true;
+      $('rotBuscar').value=''; $('rotAbajo').checked=false;
+      var hoy=BOD.hoy || [];
+      ROT.lista=rotJuntar(hoy); rotPintar();
+      $('rotulosModal').classList.add('show');
+      google.script.run.withSuccessHandler(function(r){ if(r && r.ok){ ROT.lista=rotJuntar(r.orders||[]); rotPintar(); } }).withFailureHandler(function(){}).listarEmpacadosHoy();
+    }
+    function rotCerrar(){ $('rotulosModal').classList.remove('show'); }
+
+    /* ——— La hoja (A4 a 96 ppp: 794×1123; cada mitad 794×561) ——— */
+    function rotMitadHTML(o){
+      var c=o.cliente||{}, nit=rotNit(c), tx=function(v){ return safe(String(v||'').trim()); };
+      return '<div class="rot-mitad"><div class="rot-marco">'
+        +'<div class="rot-top"><div class="rot-logo"><img src="logo.png" alt="KAÉM Beauty House" crossorigin="anonymous" onerror="this.outerHTML=\'<b>KAÉM Beauty House</b>\'"></div>'
+        +'<div class="rot-der"><b>'+safe(rotRef(o))+'</b><span class="rot-fragil">FRÁGIL · COSMÉTICOS</span></div></div>'
+        +'<div class="rot-cuerpo"><p class="rot-et">Para</p><p class="rot-nombre">'+tx(c.nombre)+'</p>'
+        +'<div class="rot-fila"><div><p class="rot-et">Celular</p><p class="rot-tel">'+(tx(c.telefono)||'—')+'</p></div>'+(nit?'<div><p class="rot-et">NIT / C.C.</p><p class="rot-nit">'+safe(nit)+'</p></div>':'')+'</div>'
+        +'<p class="rot-et">Dirección</p><p class="rot-dir">'+(tx(c.direccion)||'—')+'</p>'
+        +'<p class="rot-et">Ciudad</p><p class="rot-ciudad">'+(tx(c.ciudad)||'—')+'</p></div>'
+        +(o.fleteCE?'<div class="rot-flete"><b>FLETE CONTRAENTREGA</b><span>Paga el flete al recibir y <strong>guarda el recibo</strong>. Envíanos la foto por WhatsApp '+ROT_REM.tel+' y lo descontamos del total de tu pedido: el envío te sale gratis.</span></div>':'')
+        +'<div class="rot-rem"><b>Remitente: KAÉM Beauty House</b> · NIT '+ROT_REM.nit+'<br>'+ROT_REM.dir+' · WhatsApp '+ROT_REM.tel+' · '+ROT_REM.ig+'</div>'
+        +'</div></div>';
+    }
+    function rotPaginasHTML(pedidos, abajo){
+      var huecos=(abajo?[null]:[]).concat(pedidos), pags=[];
+      for(var i=0;i<huecos.length;i+=2){
+        pags.push('<div class="rot-hoja">'+[huecos[i],huecos[i+1]].map(function(o){ return o ? rotMitadHTML(o) : '<div class="rot-mitad"></div>'; }).join('')+'<div class="rot-corte"><span>✂ cortar aquí</span></div></div>');
+      }
+      return pags;
+    }
+    function rotCSS(){
+      return '.rot-hoja{width:794px;height:1123px;background:#fff;position:relative;overflow:hidden;font-family:Jost,Arial,sans-serif;color:#1F1613}.rot-hoja *{box-sizing:border-box;margin:0;padding:0}'
+        +'.rot-mitad{height:561px;padding:28px 30px;overflow:hidden}.rot-mitad+.rot-mitad{height:562px}'
+        +'.rot-marco{height:100%;border:3px solid #2C211E;border-radius:18px;padding:14px 22px 12px;display:flex;flex-direction:column}'
+        +'.rot-top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #2C211E;padding-bottom:8px}'
+        +'.rot-logo{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.rot-logo img{height:80px;width:auto;display:block}.rot-logo b{font:600 24px Fraunces,Georgia,serif}'
+        +'.rot-der{text-align:right}.rot-der>b{display:block;font-size:24px;font-weight:700;line-height:1.2;margin-bottom:4px}.rot-fragil{display:inline-block;background:#A04632;color:#fff;border-radius:10px;padding:6px 18px 9px!important;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:.08em;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+        +'.rot-cuerpo{flex:1;min-height:0;padding-top:4px;overflow:hidden}.rot-et{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5B52;margin-top:5px!important}'
+        +'.rot-cuerpo p{overflow-wrap:anywhere}.rot-nombre{font-size:36px;font-weight:700;line-height:1.1;text-transform:uppercase}.rot-fila{display:flex;gap:44px}.rot-tel{font-size:32px;font-weight:700;line-height:1.15}.rot-nit{font-size:22px;font-weight:600;line-height:1.7}'
+        +'.rot-dir{font-size:26px;font-weight:600;line-height:1.18}.rot-ciudad{font-size:36px;font-weight:700;line-height:1.12;text-transform:uppercase}'
+        +'.rot-flete{border:2px dashed #2C211E;border-radius:12px;padding:7px 12px!important;margin-bottom:8px!important;font-size:14px;line-height:1.3}.rot-flete b{display:block;font-size:17px;letter-spacing:.06em}'
+        +'.rot-rem{border-top:2px solid #2C211E;padding-top:6px!important;font-size:12.5px;line-height:1.4;color:#2C211E;text-align:center}'
+        +'.rot-corte{position:absolute;left:0;right:0;top:561px;border-top:1px dashed #8A7A70}.rot-corte span{position:absolute;right:34px;top:-8px;background:#fff;padding:0 6px!important;font-size:11px;line-height:14px;color:#6B5B52}';
+    }
+    /** Nombres o direcciones muy largos: se achica el texto del cliente hasta que todo quepa en su mitad. */
+    function rotAjustar(raiz){
+      Array.prototype.forEach.call(raiz.querySelectorAll('.rot-cuerpo'), function(cu){
+        var textos=cu.querySelectorAll('.rot-nombre,.rot-tel,.rot-nit,.rot-dir,.rot-ciudad'), k=0;
+        while(cu.scrollHeight>cu.clientHeight+1 && k<14){ Array.prototype.forEach.call(textos, function(p){ p.style.fontSize=(parseFloat(getComputedStyle(p).fontSize)*0.93)+'px'; }); k++; }
+      });
+    }
+    async function rotCrearPDF(pedidos, abajo){
+      var Ctor=obtenerJsPDF_(), H2C=window.html2canvas;
+      if(typeof Ctor!=='function' || typeof H2C!=='function'){ toast('El generador de PDF aún se está cargando. Intenta de nuevo en unos segundos.','error'); return false; }
+      var stage=document.createElement('div'); stage.setAttribute('aria-hidden','true'); stage.style.cssText='position:fixed;left:-10000px;top:0;margin:0;padding:0;background:#fff;z-index:-1;';
+      stage.innerHTML='<style>'+rotCSS()+'</style>'+rotPaginasHTML(pedidos, abajo).join('');
+      document.body.appendChild(stage);
+      try{
+        if(document.fonts && document.fonts.ready){ try{ await document.fonts.ready; }catch(e){} }
+        await Promise.all(Array.prototype.map.call(stage.querySelectorAll('img'), function(im){ return im.complete ? null : new Promise(function(r){ im.onload=r; im.addEventListener('error', r); setTimeout(r,4000); }); }));
+        await new Promise(function(r){ setTimeout(r,80); });
+        rotAjustar(stage);
+        var hojas=stage.querySelectorAll('.rot-hoja'), pdf=new Ctor({ unit:'mm', format:'a4', orientation:'portrait', compress:true });
+        var refs=pedidos.map(rotRef);
+        pdf.setProperties({ title:'Rótulos '+refs.join(', ')+' · KAÉM Beauty House', author:'KAÉM Beauty House', subject:'Rótulos de envío' });
+        for(var i=0;i<hojas.length;i++){
+          var opc={ scale:2.5, useCORS:true, backgroundColor:'#ffffff', width:794, height:1123, windowWidth:900, windowHeight:1200, scrollX:0, scrollY:0 }, canvas;
+          try{ canvas=await H2C(hojas[i], opc); }catch(e1){ opc.scale=1.6; canvas=await H2C(hojas[i], opc); }
+          if(i) pdf.addPage();
+          pdf.addImage(canvas.toDataURL('image/jpeg',0.95),'JPEG',0,0,210,297,undefined,'FAST');
+          canvas.width=canvas.height=0;
+        }
+        var nombre=pedidos.length===1 ? nombreDoc_('Rotulo', refs[0], pedidos[0].cliente.nombre, 'pdf') : nombreDoc_('Rotulos', refs[0]+'-y-'+(refs.length-1)+'-mas', '', 'pdf');
+        await entregarArchivo_(pdf.output('blob'), nombre, 'Rótulos de envío', {});
+        return true;
+      }catch(err){
+        console.error('Error al generar los rótulos:', err);
+        toast('No se pudo crear el PDF. Intenta de nuevo.','error');
+        return false;
+      }finally{ if(stage.parentNode) stage.parentNode.removeChild(stage); }
+    }
+
+    $('packRotulosBtn').addEventListener('click', function(){ haptic(10); rotAbrir(); });
+    $('rotBuscar').addEventListener('input', rotPintar);
+    $('rotAbajo').addEventListener('change', rotResumen);
+    $('rotLista').addEventListener('change', function(e){ var r=e.target.getAttribute('data-rot'); if(!r) return; if(e.target.checked) ROT.sel[r]=true; else delete ROT.sel[r]; haptic(6); rotResumen(); });
+    $('rotCancelar').addEventListener('click', rotCerrar);
+    $('rotulosModal').addEventListener('click', function(e){ if(e.target===this) rotCerrar(); });
+    $('rotCrear').addEventListener('click', async function(){
+      var l=rotElegidos(); if(!l.length || ROT.creando) return;
+      ROT.creando=true; rotResumen(); haptic(12);
+      var bien=await rotCrearPDF(l, $('rotAbajo').checked);
+      ROT.creando=false; rotResumen(); if(bien) rotCerrar();
+    });
+    window.KAEM.rotulos = { abrir:rotAbrir, paginas:rotPaginasHTML, css:rotCSS, ajustar:rotAjustar };
     /* ═══════ SALUD DEL SISTEMA · se abre al tocar el estado (🟢 Al día · hora) ═══════ */
     var SAL = { t:null, prueba:'' };
     function saludFila(nivel, k, v){ return '<div class="sl-row '+nivel+(String(v).length>24?' ancho':'')+'"><i></i><div><small>'+safe(k)+'</small><b>'+safe(v)+'</b></div></div>'; }
