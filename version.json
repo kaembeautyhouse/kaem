@@ -1,8 +1,17 @@
 {
-  "app": "2026-12-02-53",
-  "servidor": "2026.10.85",
+  "app": "2026-12-02-54",
+  "servidor": "2026.10.86",
   "fecha": "2026-12-02",
   "novedades": [
+    {
+      "titulo": "Faltantes de Bodega más rápidos y más seguridad",
+      "icono": "rapido",
+      "para": [
+        "equipo",
+        "bodega"
+      ],
+      "texto": "La lista de faltantes carga mucho más rápido. También se actualizó el generador de PDF y se reforzó la seguridad. No cambia la forma de usar la app."
+    },
     {
       "titulo": "Mejoras de seguridad",
       "icono": "rapido",
