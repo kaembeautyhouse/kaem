@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-02-51",
-  "servidor": "2026.10.83",
+  "app": "2026-12-02-52",
+  "servidor": "2026.10.84",
   "fecha": "2026-12-02",
   "novedades": [
+    {
+      "titulo": "Códigos SKU más claros",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "Los productos nuevos quedan con su código de barras o con MARCA-TIPO-NÚMERO (por ejemplo ANI-COR-002). El cambio de SKU en lote ahora va por tandas y recuerda los códigos viejos."
+    },
     {
       "titulo": "Rótulos de envío desde la app",
       "icono": "envio",

@@ -48,7 +48,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-02-51';
+    const APP_VERSION = '2026-12-02-52';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -515,7 +515,7 @@
       // ——— Versión mínima del servidor que esta app necesita ———
       // La app y el servidor se publican por separado: si la app es nueva y el servidor sigue viejo,
       // algunas funciones fallarían con "Acción no reconocida". Se avisa una vez, con claridad.
-      var SRV_MINIMA = '2026.10.83', __avisoSrv = false;
+      var SRV_MINIMA = '2026.10.84', __avisoSrv = false;
       window.__kaemSrvMinima = SRV_MINIMA;
       function avisarServidorViejo(v) {
         window.__kaemSrvVersion = v;
@@ -4682,7 +4682,7 @@ html[data-rol="bodega"] #packRotulosBtn{display:flex;margin-top:0}
         <div class="field" id="f-sku">
           <label class="lbl" for="sku">SKU interno</label>
           <input id="sku" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Se genera solo">
-          <p class="cfg-hint">Vacío = se genera solo. O escribe el tuyo (ej. CAR-LIP-01).</p>
+          <p class="cfg-hint">Vacío = se genera solo: el código de barras si lo tiene, o MARCA-TIPO-NÚMERO (ej. ANI-COR-002).</p>
         </div>
         </details>
 
@@ -7778,20 +7778,44 @@ html[data-rol="bodega"] #packRotulosBtn{display:flex;margin-top:0}
     }
     $('cfgSkuLoteBtn').addEventListener('click', function(){ SKU_LOTE.listo=false; $('skuLoteInfo').style.display='none'; $('skuLoteBtn').textContent='Revisar los cambios'; $('skuLoteBtn').disabled=false; $('skuLoteModal').classList.add('show'); });
     $('skuLoteTxt').addEventListener('input', function(){ SKU_LOTE.listo=false; $('skuLoteBtn').textContent='Revisar los cambios'; $('skuLoteInfo').style.display='none'; });
+    var SKU_TANDA=40;
+    /** Se parte en tandas para no pasar el tiempo que da Google; si hay cadenas o intercambios, va todo junto. */
+    function skuLoteTandas(pares){
+      var viejos={}; pares.forEach(function(p){ viejos[p.de]=1; });
+      if(pares.some(function(p){ return p.a!==p.de && viejos[p.a]; })) return [pares];
+      var t=[]; for(var i=0;i<pares.length;i+=SKU_TANDA) t.push(pares.slice(i,i+SKU_TANDA)); return t;
+    }
     $('skuLoteBtn').addEventListener('click', function(){
       var pares=skuLoteLeer(), b=this; if(!pares.length){ toast('Escribe al menos una línea: SKU actual ; SKU nuevo.','error'); return; }
-      var info=$('skuLoteInfo'); b.disabled=true;
-      var payload={ pares:pares, operador:String((AJUSTES&&AJUSTES.operador)||'').trim() };
-      if(!SKU_LOTE.listo){ b.textContent='Revisando…'; payload.vistaPrevia=true; }
-      else b.textContent='Cambiando…';
-      google.script.run.withSuccessHandler(function(r){
-        b.disabled=false;
-        if(!r||!r.ok){ info.style.display='block'; info.style.color='var(--rojo-txt)'; info.textContent=(r&&r.message)||'No se pudo.'; b.textContent=SKU_LOTE.listo?'Confirmar y cambiar':'Revisar los cambios'; beep('error'); return; }
-        info.style.color='';
-        if(r.vistaPrevia){ info.style.display='block'; info.innerHTML='<b>'+safe(r.message)+'</b><br><span style="font-size:12px">Revisa que sea lo que esperas y toca <i>Confirmar</i>.</span>'; SKU_LOTE.listo=true; b.textContent='Confirmar y cambiar '+r.pares.length+' SKU'; haptic(10); return; }
-        beep('success'); haptic(20); info.style.display='block'; info.innerHTML=safe(r.message)+SKU_NOMBRE_SHOP(r); SKU_LOTE.listo=false; b.textContent='Revisar los cambios'; $('skuLoteTxt').value='';
-        toast(r.message,'success',5000); limpiarCacheLectura(); window.__kaemForzar=true; refreshData(); packRefrescarFondo();
-      }).withFailureHandler(function(){ b.disabled=false; b.textContent=SKU_LOTE.listo?'Confirmar y cambiar':'Revisar los cambios'; toast('Sin conexión con el servidor.','error'); }).cambiarSku(payload);
+      var info=$('skuLoteInfo'), operador=String((AJUSTES&&AJUSTES.operador)||'').trim(); b.disabled=true;
+      var aviso=function(html, error){ info.style.display='block'; info.style.color=error?'var(--rojo-txt)':''; info.innerHTML=html; };
+      if(!SKU_LOTE.listo){              // paso 1: vista previa de todo
+        b.textContent='Revisando…';
+        google.script.run.withSuccessHandler(function(r){
+          b.disabled=false;
+          if(!r||!r.ok){ aviso(safe((r&&r.message)||'No se pudo.'), true); b.textContent='Revisar los cambios'; beep('error'); return; }
+          aviso('<b>'+safe(r.message)+'</b><br><span style="font-size:12px">Revisa que sea lo que esperas y toca <i>Confirmar</i>. No cierres la app mientras cambia.</span>'); SKU_LOTE.listo=true; b.textContent='Confirmar y cambiar '+r.pares.length+' SKU'; haptic(10);
+        }).withFailureHandler(function(){ b.disabled=false; b.textContent='Revisar los cambios'; toast('Sin conexión con el servidor.','error'); }).cambiarSku({ pares:pares, operador:operador, vistaPrevia:true });
+        return;
+      }
+      var tandas=skuLoteTandas(pares), hechos=0, avisosShop=[];
+      var terminar=function(error){
+        b.disabled=false; SKU_LOTE.listo=false; b.textContent='Revisar los cambios';
+        var resto=pares.slice(hechos); $('skuLoteTxt').value=resto.map(function(p){ return p.de+' ; '+p.a; }).join('\n');
+        var msg=hechos+' de '+pares.length+' SKU cambiados.'+(error?' Se detuvo: '+error+' Los que faltan quedaron en el cuadro; revisa el catálogo y vuelve a intentar.':'')+(avisosShop.length?' Shopify: '+avisosShop[0]:'');
+        aviso(safe(msg), !!error); toast(msg, error?'error':'success', 7000); beep(error?'error':'success');
+        limpiarCacheLectura(); window.__kaemForzar=true; refreshData(); packRefrescarFondo();
+      };
+      var seguir=function(i){
+        if(i>=tandas.length){ terminar(''); return; }
+        b.textContent='Cambiando '+(hechos+tandas[i].length)+' de '+pares.length+'…';
+        google.script.run.withSuccessHandler(function(r){
+          if(!r||!r.ok){ terminar((r&&r.message)||'No se pudo.'); return; }
+          hechos+=tandas[i].length; if(r.shopify && r.shopify.ok===false) avisosShop.push(r.shopify.message);
+          seguir(i+1);
+        }).withFailureHandler(function(){ terminar('se cortó la conexión.'); }).cambiarSku({ pares:tandas[i], operador:operador });
+      };
+      haptic(20); seguir(0);
     });
     $('skuLoteCerrar').addEventListener('click', function(){ $('skuLoteModal').classList.remove('show'); });
 
