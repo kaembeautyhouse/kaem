@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-02-52",
-  "servidor": "2026.10.84",
+  "app": "2026-12-02-53",
+  "servidor": "2026.10.85",
   "fecha": "2026-12-02",
   "novedades": [
+    {
+      "titulo": "Mejoras de seguridad",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "El límite de intentos del PIN es más estricto, las claves de Shopify solo viajan a tu tienda y la app no se deja incrustar en otras páginas. No cambia la forma de usarla."
+    },
     {
       "titulo": "Códigos SKU más claros",
       "icono": "rapido",

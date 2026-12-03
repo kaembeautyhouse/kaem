@@ -7,6 +7,8 @@
        (WhatsApp, etc.) — sin esto, cada wa.me abierto le dice al destino
        exactamente desde qué página se disparó, exponiendo la URL interna. -->
   <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'">
+  <script>if (window.top !== window.self) { try { window.top.location = window.self.location; } catch (e) {} document.documentElement.style.display = 'none'; }</script>
   <meta name="robots" content="noindex, nofollow">
   <script>
     // Rol del equipo (Kevin/Camilo = completo · Bodega = solo empaque). El servidor es quien manda; esto solo esconde lo que no aplica.
@@ -48,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-02-52';
+    const APP_VERSION = '2026-12-02-53';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -6793,7 +6795,7 @@ html[data-rol="bodega"] #packRotulosBtn{display:flex;margin-top:0}
   <div class="toast-wrap" id="toastWrap"></div>
 
   <script defer src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs/qrcode.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
