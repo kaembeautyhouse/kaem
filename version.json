@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-06-58",
-  "servidor": "2026.10.90",
+  "app": "2026-12-06-59",
+  "servidor": "2026.10.91",
   "fecha": "2026-12-06",
   "novedades": [
+    {
+      "titulo": "Más seguridad y más velocidad",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "El aviso automático de pedidos de Shopify ahora solo se acepta con la clave de la tienda. Los datos que llegan de afuera ya no pueden meter fórmulas a la hoja, las ofertas del catálogo ocupan menos espacio, subir una foto de empaque ya no frena a los demás, Estadísticas descuenta bien el flete contraentrega, las facturas a cuotas muestran su valor completo por marca y Cupos guarda más rápido."
+    },
     {
       "titulo": "Correcciones de inventario, cobros y pedidos sin señal",
       "icono": "rapido",

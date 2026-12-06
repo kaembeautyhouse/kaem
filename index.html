@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-06-58';
+    const APP_VERSION = '2026-12-06-59';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -192,7 +192,6 @@
       function nvSvg(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (NV_ICONOS[k] || NV_ICONOS.diseno) + '</svg>'; }
       /** Hasta 3 áreas que toca la novedad (en el orden del catálogo: lo más específico primero). */
       function nvAreas(t) { t = String(t || '').toLowerCase(); return NV_AREAS.filter(function (a) { return a[2].test(t); }).slice(0, 3); }
-      function nvIcono(t) { var a = nvAreas(t); return a.length ? a[0][0] : 'diseno'; }
       /** Normaliza una novedad (texto o objeto) para el rol actual. Devuelve null si no le corresponde. */
       function nvNormalizar(x, rol) {
         var o = (typeof x === 'string') ? { texto: x } : (x || {});
@@ -517,11 +516,11 @@
       // ——— Versión mínima del servidor que esta app necesita ———
       // La app y el servidor se publican por separado: si la app es nueva y el servidor sigue viejo,
       // algunas funciones fallarían con "Acción no reconocida". Se avisa una vez, con claridad.
-      var SRV_MINIMA = '2026.10.89', __avisoSrv = false;
+      var SRV_MINIMA = '2026.10.91', __avisoSrv = false;
       window.__kaemSrvMinima = SRV_MINIMA;
       function avisarServidorViejo(v) {
         window.__kaemSrvVersion = v;
-        if (__avisoSrv || !v || v >= SRV_MINIMA) return;
+        if (__avisoSrv || !v || (typeof window.verCmp === 'function' ? window.verCmp(v, SRV_MINIMA) >= 0 : v >= SRV_MINIMA)) return;
         __avisoSrv = true; window.__kaemSrvViejo = true;
         var msg = 'El servidor está en la versión ' + v + ' y esta app necesita la ' + SRV_MINIMA + '. En Apps Script: Implementar → Administrar implementaciones → Nueva versión.';
         var mostrar = function () { if (typeof toast === 'function') toast(msg, 'error'); else setTimeout(mostrar, 1500); };
@@ -557,7 +556,8 @@
         obtenerAlertas:1, obtenerEstadisticas:1, obtenerBI:1, sugerenciaReposicion:1, obtenerClientes:1,
         listarClientes:1, obtenerAbonos:1, obtenerPagosRecientes:1, obtenerAuditoria:1, obtenerPedido:1,
         listarUbicacionesShopify:1, listarObligaciones:1, listarPedidosCatalogo:1, obtenerDevoluciones:1, estadoSesiones:1,
-        auditarInventario:1, revisarDatos:1, diagnosticoConexion:1, lote:1, refrescarTodo:1, listarGastos:1, obtenerFinanzas:1, obtenerCupos:1, obtenerCupoCliente:1
+        auditarInventario:1, revisarDatos:1, diagnosticoConexion:1, lote:1, refrescarTodo:1, listarGastos:1, obtenerFinanzas:1, obtenerCupos:1, obtenerCupoCliente:1,
+        listaCompra:1, resumenQuincenaBodega:1, obtenerInsumos:1, revisarPreciosLineas:1, diagnosticoCatalogo:1, auditarShopify:1, shopifyEstadoProducto:1, shopifyPermisosEstado:1, sugerirSku:1, probarShopify:1
       };
       // Lecturas que NO se agrupan: el catálogo (camino crítico del arranque, va solo y de primero) y las pesadas
       var NO_AGRUPAR = { getInitialData:1, refrescarTodo:1, obtenerEstadisticas:1, obtenerBI:1, obtenerFinanzas:1, obtenerCupos:1, diagnosticoConexion:1, auditarInventario:1, revisarDatos:1, lote:1 };
@@ -18593,7 +18593,6 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
        · La remisión impresa de la caja va normal; la remisión corregida (con el flete como línea aparte) se manda al cliente por WhatsApp. */
     var FC_TEXTO_DEF = 'Tu pedido NO tiene costo de flete. La transportadora te cobrará el flete cuando recibas el paquete: guárdalo y avísanos por WhatsApp con la foto del recibo. KAÉM te descuenta ese valor del total de tu pedido cuando nos hagas el pago, así que al final el envío te sale gratis.';
     function fcTexto(){ var t=''; try{ t=String((AJUSTES&&AJUSTES.notaFleteCE)||'').trim(); }catch(e){} return t || FC_TEXTO_DEF; }
-    function fcEstado(o){ return (o && o.fleteCE && o.fleteCE.estado) || ''; }
 
     /* ¿Se puede ofrecer «Contraentrega»? Solo pedidos a CRÉDITO de Distribuidor o Mayorista SIN abono inicial: Detal y quienes pagan de una ya tienen el dinero para el flete. */
     function pgCeDisponible(){
@@ -18870,7 +18869,6 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     var FSE = { ocupado:false, msg:'' };
     function fseGuardados(){ try{ return JSON.parse(localStorage.getItem('kaem_faltantes_msg')||'{}')||{}; }catch(e){ return {}; } }
     function fseRecordar(ref, msg){ var m=fseGuardados(); if(msg) m[ref]=msg; else delete m[ref]; try{ localStorage.setItem('kaem_faltantes_msg', JSON.stringify(m)); }catch(e){} }
-    function fseFaltan(){ return PACK.items.filter(function(it){ return it.cantidad_escaneada < it.cantidad_solicitada; }); }
 
     function fseAbrir(){
       if(!PACK.pedido || FSE.ocupado) return;
