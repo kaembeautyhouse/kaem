@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-05-55",
-  "servidor": "2026.10.87",
+  "app": "2026-12-05-56",
+  "servidor": "2026.10.88",
   "fecha": "2026-12-05",
   "novedades": [
+    {
+      "titulo": "Guardar es más rápido",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "Al guardar un producto o crear un pedido, la app ya no espera a Shopify ni al aviso de Bodega: esos pasos se hacen enseguida pero aparte. Si Shopify falla, la app te lo avisa."
+    },
     {
       "titulo": "Faltantes: Bodega cierra sin esperar",
       "icono": "envio",

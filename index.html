@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-05-55';
+    const APP_VERSION = '2026-12-05-56';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -517,7 +517,7 @@
       // ——— Versión mínima del servidor que esta app necesita ———
       // La app y el servidor se publican por separado: si la app es nueva y el servidor sigue viejo,
       // algunas funciones fallarían con "Acción no reconocida". Se avisa una vez, con claridad.
-      var SRV_MINIMA = '2026.10.87', __avisoSrv = false;
+      var SRV_MINIMA = '2026.10.88', __avisoSrv = false;
       window.__kaemSrvMinima = SRV_MINIMA;
       function avisarServidorViejo(v) {
         window.__kaemSrvVersion = v;
@@ -9378,9 +9378,18 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         if(!res||!res.ok){ toast((res&&res.message)||'No se pudo editar.','error'); beep('error'); return; }
         $('editModal').classList.remove('show'); beep('success'); haptic(20);
         toast('Producto actualizado · '+editSkuKey+' · stock: '+((res.product&&res.product.stock!=null)?res.product.stock:payload.stock)+((res.shopify&&res.shopify.aplicados)?' · Shopify al día':''),'success'); refreshData();
+        // Shopify se actualiza aparte: guardar ya no espera a la tienda
+        if(res.shopify===undefined && res.product && res.product.sku){
+          var skuSh=res.product.sku;
+          google.script.run.withSuccessHandler(function(rs){
+            if(rs && rs.ok===false && rs.message) toast(rs.message,'error',7000);
+            else if(rs && rs.aplicados) toast('Shopify al día · '+skuSh,'success',3000);
+            if(rs && rs.ok!==false && !rs.omitido && prevNombre && String(payload.producto||'').trim().toUpperCase()!==prevNombre) setTimeout(function(){ toast('¿Cambias también el nombre en Shopify?','info',9000,{ accion:'Sí, cambiarlo', fn:function(){ shopPonerNombre(skuGuardado,null); } }); },1200);
+          }).withFailureHandler(function(){ toast('El producto se guardó, pero no se pudo avisar a Shopify. Abre el producto y guárdalo de nuevo.','error',7000); }).espejarShopify({ skus:[skuSh] });
+        }
         if(res.shopify && !res.shopify.omitido && prevNombre && String(payload.producto||'').trim().toUpperCase()!==prevNombre) setTimeout(function(){ toast('¿Cambias también el nombre en Shopify?','info',9000,{ accion:'Sí, cambiarlo', fn:function(){ shopPonerNombre(skuGuardado,null); } }); },1800);
         if(res.shopify && res.shopify.ok===false) setTimeout(function(){ toast(res.shopify.message||'Shopify no recibió el cambio.','error'); },900);
-      }).withFailureHandler(function(){ setLoading(false); toast('Sin conexión · no se completó. Revisa el internet e intenta de nuevo.','error'); beep('error'); }).updateProduct(payload);
+      }).withFailureHandler(function(){ setLoading(false); toast('Sin conexión · no se completó. Revisa el internet e intenta de nuevo.','error'); beep('error'); }).updateProduct(Object.assign({ sinEspejo:true }, payload));
     });
 
     /* ——————— ELIMINAR ——————— */
@@ -10426,7 +10435,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           if(res.remision){ p.remisionServidor = String(res.remision); p.remision = p.remisionServidor; p.id = p.remisionServidor; }   // el número definitivo es el del servidor
           if(res.total!=null){ p.total=res.total; if(res.abono!=null) p.abono=res.abono; if(res.saldo!=null) p.saldo=res.saldo; }   // el dinero que vale es el del servidor
           if(res.ts) p.ts = res.ts;                                        // sello de modificación: la próxima edición detecta cambios ajenos
-          commitOrder(p, true, res.id); refreshData(); packRefrescarFondo();
+          commitOrder(p, true, res.id); refreshData(); packRefrescarFondo(); avisarPedidoAparte(res, p);
           if(res.avisoPagos){
             // El abono de la pantalla era MENOR que lo ya cobrado: el servidor NO borra pagos registrados (se conserva lo cobrado). Se explica y se ofrece el camino.
             var ap=res.avisoPagos;
@@ -10452,7 +10461,16 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         }
         else { toast((res&&res.message)||'No se pudo guardar el pedido.','error'); beep('error'); }
       }).withFailureHandler(function(){ setOrderLoading(false); commitOrder(p, false); });
-      if(p._op==='update') runner.updateOrder(p); else runner.createOrder(p);
+      if(p._op==='update') runner.updateOrder(p); else runner.createOrder(Object.assign({}, p, { avisoAparte:true }));
+    }
+    /** El aviso de «nuevo pedido» a Bodega sale en una petición aparte, para que guardar no espere a Firebase. */
+    function avisarPedidoAparte(res, p){
+      try{
+        if(!res || res.status!=='created') return;
+        var u=0; (p.items||[]).forEach(function(it){ if(!it.esProbador) u+=Math.max(0, Math.floor(toNum(it.cantidad))); });
+        var datos={ remision:String(res.remision||p.remision||''), unidades:u, urgente:!!p.urgente }, intento=0;
+        (function enviar(){ google.script.run.withSuccessHandler(function(){}).withFailureHandler(function(){ if(intento++<1) setTimeout(enviar, 4000); }).avisarPedidoNuevo(datos); })();
+      }catch(e){}
     }
     function commitOrder(p, online, backendId){
       var editing=!!editingRef;
@@ -10517,6 +10535,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         if(res&&(res.ok||res.success)){
           var cur=loadPending().filter(function(o){ return o.clientRef!==order.clientRef; }); savePending(cur);
           updateHistorySync(order.clientRef, res.id, res.remision); if(res.ts && editingRef===order.clientRef) editingTs=res.ts; renderPending();
+          avisarPedidoAparte(res, order);
           if(order.catalogoId) catPedResolver(order.catalogoId, 'APROBADO', { remision: res.remision || order.remision });
           syncNext(queue.slice(1), sent+1);
         } else {
@@ -10546,7 +10565,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           }
         }
       }).withFailureHandler(function(){ var b=$('syncBtn'); if(b){ b.disabled=false; b.textContent='Sincronizar'; } if(SYNC_QUIET){ renderPending(); return; } toast('Se cortó la conexión a mitad de la sincronización. Los pedidos que faltan siguen guardados en este celular: intenta de nuevo.','error'); beep('error'); renderPending(); });
-      if(order._op==='update') runner.updateOrder(order); else runner.createOrder(order);
+      if(order._op==='update') runner.updateOrder(order); else runner.createOrder(Object.assign({}, order, { avisoAparte:true }));
     }
 
     // ——— Historial ———
