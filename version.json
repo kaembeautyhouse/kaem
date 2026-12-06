@@ -1,8 +1,17 @@
 {
-  "app": "2026-12-05-56",
-  "servidor": "2026.10.88",
+  "app": "2026-12-05-57",
+  "servidor": "2026.10.89",
   "fecha": "2026-12-05",
   "novedades": [
+    {
+      "titulo": "Compras, cobros e insumos",
+      "icono": "rapido",
+      "para": [
+        "equipo",
+        "bodega"
+      ],
+      "texto": "Alertas: «Lista de compra por proveedor», con el mensaje listo y sin costos. Cartera: un solo recordatorio por cliente aunque deba varias remisiones. Bodega: resumen de la quincena, lista de insumos con aviso de lo que falta y fotos del empaque (hasta 3 por pedido). Los lunes, el resumen de la mañana trae el panorama de la semana."
+    },
     {
       "titulo": "Guardar es más rápido",
       "icono": "rapido",

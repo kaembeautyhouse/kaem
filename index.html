@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-05-56';
+    const APP_VERSION = '2026-12-05-57';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -517,7 +517,7 @@
       // ——— Versión mínima del servidor que esta app necesita ———
       // La app y el servidor se publican por separado: si la app es nueva y el servidor sigue viejo,
       // algunas funciones fallarían con "Acción no reconocida". Se avisa una vez, con claridad.
-      var SRV_MINIMA = '2026.10.88', __avisoSrv = false;
+      var SRV_MINIMA = '2026.10.89', __avisoSrv = false;
       window.__kaemSrvMinima = SRV_MINIMA;
       function avisarServidorViejo(v) {
         window.__kaemSrvVersion = v;
@@ -613,7 +613,7 @@
       // Cada petición responde UNA sola vez. Un error al MOSTRAR los datos (no de red) ya no
       // se confunde con una falla de conexión ni provoca reintentos al servidor.
       // Lo que el perfil Bodega puede pedir (igual que en el servidor): lo demás ni sale del celular y se responde "sin acceso".
-      var BODEGA_OK = { ping:1, estadoPin:1, verificarPin:1, lote:1, getInitialData:1, obtenerAjustes:1, listarPedidosPendientes:1, listarEmpacadosHoy:1, finalizarPacking:1, quitarFaltantesBodega:1, actualizarFechaEntrega:1, reportarFaltante:1, estadoFaltantes:1, registrarPush:1, quitarPush:1, estadoPush:1 };
+      var BODEGA_OK = { ping:1, estadoPin:1, verificarPin:1, lote:1, getInitialData:1, obtenerAjustes:1, listarPedidosPendientes:1, listarEmpacadosHoy:1, finalizarPacking:1, quitarFaltantesBodega:1, resumenQuincenaBodega:1, obtenerInsumos:1, guardarInsumos:1, subirFotoEmpaque:1, actualizarFechaEntrega:1, reportarFaltante:1, estadoFaltantes:1, registrarPush:1, quitarPush:1, estadoPush:1 };
       function callBackend(action, data, onSuccess, onFailure) {
         if (window.KAEM_ROL === 'bodega' && !BODEGA_OK[action]) {
           setTimeout(function () { if (onSuccess) { try { onSuccess({ ok: false, success: false, rolRestringido: true, message: 'Este perfil no tiene acceso a esa función.' }); } catch (e) {} } }, 0);
@@ -4555,6 +4555,16 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
 .fse-fila{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--linea,#D2C2B2);font-size:14px}.fse-fila b{white-space:nowrap}
 .hd-original{margin:10px 0 0;padding:10px 12px;border:1px solid var(--linea,#D2C2B2);border-radius:12px}.hd-original b{display:block;font-size:13px}.hd-original small{display:block;margin:2px 0 8px;font-size:12px;opacity:.75}
 .hd-original button{font:inherit;font-weight:600;font-size:13px;padding:8px 12px;border-radius:10px;border:1px solid var(--linea,#D2C2B2);background:none;color:inherit;cursor:pointer}
+/* ═══ Compras, insumos, quincena y fotos ═══ */
+.cmp-body{max-height:55vh;overflow:auto;text-align:left}.cmp-marca{border:1px solid var(--linea,#D2C2B2);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.cmp-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px}.cmp-top span{font-size:12px;opacity:.7}
+.cmp-it{padding:6px 0;border-top:1px solid var(--linea,#D2C2B2);font-size:14px}.cmp-it small{display:block;font-size:12px;opacity:.7}
+.cmp-btns{display:flex;gap:8px;margin-top:8px}.cmp-btns button{flex:1}
+.bod-extras{margin:10px 0}.bex-q{padding:12px 14px;border-radius:14px;background:var(--blanco,#fff);border:1px solid var(--linea,#D2C2B2);margin-bottom:10px;font-size:14px}.bex-q b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.7;margin-bottom:3px}
+.bex-ins{border:1px solid var(--linea,#D2C2B2);border-radius:14px;background:var(--blanco,#fff);padding:0 14px}.bex-ins summary{display:flex;justify-content:space-between;align-items:center;padding:12px 0;cursor:pointer;font-weight:600;font-size:14px}.bex-ins summary em{font-style:normal;font-size:12px;opacity:.7}
+.bex-fila{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--linea,#D2C2B2);font-size:14px}.bex-fila small{display:block;font-size:11px;opacity:.65}.bex-fila input{width:96px;padding:9px;border-radius:10px;border:1px solid var(--linea,#D2C2B2);font:inherit;text-align:right}.bex-fila.bajo span{color:#A04632;font-weight:700}
+.bex-btns{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 14px}.bex-btns button{flex:1 1 auto}
+.bex-edit{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--linea,#D2C2B2)}.bex-edit input[type=text]{flex:1;min-width:0}.bex-edit input[type=number]{width:70px}.bex-edit input{padding:9px;border-radius:10px;border:1px solid var(--linea,#D2C2B2);font:inherit}.bex-edit button{border:0;background:none;font-size:16px;cursor:pointer;color:#A04632}
   </style>
 </head>
 <body>
@@ -4733,6 +4743,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         <div class="pk-cols"><div class="pk-col-a">
         <div class="bod-cola" id="bodQueue" aria-label="Pedidos por preparar"></div>
         <div class="bod-hoy" id="bodHoy"></div>
+        <div class="bod-extras" id="bodExtras"></div>
+        <input type="file" id="fotoInput" accept="image/*" capture="environment" style="display:none" tabindex="-1" aria-hidden="true">
         <div id="packEmpty" class="empty">
           <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/></svg>
           <div id="packEmptyTxt">Selecciona un pedido para empezar a empacarlo.</div>
@@ -4973,6 +4985,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       <section class="screen" id="screen-alertas">
         <h2 class="section-title">Qué necesita atención</h2>
         <p class="section-sub" id="alertSub">Calculado con las ventas de los últimos 60 días</p>
+        <button class="btn-ghost" id="compraBtn" type="button" style="width:100%;margin:0 0 10px">🛒 Lista de compra por proveedor</button>
         <div class="al-kpis" id="alertKpis"></div>
         <div class="segmented segmented-3" id="alertFiltro" role="group" aria-label="Filtro de alertas">
           <button type="button" class="seg active" data-f="urgente">Urgente</button>
@@ -6723,6 +6736,16 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         <button class="btn-ghost" id="faltRepCerrar" type="button">Cerrar</button>
         <button class="btn-solid" id="faltRepEnviar" type="button">Reportar</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal: lista de compra por proveedor -->
+  <div class="modal" id="compraModal">
+    <div class="sheet">
+      <h3>Lista de compra</h3>
+      <p class="cfg-hint" style="margin:0 0 6px">Lo que los pedidos ya piden y no hay, más lo que se va a agotar por ventas. El mensaje no lleva costos.</p>
+      <div id="compraBody" class="cmp-body"></div>
+      <button class="btn-ghost" id="compraCerrar" type="button" style="width:100%;margin-top:8px">Cerrar</button>
     </div>
   </div>
 
@@ -10829,7 +10852,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         +  '<button data-hact="devol" data-ref="'+ref+'"><svg class="hist-ico" viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>Devolución</button>'
         +  '<button class="hact-danger" data-hact="del" data-ref="'+ref+'"><svg class="hist-ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Eliminar</button>'
         +'</div>'
-        +'<div class="hist-detail" style="display:none">'+det+ajusteEmpaqueHTML(o)+fseOriginalHTML(o)+(function(){ try{ return gananciaDetalleHTML(gananciaPedido(o)); }catch(e){ return ''; } })()+'</div>'
+        +'<div class="hist-detail" style="display:none">'+det+ajusteEmpaqueHTML(o)+fseOriginalHTML(o)+bexFotosHTML(o)+(function(){ try{ return gananciaDetalleHTML(gananciaPedido(o)); }catch(e){ return ''; } })()+'</div>'
         +'</div>';
     }
     // Historial unificado: KAEM_BASE_APP es la fuente de verdad.
@@ -12637,6 +12660,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         + '<div class="pkb-bloque"><div class="pkb-head"><span class="pkb-ti">'+I('pdf')+'<b>Remisión</b></span></div>'
         +   '<p class="pkb-hint">Es la misma que recibe el cliente: descárgala o imprímela y métela dentro de la caja.</p>'
         +   '<button type="button" class="pkb-pdf" data-bod="pdf">'+I('pdf')+'<span>Descargar remisión en PDF</span></button></div>'
+        + (window.bexFotoBloqueHTML ? window.bexFotoBloqueHTML() : '')
         + '<button type="button" class="pkb-wa" data-bod="wa">'+I('chat')+'<span>¿Dudas? Escribir a '+dest+' por WhatsApp</span></button>';
       el.style.display = 'block';
     }
@@ -12644,6 +12668,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       var b = e.target.closest ? e.target.closest('#packBodega [data-bod]') : null; if(!b || !PACK.pedido) return;
       var a = b.getAttribute('data-bod');
       if(a === 'pdf'){ haptic(12); pdfFor(PACK.pedido); }
+      else if(a === 'foto'){ haptic(10); var fi = document.getElementById('fotoInput'); if(fi) fi.click(); }
       else if(a === 'rotulo'){ haptic(12); window.KAEM.rotulos.abrir(String(PACK.pedido.remision || PACK.pedido.id || PACK.pedido.clientRef || '')); }
       else if(a === 'wa'){ haptic(10); var d = bodegaDestinos(PACK.pedido), c = PACK.pedido.cliente || {}; waAbrir(d[0].tel, 'Hola 👋 Soy Bodega. Sobre el pedido ' + (PACK.pedido.remision||'') + ' de ' + (c.nombre||'') + ': '); }
     });
@@ -13257,20 +13282,43 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
        Los navegadores bloquean abrir varias ventanas seguidas, así que se abre
        un chat a la vez y se pregunta antes de seguir con el siguiente. */
     var LOTE = { cola:[], total:0 };
+    /** Un cliente con varias remisiones recibe UN solo mensaje con todas, no uno por cada una. */
+    function cobroAgrupar(lista){
+      var por = {}, orden = [];
+      lista.forEach(function(c){
+        var k = String(c.telefono||'').replace(/[^\d]/g,'').slice(-10);
+        if(!por[k]){ por[k] = { tel:c.telefono, cliente:c.cliente, items:[], base:c }; orden.push(k); }
+        por[k].items.push(c);
+      });
+      return orden.map(function(k){ return por[k]; });
+    }
+    function cobroMensajeGrupo(g){
+      if(g.items.length === 1) return waMensaje('cobro', g.items[0]);
+      var primer = String(g.cliente||'').trim().split(/\s+/)[0], tot = 0;
+      var l = ['Hola'+(primer?' '+primer:'')+' 🤎 Te escribimos de KAÉM Beauty House. Estas son tus remisiones pendientes:', ''];
+      g.items.slice().sort(function(a,b){ return (a.diasRestantes||0) - (b.diasRestantes||0); }).forEach(function(c){
+        tot += toNum(c.saldoPendiente);
+        l.push('• '+c.idRemision+' · saldo '+cop(c.saldoPendiente)+' · '+(c.vencido ? 'venció hace '+Math.abs(c.diasRestantes)+(Math.abs(c.diasRestantes)===1?' día':' días') : (c.diasRestantes===0 ? 'vence hoy' : 'vence en '+c.diasRestantes+(c.diasRestantes===1?' día':' días'))));
+      });
+      l.push('', 'Total pendiente: '+cop(tot), '¿Cuándo nos puedes hacer el pago? Gracias 🙏');
+      return l.join('\n');
+    }
     function iniciarLoteWA(){
       var lista = carteraFiltrados().filter(function(c){
         return !c.porEntregar && String(c.telefono||'').replace(/[^\d]/g,'');
       });
       if(!lista.length){ toast('No hay remisiones con teléfono para recordar.','error'); return; }
-      if(!window.confirm('Se abrirá el chat de '+lista.length+' cliente'+(lista.length===1?'':'s')+', uno por uno.\n\n¿Empezar?')) return;
-      LOTE.cola = lista.slice(); LOTE.total = lista.length;
+      var grupos = cobroAgrupar(lista);
+      if(!window.confirm('Se abrirá el chat de '+grupos.length+' cliente'+(grupos.length===1?'':'s')+' ('+lista.length+' remisi'+(lista.length===1?'ón':'ones')+'), uno por uno y con UN solo mensaje por cliente.\n\n¿Empezar?')) return;
+      LOTE.cola = grupos.slice(); LOTE.total = grupos.length;
       siguienteDelLote();
     }
     function siguienteDelLote(){
       if(!LOTE.cola.length){ toast('Recordatorios enviados ✓','success'); haptic(18); return; }
-      var c = LOTE.cola.shift();
+      var g = LOTE.cola.shift(), c = { cliente:g.cliente, idRemision:g.items.map(function(x){ return x.idRemision; }).join(', ') };
       var hechos = LOTE.total - LOTE.cola.length;
-      enviarRecordatorioWA(c.idRemision);
+      var tel = String(g.tel||'').replace(/[^\d]/g,''); if(tel.length===10) tel = '57'+tel;
+      waAbrir(tel, cobroMensajeGrupo(g)); haptic(15);
       if(!LOTE.cola.length){ toast('Listo · '+LOTE.total+' recordatorios','success'); haptic(18); return; }
       setTimeout(function(){
         if(window.confirm('Enviado a '+(c.cliente||c.idRemision)+' ('+hechos+' de '+LOTE.total+').\n\n¿Abrir el siguiente?')) siguienteDelLote();
@@ -18329,6 +18377,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     BOD.hoy = [];
     function bodCargarHoy(){
       if(!bodEsBodega()) return;
+      try{ if(window.bexCargar) window.bexCargar(); }catch(eB){}   // quincena e insumos de la persona de Bodega
       google.script.run.withSuccessHandler(function(r){
         if(!r || !r.ok) return;
         BOD.hoy = r.orders || []; BOD.hoyUnidades = r.unidades || 0; bodPintarHoy();
@@ -18872,6 +18921,156 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         try{ limpiarCacheLectura(); window.__kaemForzar=true; refreshData(); renderHistory(); packCargarPendientes(true); carteraCargar(true); }catch(err){}
       }).withFailureHandler(function(){ fallo('Sin conexión: no se cambió nada.'); }).restaurarPedidoOriginal({ remision:rem, operador:String((AJUSTES&&AJUSTES.operador)||'').trim() });
     });
+
+    /* ═══════ LISTA DE COMPRA, INSUMOS, QUINCENA Y FOTOS DE BODEGA ═══════ */
+    var CMP = { marcas:[], ocupado:false };
+    function bexSoloBodega(){ return window.KAEM_ROL === 'bodega'; }
+
+    /* ——— Lista de compra por proveedor (equipo, en Alertas) ——— */
+    function compraAbrir(){
+      if(CMP.ocupado) return; CMP.ocupado = true;
+      $('compraBody').innerHTML = '<p class="cfg-hint">Armando la lista…</p>'; $('compraModal').classList.add('show');
+      google.script.run.withSuccessHandler(function(r){
+        CMP.ocupado = false;
+        if(!r || !r.ok){ $('compraBody').innerHTML = '<p class="cfg-hint">'+safe((r && r.message) || 'No se pudo armar la lista.')+'</p>'; return; }
+        CMP.marcas = r.marcas || [];
+        if(!CMP.marcas.length){ $('compraBody').innerHTML = '<p class="cfg-hint">No hay nada por pedir: lo que piden los pedidos alcanza y nada se va a agotar pronto.</p>'; return; }
+        var rs = r.resumen || {};
+        $('compraBody').innerHTML = '<p class="cfg-hint" style="margin:0 0 8px">'+safe(rs.referencias)+(rs.referencias===1?' referencia · ':' referencias · ')+safe(rs.unidades)+' unidades · inversión estimada '+cop(rs.inversion)+'</p>'
+          + CMP.marcas.map(function(m, i){
+            return '<div class="cmp-marca"><div class="cmp-top"><b>'+safe(m.marca)+'</b><span>'+m.items.length+(m.items.length===1?' referencia':' referencias')+' · '+m.unidades+' un.</span></div>'
+              + m.items.map(function(it){
+                var tag = it.motivo==='pedidos' ? 'Ya lo piden pedidos' : (it.motivo==='ambos' ? 'Pedidos y ventas' : (it.dias!=null ? 'Alcanza '+it.dias+' d' : 'Se agota'));
+                return '<div class="cmp-it"><span><b>'+it.pedir+' ×</b> '+safe(it.nombre)+'<small>hay '+it.stock+' · reservadas '+it.reservado+' · '+safe(tag)+'</small></span></div>';
+              }).join('')
+              + '<div class="cmp-btns"><button type="button" class="btn-ghost" data-cmpcopiar="'+i+'">Copiar mensaje</button><button type="button" class="btn-solid wa" data-cmpwa="'+i+'">WhatsApp</button></div></div>';
+          }).join('');
+      }).withFailureHandler(function(){ CMP.ocupado = false; $('compraBody').innerHTML = '<p class="cfg-hint">Sin conexión.</p>'; }).listaCompra({});
+    }
+    $('compraBtn').addEventListener('click', function(){ haptic(10); compraAbrir(); });
+    $('compraCerrar').addEventListener('click', function(){ $('compraModal').classList.remove('show'); });
+    $('compraModal').addEventListener('click', function(e){
+      if(e.target === this){ this.classList.remove('show'); return; }
+      var b = e.target.closest ? e.target.closest('[data-cmpcopiar],[data-cmpwa]') : null; if(!b) return;
+      var i = b.hasAttribute('data-cmpwa') ? +b.getAttribute('data-cmpwa') : +b.getAttribute('data-cmpcopiar'), m = CMP.marcas[i]; if(!m) return;
+      haptic(10);
+      if(b.hasAttribute('data-cmpwa')) waAbrir('', m.mensaje); else copiarTexto(m.mensaje, function(){ toast('Mensaje copiado: pégalo donde escribes al proveedor.','success'); });
+    });
+
+    /* ——— Bodega: quincena e insumos ——— */
+    var BEX = { insumos:[], editando:false, quincena:null };
+    function bexPintar(){
+      var el = $('bodExtras'); if(!el) return;
+      var q = BEX.quincena, html = '';
+      if(bexSoloBodega() && q){
+        html += '<div class="bex-q"><b>Esta quincena · '+safe(q.desde)+' al '+safe(q.hasta)+'</b><div><strong>'+q.pedidos+'</strong> '+(q.pedidos===1?'pedido':'pedidos')+' · <strong>'+q.unidades+'</strong> '+(q.unidades===1?'unidad':'unidades')+(q.conFaltantes?' · '+q.conFaltantes+' con faltantes':'')+'</div></div>';
+      }
+      var bajos = BEX.insumos.filter(function(x){ return x.stock!==null && x.stock<=x.min; });
+      html += '<details class="bex-ins"'+(BEX.editando?' open':'')+'><summary><span>📦 Insumos</span><em>'+(bajos.length ? bajos.length+' por pedir' : 'al día')+'</em></summary>';
+      if(!BEX.editando){
+        html += BEX.insumos.map(function(x){
+          var bajo = x.stock!==null && x.stock<=x.min;
+          return '<label class="bex-fila'+(bajo?' bajo':'')+'"><span>'+safe(x.n)+'<small>mínimo '+x.min+'</small></span><input type="number" inputmode="numeric" min="0" data-bexid="'+safe(x.id)+'" value="'+(x.stock===null?'':x.stock)+'" placeholder="¿cuántas?"></label>';
+        }).join('')
+          + '<div class="bex-btns"><button type="button" class="btn-solid" id="bexGuardar">Guardar cantidades</button>'+(bajos.length?'<button type="button" class="btn-ghost" id="bexPedir">Avisar lo que falta</button>':'')+(bexSoloBodega()?'':'<button type="button" class="btn-ghost" id="bexEditar">Editar lista</button>')+'</div>';
+      } else {
+        html += BEX.insumos.map(function(x, i){
+          return '<div class="bex-edit"><input type="text" maxlength="40" data-bexn="'+i+'" value="'+safe(x.n)+'"><input type="number" inputmode="numeric" min="0" data-bexm="'+i+'" value="'+x.min+'" aria-label="Mínimo"><button type="button" data-bexdel="'+i+'" aria-label="Quitar">✕</button></div>';
+        }).join('')
+          + '<div class="bex-btns"><button type="button" class="btn-ghost" id="bexAgregar">+ Agregar</button><button type="button" class="btn-solid" id="bexGuardarLista">Guardar lista</button><button type="button" class="btn-ghost" id="bexCancelar">Cancelar</button></div>';
+      }
+      el.innerHTML = html + '</details>';
+    }
+    function bexCargar(){
+      google.script.run.withSuccessHandler(function(r){ if(r && r.ok){ BEX.insumos = r.insumos || []; bexPintar(); } }).withFailureHandler(function(){}).obtenerInsumos();
+      if(bexSoloBodega()) google.script.run.withSuccessHandler(function(r){ if(r && r.ok){ BEX.quincena = r; bexPintar(); } }).withFailureHandler(function(){}).resumenQuincenaBodega();
+    }
+    function bexLeerCantidades(){
+      var out = []; Array.prototype.forEach.call(document.querySelectorAll('#bodExtras [data-bexid]'), function(i){ out.push({ id:i.getAttribute('data-bexid'), stock:i.value }); }); return out;
+    }
+    function bexGuardar(items, listo){
+      google.script.run.withSuccessHandler(function(r){
+        if(!r || !r.ok){ toast((r && r.message) || 'No se pudo guardar.','error'); beep('error'); return; }
+        BEX.insumos = r.insumos || BEX.insumos; BEX.editando = false; bexPintar(); toast(r.message || 'Guardado.','success'); haptic(12); if(listo) listo();
+      }).withFailureHandler(function(){ toast('Sin conexión: no se guardó.','error'); }).guardarInsumos({ items:items, operador:String((AJUSTES&&AJUSTES.operador)||'').trim() });
+    }
+    function bexMensaje(){
+      var l = ['📦 *Insumos por pedir · Bodega*',''];
+      BEX.insumos.forEach(function(x){ if(x.stock!==null && x.stock<=x.min) l.push('• '+x.n+': quedan '+x.stock+' (mínimo '+x.min+')'); });
+      l.push('','Cuando puedan, por favor repóngalos. Gracias 🤎'); return l.join('\n');
+    }
+    document.addEventListener('click', function(e){
+      var t = e.target; if(!t || !t.closest || !t.closest('#bodExtras')) return;
+      var b = t.closest('button'); if(!b) return;
+      if(b.id==='bexGuardar'){ bexGuardar(bexLeerCantidades()); return; }
+      if(b.id==='bexPedir'){
+        // Primero se guardan las cantidades que acaba de escribir, y luego se arma el aviso
+        bexGuardar(bexLeerCantidades(), function(){
+          var c = bodegaCfg(), msg = bexMensaje();
+          $('fseMsg').textContent = msg; FSE.msg = msg; document.getElementById('fseMsgModal').querySelector('h3').textContent = 'Insumos por pedir';
+          $('fseEnviar').innerHTML = bexSoloBodega() ? '<button type="button" class="btn-solid wa" data-fsewa="'+safe(c.waKevin)+'">Enviar a Kevin</button><button type="button" class="btn-solid wa" data-fsewa="'+safe(c.waCamilo)+'">Enviar a Camilo</button>' : '<button type="button" class="btn-solid wa" data-fsewa="">WhatsApp</button>';
+          $('fseMsgModal').classList.add('show');
+        });
+        return;
+      }
+      if(b.id==='bexEditar'){ BEX.editando = true; bexPintar(); return; }
+      if(b.id==='bexCancelar'){ BEX.editando = false; bexPintar(); return; }
+      if(b.id==='bexAgregar'){ BEX.insumos.push({ id:'', n:'', min:0, stock:null }); bexPintar(); return; }
+      if(b.hasAttribute('data-bexdel')){ BEX.insumos.splice(+b.getAttribute('data-bexdel'),1); bexPintar(); return; }
+      if(b.id==='bexGuardarLista'){
+        var items = BEX.insumos.map(function(x, i){
+          var n = document.querySelector('[data-bexn="'+i+'"]'), m = document.querySelector('[data-bexm="'+i+'"]');
+          return { id:x.id, n:n?n.value:x.n, min:m?m.value:x.min, stock:x.stock };
+        }).filter(function(x){ return String(x.n).trim(); });
+        if(!items.length){ toast('La lista no puede quedar vacía.','error'); return; }
+        bexGuardar(items);
+      }
+    });
+    var _bexNav = $('nav-packing'); if(_bexNav) _bexNav.addEventListener('click', function(){ setTimeout(bexCargar, 400); });
+    window.bexCargar = bexCargar;
+
+    /* ——— Fotos de evidencia del empaque (Bodega, paso 3) ——— */
+    function bexFotoReducir(file, ok, mal){
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function(){
+        try{
+          var max = 1000, k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          var q = 0.72, d = c.toDataURL('image/jpeg', q);
+          while(d.length > 880000 && q > 0.35){ q -= 0.12; d = c.toDataURL('image/jpeg', q); }
+          URL.revokeObjectURL(url); ok(d);
+        }catch(e){ URL.revokeObjectURL(url); mal(); }
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); mal(); };
+      img.src = url;
+    }
+    function bexFotoBloqueHTML(){
+      return '<div class="pkb-bloque"><div class="pkb-head"><span class="pkb-ti">'+bodIco('pdf')+'<b>Fotos del empaque</b></span></div>'
+        + '<p class="pkb-hint">Opcional: hasta 3 fotos de la caja ya cerrada. Quedan guardadas por si algún día hay un reclamo.</p>'
+        + '<button type="button" class="pkb-pdf" data-bod="foto"><span>Tomar foto</span></button><p class="pkb-hint" id="bexFotoEstado"></p></div>';
+    }
+    window.bexFotoBloqueHTML = bexFotoBloqueHTML;
+    $('fotoInput').addEventListener('change', function(){
+      var f = this.files && this.files[0]; this.value = ''; if(!f || !PACK.pedido) return;
+      var est = $('bexFotoEstado'), ref = String(PACK.pedido.remision || PACK.pedido.id || '');
+      if(est) est.textContent = 'Guardando la foto…';
+      bexFotoReducir(f, function(d){
+        google.script.run.withSuccessHandler(function(r){
+          if(est) est.textContent = (r && r.ok) ? ('✓ '+r.message+(r.faltan?' Puedes tomar otra.':'')) : ((r && r.message) || 'No se pudo guardar la foto.');
+          if(r && r.ok) { haptic(12); beep('success'); } else beep('error');
+        }).withFailureHandler(function(){ if(est) est.textContent = 'Sin conexión: la foto no se guardó.'; }).subirFotoEmpaque({ remision:ref, base64:d, operador:'Bodega' });
+      }, function(){ if(est) est.textContent = 'No se pudo leer esa foto. Intenta de nuevo.'; });
+    });
+
+    /* ——— Equipo: ver las fotos de un pedido en el Historial ——— */
+    function bexFotosHTML(o){
+      if(bexSoloBodega() || !o || !o.fotosEmpaque) return '';
+      var f; try{ f = JSON.parse(o.fotosEmpaque); }catch(e){ return ''; }
+      f = (f || []).filter(function(x){ return /^https:\/\/(drive|docs)\.google\.com\//.test(String(x.url||'')); });
+      if(!f.length) return '';
+      return '<div class="hd-original"><b>Fotos del empaque</b><small>'+f.map(function(x){ return '<a href="'+safe(x.url)+'" target="_blank" rel="noopener noreferrer">Foto '+safe(x.n)+'</a>'+(x.ts?' ('+safe(String(x.ts).slice(5,16))+')':''); }).join(' · ')+'</small></div>';
+    }
     /* ═══════ SALUD DEL SISTEMA · se abre al tocar el estado (🟢 Al día · hora) ═══════ */
     var SAL = { t:null, prueba:'' };
     function saludFila(nivel, k, v){ return '<div class="sl-row '+nivel+(String(v).length>24?' ancho':'')+'"><i></i><div><small>'+safe(k)+'</small><b>'+safe(v)+'</b></div></div>'; }
