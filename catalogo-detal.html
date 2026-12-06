@@ -566,7 +566,7 @@
         +'<button class="fav" type="button" data-fav="'+g.i+'" aria-pressed="'+(FAV[g.id]?'true':'false')+'" aria-label="'+(FAV[g.id]?'Quitar de favoritos':'Guardar en favoritos')+'"><svg viewBox="0 0 24 24"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21.6l8.8-8.6a5.2 5.2 0 0 0 0-7.4z"/></svg></button>'
         +(pocas?'<span class="etq">Últimas unidades</span>':'')+(nf>1?'<span class="fotos-n">'+nf+' fotos</span>':'')+KC.ofEtqG(g)+'</div>'
         +'<div class="cap"><span class="mk">'+esc(g.marca)+'</span><h3 class="nom">'+esc(g.nombre)+'</h3>'
-        +'<div class="pr"><span class="precio">'+((pmin!==pmax||og.desde)?'Desde ':'')+(og.nuevo!==og.viejo?'<s>'+cop(og.viejo)+'</s>':'')+cop(og.nuevo)+'</span><span class="tn">'+(g.variantes.length>1?g.variantes.length+' tonos':(v.tono||''))+'</span></div>'
+        +'<div class="pr"><span class="precio">'+((pmin!==pmax||og.desde)?'Desde ':'')+(og.nuevo!==og.viejo?'<s>'+cop(og.viejo)+'</s>':'')+cop(og.nuevo)+'</span><span class="tn">'+(g.variantes.length>1?g.variantes.length+' tonos':esc(v.tono||''))+'</span></div>'
         +'<button class="add'+(cantDe(g)?' solido':'')+'" type="button" data-add="'+g.i+'">'+(g.variantes.length>1?'Elegir tono':(cantDe(g)?'En tu bolsa · '+cantDe(g):'Agregar'))+'</button></div></article>';
       n++;
     });

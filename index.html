@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-05-57';
+    const APP_VERSION = '2026-12-06-58';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -4565,6 +4565,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
 .bex-fila{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--linea,#D2C2B2);font-size:14px}.bex-fila small{display:block;font-size:11px;opacity:.65}.bex-fila input{width:96px;padding:9px;border-radius:10px;border:1px solid var(--linea,#D2C2B2);font:inherit;text-align:right}.bex-fila.bajo span{color:#A04632;font-weight:700}
 .bex-btns{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 14px}.bex-btns button{flex:1 1 auto}
 .bex-edit{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--linea,#D2C2B2)}.bex-edit input[type=text]{flex:1;min-width:0}.bex-edit input[type=number]{width:70px}.bex-edit input{padding:9px;border-radius:10px;border:1px solid var(--linea,#D2C2B2);font:inherit}.bex-edit button{border:0;background:none;font-size:16px;cursor:pointer;color:#A04632}
+.chk-prob{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:7px;background:#E5DDD0;color:#2C211E;margin-left:4px}
   </style>
 </head>
 <body>
@@ -7051,6 +7052,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         var ahora = Date.now(), lanzados = 0;
         for(var i = 0; i < MODS.length && lanzados < 2; i++){
           var m = MODS[i];
+          if(window.KAEM_ROL==='bodega' && m.n!=='Packing') continue;   // Bodega solo trabaja en Empaque: lo demás el servidor se lo niega
           if(cargado(m) || ahora < m.proximo) continue;
           if(window.__kaemPendiente(m.acc)) continue;                // ya viene en camino: se espera
           // Pedidos (ficha del catálogo) es de bajo riesgo: se intenta una vez y no se insiste
@@ -7510,12 +7512,12 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       var b=$('cfgSaveBtn'); b.disabled=true; b.textContent='Guardando…';
       var cerrar=function(){ b.disabled=false; b.textContent='Guardar'; $('configModal').classList.remove('show'); };
       google.script.run.withSuccessHandler(function(res){
-        if(res&&(res.ok||res.success)){ cerrar(); actualizarTextoPlazoCredito(); haptic(15); beep('success'); toast('Ajustes guardados','success'); }
+        if(res&&(res.ok||res.success)){ _cfgBase = Object.assign({}, _cfgBase, envio); cerrar(); actualizarTextoPlazoCredito(); haptic(15); beep('success'); toast('Ajustes guardados','success'); }
         else { b.disabled=false; b.textContent='Guardar'; toast((res&&res.message)||'Se guardó en el dispositivo, pero no en la hoja.','error'); }
       }).withFailureHandler(function(){
         b.disabled=false; b.textContent='Guardar'; toast('Sin conexión · no se guardó. Los ajustes son compartidos: intenta cuando haya señal.','error');
       }).guardarAjustes(envio);
-      _cfgBase = Object.assign({}, _cfgBase, envio);
+      // _cfgBase se actualiza SOLO si el servidor lo guardó: si fallaba, el siguiente «Guardar» creía que no había cambios
     }
     function cargarEstadoShopify(){
       var box=$('shopEstadoBox'), txt=$('shopEstadoTexto');
@@ -10413,7 +10415,9 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       p.remision=rem; p.id=rem;                 // número oficial para PDF/WhatsApp
       if(ORDER_FORZAR_CUPO){ p.forzarCupo=true; ORDER_FORZAR_CUPO=false; }
       // Si se edita un pedido que YA está en la hoja → updateOrder. Si nunca se sincronizó → sigue siendo createOrder.
-      var esEdicion = !!editingRef, sinSincronizar = esEdicion && isPendingRef(editingRef);
+      // Si lo pendiente es una EDICIÓN de un pedido que ya está en la hoja (hecha sin señal), sigue siendo edición: si se volvía «create» se duplicaba el pedido
+      var esEdicion = !!editingRef, pendOp = esEdicion ? (loadPending().filter(function(x){ return x.clientRef===editingRef; })[0]||{})._op : null;
+      var sinSincronizar = esEdicion && isPendingRef(editingRef) && pendOp!=='update';
       p._op = (esEdicion && !sinSincronizar) ? 'update' : 'create';
       // Cliente por teléfono: unifica formatos o pregunta si hay datos distintos (evita duplicados)
       if(!validarClienteAntesDeGuardar(p)) return;
@@ -10654,8 +10658,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       });
       // Descuento por marca: el % viene en cada línea; se reconstruye por la marca de la línea.
       DESCM={}; PGD.descModo='todo';
-      (o.items||[]).forEach(function(it){ var d=Number(it.descPct)||0; if(d<=0) return; for(var k=0;k<CART.items.length;k++){ if(CART.items[k].sku===it.sku){ DESCM[marcaClave(CART.items[k])]=d; PGD.descModo='marca'; break; } } });
-      if(PGD.descModo==='marca') (o.items||[]).forEach(function(it){ for(var k=0;k<CART.items.length;k++){ if(CART.items[k].sku===it.sku){ CART.items[k].descLin=Number(it.descPct)||0; break; } } });   // cada línea conserva su % exacto
+      (o.items||[]).forEach(function(it){ if(it.esProbador) return; var d=Number(it.descPct)||0; if(d<=0) return; for(var k=0;k<CART.items.length;k++){ if(CART.items[k].sku===it.sku){ DESCM[marcaClave(CART.items[k])]=d; PGD.descModo='marca'; break; } } });
+      if(PGD.descModo==='marca') (o.items||[]).forEach(function(it){ if(it.esProbador) return;   /* la línea del probador no trae % y pisaba el de su producto */ for(var k=0;k<CART.items.length;k++){ if(CART.items[k].sku===it.sku){ CART.items[k].descLin=Number(it.descPct)||0; break; } } });   // cada línea conserva su % exacto
       if(PGD.descModo==='marca') $('descInput').value='';
       CART.marcaOrden = marcasEnOrden(o.items||[]);
       setPago(o.metodoPago==='Crédito'?'Crédito':'Contado');
@@ -10977,8 +10981,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         if(o.clientRef) refs[String(o.clientRef).trim()]=1;
         if(o.remision)  rems[String(o.remision).trim().toUpperCase()]=1;
       });
+      // Solo salen de la cola los pedidos NUEVOS que ya aparecen en la hoja (por su clientRef). Una EDICIÓN pendiente no se purga:
+      // el pedido siempre está en la hoja y se perdía el cambio. Tampoco basta el número de remisión (uno provisional puede coincidir).
       var limpia=q.filter(function(o){
-        return !(refs[String(o.clientRef||'').trim()] || rems[String(o.remision||'').trim().toUpperCase()]);
+        return !(o._op!=='update' && refs[String(o.clientRef||'').trim()]);
       });
       if(limpia.length!==q.length){ savePending(limpia); renderPending(); }
     }
@@ -12626,6 +12632,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           nombre: String(it.nombre || (pr ? pr.producto : '') || it.sku || '').trim(),
           marca: marcaMostrada(String(it.marca || (pr ? pr.marca : '') || '').trim()),
           cantidad_solicitada: Math.max(1, Math.floor(Number(it.cantidad) || 0)),
+          esProbador: (it.esProbador === 'full' || it.esProbador === 'half') ? it.esProbador : '',
           cantidad_escaneada: 0
         };
       }).filter(function(it){ return it.sku; });
@@ -12734,7 +12741,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           '<button class="chk-tap" type="button" data-act="toggle" data-i="'+i+'">'
         +   '<span class="chk-box"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>'
         +   '<span class="chk-info">'
-        +     '<span class="chk-name">'+safe(partes.nombre)+'</span>'
+        +     '<span class="chk-name">'+safe(partes.nombre)+(it.esProbador?' <em class="chk-prob">'+(it.esProbador==='half'?'Medio probador':'Probador')+'</em>':'')+'</span>'
         +     '<span class="chk-sub">'+(partes.tono?('<span class="chk-tono">'+safe(partes.tono)+'</span> · '):'')+safe(it.marca||partes.marca||'')+'</span>'
         +     (estado==='part'?('<span class="chk-falta">Faltan '+(total-n)+' un.</span>'):'')
         +   '</span>'
@@ -12964,7 +12971,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     var AJ = { busy:false, timer:null };
     function packAjusteLineas(){
       return PACK.items.filter(function(it){ return it.cantidad_escaneada < it.cantidad_solicitada; }).map(function(it){
-        var p = packPartirNombre_(it); return { sku:it.sku, nombre:p.nombre + (p.tono ? ' · ' + p.tono : ''), de:it.cantidad_solicitada, a:it.cantidad_escaneada };
+        var p = packPartirNombre_(it); return { sku:it.sku, esProbador:it.esProbador||'', nombre:p.nombre + (p.tono ? ' · ' + p.tono : '') + (it.esProbador ? (it.esProbador==='half' ? ' (medio probador)' : ' (probador)') : ''), de:it.cantidad_solicitada, a:it.cantidad_escaneada };
       });
     }
     /** Cuánto quedaría el pedido (aproximado: el servidor hace el cálculo definitivo con el mismo descuento y flete). */
@@ -13006,7 +13013,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       var o = PACK.pedido, payload = {
         clientRef:String(o.clientRef || '').trim(), remision:String(o.remision || o.id || '').trim(), id:String(o.backendId || o.id || '').trim(),
         motivo:motivo, operador:String((AJUSTES && AJUSTES.operador) || '').trim(), tsEsperado:String(o.ts || '').trim(),
-        items: lineas.map(function(l){ return { sku:l.sku, cantidad:l.a }; })
+        items: lineas.map(function(l){ return { sku:l.sku, cantidad:l.a, esProbador:l.esProbador }; })
       };
       AJ.busy = true; $('packAjusteOpts').style.display = 'none'; $('packAjusteVolver').style.display = 'none'; $('packAjusteAviso').style.display = 'none';
       $('packAjusteProg').style.display = 'block'; $('packAjusteProgT').textContent = 'Ajustando el pedido…'; packAjusteBarra(4, 0, false);
@@ -15055,7 +15062,15 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function aplicarRol(rol){
       rol = rol==='bodega' ? 'bodega' : 'admin';
       try{ if(rol==='bodega') localStorage.setItem('kaem_rol','bodega'); else localStorage.removeItem('kaem_rol'); }catch(e){}
+      var eraOtro = window.KAEM_ROL !== rol;
       window.KAEM_ROL = rol;
+      if(rol==='bodega' && eraOtro){
+        // Las copias que dejó el equipo en este celular (costos, cartera, finanzas, clientes…) no deben quedar a la vista de Bodega.
+        // Los pedidos sin sincronizar y los borradores NO se tocan: se perderían ventas.
+        ['kaem_cartera','kaem_fin','kaem_gastos','kaem_cupos','kaem_pagos','kaem_orders_history','kaem_resumen_ventas','kaem_por_confirmar','kaem_clients','kaem_margenes','kaem_lineas','kaem_caja_hoy','kaem_products','kaem_ver_costo']
+          .forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+        try{ if(typeof limpiarCacheLectura==='function') limpiarCacheLectura(); }catch(e){}
+      }
       if(rol==='bodega') document.documentElement.setAttribute('data-rol','bodega'); else document.documentElement.removeAttribute('data-rol');
       try{ if(window.bodIrPaso) window.bodIrPaso(1); }catch(e){}   // Bodega empieza en el paso 1
       if(rol==='bodega'){ try{ switchTab('packing'); }catch(e){} }
@@ -15754,16 +15769,18 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     // que devuelve primero lo cobrado a mayor precio. Antes cada línea se pintaba aparte y compartía el contador.
     function devolGrupos(){
       var o = DEVOL.pedido, orden = [], por = {};
+      // El valor de cada unidad es el que se cobró DE VERDAD: con el descuento de su marca, o el general del pedido
+      var porMarca = (o.items||[]).some(function(it){ return it.dm || toNum(it.descPct) > 0; }), pctGen = toNum(o.descuentoPct);
       (o.items||[]).forEach(function(it){
         var k = String(it.sku||'').trim(), c = Math.floor(toNum(it.cantidad)); if(!k || !(c>0)) return;
         if(!por[k]){ por[k] = { sku:it.sku, nombre:it.nombre||it.sku, max:0, lineas:[] }; orden.push(k); }
-        por[k].max += c; por[k].lineas.push({ cant:c, precio:toNum(it.precio) });
+        por[k].max += c; por[k].lineas.push({ cant:c, precio:toNum(it.precio), pct: Math.min(100, Math.max(0, porMarca ? toNum(it.descPct) : pctGen)) });
       });
       return orden.map(function(k){ var g = por[k]; g.lineas.sort(function(a,b){ return b.precio - a.precio; }); g.precio = g.lineas[0].precio; return g; });
     }
     function devolValor(g, n){
       var quedan = n, v = 0;
-      for(var i=0; i<g.lineas.length && quedan>0; i++){ var t = Math.min(quedan, g.lineas[i].cant); v += Math.round(g.lineas[i].precio * t); quedan -= t; }
+      for(var i=0; i<g.lineas.length && quedan>0; i++){ var t = Math.min(quedan, g.lineas[i].cant); v += Math.round(g.lineas[i].precio * t * (1 - g.lineas[i].pct/100)); quedan -= t; }
       return v;
     }
     function pintarDevolItems(){
@@ -15784,12 +15801,12 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       calcularDevolTotal();
     }
     function calcularDevolTotal(){
-      var total = 0;
+      var total = 0, unidades = 0;
       devolGrupos().forEach(function(g){
-        total += devolValor(g, DEVOL.cant[g.sku] || 0);
+        total += devolValor(g, DEVOL.cant[g.sku] || 0); unidades += DEVOL.cant[g.sku] || 0;
       });
-      $('devolTotal').textContent = 'Valor a devolver: ' + cop(total);
-      $('devolConfirm').disabled = (total <= 0);
+      $('devolTotal').textContent = 'Valor a devolver: ' + cop(total) + (unidades && !total ? ' (probadores: sin valor, vuelven al inventario)' : '');
+      $('devolConfirm').disabled = (unidades <= 0);   // un probador vale $0 pero igual se puede devolver al inventario
       return total;
     }
     function actualizarReintegro(){
@@ -18883,7 +18900,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         try{ packCargarPendientes(true); }catch(e){}
       }).withFailureHandler(function(){ fallo('Sin conexión: no se cambió nada. Intenta de nuevo.'); })
         .quitarFaltantesBodega({ clientRef:String(o.clientRef||'').trim(), remision:String(o.remision||o.id||'').trim(), id:String(o.backendId||o.id||'').trim(),
-          tsEsperado:String(o.ts||'').trim(), operador:'Bodega', items:packAjusteLineas().map(function(x){ return { sku:x.sku, cantidad:x.a }; }) });
+          tsEsperado:String(o.ts||'').trim(), operador:'Bodega', items:packAjusteLineas().map(function(x){ return { sku:x.sku, cantidad:x.a, esProbador:x.esProbador }; }) });
     }
     /** Se llama al cerrar un pedido: si salió incompleto, ofrece mandar el mensaje. */
     function fseDespuesDeCerrar(ref){

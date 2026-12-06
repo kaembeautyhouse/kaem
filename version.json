@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-05-57",
-  "servidor": "2026.10.89",
-  "fecha": "2026-12-05",
+  "app": "2026-12-06-58",
+  "servidor": "2026.10.90",
+  "fecha": "2026-12-06",
   "novedades": [
+    {
+      "titulo": "Correcciones de inventario, cobros y pedidos sin señal",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "Se corrigieron errores que podían descuadrar el inventario o el dinero: productos con código interno distinto ya descuentan bien al empacar, una edición sin señal ya no se duplica ni se pierde, el descuento por marca no se borra al editar un pedido con probador, el flete contraentrega que salda la deuda deja la remisión pagada, y los cupos cuentan bien los pagos tarde. No cambia la forma de usar la app. Además: si se devuelve o falta toda la marca que tenía descuento, las demás no heredan descuento; Bodega puede quitar un probador que falta (ahora se ve marcado como «Probador»); las devoluciones registran el valor real con descuento y se puede devolver un probador de $0; y los abonos de remisiones anuladas ya no cuentan como dinero que entró."
+    },
     {
       "titulo": "Compras, cobros e insumos",
       "icono": "rapido",
