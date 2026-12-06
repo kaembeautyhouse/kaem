@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-02-54';
+    const APP_VERSION = '2026-12-05-55';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -378,7 +378,7 @@
       // manejan ellos mismos (inmediata), y el ajuste por faltantes tiene su propia barra de progreso.
       var K_MSG = {
         deleteProduct: 'Eliminando el producto', registrarDevolucion: 'Registrando la devolución', saveProductVariants: 'Guardando los tonos', agregarTono: 'Agregando el tono', addBrand: 'Agregando la marca',
-        deleteOrder: 'Anulando el pedido', finalizarPacking: 'Cerrando el empaque', actualizarFechaEntrega: 'Guardando la fecha de entrega', confirmarEntrega: 'Confirmando la entrega',
+        deleteOrder: 'Anulando el pedido', finalizarPacking: 'Cerrando el empaque', quitarFaltantesBodega: 'Actualizando el pedido', restaurarPedidoOriginal: 'Restaurando el pedido', actualizarFechaEntrega: 'Guardando la fecha de entrega', confirmarEntrega: 'Confirmando la entrega',
         guardarAjustes: 'Guardando los ajustes', registrarAbono: 'Registrando el abono', editarAbono: 'Corrigiendo el pago', marcarCreditoPagado: 'Registrando el pago', pagarVariasConDescuento: 'Registrando el pago',
         actualizarCliente: 'Actualizando al cliente', unirClientes: 'Uniendo los clientes', asignarNivelFaltante: 'Asignando el nivel', procesarColaSync: 'Sincronizando con Shopify', crearEnShopify: 'Creando en Shopify',
         sincronizarPreciosShopify: 'Sincronizando los precios', sincronizarDatosShopify: 'Sincronizando con Shopify', shopifyActualizarNombre: 'Actualizando en Shopify', resincronizarCatalogoShopify: 'Sincronizando con Shopify',
@@ -517,7 +517,7 @@
       // ——— Versión mínima del servidor que esta app necesita ———
       // La app y el servidor se publican por separado: si la app es nueva y el servidor sigue viejo,
       // algunas funciones fallarían con "Acción no reconocida". Se avisa una vez, con claridad.
-      var SRV_MINIMA = '2026.10.84', __avisoSrv = false;
+      var SRV_MINIMA = '2026.10.87', __avisoSrv = false;
       window.__kaemSrvMinima = SRV_MINIMA;
       function avisarServidorViejo(v) {
         window.__kaemSrvVersion = v;
@@ -613,7 +613,7 @@
       // Cada petición responde UNA sola vez. Un error al MOSTRAR los datos (no de red) ya no
       // se confunde con una falla de conexión ni provoca reintentos al servidor.
       // Lo que el perfil Bodega puede pedir (igual que en el servidor): lo demás ni sale del celular y se responde "sin acceso".
-      var BODEGA_OK = { ping:1, estadoPin:1, verificarPin:1, lote:1, getInitialData:1, obtenerAjustes:1, listarPedidosPendientes:1, listarEmpacadosHoy:1, finalizarPacking:1, actualizarFechaEntrega:1, reportarFaltante:1, estadoFaltantes:1, registrarPush:1, quitarPush:1, estadoPush:1 };
+      var BODEGA_OK = { ping:1, estadoPin:1, verificarPin:1, lote:1, getInitialData:1, obtenerAjustes:1, listarPedidosPendientes:1, listarEmpacadosHoy:1, finalizarPacking:1, quitarFaltantesBodega:1, actualizarFechaEntrega:1, reportarFaltante:1, estadoFaltantes:1, registrarPush:1, quitarPush:1, estadoPush:1 };
       function callBackend(action, data, onSuccess, onFailure) {
         if (window.KAEM_ROL === 'bodega' && !BODEGA_OK[action]) {
           setTimeout(function () { if (onSuccess) { try { onSuccess({ ok: false, success: false, rolRestringido: true, message: 'Este perfil no tiene acceso a esa función.' }); } catch (e) {} } }, 0);
@@ -4549,6 +4549,12 @@
 #screen-packing.con-pedido #packRotulosBtn{display:none}
 html[data-rol="bodega"] #screen-packing:not([data-paso="1"]) #packRotulosBtn{display:none}
 html[data-rol="bodega"] #packRotulosBtn{display:flex;margin-top:0}
+/* ═══ Faltantes sin espera ═══ */
+html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
+.fse-lista{max-height:40vh;overflow:auto;margin:4px 0 8px;text-align:left}
+.fse-fila{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--linea,#D2C2B2);font-size:14px}.fse-fila b{white-space:nowrap}
+.hd-original{margin:10px 0 0;padding:10px 12px;border:1px solid var(--linea,#D2C2B2);border-radius:12px}.hd-original b{display:block;font-size:13px}.hd-original small{display:block;margin:2px 0 8px;font-size:12px;opacity:.75}
+.hd-original button{font:inherit;font-weight:600;font-size:13px;padding:8px 12px;border-radius:10px;border:1px solid var(--linea,#D2C2B2);background:none;color:inherit;cursor:pointer}
   </style>
 </head>
 <body>
@@ -6717,6 +6723,26 @@ html[data-rol="bodega"] #packRotulosBtn{display:flex;margin-top:0}
         <button class="btn-ghost" id="faltRepCerrar" type="button">Cerrar</button>
         <button class="btn-solid" id="faltRepEnviar" type="button">Reportar</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal: Bodega sigue sin las unidades que no hay -->
+  <div class="modal" id="fseModal">
+    <div class="sheet">
+      <h3>¿Seguir sin estas unidades?</h3>
+      <div id="fseLista" class="fse-lista"></div>
+      <p id="fseAviso" class="cfg-hint"></p>
+      <button class="btn-primary" id="fseConfirmar" type="button">Sí, seguir sin esas unidades</button>
+      <button class="btn-ghost" id="fseVolver" type="button" style="width:100%;margin-top:8px">Volver a marcar</button>
+    </div>
+  </div>
+  <!-- Modal: aviso de lo que faltó, ya con el pedido cerrado -->
+  <div class="modal" id="fseMsgModal">
+    <div class="sheet">
+      <h3>Pedido cerrado · avisa lo que faltó</h3>
+      <pre id="fseMsg" class="ftr-msg"></pre>
+      <div id="fseEnviar" class="pkb-btns"></div>
+      <button class="btn-ghost" id="fseListo" type="button" style="width:100%;margin-top:8px">Listo</button>
     </div>
   </div>
 
@@ -10784,7 +10810,7 @@ html[data-rol="bodega"] #packRotulosBtn{display:flex;margin-top:0}
         +  '<button data-hact="devol" data-ref="'+ref+'"><svg class="hist-ico" viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>Devolución</button>'
         +  '<button class="hact-danger" data-hact="del" data-ref="'+ref+'"><svg class="hist-ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Eliminar</button>'
         +'</div>'
-        +'<div class="hist-detail" style="display:none">'+det+ajusteEmpaqueHTML(o)+(function(){ try{ return gananciaDetalleHTML(gananciaPedido(o)); }catch(e){ return ''; } })()+'</div>'
+        +'<div class="hist-detail" style="display:none">'+det+ajusteEmpaqueHTML(o)+fseOriginalHTML(o)+(function(){ try{ return gananciaDetalleHTML(gananciaPedido(o)); }catch(e){ return ''; } })()+'</div>'
         +'</div>';
     }
     // Historial unificado: KAEM_BASE_APP es la fuente de verdad.
@@ -12817,7 +12843,7 @@ html[data-rol="bodega"] #packRotulosBtn{display:flex;margin-top:0}
       if(!r.completo){
         var faltan = PACK.items.filter(function(it){ return it.cantidad_escaneada < it.cantidad_solicitada; });
         // Bodega no ajusta, agrega stock ni anula pedidos: lo que corresponde es REPORTAR el faltante a Kevin y a Camilo
-        if(window.KAEM_ROL === 'bodega'){ packSonido('error'); packVibrar([160, 80, 160]); try{ window.ftAbrirReporte(faltan[0] && faltan[0].sku); }catch(eF){} return; }
+        if(window.KAEM_ROL === 'bodega'){ packSonido('error'); packVibrar([160, 80, 160]); window.fseAbrir(); return; }
         packMostrarFaltantes(faltan);
         packSonido('error'); packVibrar([160, 80, 160]);
         return;
@@ -12851,6 +12877,7 @@ html[data-rol="bodega"] #packRotulosBtn{display:flex;margin-top:0}
           PACK.pendientes = PACK.pendientes.filter(function(o){ return packRefDe(o) !== refEmp; });
           try{ localStorage.setItem('kaem_pack_pend', JSON.stringify({ ts:Date.now(), orders:PACK.pendientes })); }catch(e){}
           packLimpiar(); packPintarSelector();
+          if(window.fseDespuesDeCerrar) window.fseDespuesDeCerrar(refEmp);
         } else if(res && res.status === 'desactualizado'){
           // El pedido cambió después de cargarlo: se vuelve a pedir al servidor para alistarlo con lo nuevo.
           toast(res.message, 'error'); beep('error');
@@ -18213,7 +18240,7 @@ html[data-rol="bodega"] #packRotulosBtn{display:flex;margin-top:0}
     var BOD = { paso:1, ref:'', sub1:'Cargando…' };
     var BOD_PASOS = {
       1: { t:'Pedidos por preparar', ic:'caja' },
-      2: { t:'Empaca los productos', ic:'lista', s:function(){ return (window.escanerActivo && window.escanerActivo() ? 'Escanea o toca' : 'Toca') + ' cada producto al meterlo a la caja. Si de alguno no alcanza, toca «Reportar faltante».'; } },
+      2: { t:'Empaca los productos', ic:'lista', s:function(){ return (window.escanerActivo && window.escanerActivo() ? 'Escanea o toca' : 'Toca') + ' cada producto al meterlo a la caja. Si de alguno no alcanza, marca solo lo que hay y toca «Continuar».'; } },
       3: { t:'Rótulo, remisión y entrega', ic:'envio', s:'Imprime el rótulo y pégalo en la caja, descarga la remisión para meterla en la caja y elige cuándo la recibe el cliente. Luego toca «Pedido listo».' }
     };
     function bodIrPaso(n){
@@ -18315,7 +18342,7 @@ html[data-rol="bodega"] #packRotulosBtn{display:flex;margin-top:0}
       var falta = PACK.items.filter(function(it){ return it.cantidad_escaneada < it.cantidad_solicitada; }), u = 0;
       falta.forEach(function(it){ u += it.cantidad_solicitada - it.cantidad_escaneada; });
       packSonido('error'); packVibrar([160, 80, 160]);
-      toast('Faltan ' + u + (u === 1 ? ' unidad' : ' unidades') + ' por marcar. Si no alcanzan, repórtalo.', 'info', 6500, { accion:'Reportar faltante', fn:function(){ try{ window.ftAbrirReporte(falta[0] && falta[0].sku); }catch(e){} } });
+      window.fseAbrir();   // sigue sin esperar autorización: confirma y el pedido se actualiza
       return false;
     }
 
@@ -18751,6 +18778,81 @@ html[data-rol="bodega"] #packRotulosBtn{display:flex;margin-top:0}
       ROT.creando=false; rotResumen(); if(bien) rotCerrar();
     });
     window.KAEM.rotulos = { abrir:rotAbrir, paginas:rotPaginasHTML, css:rotCSS, ajustar:rotAjustar };
+
+    /* ═══════ FALTANTES SIN ESPERA ═══════
+       Bodega marca lo que sí hay → «Continuar» → confirma que sale sin lo demás → el pedido se actualiza (total, remisión e inventario)
+       → hace el envío y cierra → manda UN mensaje claro por pedido. El equipo puede «Volver al pedido original» desde el Historial. */
+    var FSE = { ocupado:false, msg:'' };
+    function fseGuardados(){ try{ return JSON.parse(localStorage.getItem('kaem_faltantes_msg')||'{}')||{}; }catch(e){ return {}; } }
+    function fseRecordar(ref, msg){ var m=fseGuardados(); if(msg) m[ref]=msg; else delete m[ref]; try{ localStorage.setItem('kaem_faltantes_msg', JSON.stringify(m)); }catch(e){} }
+    function fseFaltan(){ return PACK.items.filter(function(it){ return it.cantidad_escaneada < it.cantidad_solicitada; }); }
+
+    function fseAbrir(){
+      if(!PACK.pedido || FSE.ocupado) return;
+      var l=packAjusteLineas(), quedan=PACK.items.reduce(function(t,it){ return t+Math.min(it.cantidad_escaneada,it.cantidad_solicitada); },0);
+      if(!l.length) return;
+      $('fseLista').innerHTML=l.map(function(x){ return '<div class="fse-fila"><span>'+safe(x.nombre)+'</span><b>'+(x.a>0 ? 'van '+x.a+' de '+x.de : 'no va (pedía '+x.de+')')+'</b></div>'; }).join('');
+      $('fseAviso').textContent = quedan>0 ? 'El pedido se actualiza con lo que sí va y puedes seguir. No tienes que esperar respuesta.' : 'No marcaste ningún producto. Si de verdad no hay nada, escribe a Kevin o Camilo para que anulen el pedido.';
+      $('fseConfirmar').style.display = quedan>0 ? '' : 'none'; $('fseConfirmar').disabled=false; $('fseConfirmar').textContent='Sí, seguir sin esas unidades';
+      $('fseModal').classList.add('show'); haptic(10);
+    }
+    function fseConfirmar(){
+      var o=PACK.pedido; if(!o || FSE.ocupado) return;
+      var ref=packRef(), b=$('fseConfirmar');
+      FSE.ocupado=true; b.disabled=true; b.textContent='Actualizando el pedido…';
+      var fallo=function(msg){ FSE.ocupado=false; b.disabled=false; b.textContent='Sí, seguir sin esas unidades'; $('fseAviso').textContent=msg; beep('error'); };
+      google.script.run.withSuccessHandler(function(r){
+        if(!r || !r.ok){ fallo(r && r.conflicto ? 'Este pedido cambió en otro equipo. Cierra, actualiza la lista y vuelve a marcarlo.' : ((r && r.message) || 'No se pudo actualizar el pedido.')); return; }
+        FSE.ocupado=false; $('fseModal').classList.remove('show');
+        fseRecordar(ref, r.mensaje);
+        // En pantalla queda lo que de verdad va: lo contado ES el pedido
+        PACK.items=PACK.items.filter(function(it){ return it.cantidad_escaneada>0; }).map(function(it){ it.cantidad_solicitada=it.cantidad_escaneada; return it; });
+        o.items=r.items||o.items; o.total=r.totalDespues; o.subtotal=r.subtotal; o.descuento=Math.max(0, toNum(r.subtotal)+toNum(r.flete)-toNum(r.totalDespues));   // la remisión de la caja sale con las cifras nuevas
+        o.saldo=r.saldo; o.abono=r.abono; if(r.ts) o.ts=r.ts;
+        packGuardarProgreso(); packRender(); packBodegaTarjeta(o);
+        toast('Pedido actualizado. Sigue con el envío.','success',5000); beep('success');
+        bodIrPaso(3);
+        try{ packCargarPendientes(true); }catch(e){}
+      }).withFailureHandler(function(){ fallo('Sin conexión: no se cambió nada. Intenta de nuevo.'); })
+        .quitarFaltantesBodega({ clientRef:String(o.clientRef||'').trim(), remision:String(o.remision||o.id||'').trim(), id:String(o.backendId||o.id||'').trim(),
+          tsEsperado:String(o.ts||'').trim(), operador:'Bodega', items:packAjusteLineas().map(function(x){ return { sku:x.sku, cantidad:x.a }; }) });
+    }
+    /** Se llama al cerrar un pedido: si salió incompleto, ofrece mandar el mensaje. */
+    function fseDespuesDeCerrar(ref){
+      var msg=fseGuardados()[ref]; if(!msg) return;
+      FSE.msg=msg; fseRecordar(ref, '');
+      var c=bodegaCfg();
+      $('fseMsg').textContent=msg;
+      $('fseEnviar').innerHTML='<button type="button" class="btn-solid wa" data-fsewa="'+safe(c.waKevin)+'">Enviar a Kevin</button><button type="button" class="btn-solid wa" data-fsewa="'+safe(c.waCamilo)+'">Enviar a Camilo</button>';
+      $('fseMsgModal').classList.add('show');
+    }
+    $('fseConfirmar').addEventListener('click', fseConfirmar);
+    $('fseVolver').addEventListener('click', function(){ if(!FSE.ocupado) $('fseModal').classList.remove('show'); });
+    $('fseListo').addEventListener('click', function(){ $('fseMsgModal').classList.remove('show'); });
+    $('fseEnviar').addEventListener('click', function(e){ var b=e.target.closest ? e.target.closest('[data-fsewa]') : null; if(!b) return; haptic(10); waAbrir(b.getAttribute('data-fsewa'), FSE.msg); });
+    window.fseAbrir = fseAbrir;
+    window.fseDespuesDeCerrar = fseDespuesDeCerrar;
+
+    /* ——— Equipo: volver al pedido original ——— */
+    function fseOriginalHTML(o){
+      if(window.KAEM_ROL==='bodega' || !o || !o.original) return '';
+      var f; try{ f=JSON.parse(o.original); }catch(e){ return ''; }
+      if(!f || !f.items) return '';
+      return '<div class="hd-original"><b>Pedido original</b><small>'+f.items.map(function(it){ return safe(it.cantidad+'× '+(it.nombre||it.sku)); }).join(' · ')+' · total '+cop(f.total)+'</small>'
+        +'<button type="button" data-fseorig="'+safe(o.remision||o.id||'')+'" data-total="'+safe(f.total)+'">↺ Volver al pedido original</button></div>';
+    }
+    document.addEventListener('click', function(e){
+      var b=e.target.closest ? e.target.closest('[data-fseorig]') : null; if(!b || b.disabled) return;
+      var rem=b.getAttribute('data-fseorig');
+      if(!window.confirm('¿Volver '+rem+' al pedido original (total '+cop(toNum(b.getAttribute('data-total')))+')?\n\nRecupera las unidades que se quitaron. Si ya estaba empacado, vuelve a la lista de Empaque y el inventario se devuelve. Los cambios hechos después de los faltantes se pierden.')) return;
+      b.disabled=true; b.textContent='Restaurando…';
+      var fallo=function(m){ b.disabled=false; b.textContent='↺ Volver al pedido original'; toast(m,'error',7000); beep('error'); };
+      google.script.run.withSuccessHandler(function(r){
+        if(!r || !r.ok){ fallo((r && r.message) || 'No se pudo restaurar.'); return; }
+        toast(r.message,'success',7000); beep('success');
+        try{ limpiarCacheLectura(); window.__kaemForzar=true; refreshData(); renderHistory(); packCargarPendientes(true); carteraCargar(true); }catch(err){}
+      }).withFailureHandler(function(){ fallo('Sin conexión: no se cambió nada.'); }).restaurarPedidoOriginal({ remision:rem, operador:String((AJUSTES&&AJUSTES.operador)||'').trim() });
+    });
     /* ═══════ SALUD DEL SISTEMA · se abre al tocar el estado (🟢 Al día · hora) ═══════ */
     var SAL = { t:null, prueba:'' };
     function saludFila(nivel, k, v){ return '<div class="sl-row '+nivel+(String(v).length>24?' ancho':'')+'"><i></i><div><small>'+safe(k)+'</small><b>'+safe(v)+'</b></div></div>'; }

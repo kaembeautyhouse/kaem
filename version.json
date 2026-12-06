@@ -1,8 +1,17 @@
 {
-  "app": "2026-12-02-54",
-  "servidor": "2026.10.86",
-  "fecha": "2026-12-02",
+  "app": "2026-12-05-55",
+  "servidor": "2026.10.87",
+  "fecha": "2026-12-05",
   "novedades": [
+    {
+      "titulo": "Faltantes: Bodega cierra sin esperar",
+      "icono": "envio",
+      "para": [
+        "equipo",
+        "bodega"
+      ],
+      "texto": "Si de un producto no hay suficiente, marca solo lo que va y toca «Continuar»: el pedido se actualiza y se puede cerrar de una vez. Al cerrarlo sale un mensaje claro de ese pedido para Kevin o Camilo. En el Historial, el equipo puede «Volver al pedido original»."
+    },
     {
       "titulo": "Faltantes de Bodega más rápidos y más seguridad",
       "icono": "rapido",
