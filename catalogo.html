@@ -14,9 +14,9 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KAÉM Beauty House">
 <meta property="og:title" content="KAÉM Beauty House · Catálogo">
-<meta property="og:description" content="Precios del nivel, stock al día y tu pedido listo en minutos.">
-<meta property="og:image" content="https://kaembeautyhouse.github.io/kaem/og-catalogos.jpg">
-<meta property="og:image:secure_url" content="https://kaembeautyhouse.github.io/kaem/og-catalogos.jpg">
+<meta property="og:description" content="Elige tus productos, agrégalos a tu bolsa y envía tu pedido en minutos.">
+<meta property="og:image" content="https://kaembeautyhouse.github.io/kaem/og-catalogos-2.jpg">
+<meta property="og:image:secure_url" content="https://kaembeautyhouse.github.io/kaem/og-catalogos-2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -230,6 +230,7 @@
     KC.ofVencio = function(){ pintar(false); pintarBarra(true); if($('cuentas')) pintarCuentas(); };
     var ofSig = JSON.stringify(KC.ofActiva()); if(ofSig !== window.__ofSig){ window.__ofSig = ofSig; KC.ofBanner('ofBox'); }
     KC.pintarCinta(CAT); pintarChips(); pintar(true); pintarBarra(true);
+    if(!window.__bvMostrada){ window.__bvMostrada = true; KC.bienvenida(false); }
   }
 
   /* ——— Catálogo ——— */

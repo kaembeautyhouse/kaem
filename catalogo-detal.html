@@ -13,8 +13,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KAÉM Beauty House">
 <meta property="og:title" content="KAÉM Beauty House · Catálogo">
-<meta property="og:description" content="Maquillaje y skincare con envío a todo Colombia.">
-<meta property="og:image" content="https://kaembeautyhouse.github.io/kaem/og-catalogos.jpg">
+<meta property="og:description" content="Elige tus productos, agrégalos a tu bolsa y envía tu pedido en minutos.">
+<meta property="og:image" content="https://kaembeautyhouse.github.io/kaem/og-catalogos-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -448,7 +448,7 @@
   var pintarCinta = function(){ KC.pintarCinta(CAT); };
   var PAGINA = 24, MAX_LINEA = 99;
   var CAT = null, CARRITO = {}, VAR = {}, FAV = {}, DET = {}, TONO_SEL = {}, MOSTRADOS = PAGINA, ORDEN_LISTA = [];
-  var FILTRO = { q:'', marca:'', tipo:'', orden:'', fav:false };
+  var FILTRO = { q:'', marca:'', tipo:'', orden:'', precio:'', oferta:'', fav:false };
   var HOJAS = [], ESTADO_BARRA = -1, ULT_ST = 0, CIUDAD_CLI = '';
   var K_CAT = 'kaem_det_cat_'+CLAVE, K_CAR = 'kaem_det_car_'+CLAVE, K_FAV = 'kaem_det_fav_'+CLAVE;
   /* ——— Hojas: abrir/cerrar con teclado (Esc), botón Atrás del celular y bloqueo del fondo ——— */
@@ -514,7 +514,7 @@
     var cli = leer('kaem_cliente') || {}; CIUDAD_CLI = String(cli.ciudad||'');
     if(!refresco) MOSTRADOS = PAGINA;
     pintarCinta(); pintarChips(); pintar(!refresco); pintarContadores(); pintarBarra(true);
-    if(!refresco) abrirDesdeEnlace();
+    if(!refresco){ abrirDesdeEnlace(); if(!/[#&]s=/.test(location.hash||'')) KC.bienvenida(true); }
     else if(PASO==='datos' && HOJAS.some(function(h){ return h.id==='hBolsa'; })) pintarBolsa();
   }
   function abrirDesdeEnlace(){
@@ -537,12 +537,23 @@
     usar.forEach(function(x){ h+='<button class="chip'+(FILTRO[campo]===x?' on':'')+'" data-c="'+esc(x)+'" role="tab">'+esc(x)+'</button>'; });
     $('chips').innerHTML=h; flechasChips();
   }
+  function precioMin(g){ return Math.min.apply(null, g.variantes.map(function(v){ return v.precio; })); }
+  /* Rangos de precio según lo que de verdad hay en el catálogo: tres tramos con la misma cantidad de productos (redondeados a $5.000) */
+  function rangosPrecio(){
+    var p=CAT.productos.map(precioMin).sort(function(a,b){ return a-b; }); if(p.length<6) return [];
+    var r5=function(x){ return Math.max(5000, Math.round(x/5000)*5000); }, a=r5(p[Math.floor(p.length/3)]), b=r5(p[Math.floor(2*p.length/3)]);
+    if(!(a<b)) return [];
+    return [['0-'+a,'Hasta '+KC.cop(a)],[a+'-'+b,KC.cop(a)+' a '+KC.cop(b)],[b+'-99999999','Más de '+KC.cop(b)]];
+  }
+  function hayOfertaEnCat(){ return CAT.productos.some(function(g){ return KC.ofGrupo(g).pct>0; }); }
   function filtrados(){
     var q=sinTildes(FILTRO.q).trim().split(/\s+/).filter(Boolean);
     var lista = CAT.productos.filter(function(g){
       if(FILTRO.fav && !FAV[g.id]) return false;
       if(FILTRO.marca && g.marca!==FILTRO.marca) return false;
       if(FILTRO.tipo && g.tipo!==FILTRO.tipo) return false;
+      if(FILTRO.oferta && !(KC.ofGrupo(g).pct>0)) return false;
+      if(FILTRO.precio){ var rg=FILTRO.precio.split('-'), pg=precioMin(g); if(pg<Number(rg[0]) || pg>=Number(rg[1])) return false; }
       if(q.length){ var tx=sinTildes(g.nombre+' '+g.marca+' '+(g.tipo||'')+' '+g.variantes.map(function(v){ return v.tono; }).join(' ')); return q.every(function(w){ return tx.indexOf(w)>=0; }); }
       return true;
     });
@@ -552,7 +563,7 @@
     else if(FILTRO.orden==='az') lista=lista.slice().sort(function(a,b){ return a.nombre.localeCompare(b.nombre); });
     return lista;
   }
-  function nFiltros(){ return (FILTRO.marca?1:0)+(FILTRO.tipo?1:0)+(FILTRO.orden?1:0); }
+  function nFiltros(){ return (FILTRO.marca?1:0)+(FILTRO.tipo?1:0)+(FILTRO.orden?1:0)+(FILTRO.precio?1:0)+(FILTRO.oferta?1:0); }
   function pintar(animar){
     var lista=filtrados(), h='', n=0; ORDEN_LISTA=lista;
     lista.slice(0, MOSTRADOS).forEach(function(g){
@@ -951,8 +962,11 @@
     var marcasOk=marcasConStock(FILTRO.tipo);
     if(FILTRO.marca && marcasOk.indexOf(FILTRO.marca)<0) FILTRO.marca='';   // la marca elegida no tiene nada en esta categoría
     h+='<div class="f-grupo"><h3>Marca</h3><div class="f-opc">'+opc('marca','','Todas')+marcasOk.map(function(m){ return opc('marca',m,m); }).join('')+'</div></div>'
+      +(function(){ var rp=rangosPrecio(); return rp.length ? '<div class="f-grupo"><h3>Precio</h3><div class="f-opc">'+opc('precio','','Todos')+rp.map(function(x){ return opc('precio',x[0],x[1]); }).join('')+'</div></div>' : ''; })()
+      +(hayOfertaEnCat() ? '<div class="f-grupo"><h3>Ofertas</h3><div class="f-opc">'+opc('oferta','','Todo')+opc('oferta','1','Solo en oferta')+'</div></div>' : '')
       +'<div class="f-grupo"><h3>Ordenar por</h3><div class="f-opc">'+opc('orden','','Destacados')+opc('orden','menor','Precio: menor a mayor')+opc('orden','mayor','Precio: mayor a menor')+opc('orden','az','Nombre A–Z')+'</div></div>';
     $('hfCuerpo').innerHTML=h;
+    var nr=filtrados().length; $('hfListo').textContent = nr ? 'Ver '+nr+(nr===1?' producto':' productos') : 'Sin resultados';
   }
 
   /* ——— Eventos ——— */
@@ -964,8 +978,8 @@
   $('bFiltro').addEventListener('click', function(){ pintarFiltros(); abrir('hFiltros'); });
   $('hfCuerpo').addEventListener('click', function(e){ var b=e.target.closest('[data-f]'); if(!b) return; FILTRO[b.getAttribute('data-f')]=b.getAttribute('data-v'); MOSTRADOS=PAGINA; pintarFiltros(); pintarChips(); pintar(false); });
   $('hfListo').addEventListener('click', function(){ cerrar('hFiltros'); });
-  $('hfLimpiar').addEventListener('click', function(){ FILTRO.marca=FILTRO.tipo=FILTRO.orden=''; pintarFiltros(); pintarChips(); pintar(false); });
-  $('limpiar').addEventListener('click', function(){ FILTRO={ q:'', marca:'', tipo:'', orden:'', fav:false }; $('q').value=''; MOSTRADOS=PAGINA; pintarChips(); pintar(true); });
+  $('hfLimpiar').addEventListener('click', function(){ FILTRO.marca=FILTRO.tipo=FILTRO.orden=FILTRO.precio=FILTRO.oferta=''; pintarFiltros(); pintarChips(); pintar(false); });
+  $('limpiar').addEventListener('click', function(){ FILTRO={ q:'', marca:'', tipo:'', orden:'', precio:'', oferta:'', fav:false }; $('q').value=''; MOSTRADOS=PAGINA; pintarChips(); pintar(true); });
   $('bFav').addEventListener('click', function(){ FILTRO.fav=!FILTRO.fav; MOSTRADOS=PAGINA; pintarChips(); pintar(true); window.scrollTo({ top:0 }); if(FILTRO.fav) aviso('♡ Mostrando tus favoritos', 1500); });
   $('bBolsa').addEventListener('click', abrirBolsa);
   $('sonido').addEventListener('click', function(){ SON.alternar(); pintarSonido(); vibrar(8); });

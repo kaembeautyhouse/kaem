@@ -244,4 +244,44 @@
     }
     est(); setTimeout(est, 120);
   };
+
+  /* ——— Ventana de bienvenida: solo la primera vez que alguien entra a un catálogo (se puede volver a ver con KC.bienvenida(esDetal, true)) ——— */
+  KC.bienvenida = function(detal, forzar){
+    var K = 'kaem_bienvenida_v1';
+    try{ if(!forzar && localStorage.getItem(K)) return; }catch(e){}
+    if(document.getElementById('bv')) return;
+    var I = {
+      ver:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/><path d="M8.5 11h5M11 8.5v5" stroke-width="1.4"/></svg>',
+      bolsa:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M12 12v4M10 14h4" stroke-width="1.4"/></svg>',
+      enviar:'<svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 17-3-7z"/><path d="M11 14l9-10"/></svg>'
+    };
+    var P = detal ? [
+      ['ver', 'Elige lo que te encanta', 'Mira las fotos, los tonos y cómo se usa cada producto. Usa la búsqueda y los filtros para encontrarlo rápido.'],
+      ['bolsa', 'Agrégalo a tu bolsa', 'Escoge tu tono y la cantidad, y tócalo para guardarlo en la bolsa. Puedes cambiar todo antes de enviar.'],
+      ['enviar', 'Envía tu pedido', 'Abre tu bolsa, deja tus datos y envíalo. Te confirmamos todo por WhatsApp antes de cobrarte.']
+    ] : [
+      ['ver', 'Mira lo disponible hoy', 'Cada referencia con su foto, sus tonos y tu precio. Busca o filtra por marca y categoría.'],
+      ['bolsa', 'Arma tu pedido', 'Elige tonos y cantidades (hay carga rápida de 6 y 12 unidades). La bolsa te muestra el total al instante.'],
+      ['enviar', 'Envíalo y listo', 'Deja tus datos y envía el pedido. Te confirmamos disponibilidad y pago antes de despachar.']
+    ];
+    var d = document.createElement('div'); d.className = 'bv'; d.id = 'bv'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Cómo funciona el catálogo');
+    d.innerHTML = '<div class="bv-c"><div class="bv-hola">' + 'Te damos la bienvenida a KAÉM' + '</div><div class="bv-pasos">' +
+      P.map(function(p, i){ return '<div class="bv-p' + (i ? '' : ' on') + '"><div class="bv-ico">' + I[p[0]] + '<span class="bv-n">' + (i + 1) + '</span></div><div class="bv-t">' + p[1] + '</div><div class="bv-x">' + p[2] + '</div></div>'; }).join('') +
+      '</div><div class="bv-pt">' + P.map(function(p, i){ return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div><button type="button" class="bv-b">Siguiente</button><button type="button" class="bv-s">Saltar</button></div>';
+    document.body.appendChild(d);
+    var pasos = d.querySelectorAll('.bv-p'), pts = d.querySelectorAll('.bv-pt i'), btn = d.querySelector('.bv-b'), n = 0;
+    function ir(k){
+      pasos[n].classList.remove('on'); pasos[n].classList.add('ant'); n = k;
+      Array.prototype.forEach.call(pasos, function(p, i){ if(i > n) p.classList.remove('ant'); }); pasos[n].classList.remove('ant'); pasos[n].classList.add('on');
+      Array.prototype.forEach.call(pts, function(x, i){ x.classList.toggle('on', i === n); });
+      btn.textContent = n === P.length - 1 ? '¡Empezar a elegir!' : 'Siguiente'; KC.vibrar(6);
+    }
+    function cerrar(){ try{ localStorage.setItem(K, '1'); }catch(e){} d.classList.remove('on'); document.removeEventListener('keydown', tecla); setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 380); }
+    function tecla(e){ if(e.key === 'Escape') cerrar(); }
+    btn.addEventListener('click', function(){ if(n < P.length - 1) ir(n + 1); else cerrar(); });
+    d.querySelector('.bv-s').addEventListener('click', cerrar);
+    d.addEventListener('click', function(e){ if(e.target === d) cerrar(); });
+    document.addEventListener('keydown', tecla);
+    requestAnimationFrame(function(){ d.classList.add('on'); btn.focus({ preventScroll:true }); });
+  };
 })();

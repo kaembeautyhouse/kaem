@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-06-60';
+    const APP_VERSION = '2026-12-06-61';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -6419,23 +6419,20 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           <button type="button" class="seg active" data-cat="on">Activo</button>
         </div></div>
       <p class="cfg-sub">Enlaces para compartir</p>
-      <p class="cfg-hint"><b>Compartir</b>: mensaje de bienvenida para un cliente nuevo (saludo, cómo funciona y el enlace) que se abre directo en WhatsApp. <b>WhatsApp breve</b>: mensaje corto para clientes con los que ya trabajas.</p>
+      <p class="cfg-hint"><b>Compartir</b>: abre WhatsApp con un mensaje corto y el enlace del catálogo (elige allá el contacto). <b>Copiar enlace</b>: copia solo la dirección.</p>
       <div class="cfg-enl"><b>Distribuidor <small>tiendas y comercios</small></b>
-        <div class="seg-btns seg-btns-3">
+        <div class="seg-btns">
           <button class="btn-solid" id="cfgCatCompDist" type="button">Compartir</button>
-          <button class="btn-ghost" id="cfgCatBreveDist" type="button">WhatsApp breve</button>
           <button class="btn-ghost" id="cfgCatCopDist" type="button">Copiar enlace</button>
         </div></div>
       <div class="cfg-enl"><b>Mayorista <small>compras grandes</small></b>
-        <div class="seg-btns seg-btns-3">
+        <div class="seg-btns">
           <button class="btn-solid" id="cfgCatCompMay" type="button">Compartir</button>
-          <button class="btn-ghost" id="cfgCatBreveMay" type="button">WhatsApp breve</button>
           <button class="btn-ghost" id="cfgCatCopMay" type="button">Copiar enlace</button>
         </div></div>
       <div class="cfg-enl"><b>Detal <small>cliente final</small></b>
-        <div class="seg-btns seg-btns-3">
+        <div class="seg-btns">
           <button class="btn-solid" id="cfgCatCompDet" type="button">Compartir</button>
-          <button class="btn-ghost" id="cfgCatBreveDet" type="button">WhatsApp breve</button>
           <button class="btn-ghost" id="cfgCatCopDet" type="button">Copiar enlace</button>
         </div></div>
       <p class="cfg-sub">Ofertas de los catálogos · Black Friday y más</p>
@@ -11881,19 +11878,11 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         { k:'acuerdo', t:'Abono acordado',      d:true },
         { k:'pago',    t:'Datos de pago',       d:false },
         { k:'cierre',  t:'Cierre',              d:true } ] },
-      catalogo: { titulo:'Catálogo · Compartir (bienvenida)', campos:[
-        { k:'titulo',     t:'Título',            d:true },
-        { k:'saludo',     t:'Saludo y nivel',    d:true },
-        { k:'pasos',      t:'Cómo funciona',     d:true },
-        { k:'beneficios', t:'Beneficios',        d:true },
-        { k:'minimo',     t:'Pedido mínimo',     d:true },
-        { k:'envio',      t:'Condiciones de envío', d:true } ] },
-      catalogoBreve: { titulo:'Catálogo · WhatsApp breve', campos:[
-        { k:'saludo', t:'Saludo',            d:true },
-        { k:'nivel',  t:'Nivel de precios',  d:true },
-        { k:'minimo', t:'Pedido mínimo',     d:false },
-        { k:'envio',  t:'Condiciones de envío', d:false },
-        { k:'confianza', t:'Seguridad y confianza', d:false } ] }
+      catalogo: { titulo:'Catálogo · Compartir', campos:[
+        { k:'titulo', t:'Título y llamado a tocar el enlace', d:true },
+        { k:'pasos',  t:'Los 3 pasos',        d:true },
+        { k:'minimo', t:'Pedido mínimo',      d:false },
+        { k:'envio',  t:'Condiciones de envío', d:false } ] }
     };
     function waCamposDe(txt){ try{ var o = typeof txt==='string' ? (txt ? JSON.parse(txt) : {}) : (txt||{}); return (o && typeof o==='object') ? o : {}; }catch(e){ return {}; } }
     /** ¿La parte k del mensaje pl va? (elección guardada o, si no hay, la predeterminada) */
@@ -11978,45 +11967,19 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         on('pago') ? ['Para pagar, estos son los datos:', waLlavesTexto()] : ''
       ]);
     }
-    /* Detal: cercano y cálido (primera impresión) · Mayorista/Distribuidor: formal y profesional. Sin emojis de manos ni caras amarillas. */
-    function waTextoCatalogo(nivel, fuente){
+    /* UN solo mensaje para compartir el catálogo: directo, sin saludo, con el enlace justo debajo de «toca aquí» (que se vea dónde pulsar). */
+    function waTextoCatalogo(nivel, fuente, url){
       var on = function(k){ return waOn('catalogo', k, fuente); }, n = CAT_NIVEL_INFO[nivel], detal = nivel==='DETAL';
-      if(detal) return waUnir([
-        on('titulo') ? '✨ *¡Hola, qué alegría tenerte por aquí!* ✨' : '',
-        on('saludo') ? 'Soy de *KAÉM Beauty House* 🤎 Preparé nuestro catálogo para que mires todo con calma y armes tu pedido a tu ritmo.' : '',
-        on('pasos') ? ['*Es muy fácil:*', '1️⃣ Mira las fotos, los tonos y cómo se usa cada producto 🌸', '2️⃣ Agrega tus favoritos a la bolsa 🛍️', '3️⃣ Envía tu pedido y yo te confirmo todo por aquí 💌'] : '',
-        on('beneficios') ? '💄 Productos reales, con sus beneficios y modo de uso\n📦 Solo ves lo que tengo disponible hoy\n🚚 Enviamos a todo Colombia' : '',
-        [ on('minimo') ? waMinimoNivel(n) : '', on('envio') ? waEnvioNivel(n) : '' ],
-        '🔒 Este es tu enlace personal de KAÉM, seguro y directo conmigo.',
-        '🔗 Entra aquí y cuéntame qué te enamora:'
-      ]);
-      var porRef = waPorRef(n);
       return waUnir([
-        on('titulo') ? '*¡Bienvenido a KAÉM Beauty House!* · ' + n.nombre : '',
-        on('saludo') ? 'Hola, un gusto saludarte y gracias por tu interés en trabajar con nosotros. Te comparto nuestro catálogo con tus precios de *' + n.nombre.toLowerCase() + '*, con el inventario al día.' : '',
-        on('pasos') ? ['*Así funciona:*', '1. Entras con tu enlace personal y ves las referencias disponibles hoy, con foto, tonos y tu precio de ' + n.nombre.toLowerCase() + '.', '2. Eliges tonos y cantidades' + porRef + ' (hay carga rápida de 6 y 12 unidades).', '3. Envías el pedido y te confirmamos disponibilidad, pago y despacho por aquí antes de enviar.'] : '',
-        on('beneficios') ? '• Precios de ' + n.nombre.toLowerCase() + ' para tu punto de venta\n• Información de cada producto\n• Despachos a todo el país' : '',
-        [ on('minimo') ? waMinimoNivel(n) : '', on('envio') ? waEnvioNivel(n) : '' ],
-        'Este enlace es personal: es tu acceso directo a KAÉM.',
-        'Entra aquí:'
+        on('titulo') ? (detal ? '🛍️ *Mira el catálogo KAÉM y arma tu pedido*' : '📦 *Catálogo KAÉM · ' + n.nombre + '*') : '',
+        ['👇 *Toca aquí para entrar:*', url || ''],
+        on('pasos') ? (detal ? ['1️⃣ Elige tus productos', '2️⃣ Agrégalos a tu bolsa', '3️⃣ Envía tu pedido y listo ✅']
+                             : ['1️⃣ Elige tonos y cantidades' + waPorRef(n), '2️⃣ Envía tu pedido', '3️⃣ Te confirmamos disponibilidad y pago ✅']) : '',
+        [ on('minimo') ? waMinimoNivel(n) : '', on('envio') ? waEnvioNivel(n) : '' ]
       ]);
     }
     /** « de a 2 unidades por referencia» (solo si el nivel pide más de 1) */
     function waPorRef(n){ return n.porRef>1 ? (' · se piden de a ' + n.porRef + ' unidades por referencia') : ''; }
-    function waTextoCatalogoBreve(nivel, url, fuente){
-      var on = function(k){ return waOn('catalogoBreve', k, fuente); }, n = CAT_NIVEL_INFO[nivel], detal = nivel==='DETAL';
-      if(detal){
-        var l1 = on('saludo') ? 'Hola 🤎 Te comparto el catálogo de KAÉM' : 'Catálogo KAÉM';
-        if(on('nivel')) l1 += on('saludo') ? ', mira con calma todo lo que tenemos para ti ✨' : ' · detal';
-        return waUnir([ [l1, url], [ on('minimo') ? waMinimoNivel(n) : '', on('envio') ? waEnvioNivel(n) : '' ],
-          on('confianza') ? '🔒 Enlace oficial y seguro. Tu pedido llega directo a mí y te confirmo todo por aquí antes de cobrarte nada. Cualquier duda, escríbeme 💌' : '' ]);
-      }
-      var l2 = on('saludo') ? 'Hola, te dejo el catálogo actualizado de KAÉM' : 'Catálogo KAÉM';
-      if(on('nivel')) l2 += on('saludo') ? ' con tus precios de ' + n.nombre.toLowerCase() + ':' : ' · ' + n.nombre.toLowerCase();
-      return waUnir([ [l2, url], [ on('minimo') ? waMinimoNivel(n) : '', on('envio') ? waEnvioNivel(n) : '' ],
-        on('confianza') ? 'Es un enlace oficial: tu pedido llega directo a nuestro equipo y te confirmamos disponibilidad y pago antes de despachar.' : '' ]);
-    }
-
     /* ═══ MENSAJES DE WHATSAPP · texto propio con {variables} ═══
        Cada mensaje trae su texto predeterminado (el de siempre, con partes que se activan o se quitan). Si se quiere, se escribe uno
        propio con {variables}: ese manda; si se borra, vuelve el predeterminado. Se comparte entre equipos (AJUSTES_GLOBALES → WA_TEXTOS). */
@@ -12124,24 +12087,13 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         defecto:function(c){ return waLlenar(WA_MSGS.cliente.plantilla(), WA_MSGS.cliente.valores(c)); },
         plantilla:function(){ return 'Hola {nombre} 🤍 te escribo de KAÉM Beauty House.'; },
         muestra:{ nombre:'MARÍA GÓMEZ', ciudad:'Bogotá' } },
-      catalogo: { titulo:'Catálogo · Compartir (bienvenida)', campos:'catalogo',
-        uso:'Al tocar «Compartir» en un enlace de catálogo (Ajustes → Catálogo virtual). El mismo texto sirve para los tres catálogos: usa {nivel} para que cambie.',
+      catalogo: { titulo:'Catálogo · Compartir', campos:'catalogo',
+        uso:'Al tocar «Compartir» en un enlace de catálogo (Ajustes → Catálogo virtual). El mismo mensaje sirve para los tres catálogos: usa {nivel} para que cambie.',
         vars:[['nivel','Detal, Distribuidor o Mayorista'],['nivel_minusculas','El nivel en minúsculas'],['link','Enlace del catálogo'],['minimo','Pedido mínimo del nivel'],['envio','Condiciones de envío del nivel'],['por_ref','«de a 2 unidades por referencia» (solo Distribuidor)']],
         valores:function(d){ var n = CAT_NIVEL_INFO[d.nivel]; return { nivel:n.nombre, nivel_minusculas:n.nombre.toLowerCase(), link:d.url||'', minimo:waMinimoNivel(n), envio:waEnvioNivel(n), por_ref:waPorRef(n) }; },
-        defecto:function(d, c){ return waTextoCatalogo(d.nivel, c); },
-        plantilla:function(c){ var on = function(k){ return waOn('catalogo', k, c); }; return waUnir([ on('titulo')?'*¡Bienvenido a KAÉM Beauty House!* · {nivel}':'',
-            on('saludo')?'Hola, un gusto saludarte y gracias por tu interés en trabajar con nosotros. Te comparto nuestro catálogo con tus precios de *{nivel_minusculas}*, con el inventario al día.':'',
-            on('pasos')?['*Así funciona:*','1. Entras con tu enlace personal y ves las referencias disponibles hoy, con foto, tonos y tu precio de {nivel_minusculas}.','2. Eliges tonos y cantidades{por_ref} (hay carga rápida de 6 y 12 unidades).','3. Envías el pedido y te confirmamos disponibilidad, pago y despacho por aquí antes de enviar.']:'',
-            on('beneficios')?'• Precios de {nivel_minusculas} para tu punto de venta\n• Información de cada producto\n• Despachos a todo el país':'', [ on('minimo')?'{minimo}':'', on('envio')?'{envio}':'' ],
-            'Este enlace es personal: es tu acceso directo a KAÉM.', ['Entra aquí:','{link}'] ]); },
-        muestra:{ nivel:'DISTRIB', url:'https://kaembeautyhouse.github.io/kaem/catalogo.html?k=…' } },
-      catalogoBreve: { titulo:'Catálogo · WhatsApp breve', campos:'catalogoBreve',
-        uso:'Al tocar «WhatsApp breve» en un enlace de catálogo.',
-        vars:[['nivel','Detal, Distribuidor o Mayorista'],['nivel_minusculas','El nivel en minúsculas'],['link','Enlace del catálogo'],['minimo','Pedido mínimo del nivel'],['envio','Condiciones de envío del nivel'],['por_ref','«de a 2 unidades por referencia» (solo Distribuidor)']],
-        valores:function(d){ var n = CAT_NIVEL_INFO[d.nivel]; return { nivel:n.nombre, nivel_minusculas:n.nombre.toLowerCase(), link:d.url||'', minimo:waMinimoNivel(n), envio:waEnvioNivel(n), por_ref:waPorRef(n) }; },
-        defecto:function(d, c){ return waTextoCatalogoBreve(d.nivel, d.url, c); },
-        plantilla:function(c){ var on = function(k){ return waOn('catalogoBreve', k, c); }; return waUnir([ ['Hola, te dejo el catálogo actualizado de KAÉM con tus precios de {nivel_minusculas}:','{link}'], [ on('minimo')?'{minimo}':'', on('envio')?'{envio}':'' ],
-            on('confianza')?'Es un enlace oficial: tu pedido llega directo a nuestro equipo y te confirmamos disponibilidad y pago antes de despachar.':'' ]); },
+        defecto:function(d, c){ return waTextoCatalogo(d.nivel, c, d.url); },
+        plantilla:function(c){ var on = function(k){ return waOn('catalogo', k, c); }; return waUnir([ on('titulo')?'📦 *Catálogo KAÉM · {nivel}*':'', ['👇 *Toca aquí para entrar:*','{link}'],
+            on('pasos')?['1️⃣ Elige tus productos{por_ref}','2️⃣ Agrégalos a tu bolsa','3️⃣ Envía tu pedido y listo ✅']:'', [ on('minimo')?'{minimo}':'', on('envio')?'{envio}':'' ] ]); },
         muestra:{ nivel:'DISTRIB', url:'https://kaembeautyhouse.github.io/kaem/catalogo.html?k=…' } }
     };
     /** El mensaje listo para enviar: el texto propio (si lo hay) con sus variables, o el predeterminado de siempre. */
@@ -14989,7 +14941,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       pedidos:   { historial:loadHistory, pendientes:loadPending, sincronizar:syncPending, nuevo:newOrder,
                    nivel:setNivel, agregar:addToCart, render:renderCart, flete:getFlete, politicaEnvio:fletePolitica,
                    payload:currentOrderPayload, rentabilidad:function(){ return rentabilidadCarrito(computeTotals()); } },
-      whatsapp:  { pedido:waTextoPedido, cobro:waTextoCobro, catalogo:waTextoCatalogo, catalogoBreve:waTextoCatalogoBreve, abrir:waAbrir,
+      whatsapp:  { pedido:waTextoPedido, cobro:waTextoCobro, catalogo:waTextoCatalogo, abrir:waAbrir,
                    mensajes:WA_MSGS, mensaje:waMensaje, llenar:waLlenar, numero:waNumero },
       documentos:{ avisoFlete:function(o){ return avisoFleteCE(o); }, remision:descargarPDFRemision, enviar:enviarPDFCliente, recibo:function(id,i){ prepararRecibo(id, i==null?-1:i, generarReciboPago); } },
       ui:        { tab:switchTab, toast:toast, vibrar:haptic, beep:beep },
@@ -15386,15 +15338,15 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function(){ window.prompt('Copia:', txt); });
       else window.prompt('Copia:', txt);
     }
-    /** modo: 'completo' (bienvenida, hoja de compartir) · 'breve' (WhatsApp directo) · 'enlace' (solo la URL) */
+    /** modo: 'completo' (mensaje corto de WhatsApp con el enlace) · 'enlace' (solo la URL) */
     function catCompartir(nivel, modo){
       var url=catEnlace(nivel); if(!url){ toast('Aún no se cargan los enlaces. Intenta en un momento.','error'); return; }
       var nombre = CAT_NIVEL_INFO[nivel].nombre;
       if(modo==='enlace'){ copiarTexto(url, function(){ toast('Enlace '+nombre+' copiado ✓','success'); haptic(12); }); return; }
-      if(modo==='breve'){ var tb = waMensaje('catalogoBreve', { nivel:nivel, url:url }); if(waCustom('catalogoBreve') && !waUsaLink('catalogoBreve')) tb += '\n' + url; waAbrir('', tb); haptic(12); return; }
-      var texto = waMensaje('catalogo', { nivel:nivel, url:url }), conLink = waUsaLink('catalogo');
-      // Bienvenida para un cliente nuevo: se abre directo en WhatsApp (elige el contacto allá) con el mensaje y el enlace ya escritos
-      waAbrir('', conLink ? texto : (texto+'\n'+url)); haptic(12);
+      var texto = waMensaje('catalogo', { nivel:nivel, url:url });
+      // El mensaje predeterminado ya trae el enlace; si el texto propio no usa {link}, se agrega al final
+      if(waCustom('catalogo') && !waUsaLink('catalogo')) texto += '\n'+url;
+      waAbrir('', texto); haptic(12);   // se abre directo en WhatsApp (el contacto se elige allá)
     }
     function catConfigurar(datos, msg){
       datos.operador=String((AJUSTES&&AJUSTES.operador)||'').trim();
@@ -15406,13 +15358,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       b.addEventListener('click', function(){ var on=b.dataset.cat==='on'; segEstado('cfgCatSeg','cat',on); catConfigurar({ activo:on }, on?'Catálogo activado':'Catálogo apagado'); });
     });
     $('cfgCatCompDet').addEventListener('click', function(){ catCompartir('DETAL', 'completo'); });
-    $('cfgCatBreveDet').addEventListener('click', function(){ catCompartir('DETAL', 'breve'); });
     $('cfgCatCopDet').addEventListener('click', function(){ catCompartir('DETAL', 'enlace'); });
     $('cfgCatCompDist').addEventListener('click', function(){ catCompartir('DISTRIB', 'completo'); });
-    $('cfgCatBreveDist').addEventListener('click', function(){ catCompartir('DISTRIB', 'breve'); });
     $('cfgCatCopDist').addEventListener('click', function(){ catCompartir('DISTRIB', 'enlace'); });
     $('cfgCatCompMay').addEventListener('click', function(){ catCompartir('MAYOR', 'completo'); });
-    $('cfgCatBreveMay').addEventListener('click', function(){ catCompartir('MAYOR', 'breve'); });
     $('cfgCatCopMay').addEventListener('click', function(){ catCompartir('MAYOR', 'enlace'); });
     Array.prototype.forEach.call($('cfgOfNivel').querySelectorAll('.seg'), function(b){
       b.addEventListener('click', function(){ OFSEL=b.dataset.of; ofCargar(); pintarOfCfg(); });

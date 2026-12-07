@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-06-60",
+  "app": "2026-12-06-61",
   "servidor": "2026.10.91",
   "fecha": "2026-12-06",
   "novedades": [
+    {
+      "titulo": "Compartir el catálogo, más directo",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "En Ajustes → Catálogo quedan solo «Compartir» y «Copiar enlace». Compartir abre WhatsApp con un mensaje corto y sin saludo: el enlace va justo debajo de «Toca aquí para entrar» y los 3 pasos debajo. La imagen que se ve al compartir el enlace es nueva. Los clientes ven una ventana de bienvenida la primera vez que entran, y el catálogo Detal tiene filtros nuevos (precio y ofertas)."
+    },
     {
       "titulo": "Rótulos más grandes y con franjas «Frágil»",
       "icono": "rapido",
