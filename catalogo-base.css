@@ -134,3 +134,14 @@ img{display:block;max-width:100%}
 @keyframes bvPop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
 @keyframes bvOnda{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.35);opacity:0}}
 @media(prefers-reduced-motion:reduce){.bv,.bv-c,.bv-p,.bv-pt i{transition:none}.bv-p.on .bv-ico,.bv-p.on .bv-ico:after{animation:none}}
+
+.bv-logo{display:block;height:54px;width:auto;margin:0 auto 10px}
+.bv-c .wm{margin:0 auto 10px;text-align:center;font-size:1.5rem}
+html.bv-abierta,html.bv-abierta body{overflow:hidden}
+.bv-b:focus-visible,.bv-s:focus-visible{outline:2px solid var(--terracota);outline-offset:3px}
+.bv-b:focus:not(:focus-visible){outline:none}
+
+/* Esqueleto: tarjetas grises que brillan mientras llega el catálogo */
+.sk{aspect-ratio:3/4.3;border-radius:20px;background:linear-gradient(90deg,var(--arena),#F1ECE3,var(--arena));background-size:220% 100%;animation:skBrillo 1.5s ease-in-out infinite}
+@keyframes skBrillo{0%{background-position:120% 0}100%{background-position:-120% 0}}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}}

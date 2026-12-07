@@ -265,10 +265,10 @@
       ['enviar', 'Envíalo y listo', 'Deja tus datos y envía el pedido. Te confirmamos disponibilidad y pago antes de despachar.']
     ];
     var d = document.createElement('div'); d.className = 'bv'; d.id = 'bv'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Cómo funciona el catálogo');
-    d.innerHTML = '<div class="bv-c"><div class="bv-hola">' + 'Te damos la bienvenida a KAÉM' + '</div><div class="bv-pasos">' +
+    d.innerHTML = '<div class="bv-c"><img class="bv-logo" src="logo.png" alt="KAÉM Beauty House" onerror="KC.logoRespaldo(this)"><div class="bv-hola">Te damos la bienvenida</div><div class="bv-pasos">' +
       P.map(function(p, i){ return '<div class="bv-p' + (i ? '' : ' on') + '"><div class="bv-ico">' + I[p[0]] + '<span class="bv-n">' + (i + 1) + '</span></div><div class="bv-t">' + p[1] + '</div><div class="bv-x">' + p[2] + '</div></div>'; }).join('') +
       '</div><div class="bv-pt">' + P.map(function(p, i){ return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div><button type="button" class="bv-b">Siguiente</button><button type="button" class="bv-s">Saltar</button></div>';
-    document.body.appendChild(d);
+    document.body.appendChild(d); document.documentElement.classList.add('bv-abierta');
     var pasos = d.querySelectorAll('.bv-p'), pts = d.querySelectorAll('.bv-pt i'), btn = d.querySelector('.bv-b'), n = 0;
     function ir(k){
       pasos[n].classList.remove('on'); pasos[n].classList.add('ant'); n = k;
@@ -276,12 +276,12 @@
       Array.prototype.forEach.call(pts, function(x, i){ x.classList.toggle('on', i === n); });
       btn.textContent = n === P.length - 1 ? '¡Empezar a elegir!' : 'Siguiente'; KC.vibrar(6);
     }
-    function cerrar(){ try{ localStorage.setItem(K, '1'); }catch(e){} d.classList.remove('on'); document.removeEventListener('keydown', tecla); setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 380); }
+    function cerrar(){ try{ localStorage.setItem(K, '1'); }catch(e){} d.classList.remove('on'); document.documentElement.classList.remove('bv-abierta'); document.removeEventListener('keydown', tecla); setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 380); }
     function tecla(e){ if(e.key === 'Escape') cerrar(); }
     btn.addEventListener('click', function(){ if(n < P.length - 1) ir(n + 1); else cerrar(); });
     d.querySelector('.bv-s').addEventListener('click', cerrar);
     d.addEventListener('click', function(e){ if(e.target === d) cerrar(); });
     document.addEventListener('keydown', tecla);
-    requestAnimationFrame(function(){ d.classList.add('on'); btn.focus({ preventScroll:true }); });
+    requestAnimationFrame(function(){ d.classList.add('on'); var cc=d.querySelector('.bv-c'); cc.setAttribute('tabindex','-1'); cc.style.outline='none'; cc.focus({ preventScroll:true }); });
   };
 })();

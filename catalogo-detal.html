@@ -391,9 +391,9 @@
   </div>
 
   <div class="resumen" id="resumen" hidden><span id="resTxt"></span><button id="limpiar" type="button" hidden>Quitar filtros</button></div>
-  <div id="grid" class="grid" aria-live="polite"></div>
+  <div id="grid" class="grid" aria-live="polite"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
   <div class="mas" id="mas" hidden aria-hidden="true"></div>
-  <div id="estado" class="estado">Preparando tu tienda… ✨</div>
+  <div id="estado" class="estado" style="display:none">Preparando tu tienda… ✨</div>
 
   <footer class="pie">
     <p><b>KAÉM Beauty House</b> · Bucaramanga, Colombia</p>
@@ -514,7 +514,7 @@
     var cli = leer('kaem_cliente') || {}; CIUDAD_CLI = String(cli.ciudad||'');
     if(!refresco) MOSTRADOS = PAGINA;
     pintarCinta(); pintarChips(); pintar(!refresco); pintarContadores(); pintarBarra(true);
-    if(!refresco){ abrirDesdeEnlace(); if(!/[#&]s=/.test(location.hash||'')) KC.bienvenida(true); }
+    if(!refresco) abrirDesdeEnlace();
     else if(PASO==='datos' && HOJAS.some(function(h){ return h.id==='hBolsa'; })) pintarBolsa();
   }
   function abrirDesdeEnlace(){
@@ -958,7 +958,7 @@
   function pintarFiltros(){
     var tipos=tiposDe(), opc=function(campo, valor, txt){ return '<button type="button" class="chip'+(FILTRO[campo]===valor?' on':'')+'" data-f="'+campo+'" data-v="'+esc(valor)+'">'+esc(txt)+'</button>'; };
     var h='';
-    if(tipos.length) h+='<div class="f-grupo"><h3>Categoría</h3><div class="f-opc">'+opc('tipo','','Todas')+tipos.map(function(t){ return opc('tipo',t,t); }).join('')+'</div></div>';
+    if(tipos.length>1) h+='<div class="f-grupo"><h3>Categoría</h3><div class="f-opc">'+opc('tipo','','Todas')+tipos.map(function(t){ return opc('tipo',t,t); }).join('')+'</div></div>';
     var marcasOk=marcasConStock(FILTRO.tipo);
     if(FILTRO.marca && marcasOk.indexOf(FILTRO.marca)<0) FILTRO.marca='';   // la marca elegida no tiene nada en esta categoría
     h+='<div class="f-grupo"><h3>Marca</h3><div class="f-opc">'+opc('marca','','Todas')+marcasOk.map(function(m){ return opc('marca',m,m); }).join('')+'</div></div>'
@@ -1018,6 +1018,7 @@
     if(e.target.id==='cTel'){ var d=e.target.value.replace(/\D/g,''); if(d.length>10 && d.indexOf('57')===0) d=d.slice(2); d=d.slice(0,10); if(e.target.value!==d) e.target.value=d; }
     if(e.target.id==='cCiudad') pintarCuentas();
   });
+  if(!/[#&]s=/.test(location.hash||'')) KC.bienvenida(true);   // la bienvenida sale primero: mientras se lee, el catálogo carga de fondo
   cargar();
 })();
 </script>

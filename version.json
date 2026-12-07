@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-06-61",
+  "app": "2026-12-06-62",
   "servidor": "2026.10.91",
   "fecha": "2026-12-06",
   "novedades": [
+    {
+      "titulo": "Catálogos más pulidos",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "La bienvenida de los catálogos ahora sale de primero (con el logo de KAÉM) mientras el catálogo carga de fondo, y mientras llega se ven tarjetas grises que brillan en vez de una pantalla vacía. En los filtros de Detal ya no sale «Categoría» cuando solo hay una."
+    },
     {
       "titulo": "Compartir el catálogo, más directo",
       "icono": "rapido",

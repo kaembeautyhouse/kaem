@@ -169,8 +169,8 @@
     <input id="q" type="search" placeholder="Busca un producto, marca o tono…" autocomplete="off" enterkeyhint="search" aria-label="Buscar">
     <div class="chips-w"><button class="ch-f i" type="button" aria-label="Marcas anteriores"><svg viewBox="0 0 24 24"><polyline points="15 5 8 12 15 19"/></svg></button><div class="chips" id="chips"></div><button class="ch-f d" type="button" aria-label="Más marcas"><svg viewBox="0 0 24 24"><polyline points="9 5 16 12 9 19"/></svg></button></div>
   </div>
-  <div id="grid" class="grid"></div>
-  <div id="estado" class="cargando">Preparando tu catálogo… ✨</div>
+  <div id="grid" class="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+  <div id="estado" class="cargando" style="display:none">Preparando tu catálogo… ✨</div>
 </div>
 
 <div class="barra" id="barra"><div class="barra-in">
@@ -230,7 +230,6 @@
     KC.ofVencio = function(){ pintar(false); pintarBarra(true); if($('cuentas')) pintarCuentas(); };
     var ofSig = JSON.stringify(KC.ofActiva()); if(ofSig !== window.__ofSig){ window.__ofSig = ofSig; KC.ofBanner('ofBox'); }
     KC.pintarCinta(CAT); pintarChips(); pintar(true); pintarBarra(true);
-    if(!window.__bvMostrada){ window.__bvMostrada = true; KC.bienvenida(false); }
   }
 
   /* ——— Catálogo ——— */
@@ -469,6 +468,7 @@
     if(e.target.id==='cCiudad') pintarCuentas();
   });
   pintarSonido();
+  KC.bienvenida(false);   // la bienvenida sale primero: mientras se lee, el catálogo carga de fondo
   cargar();
 })();
 </script>
