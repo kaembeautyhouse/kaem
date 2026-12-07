@@ -1,8 +1,17 @@
 {
-  "app": "2026-12-06-59",
+  "app": "2026-12-06-60",
   "servidor": "2026.10.91",
   "fecha": "2026-12-06",
   "novedades": [
+    {
+      "titulo": "Rótulos más grandes y con franjas «Frágil»",
+      "icono": "rapido",
+      "para": [
+        "equipo",
+        "bodega"
+      ],
+      "texto": "Los rótulos de envío aprovechan mejor la hoja: márgenes más angostos y letras más grandes para el nombre, el celular, la dirección y la ciudad, el aviso del flete y el remitente. Además, el aviso «Frágil · Cosméticos» ahora va en una franja roja arriba y otra abajo del rótulo, repetido para que se note en la caja."
+    },
     {
       "titulo": "Más seguridad y más velocidad",
       "icono": "rapido",
