@@ -468,10 +468,13 @@
     $(id).classList.remove('on');
     if(!HOJAS.length){ $('velo').classList.remove('on'); document.body.classList.remove('bloqueado'); }
     if(rec.foco && rec.foco.focus) try{ rec.foco.focus({ preventScroll:true }); }catch(e){}
-    if(!desdeAtras){ try{ if(history.state && history.state.hoja) history.back(); }catch(e){} }
+    if(!desdeAtras){ try{ if(history.state && history.state.hoja){ IGNORAR_POP++; history.back(); } }catch(e){} }
   }
   function cerrarArriba(){ if(lbAbierto()){ lbCerrar(); return; } if(HOJAS.length) cerrar(HOJAS[HOJAS.length-1].id); }
-  window.addEventListener('popstate', function(){ if(lbAbierto()){ lbCerrar(true); return; } if(HOJAS.length) cerrar(HOJAS[HOJAS.length-1].id, true); });
+  /* Al cerrar con la ✕ se hace history.back() para no dejar entradas sueltas; ese «atrás» propio dispara popstate y
+     antes cerraba TAMBIÉN la hoja de abajo (cerrar la foto ampliada cerraba el producto). Se ignora el propio. */
+  var IGNORAR_POP = 0;
+  window.addEventListener('popstate', function(){ if(IGNORAR_POP>0){ IGNORAR_POP--; return; } if(lbAbierto()){ lbCerrar(true); return; } if(HOJAS.length) cerrar(HOJAS[HOJAS.length-1].id, true); });
   document.addEventListener('keydown', function(e){
     if(e.key==='Escape') cerrarArriba();
     if(lbAbierto() && (e.key==='ArrowRight'||e.key==='ArrowLeft')) lbIr(e.key==='ArrowRight'?1:-1);
@@ -506,7 +509,7 @@
     // Oferta vigente (Black Friday u otra): el servidor manda r.oferta; los catálogos antiguos solo traían r.descuento
     KC.ofFijar(r.oferta || (r.descuento && r.descuento.pct ? { nombre:'Descuento', pct:r.descuento.pct, minimo:r.descuento.minimo||0, hasta:'', marcas:{} } : null));
     var ofA = KC.ofActiva(); CAT.descuento = (ofA && ofA.pct) ? { pct:ofA.pct, minimo:ofA.minimo||0 } : null;
-    KC.ofVencio = function(){ CAT.descuento = null; pintar(false); pintarBarra(true); if($('hProd').classList.contains('on')) pintarProducto(false); if(PASO==='datos' && HOJAS.some(function(h){ return h.id==='hBolsa'; })) pintarBolsa(); };
+    KC.ofVencio = function(){ CAT.descuento = null; pintar(false); pintarBarra(true); if($('hProd').classList.contains('on')) pintarProducto(false); if(HOJAS.some(function(h){ return h.id==='hBolsa'; })){ if(PASO==='datos') pintarBolsa(); else if(PASO==='pago') pintarPago(); } pintarCinta(); };
     var ofSig = JSON.stringify(ofA); if(ofSig !== window.__ofSig){ window.__ofSig = ofSig; KC.ofBanner('ofBox'); }
     r.productos.forEach(function(g, i){ g.i = i; g.nombre = KC.titulo(g.nombre); g.variantes.forEach(function(v){ VAR[v.sku] = { g:g, v:v }; }); });
     var c = leer(K_CAR) || {}; CARRITO = {};
@@ -756,7 +759,7 @@
   }
   function lbCerrar(desdeAtras){
     $('lb').classList.remove('on'); $('lbPista').innerHTML='';
-    if(!desdeAtras){ try{ if(history.state && history.state.hoja==='lb') history.back(); }catch(e){} }
+    if(!desdeAtras){ try{ if(history.state && history.state.hoja==='lb'){ IGNORAR_POP++; history.back(); } }catch(e){} }
     irFoto(LB.k);
   }
   function lbIr(d){ var p=$('lbPista'); var k=Math.max(0, Math.min(LB.fotos.length-1, LB.k+d)); p.scrollTo({ left:k*p.clientWidth, behavior:'smooth' }); }
@@ -787,10 +790,10 @@
   }
   function rebote(){ var b=$('bBolsa'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
   function agregarDesdeProducto(){
-    var g=CAT.productos[PROD.i]; cambiarLinea(PROD.sku, PROD.cant); vibrar([10,30,10]); rebote(); SON.agregar();
+    var g=CAT.productos[PROD.i], skuA=PROD.sku; cambiarLinea(PROD.sku, PROD.cant); vibrar([10,30,10]); rebote(); SON.agregar();
     var b=$('hpAgregar'); if(b){ b.classList.add('ok'); b.textContent='✓ En tu bolsa'; }
     pintar(false); pintarContadores(); pintarBarra(false);
-    setTimeout(function(){ if($('hProd').classList.contains('on')){ var e=$('hpEnBolsa'); if(e) e.innerHTML='<span style="margin-left:10px;font-size:13px;color:var(--salvia-txt)">✓ '+CARRITO[PROD.sku]+(CARRITO[PROD.sku]===1?' unidad':' unidades')+' en tu bolsa</span>'; pintarPieProducto(); } }, 1100);
+    setTimeout(function(){ if($('hProd').classList.contains('on') && PROD.sku===skuA){ var e=$('hpEnBolsa'); if(e) e.innerHTML='<span style="margin-left:10px;font-size:13px;color:var(--salvia-txt)">✓ '+(CARRITO[skuA]||0)+((CARRITO[skuA]||0)===1?' unidad':' unidades')+' en tu bolsa</span>'; pintarPieProducto(); } }, 1100);
     aviso('✓ '+g.nombre+(VAR[PROD.sku].v.tono?' · '+VAR[PROD.sku].v.tono:'')+' en tu bolsa', 1700);
   }
 
@@ -979,7 +982,7 @@
   });
   $('bFiltro').addEventListener('click', function(){ pintarFiltros(); abrir('hFiltros'); });
   $('hfCuerpo').addEventListener('click', function(e){ var b=e.target.closest('[data-f]'); if(!b) return; FILTRO[b.getAttribute('data-f')]=b.getAttribute('data-v'); MOSTRADOS=PAGINA; pintarFiltros(); pintarChips(); pintar(false); });
-  $('hfListo').addEventListener('click', function(){ cerrar('hFiltros'); });
+  $('hfListo').addEventListener('click', function(){ cerrar('hFiltros'); pintar(false); });
   $('hfLimpiar').addEventListener('click', function(){ FILTRO.marca=FILTRO.tipo=FILTRO.orden=FILTRO.precio=FILTRO.oferta=''; pintarFiltros(); pintarChips(); pintar(false); });
   $('limpiar').addEventListener('click', function(){ FILTRO={ q:'', marca:'', tipo:'', orden:'', precio:'', oferta:'', fav:false }; $('q').value=''; MOSTRADOS=PAGINA; pintarChips(); pintar(true); });
   $('bFav').addEventListener('click', function(){ FILTRO.fav=!FILTRO.fav; MOSTRADOS=PAGINA; pintarChips(); pintar(true); window.scrollTo({ top:0 }); if(FILTRO.fav) aviso('♡ Mostrando tus favoritos', 1500); });

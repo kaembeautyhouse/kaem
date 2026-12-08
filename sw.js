@@ -4,7 +4,7 @@
    · Librerías con versión fija (CDN) y fuentes: se guardan la primera vez y se reutilizan.
    · NUNCA intercepta el servidor (Apps Script), Shopify, WhatsApp ni el catálogo público.
    Para desactivarlo en un equipo: abrir la app con  #reset  al final de la dirección. */
-var VERSION = 'kaem-app-v2';
+var VERSION = 'kaem-app-v3';
 var APP = './index.html';
 
 self.addEventListener('install', function (e) {
@@ -19,8 +19,12 @@ self.addEventListener('activate', function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 
+/* Solo la raíz de la app (donde vive este sw.js) o su index.html. Antes bastaba con terminar en «/», así que abrir
+   /remate-og/ (otro catálogo en el mismo sitio) guardaba ESA página como si fuera la app y, sin señal, abría el catálogo. */
 function esLaApp(req, url) {
-  return req.mode === 'navigate' && url.origin === self.location.origin && /\/(index\.html)?$/.test(url.pathname);
+  if (req.mode !== 'navigate' || url.origin !== self.location.origin) return false;
+  var base = new URL('./', self.location.href).pathname;
+  return url.pathname === base || url.pathname === base + 'index.html';
 }
 function esLibreriaFija(url) {
   return url.hostname === 'cdn.jsdelivr.net' || url.hostname === 'cdnjs.cloudflare.com' ||
@@ -71,6 +75,10 @@ self.addEventListener('fetch', function (e) {
       fetch(req, { cache: 'no-cache' }).then(function (resp) {
         clearTimeout(reloj);
         if (resp && resp.ok) { var copia = resp.clone(); caches.open(VERSION).then(function (c) { c.put(APP, copia); }); }
+        else if (resp && resp.status >= 500) {
+          // GitHub caído (5xx): mejor la última copia buena que una página de error; si no hay copia, la respuesta tal cual
+          return deCache().then(function (r) { if (!listo) { listo = true; resolve(r || resp); } });
+        }
         if (!listo) { listo = true; resolve(resp); }
       }).catch(function () {
         clearTimeout(reloj);

@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-08-65';
+    const APP_VERSION = '2026-12-08-66';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -91,11 +91,13 @@
           + 'Tus pedidos sin enviar se conservaron.</p>'
           + '<button type="button" style="background:#B86B53;color:#fff;border:0;border-radius:12px;'
           + 'padding:14px 26px;font:600 15px system-ui;cursor:pointer">Reiniciar ahora</button>'
-          + '<p style="opacity:.45;margin:16px 0 0;font-size:11px">' + (motivo || '') + '</p></div>';
+          + '<p style="opacity:.45;margin:16px 0 0;font-size:11px"></p></div>';
+        d.lastChild.lastChild.textContent = String(motivo || '');   // el motivo viene de un error: como texto, nunca como HTML
         d.querySelector('button').addEventListener('click', function () {
           location.href = location.pathname + '?v=' + Date.now();
         });
-        document.body.appendChild(d);
+        if (document.body) document.body.appendChild(d);
+        else document.addEventListener('DOMContentLoaded', function () { if (!document.getElementById('kaemRescate')) document.body.appendChild(d); });
       }
     })();
 
@@ -511,12 +513,16 @@
         return k;
       }
       var NO_PEGAJOSA = { verificarPin: 1, configurarPin: 1, quitarPin: 1 };
+      // Acciones AUXILIARES (avisos que van aparte del guardado): silenciosas. Sin «Sigue guardando…», sin luz, sin
+      // reintentos del puente (quien las llama ya reintenta una vez) y su falla no cierra la puerta del servidor.
+      var AUXILIARES = { avisarPedidoNuevo: 1, espejarShopify: 1 };
+      window.__kaemAuxiliares = AUXILIARES;
       function idemSoltar(huella) { var m = idemLeer(); if (m[huella]) { delete m[huella]; idemGuardar(m); } }
 
       // ——— Versión mínima del servidor que esta app necesita ———
       // La app y el servidor se publican por separado: si la app es nueva y el servidor sigue viejo,
       // algunas funciones fallarían con "Acción no reconocida". Se avisa una vez, con claridad.
-      var SRV_MINIMA = '2026.10.92', __avisoSrv = false;
+      var SRV_MINIMA = '2026.10.94', __avisoSrv = false;
       window.__kaemSrvMinima = SRV_MINIMA;
       function avisarServidorViejo(v) {
         window.__kaemSrvVersion = v;
@@ -627,7 +633,7 @@
           return true;
         };
         var ok = function (x) { if (!terminar()) return; puertaExito(); if (x && x.ok !== false && x.success !== false) window.__kaemOkAccion[action] = Date.now(); if (onSuccess) { try { onSuccess(x); } catch (e) { console.error('Error mostrando ' + action + ':', e); } } };
-        var ko = function (x) { if (!terminar()) return; puertaFallo(x); if (onFailure) { try { onFailure(x); } catch (e) { console.error('Error en falla de ' + action + ':', e); } } };
+        var ko = function (x) { if (!terminar()) return; if (!AUXILIARES[action]) puertaFallo(x); if (onFailure) { try { onFailure(x); } catch (e) { console.error('Error en falla de ' + action + ':', e); } } };
         if (!esLect) {
           // Escrituras y prioritarias (PIN) salen de inmediato; las prioritarias de lectura cuentan como "exploradora" mientras la puerta está fría
           var directa = !!SOLO_LECTURA[action]; if (directa) __puerta.directos++;
@@ -781,17 +787,19 @@
           if (onFailure) { try { onFailure(new Error('Datos no serializables')); } catch (e2) {} }
           return;
         }
-        var deFondo = esLectura && !!window.__kaemTareaFondo;
-        var ledIni = function (t) { if (!deFondo) ledInicio(t); if (!esLectura) kEscInicio(action); };
+        var auxiliar = !!AUXILIARES[action];
+        var deFondo = (esLectura && !!window.__kaemTareaFondo) || auxiliar;
+        var ledIni = function (t) { if (auxiliar) return; if (!deFondo) ledInicio(t); if (!esLectura) kEscInicio(action); };
         // De fondo: el éxito puede poner verde; la falla solo dispara la comprobación (nunca rojo directo)
         var ledFinal = function (okk) {
+          if (auxiliar) return;
           if (!esLectura) kEscFin(action);
           if (!deFondo) { ledFin(okk); return; }
           if (okk) { if (__ledPend === 0 && navigator.onLine !== false && !__salud.caido) window.kaemLed('ok'); }
           else comprobarSalud();
         };
         var puedeReintentarEscritura = function () { return window.__kaemSrvIdem === true; };
-        var maxIntentos = function () { return esLectura ? 3 : (puedeReintentarEscritura() ? 3 : 1); };
+        var maxIntentos = function () { return auxiliar ? 1 : (esLectura ? 3 : (puedeReintentarEscritura() ? 3 : 1)); };
         var TIMEOUT_MS = esLectura ? 50000 : 30000, esperasEnCurso = 0;      // un arranque en frío puede tardar 20-40 s: no se abandona antes de tiempo
         ledIni(esLectura ? 'Actualizando…' : 'Guardando…');
         var t0Rend = Date.now();
@@ -1464,7 +1472,7 @@
        usa el sistema operativo como antes, pero Claro/Oscuro fuerzan uno fijo). */
     :root.theme-dark{
       color-scheme:dark;   /* controles del sistema (calendario, listas, barras) también en oscuro */
-      --crema:#1C1714; --crema-2:#241D19; --blanco:#2C2219;
+      --crema:#1C1714; --crema-2:#241D19; --blanco:#2C2219; --crema-3:#2A211C; --rosa:#3A2622; --rosa-linea:#5A3A32;
       --rojo-txt:#F0907A; --sobre-acento:#1C1714;   /* rojo legible sobre fondo oscuro · texto sobre acentos claros */
       --salvia-txt:#A9BBA7; --terracota-txt:#D8957D;
       --espresso:#F2E9DF; --texto-suave:#A99B8D; --linea:#3A302A;
@@ -3242,7 +3250,7 @@
     .his-kpi span{font-size:12.5px;font-weight:600}
     .his-kpi b{font:500 24px/1.1 'Fraunces',serif}
     .his-kpi small{font-size:11.5px;line-height:1.3;color:var(--texto-suave)}
-    .his-kpi.tono-deuda b{color:var(--terracota-txt)} .his-kpi.tono-mal b{color:var(--rojo)}
+    .his-kpi.tono-deuda b{color:var(--terracota-txt)} .his-kpi.tono-mal b{color:var(--rojo-txt)}
     .modo-cliente .his-gan{display:none !important}
     @media (min-width:700px){ .his-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px} }
     .his-filtros{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
@@ -4459,7 +4467,7 @@
 }
 /* Modo oscuro: ventanas de foto y flecha de las listas desplegables */
 :root.theme-dark .fv-x, :root.theme-dark .fv-ico-sm{background:rgba(36,29,25,.92);color:var(--espresso)}
-:root.theme-dark select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23F2E9DF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>")}
+:root.theme-dark select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23F2E9DF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");background-repeat:no-repeat;background-position:right 15px center}
 /* Foto grande de la vitrina: al ampliar cabe SIEMPRE en la pantalla (antes, en tablet, el nombre y el precio quedaban cortados abajo) */
 .fv-sheet.grande{max-height:96vh;max-height:96dvh;overflow-y:auto;overscroll-behavior:contain}
 .fv-sheet.grande .fv-img{aspect-ratio:auto;height:calc(96vh - 190px);height:calc(96dvh - 190px);max-height:none}
@@ -4575,7 +4583,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
 .bex-ins{border:1px solid var(--linea,#D2C2B2);border-radius:14px;background:var(--blanco,#fff);padding:0 14px}.bex-ins summary{display:flex;justify-content:space-between;align-items:center;padding:12px 0;cursor:pointer;font-weight:600;font-size:14px}.bex-ins summary em{font-style:normal;font-size:12px;opacity:.7}
 .bex-fila{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--linea,#D2C2B2);font-size:14px}.bex-fila small{display:block;font-size:11px;opacity:.65}.bex-fila input{width:96px;padding:9px;border-radius:10px;border:1px solid var(--linea,#D2C2B2);font:inherit;text-align:right}.bex-fila.bajo span{color:var(--rojo-txt,#A04632);font-weight:700}
 .bex-btns{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 14px}.bex-btns button{flex:1 1 auto}
-.bex-edit{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--linea,#D2C2B2)}.bex-edit input[type=text]{flex:1;min-width:0}.bex-edit input[type=number]{width:70px}.bex-edit input{padding:9px;border-radius:10px;border:1px solid var(--linea,#D2C2B2);font:inherit}.bex-edit button{border:0;background:none;font-size:16px;cursor:pointer;color:#A04632}
+.bex-edit{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--linea,#D2C2B2)}.bex-edit input[type=text]{flex:1;min-width:0}.bex-edit input[type=number]{width:70px}.bex-edit input{padding:9px;border-radius:10px;border:1px solid var(--linea,#D2C2B2);font:inherit}.bex-edit button{border:0;background:none;font-size:16px;cursor:pointer;color:var(--rojo-txt,#A04632)}
 .chk-prob{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:7px;background:#E5DDD0;color:#2C211E;margin-left:4px}
   </style>
 </head>
@@ -6987,6 +6995,9 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           STATE.products = cache;
           STATE.brands = (marcas && marcas.length) ? marcas : FALLBACK_BRANDS;
           fillBrandSelect($('marca')); fillBrandSelect($('editMarca'));
+          // Modo cliente ANTES del primer pintado: MODO_CLIENTE se declara más abajo (todavía vale undefined) y la vitrina
+          // de la caché salía un instante con costos y ganancias aunque el modo cliente estuviera activo.
+          try{ MODO_CLIENTE = localStorage.getItem('kaem_modo_cliente')==='1'; document.documentElement.classList.toggle('modo-cliente', MODO_CLIENTE); }catch(eMc){}
           renderConsult(); renderAlerts();
           // initPedidos() NO se llama aquí: depende de pedState, que se declara
           // más abajo en el archivo y todavía vale undefined en este punto
@@ -7114,6 +7125,9 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       } else {
         if(_bootPintado){
           // Ya hay datos en pantalla: no se estorba al usuario, se reintenta solo.
+          // Pero Pedidos SÍ se inicia con el catálogo guardado: antes este `return` lo saltaba y, sin señal al abrir,
+          // el carrito y los botones de Pedidos no respondían hasta que volviera el internet.
+          if(!_pedidosListos){ try{ initPedidos(); _pedidosListos = true; }catch(e){ console.error('No se pudo iniciar el módulo de pedidos:', e); } }
           programarReintentoCarga();
           if(window.kaemComprobarSalud) window.kaemComprobarSalud();
           return;
@@ -8444,7 +8458,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       if(u){
         var g = +u.getAttribute('data-g'), m = (CLIENTES.dupGrupos || [])[g]; if(!m) return;
         var r = document.querySelector('input[name="dp' + g + '"]:checked'), p = m[r ? +r.value : 0];
-        var otros = m.filter(function(x){ return x !== p; });
+        var otros = m.filter(function(x){ return x !== p; }); if(!p || !otros.length) return;
+        // Unir no se puede deshacer: se confirma como en «Unir» de la búsqueda (antes este botón unía de una vez)
+        var nomOtros = otros.map(function(x){ return '«' + (x.nombre || x.telefono) + '» (' + cliTel(x.telefono) + ')'; }).join(', ');
+        if(!window.confirm('¿Unir ' + nomOtros + ' dentro de «' + (p.nombre || p.telefono) + '»?\n\nSus pedidos y su cartera pasan a este cliente. No se puede deshacer.')) return;
         haptic(10); cliUnir(p, otros, u); return;
       }
       var o = e.target.closest('.cli-dup-op');
@@ -10451,10 +10468,12 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       if(!p.cliente.nit) return 'La Cédula / NIT del cliente es obligatoria.';
       if(AJUSTES.inventarioEstricto){
         // Por SKU se suman la línea normal y sus probadores, contra lo DISPONIBLE (físico − reservado). Si se edita un
-        // pedido que aún no se empaca, lo que él mismo ya reservó vuelve a contar como disponible.
+        // pedido, lo que él mismo ya tiene vuelve a contar como disponible: si no se ha empacado, su reserva; si ya se
+        // empacó, lo que ya salió del físico. Así en un pedido EMPACADO solo se valida lo que AUMENTA (antes se exigía
+        // el total otra vez contra el disponible y no dejaba ni corregir un precio).
         var porSku={}, nomSku={}, propio={};
         p.items.forEach(function(it){ var k=String(it.sku||''); porSku[k]=(porSku[k]||0)+(Number(it.cantidad)||0); if(!it.esProbador||!nomSku[k]) nomSku[k]=it.nombre; });
-        if(editingRef){ var ob=findHistByRef(editingRef); if(ob && !/EMPACADO/i.test(String(ob.estado||''))) (ob.items||[]).forEach(function(it){ var k=String(it.sku||''); propio[k]=(propio[k]||0)+(Number(it.cantidad)||0); }); }
+        if(editingRef){ var ob=findHistByRef(editingRef); if(ob) (ob.items||[]).forEach(function(it){ var k=String(it.sku||''); propio[k]=(propio[k]||0)+(Number(it.cantidad)||0); }); }
         for(var k in porSku){
           var pr=findProduct(k); if(!pr) continue;
           var disp=(pr.disponibleReal!=null?Number(pr.disponibleReal):(Number(pr.stock)||0))+(propio[k]||0);
@@ -10537,6 +10556,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           }
           if(res.remision){ p.remisionServidor = String(res.remision); p.remision = p.remisionServidor; p.id = p.remisionServidor; }   // el número definitivo es el del servidor
           if(res.total!=null){ p.total=res.total; if(res.abono!=null) p.abono=res.abono; if(res.saldo!=null) p.saldo=res.saldo; }   // el dinero que vale es el del servidor
+          if(res.descuento!=null){ p.descuento=Number(res.descuento)||0; if(res.descuentoPct!=null) p.descuentoPct=Number(res.descuentoPct)||0; }   // incluye la rebaja al cobrar y el flete contraentrega registrado: el PDF inmediato y el Historial cuadran con la hoja
           if(res.ts) p.ts = res.ts;                                        // sello de modificación: la próxima edición detecta cambios ajenos
           commitOrder(p, true, res.id); refreshData(); packRefrescarFondo(); avisarPedidoAparte(res, p);
           if(res.avisoPagos){
@@ -10568,7 +10588,13 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           if(window.confirm((res.message||'El pedido pasa del cupo.')+'\n\n¿Aprobar de todos modos? (queda anotado como excepción)')){ ORDER_FORZAR_CUPO=true; submitOrder(); }
         }
         else { toast((res&&res.message)||'No se pudo guardar el pedido.','error'); beep('error'); }
-      }).withFailureHandler(function(){ setOrderLoading(false); commitOrder(p, false); });
+      }).withFailureHandler(function(err){
+        setOrderLoading(false);
+        // Sin PIN el servidor SÍ respondió: no es falta de señal. No se guarda «offline» (la cola lo reintentaría sin PIN
+        // una y otra vez); se pide el PIN y el pedido queda en pantalla para volver a guardar.
+        if(/PIN requerido/i.test(String((err&&err.message)||err||''))){ toast('Ingresa el PIN y vuelve a tocar Guardar: el pedido sigue en pantalla.','error',8000); beep('error'); return; }
+        commitOrder(p, false);
+      });
       if(p._op==='update') runner.updateOrder(p); else runner.createOrder(Object.assign({}, p, { avisoAparte:true }));
     }
     /** El aviso de «nuevo pedido» a Bodega sale en una petición aparte, para que guardar no espere a Firebase. */
@@ -10580,12 +10606,22 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         (function enviar(){ google.script.run.withSuccessHandler(function(){}).withFailureHandler(function(){ if(intento++<1) setTimeout(enviar, 4000); }).avisarPedidoNuevo(datos); })();
       }catch(e){}
     }
+    /* En el Historial el flete contraentrega es un objeto {estado, valor} (como lo manda el servidor); el pedido que se
+       envía lleva solo sí/no. Antes, tras guardar, quedaba `true` y el PDF inmediato y la franja del Historial lo leían mal. */
+    function fleteCeEntrada(quiere, previo){
+      if(quiere && typeof quiere==='object') return quiere;
+      if(!quiere) return null;
+      var f=previo && previo.fleteCE;
+      if(f && typeof f==='object' && f.estado) return f;
+      return { estado:'PENDIENTE', valor:0, fecha:'' };
+    }
     function commitOrder(p, online, backendId){
       var editing=!!editingRef;
       // Con señal, el número que sigue ya quedó fijado arriba (el del servidor + 1): sumar otro dejaba un hueco en la numeración del primer pedido que se hacía sin señal
       if(!editing && (!online || !p.remisionServidor)) bumpRem();
       pedState.remisionId=p.remision; pedState.draftId=null; $('pedId').textContent=p.remision;
       var entry={}; for(var k in p){ if(Object.prototype.hasOwnProperty.call(p,k)) entry[k]=p[k]; }
+      entry.fleteCE=fleteCeEntrada(p.fleteCE, editing?findHistByRef(editingRef):null);
       entry.synced=!!online; entry.backendId=online?(backendId||null):null;
       if(editing) replaceInHistory(editingRef, entry); else saveToHistory(entry);
       if(!online) queueOrder(p); else removePendingByRef(p.clientRef);
@@ -10605,7 +10641,22 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
 
     // ——— Cola offline ———
     function loadPending(){ try{ return JSON.parse(localStorage.getItem('kaem_pending_orders')||'[]'); }catch(e){ return []; } }
-    function savePending(a){ try{ localStorage.setItem('kaem_pending_orders', JSON.stringify(a)); }catch(e){} }
+    /* Guardar la cola sin señal. Si el almacenamiento del equipo está lleno (QuotaExceededError) se borran copias de
+       lectura que se pueden volver a bajar (catálogo, cartera, finanzas…) y se intenta otra vez; si aun así no cabe, se
+       avisa: antes fallaba en silencio y el pedido «guardado offline» no quedaba en ninguna parte. */
+    function savePending(a){
+      var s=JSON.stringify(a);
+      try{ localStorage.setItem('kaem_pending_orders', s); return true; }catch(e){}
+      try{ liberarEspacioLocal(); localStorage.setItem('kaem_pending_orders', s); return true; }catch(e2){}
+      try{ toast('⚠️ El equipo no tiene espacio para guardar este pedido sin señal. Conéctate y guárdalo de nuevo, o toma una captura del pedido.','error',16000); beep('error'); }catch(e3){}
+      return false;
+    }
+    function liberarEspacioLocal(){
+      // Solo copias de LECTURA que el servidor vuelve a mandar. Nunca: catálogo (se necesita sin señal), historial, cola, ajustes, PIN.
+      var borrar=['kaem_cartera','kaem_pack_pend','kaem_pagos','kaem_fin','kaem_gastos','kaem_cupos','kaem_resumen_ventas'];
+      borrar.forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+      return borrar.length;
+    }
     function queueOrder(p){ var q=loadPending(), i=-1; for(var k=0;k<q.length;k++){ if(q[k].clientRef===p.clientRef){ i=k; break; } } if(i>=0){ if(q[i].catalogoId && !p.catalogoId) p.catalogoId=q[i].catalogoId; q[i]=p; } else q.push(p); savePending(q); renderPending(); }
     function removePendingByRef(ref){ var q=loadPending(), n=q.filter(function(o){ return o.clientRef!==ref; }); if(n.length!==q.length){ savePending(n); renderPending(); } }
     function isPendingRef(ref){ var q=loadPending(); for(var i=0;i<q.length;i++){ if(q[i].clientRef===ref) return true; } return false; }
@@ -10978,9 +11029,11 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       return (hoy-ms)/864e5 <= (HISV.periodo==='30'?30:90);
     }
     function histGanNeta(o){ try{ return gananciaPedido(o).neta; }catch(e){ return 0; } }
+    /* El flete contraentrega registrado se resta del total como descuento, pero es venta: se devuelve (máx. el descuento), igual que el servidor. */
+    function histFceDevuelto(o){ var f=o&&o.fleteCE; if(!f||typeof f!=='object'||f.estado!=='REGISTRADO') return 0; return Math.min(Math.max(0,Number(f.valor)||0), Math.max(0,Number(o.descuento)||0)); }
     function histKpiHtml(res){
       var vend=0, cobrar=0, gan=0, nCob=0;
-      res.forEach(function(o){ vend+=Math.max(0,(Number(o.total)||0)-(Number(o.flete)||0));   // «Vendido» sin flete: el mismo criterio de Estadísticas y del panel BI
+      res.forEach(function(o){ vend+=Math.max(0,(Number(o.total)||0)-(Number(o.flete)||0)+histFceDevuelto(o));   // «Vendido» sin flete: el mismo criterio de Estadísticas y del panel BI
            if(histPendiente(o)){ cobrar+=Number(o.saldo)||0; nCob++; } gan+=histGanNeta(o); });
       var k=function(cls, lbl, val, sub){ return '<div class="his-kpi'+(cls?' '+cls:'')+'"><span>'+lbl+'</span><b>'+val+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div>'; };
       return k('', 'Pedidos', res.length, res.length? 'ticket '+abrevCop(vend/res.length) : '')
@@ -12431,9 +12484,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     $('cliCiudad').addEventListener('input', function(){ updateTotals(); });
     $('cliCiudad').addEventListener('change', function(){ updateTotals(); });
     $('rentToggle').addEventListener('click', function(){ haptic(8); rentAlternar(); });
-    $('fleteHint').addEventListener('click', function(e){
-      if(e.target && e.target.id==='fletePolBtn'){ FLETE_MANUAL=false; haptic(10); updateTotals(); markDirty(); }
-    });
+    // «Aplicar» de la política de envío: lo atiende un solo oyente en 40b-pedido-guiado (antes había dos que se pisaban).
     $('abonoInput').addEventListener('input', function(){ updateTotals(); markDirty(); });
     ['cliNombre','clientNit','cliTel','cliDir','cliCiudad','orderNotes'].forEach(function(id){ $(id).addEventListener('input', markDirty); });
     ['cliNombre','clientNit','cliDir','cliCiudad'].forEach(forzarMayusculas);
@@ -13305,11 +13356,11 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         + (c.porEntregar ? '' : '<div class="car-bar"><div class="car-bar-fill" style="width:'+(c.vencido?100:c.pctTiempo)+'%"></div></div>')
         + (c.proximoAbono ? ('<div class="car-prox'+(c.abonoVencido?' late':'')+'">'
               + (c.abonoVencido ? '⚠ Abono pactado vencido: ' : '📅 Abono pactado: ')
-              + carteraFechaLarga(c.proximoAbono) + '</div>') : '')
+              + safe(carteraFechaLarga(c.proximoAbono)) + '</div>') : '')
         + '<div class="car-meta">'
         +   (c.porEntregar
               ? '<span class="car-dias">Sin empacar · el plazo corre desde la entrega</span>'
-              : ('<span class="car-dias">'+carteraTextoDias(c)+'</span><span class="car-venc">Vence el '+carteraFechaLarga(c.fechaVencimiento)+(c.entregaConfirmada===false?' · entrega estimada':'')+'</span>'))
+              : ('<span class="car-dias">'+carteraTextoDias(c)+'</span><span class="car-venc">Vence el '+safe(carteraFechaLarga(c.fechaVencimiento))+(c.entregaConfirmada===false?' · entrega estimada':'')+'</span>'))
         + '</div>'
         // Todas las acciones en UNA fila: la tarjeta mide lo mismo con o sin abonos
         + '<div class="car-acts'+(c.abonado>0?' tres':'')+'">'
@@ -13665,10 +13716,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       var sub=[]; if(o.acreedor && o.acreedor!==o.nombre) sub.push(safe(o.acreedor));
       sub.push(safe(o.categoria)+(o.marca?(' · '+safe(o.marca)):''));
       if(o.tipo==='CUOTAS') sub.push('cuota '+Math.min(o.cuotasPagadas+1,o.cuotasTotal)+' de '+o.cuotasTotal);
-      if(o.tipo!=='UNICO') sub.push((PG_FREC_TXT[o.frecuencia]||o.frecuencia).toLowerCase());
+      if(o.tipo!=='UNICO') sub.push(safe((PG_FREC_TXT[o.frecuencia]||o.frecuencia||'').toLowerCase()));
       var tags=[];
       if(o.categoria==='Proveedores' && o.descuentoValor>0) tags.push('<span class="pg-tag" style="background:var(--st-wa-bg);color:var(--st-wa-text)">−'+(Number(o.descuentoPct)||0)+' % · ahorro '+cop(o.descuentoValor)+'</span>');
-      if(o.facturaUrl) tags.push('<a class="pg-tag" href="'+safe(o.facturaUrl)+'" target="_blank" rel="noopener">📎 Factura PDF</a>');
+      if(urlSegura_(o.facturaUrl)) tags.push('<a class="pg-tag" href="'+safe(urlSegura_(o.facturaUrl))+'" target="_blank" rel="noopener">📎 Factura PDF</a>');
       if(o.categoria==='Préstamo' && o.principal>0) tags.push('<span class="pg-tag">Capital '+cop(o.principal)+'</span>');
       if(o.responsable) tags.push('<span class="pg-tag cat">'+safe(o.responsable)+'</span>');
       var parcial = !archivo && o.saldoCiclo < o.monto;
@@ -13838,7 +13889,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       pgResumenForm();
     }
     function pgFacturaPintar(){
-      if(PG.facturaUrl){ $('pgFacturaVer').href=PG.facturaUrl; $('pgFacturaVerBox').style.display='block'; } else $('pgFacturaVerBox').style.display='none';
+      if(urlSegura_(PG.facturaUrl)){ $('pgFacturaVer').href=urlSegura_(PG.facturaUrl); $('pgFacturaVerBox').style.display='block'; } else $('pgFacturaVerBox').style.display='none';
       $('pgFacturaInfo').textContent = PG.archivo ? ('📎 '+PG.archivo.nombre+' · '+Math.max(1,Math.round(PG.archivo.size/1024))+' KB · se guardará en tu Drive al tocar Guardar.')
         : (PG.facturaUrl ? 'Ya hay una factura guardada. Si eliges otro PDF, reemplaza el enlace (el archivo anterior sigue en Drive).' : 'Se guarda en tu Drive, en la carpeta «KAÉM · Facturas de compra». Máximo 6 MB.');
     }
@@ -14768,6 +14819,21 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     $('abEditMetodo').addEventListener('click', function(e){ var s=e.target.closest('.seg'); if(!s) return; ABED.metodo=s.getAttribute('data-v'); Array.prototype.forEach.call($('abEditMetodo').querySelectorAll('.seg'), function(x){ x.classList.toggle('active', x===s); }); });
     $('abEditCerrar').addEventListener('click', function(){ $('abEditModal').classList.remove('show'); });
     $('abEditModal').addEventListener('click', function(e){ if(e.target===this) this.classList.remove('show'); });
+    /* Editar/eliminar un abono desde la ventana de Pago: el saldo de esa ventana se actualiza al instante
+       (antes seguía mostrando el saldo viejo y dejaba abonar de más o de menos hasta cerrarla). */
+    function pagoSaldoRefrescar(id, res){
+      if(!res || typeof res.saldoPendiente!=='number' || CARTERA.pagando!==id || !$('pagoModal').classList.contains('show')) return;
+      var c = carteraBuscar(id); var saldo = Math.max(0, res.saldoPendiente);
+      var abonado = typeof res.totalAbonado==='number' ? Math.max(0,res.totalAbonado) : (c ? c.abonado : 0);
+      if(c){ c.saldoPendiente = saldo; c.abonado = abonado; }
+      if(saldo<=0){ cerrarPago(); return; }
+      PAGO.saldo = saldo;
+      $('pagoDetalle').innerHTML = '<b>' + safe((c&&c.cliente)||'') + '</b> · Remisión #' + safe(id)
+        + '<br>Saldo pendiente: <b>' + cop(saldo) + '</b>'
+        + (abonado > 0 ? (' · <span class="car-abonado">ya abonó ' + cop(abonado) + '</span>') : '');
+      $('pagoTotalTxt').textContent = cop(saldo);
+      try{ pagoPintar(); }catch(e){}
+    }
     function abEditEnviar(eliminar){
       var monto = parseInt(String($('abEditMonto').value).replace(/\D/g,''),10)||0;
       if(!eliminar && !(monto>0)){ toast('Escribe el valor del pago.','error'); return; }
@@ -14783,6 +14849,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           beep('success'); toast(res.message||'Listo.','success'); window.__finTs=0;
           CARTERA.ts=0; try{ carteraCargar(true); }catch(e){}
           try{ if(window.KAEM && KAEM.hub) KAEM.hub.pintar(); }catch(e){}
+          if(ABED.desde==='pago') pagoSaldoRefrescar(ABED.id, res);
           if(ABED.desde==='recibos') cargarRecibos($('recibosMes').value, false); else cargarAbonos(ABED.id);
         } else { toast((res&&res.message)||'No se pudo guardar.','error'); beep('error'); }
       }).withFailureHandler(function(){ toast('Esto necesita internet · conéctate e intenta de nuevo.','error'); })
@@ -14846,7 +14913,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       toast(esTotal?'Registrando pago…':'Registrando abono…','info');
 
       function alTerminar(res){
-        if(res && res.repetido){
+        if(res && !res.ok && res.repetido){
           // Doble toque: el servidor vio un pago igual hace pocos minutos. La persona decide; por defecto NO se registra.
           if(window.confirm(res.message+'\n\nAceptar = sí, es otro pago (se registra).\nCancelar = no registrar (era repetido).')) enviarAbono(true);
           else { toast('No se registró: era un pago repetido.','info'); carteraCargar(true); }
@@ -15447,7 +15514,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       datos.operador=String((AJUSTES&&AJUSTES.operador)||'').trim();
       google.script.run.withSuccessHandler(function(r){
         catOcupar(false);
-        if(r && r.ok){ pintarCatalogoCfg(r); if(msg) toast(msg,'success'); } else toast((r&&r.message)||'No se pudo cambiar.','error');
+        if(r && r.ok){ pintarCatalogoCfg(r); if(msg) toast(msg,'success'); }
+        else { toast((r&&r.message)||'No se pudo cambiar.','error'); cargarCatalogoCfg(); }   // el interruptor vuelve a lo que de verdad quedó guardado
       }).withFailureHandler(function(){ catOcupar(false); toast('No hay conexión con el servidor · no se cambió.','error'); cargarCatalogoCfg(); }).configurarCatalogo(datos);
     }
     Array.prototype.forEach.call($('cfgCatSeg').querySelectorAll('.seg'), function(b){
@@ -16735,7 +16803,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     }
     function gsFacturaPintar(){
       var ver=$('gsFacturaVerBox'), info=$('gsFacturaInfo');
-      if(GS.facturaUrl){ $('gsFacturaVer').href=GS.facturaUrl; ver.style.display='block'; } else ver.style.display='none';
+      if(urlSegura_(GS.facturaUrl)){ $('gsFacturaVer').href=urlSegura_(GS.facturaUrl); ver.style.display='block'; } else ver.style.display='none';
       info.textContent = GS.archivo ? ('📎 '+GS.archivo.nombre+' · '+Math.max(1,Math.round(GS.archivo.size/1024))+' KB · se guardará en tu Drive al tocar Guardar.')
         : (GS.facturaUrl ? 'Ya hay una factura guardada. Si eliges otro PDF, reemplaza el enlace (el archivo anterior sigue en Drive).' : 'Se guarda en tu Drive, en la carpeta «KAÉM · Facturas de compra». Máximo 6 MB.');
     }
@@ -17483,6 +17551,9 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       CFG_ACTUAL = i;
       CFG_SEC.forEach(function(s, k){ s.el.classList.toggle('on', k===i); s.btn.classList.toggle('on', k===i); s.btn.setAttribute('aria-current', k===i ? 'true' : 'false'); });
       var h = cfgHoja(); if(h){ h.classList.add('cfg-en-sec'); h.scrollTop = 0; }
+      // Aviso a la sección que se muestra (Avisos, Uso de Google…): cargan sus datos aquí. Antes esperaban el «toggle» de
+      // su <details>, que nunca llega porque todas las secciones quedan abiertas de entrada.
+      try{ CFG_SEC[i].el.dispatchEvent(new CustomEvent('cfg-abierta')); }catch(e){}
     }
     function cfgVolver(){ var h = cfgHoja(); if(h){ h.classList.remove('cfg-en-sec'); h.scrollTop = 0; } }
     /** Abre la sección que contiene el elemento con ese id y lo deja a la vista (la usan Estadísticas, Cupos y el Inicio). */
@@ -17702,7 +17773,16 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       DESCM=sel; CART.items.forEach(function(it){ delete it.descLin; }); descMarcaCerrar(); haptic(12); pgPintar(); updateTotals(); markDirty();
     });
     $('descMarcaModal').addEventListener('click', function(e){ if(e.target===this) $('descMarcaCancelar').click(); });
-    $('fleteHint').addEventListener('click', function(e){ if(e.target && e.target.id==='fletePolBtn'){ PGD.flete = getFlete()>0 ? 'valor' : 'gratis'; if(PGD.flete==='gratis') $('fleteInput').value=''; FLETE_MANUAL=true; updateTotals(); } });
+    /* «Aplicar» la política de envío: un solo oyente. Pone el valor de la política y elige «Cobrar flete» (o «Gratis» si la
+       política dice $0), también si estaba en Gratis o Contraentrega (antes dos oyentes se pisaban y desde ahí no hacía nada). */
+    $('fleteHint').addEventListener('click', function(e){
+      if(!(e.target && e.target.id==='fletePolBtn')) return;
+      if(CART.fleteCERegistrado){ toast('Este pedido ya tiene registrado el flete contraentrega: corrígelo desde Historial.','info',6000); return; }
+      var sub=0; CART.items.forEach(function(it){ sub+=subCarrito(it); });
+      var f=fletePolitica(CART.nivel, $('cliCiudad').value, sub), v=(f && f.valor) ? f.valor : 0;
+      PGD.flete = v>0 ? 'valor' : 'gratis'; $('fleteInput').value = v>0 ? String(v) : ''; FLETE_MANUAL=false;
+      haptic(10); try{ pgPintar(); }catch(eP){} updateTotals(); markDirty();
+    });
     $('pgAbono').addEventListener('click', function(e){
       var s=e.target.closest('.seg'); if(!s) return; var v=s.getAttribute('data-v'); haptic(10); PGD.abono=v;
       if(v==='no') $('abonoInput').value=''; else setTimeout(function(){ $('abonoInput').focus(); }, 60);
@@ -18321,7 +18401,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         var b=$('cfgAvProbar'); b.disabled=true;
         pushServidor('probarResumen').then(function(r){ b.disabled=false; toast((r&&r.message)||'No se pudo enviar.', r&&r.ok?'success':'error', 7000); }).catch(function(){ b.disabled=false; toast('Sin conexión.','error'); });
       });
-      var d=$('cfgPushEstado') && $('cfgPushEstado').closest('details'); if(d) d.addEventListener('toggle', function(){ if(d.open) avisosCargar(); });
+      var d=$('cfgPushEstado') && $('cfgPushEstado').closest('details'); if(d){ d.addEventListener('toggle', function(){ if(d.open && $('configModal').classList.contains('show')) avisosCargar(); }); d.addEventListener('cfg-abierta', function(){ avisosCargar(); }); }
     }
     avisosInit();
     document.addEventListener('click', function(e){
@@ -18638,7 +18718,9 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       }).withFailureHandler(function(){ USO.cargando=false; if($('usoPanel')) $('usoPanel').textContent='Sin conexión con el servidor.'; }).usoGas();
     }
     $('cfgUsoBtn').addEventListener('click', function(){ haptic(8); $('usoPanel').textContent='Leyendo…'; usoCargar(); });
-    (function(){ var d=$('usoPanel').closest('details'); if(d) d.addEventListener('toggle', function(){ if(d.open){ velPintar(); if(!USO.r) usoCargar(); } }); })();
+    (function(){ var d=$('usoPanel').closest('details'); if(!d) return; var abrir=function(){ velPintar(); if(!USO.r) usoCargar(); };
+      d.addEventListener('toggle', function(){ if(d.open && $('configModal').classList.contains('show')) abrir(); });
+      d.addEventListener('cfg-abierta', abrir); })();
     window.KAEM.uso = { cargar:usoCargar, pintar:usoPintar, velocidad:velPintar, informe:usoInforme };
     /* ═══════ FLETE CONTRAENTREGA ═══════
        Se despacha sin cobrar el flete: el cliente lo paga a la transportadora al recibir y ese valor se descuenta de lo que debe a KAÉM.
@@ -18705,7 +18787,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         if(!r || !r.ok){ toast((r&&r.message)||'No se pudo registrar el flete.','error'); fcPintar(); return; }
         var diff=v-prev;
         var o2={}; for(var k in o){ if(Object.prototype.hasOwnProperty.call(o,k)) o2[k]=o[k]; }
-        o2.total=r.total; o2.saldo=r.saldo; o2.descuento=toNum(o.descuento)+diff; o2.fleteCE={ estado:r.estado, valor:v, fecha:'' };
+        o2.total=r.total; o2.saldo=r.saldo; o2.descuento=(r.descuento!=null)?toNum(r.descuento):Math.max(0,toNum(o.descuento)+diff); o2.fleteCE={ estado:r.estado, valor:v, fecha:isoOf(new Date()) };
+        // El Historial guardado en el equipo queda con los valores nuevos (antes solo cambiaba la copia para el PDF y la lista seguía con el total viejo)
+        o.total=o2.total; o.saldo=o2.saldo; o.descuento=o2.descuento; o.fleteCE=o2.fleteCE;
+        try{ var hL=loadHistory(), chL=false; for(var iL=0;iL<hL.length;iL++){ if(matchRef_(hL[iL], String(FCR.ref||o.clientRef||''))){ hL[iL].total=o2.total; hL[iL].saldo=o2.saldo; hL[iL].descuento=o2.descuento; hL[iL].fleteCE=o2.fleteCE; chL=true; } } if(chL) saveHistoryArr(hL); }catch(eH){}
         var recibio=$('fceRecibio').value||'';
         fleteCeCerrar(); toast(r.message,'success',6000); beep('success');
         if(recibio && !(o.entregaConfirmada && o.entregaConfirmadaFecha===recibio)){
@@ -18713,6 +18798,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           try{ entGuardarServidor(o, recibio, true, 0, function(rr){ if(rr && (rr.ok||rr.success)){ try{ entAplicarLocal(o, recibio, true, rr); entRefrescarResto(); }catch(e){} toast('Entrega confirmada el '+entDMY(recibio)+' ✓','success'); } else toast('El flete quedó, pero no se pudo confirmar la entrega. Hazlo desde Entregas.','error',6000); }); }catch(eE){}
         }
         try{ renderHistory(); }catch(e){}
+        try{ CARTERA.ts=0; carteraCargar(true); }catch(e){}
+        try{ if(window.KAEM && KAEM.hub) KAEM.hub.pintar(); }catch(e){}
         if(v>0){ FCL.o=o2; FCL.valor=v; $('fceListoTxt').textContent='Total corregido: '+cop(r.total)+'. ¿Le mandas la remisión corregida al cliente?'; $('fleteCeListoModal').classList.add('show'); }
       }).withFailureHandler(function(){
         FCR.guardando=false; $('fceGuardar').textContent='Guardar flete'; fcPintar(); toast('No hay conexión con el servidor · no se guardó.','error');
@@ -19030,7 +19117,14 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     });
 
     /* ——— Bodega: quincena e insumos ——— */
-    var BEX = { insumos:[], editando:false, quincena:null };
+    var BEX = { insumos:[], editando:false, quincena:null, copia:null };
+    /** Pasa a BEX lo que está escrito en los campos de edición (nombre y mínimo) antes de repintar. */
+    function bexLeerEdicion(){
+      (BEX.insumos||[]).forEach(function(x, i){
+        var n = document.querySelector('[data-bexn="'+i+'"]'), m = document.querySelector('[data-bexm="'+i+'"]');
+        if(n) x.n = n.value; if(m) x.min = m.value;
+      });
+    }
     function bexPintar(){
       var el = $('bodExtras'); if(!el) return;
       var q = BEX.quincena, html = '';
@@ -19088,10 +19182,12 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         });
         return;
       }
-      if(b.id==='bexEditar'){ BEX.editando = true; bexPintar(); return; }
-      if(b.id==='bexCancelar'){ BEX.editando = false; bexPintar(); return; }
-      if(b.id==='bexAgregar'){ BEX.insumos.push({ id:'', n:'', min:0, stock:null }); bexPintar(); return; }
-      if(b.hasAttribute('data-bexdel')){ BEX.insumos.splice(+b.getAttribute('data-bexdel'),1); bexPintar(); return; }
+      // Editar la lista: se guarda una copia para «Cancelar» y, antes de + Agregar o ✕, se leen los campos ya escritos
+      // (antes se repintaba con los datos viejos y se perdía lo que la persona acababa de teclear).
+      if(b.id==='bexEditar'){ BEX.copia = JSON.parse(JSON.stringify(BEX.insumos||[])); BEX.editando = true; bexPintar(); return; }
+      if(b.id==='bexCancelar'){ if(BEX.copia) BEX.insumos = BEX.copia; BEX.copia = null; BEX.editando = false; bexPintar(); return; }
+      if(b.id==='bexAgregar'){ bexLeerEdicion(); BEX.insumos.push({ id:'', n:'', min:0, stock:null }); bexPintar(); return; }
+      if(b.hasAttribute('data-bexdel')){ bexLeerEdicion(); BEX.insumos.splice(+b.getAttribute('data-bexdel'),1); bexPintar(); return; }
       if(b.id==='bexGuardarLista'){
         var items = BEX.insumos.map(function(x, i){
           var n = document.querySelector('[data-bexn="'+i+'"]'), m = document.querySelector('[data-bexm="'+i+'"]');

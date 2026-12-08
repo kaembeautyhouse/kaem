@@ -216,7 +216,7 @@
       }
       guardar(K_CAT, r); aplicar(r);
     }).catch(function(){
-      if(!previo){ $('grid').innerHTML=''; $('estado').innerHTML='No pudimos conectar 📶 Revisa tu internet y <a href="" style="color:inherit">vuelve a intentar</a>.'; }
+      if(!previo){ $('grid').innerHTML=''; $('estado').style.display='block'; $('estado').innerHTML='No pudimos conectar 📶 Revisa tu internet y <a href="" style="color:inherit">vuelve a intentar</a>.'; }
     });
   }
   function aplicar(r){
@@ -394,6 +394,11 @@
   }
   function pintarHoja(){
     var t=totales(), c=leer('kaem_cliente')||{}, h='<h2>Tu pedido <button class="cerrar" id="cerrarHoja" aria-label="Cerrar">✕</button></h2>';
+    // Lo que el cliente ya escribió se conserva al tocar + / − (antes se repintaba con los datos guardados y se borraba)
+    var escrito={}, mapaC={ cNombre:'nombre', cNit:'nit', cTel:'telefono', cCiudad:'ciudad', cDir:'direccion' };
+    Object.keys(mapaC).concat(['cNotas']).forEach(function(id){ var el=$(id); if(el) escrito[id]=el.value; });
+    if(Object.keys(escrito).length){ var c2={}; for(var kc in c) c2[kc]=c[kc]; Object.keys(mapaC).forEach(function(id){ if(id in escrito) c2[mapaC[id]]=escrito[id]; }); c=c2; }
+    var scrollHoja=$('hojaIn') ? $('hojaIn').scrollTop : 0;
     if(!t.refs){ h+='<p class="vacio estado">Tu pedido está vacío. ¡Agrega tus favoritos! ✨</p>'; $('hojaIn').innerHTML=h; return; }
     Object.keys(CARRITO).forEach(function(s){ var x=VAR[s]; if(!x) return;
       h+='<div class="it"><div class="t">'+esc(x.g.nombre)+(x.v.tono?' · '+esc(x.v.tono):'')+'<small>'+esc(x.g.marca)+' · '+cop(x.v.precio)+' c/u · '+cop(x.v.precio*CARRITO[s])+'</small></div>'
@@ -414,6 +419,8 @@
       +'<button class="btn" id="enviar" type="button" style="width:100%;margin-top:6px"'+(t.falta?' disabled':'')+'>'+(t.falta?'Completa el pedido mínimo':'Enviar pedido ✨')+'</button>'
       +'<p style="text-align:center;font-size:12.5px;color:var(--suave);margin:10px 0 0;line-height:1.5">Tu pedido llega directo a KAÉM 🤎 Te escribimos por WhatsApp para confirmar el pago y el envío.</p>';
     $('hojaIn').innerHTML=h; pintarCuentas();
+    if('cNotas' in escrito && $('cNotas')) $('cNotas').value=escrito.cNotas;
+    if(scrollHoja) $('hojaIn').scrollTop=scrollHoja;
   }
   function enviar(){
     var val=function(id){ return String(($(id)||{}).value||'').trim(); };

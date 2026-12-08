@@ -1,8 +1,24 @@
 {
-  "app": "2026-12-08-65",
-  "servidor": "2026.10.93",
+  "app": "2026-12-08-66",
+  "servidor": "2026.10.94",
   "fecha": "2026-12-08",
   "novedades": [
+    {
+      "titulo": "Pedidos, cobros y catálogos más firmes",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "Al corregir un abono desde Cobrar el saldo se actualiza al instante. Los pedidos ya empacados se pueden editar validando solo lo que aumenta. El flete contraentrega queda igual en el PDF, el Historial y Cartera apenas se registra. Sin señal ni PIN el pedido ya no se pierde, y en modo oscuro todo se lee mejor. En los catálogos, cerrar la foto ampliada ya no cierra el producto y lo escrito en «Tu pedido» no se borra al cambiar cantidades."
+    },
+    {
+      "titulo": "Cuentas que ya no se descuadran",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "El flete contraentrega ya no crea deudas ni ventas fantasma en pedidos devueltos. Estadísticas y el panel BI usan el descuento real de cada marca. Los tonos nuevos respetan los precios propios, cambiar un SKU mueve también ofertas y faltantes, y los cupos, pagos y obligaciones cuadran mejor."
+    },
     {
       "titulo": "Catálogos y avisos mejor cuidados",
       "icono": "rapido",
