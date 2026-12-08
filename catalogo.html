@@ -112,7 +112,7 @@
   /* Hojas: pedido e información del producto */
   .hoja{position:fixed;inset:0;z-index:30;background:rgba(30,22,19,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
   .hoja.on{opacity:1;pointer-events:auto}
-  .hoja-in{background:rgba(247,244,238,.96);-webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px);width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow-y:auto;border-radius:28px 28px 0 0;padding:6px 16px calc(20px + env(safe-area-inset-bottom));
+  .hoja-in{overscroll-behavior:contain;background:rgba(247,244,238,.96);-webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px);width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow-y:auto;border-radius:28px 28px 0 0;padding:6px 16px calc(20px + env(safe-area-inset-bottom));
            transform:translateY(40px);transition:transform .4s var(--ease);overscroll-behavior:contain}
   .hoja.on .hoja-in{transform:none}
   .hoja-in::before{content:'';display:block;width:38px;height:5px;border-radius:3px;background:rgba(44,33,30,.18);margin:6px auto 10px}
@@ -182,7 +182,7 @@
   </div>
 </div></div>
 
-<div class="hoja" id="hoja"><div class="hoja-in" id="hojaIn"></div></div>
+<div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-label="Tu pedido"><div class="hoja-in" id="hojaIn"></div></div>
 <div class="hoja" id="hInfo" role="dialog" aria-modal="true" aria-label="Información del producto"><div class="hoja-in" id="infoIn"></div></div>
 <div class="aviso" id="aviso" role="status"></div>
 
@@ -198,7 +198,7 @@
 
   /* ——— Carga: primero lo guardado (instantáneo), luego lo fresco del servidor ——— */
   function cargar(){
-    if(!CLAVE){ $('estado').textContent='Este enlace está incompleto 🤔 Pídele a KAÉM el enlace de tu catálogo.'; return; }
+    if(!CLAVE){ $('grid').innerHTML=''; $('estado').style.display='block'; $('estado').textContent='Este enlace está incompleto 🤔 Pídele a KAÉM el enlace de tu catálogo.'; return; }
     var previo = leer(K_CAT);
     if(previo && previo.ok) aplicar(previo);
     else { var sk=''; for(var i=0;i<6;i++) sk+='<div class="esqueleto"></div>'; $('grid').innerHTML=sk; }
@@ -321,8 +321,19 @@
     $('hInfo').classList.remove('on'); SON.cerrar(); INFO_G=null;
     if(!desdeAtras){ try{ if(history.state && history.state.info) history.back(); }catch(e){} }
   }
-  window.addEventListener('popstate', function(){ if($('hInfo').classList.contains('on')) cerrarInfo(true); else if($('hoja').classList.contains('on')) $('hoja').classList.remove('on'); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ if($('hInfo').classList.contains('on')) cerrarInfo(); else $('hoja').classList.remove('on'); } });
+  window.addEventListener('popstate', function(){ if($('hInfo').classList.contains('on')) cerrarInfo(true); else cerrarHoja(true); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ if($('hInfo').classList.contains('on')) cerrarInfo(); else cerrarHoja(); } });
+  /* La hoja del pedido: «atrás» del celular la cierra (no se sale del catálogo) y el fondo no se mueve mientras está abierta */
+  function fijarFondo(si){ document.documentElement.style.overflow = document.body.style.overflow = si ? 'hidden' : ''; }
+  function abrirHoja(){
+    $('hoja')._exito=false; pintarHoja(); $('hoja').classList.add('on'); fijarFondo(true); SON.abrir(); vibrar(6);
+    try{ history.pushState({ hoja:1 }, ''); }catch(e){}
+  }
+  function cerrarHoja(desdeAtras){
+    if(!$('hoja').classList.contains('on')) return;
+    $('hoja').classList.remove('on'); fijarFondo(false); SON.cerrar();
+    if(!desdeAtras){ try{ if(history.state && history.state.hoja) history.back(); }catch(e){} }
+  }
 
   /* Precio con la oferta: si el descuento es para todo (sin compra mínima) se muestra el viejo tachado y el nuevo */
   function precioHTML(p, ref){ var n=KC.ofPrecio(p, ref); return n!==p ? '<s>'+cop(p)+'</s>'+cop(n) : cop(p); }
@@ -457,8 +468,8 @@
     var inf=t.closest('[data-info]'); if(inf){ abrirInfo(parseInt(inf.getAttribute('data-info'),10)); return; }
     if(t.closest('#qvFoto')){ $('qvFoto').classList.toggle('full'); SON.tic(); return; }
     if(t.closest('#cerrarInfo') || t===$('hInfo')){ cerrarInfo(); return; }
-    if(t.id==='verPedido'){ $('hoja')._exito=false; pintarHoja(); $('hoja').classList.add('on'); SON.abrir(); vibrar(6); return; }
-    if(t.id==='cerrarHoja' || t.id==='hoja'){ $('hoja').classList.remove('on'); SON.cerrar(); return; }
+    if(t.id==='verPedido'){ abrirHoja(); return; }
+    if(t.closest('#cerrarHoja') || t.id==='hoja'){ cerrarHoja(); return; }
     if(t.id==='enviar'){ enviar(); return; }
   });
   $('hojaIn').addEventListener('input', function(e){

@@ -37,11 +37,18 @@ self.addEventListener('push', function (e) {
     body: d.cuerpo || d.body || '', icon: 'logo.png', badge: 'logo.png', tag: d.tag || 'kaem', renotify: true, data: { url: d.url || './index.html' }
   }));
 });
+/** ¿Esa ventana es la app? (su raíz o index.html; los catálogos viven en la misma dirección y no cuentan) */
+function esVentanaDeLaApp(direccion) {
+  try {
+    var u = new URL(direccion), base = new URL('./', self.location.href);
+    return u.origin === base.origin && (u.pathname === base.pathname || u.pathname === base.pathname + 'index.html');
+  } catch (x) { return false; }
+}
 self.addEventListener('notificationclick', function (e) {
   e.notification.close();
   var url = (e.notification.data && e.notification.data.url) || './index.html';
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
-    for (var i = 0; i < cs.length; i++) { if ('focus' in cs[i]) { try { cs[i].postMessage({ kaem: 'abrir-empaque' }); } catch (x) {} return cs[i].focus(); } }
+    for (var i = 0; i < cs.length; i++) { if (esVentanaDeLaApp(cs[i].url) && 'focus' in cs[i]) { try { cs[i].postMessage({ kaem: 'abrir-empaque' }); } catch (x) {} return cs[i].focus(); } }
     return self.clients.openWindow(url);
   }));
 });

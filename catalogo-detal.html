@@ -98,7 +98,7 @@
   /* ═══ Hojas (producto · bolsa · filtros) ═══ */
   .velo{position:fixed;inset:0;z-index:40;background:rgba(44,33,30,.5);opacity:0;pointer-events:none;transition:opacity .3s}
   .velo.on{opacity:1;pointer-events:auto}
-  .hoja{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:94dvh;max-height:94vh;display:flex;flex-direction:column;background:var(--crema);border-radius:24px 24px 0 0;
+  .hoja{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:94vh;max-height:94dvh;display:flex;flex-direction:column;background:var(--crema);border-radius:24px 24px 0 0;
         transform:translateY(105%);transition:transform .45s var(--ease);box-shadow:var(--sombra);visibility:hidden}
   .hoja.on{transform:none;visibility:visible}
   @media (min-width:820px){
@@ -480,7 +480,7 @@
 
   /* ——— Carga: primero lo guardado (instantáneo) y luego lo fresco ——— */
   function cargar(){
-    if(!CLAVE){ $('estado').innerHTML='<b>Enlace incompleto</b>Pídele a KAÉM el enlace de la tienda.'; return; }
+    if(!CLAVE){ $('grid').innerHTML=''; $('estado').style.display='block'; $('estado').innerHTML='<b>Enlace incompleto</b>Pídele a KAÉM el enlace de la tienda.'; return; }
     FAV = leer(K_FAV) || {};
     var previo = leer(K_CAT);
     if(previo && previo.ok) aplicar(previo);
@@ -506,7 +506,7 @@
     // Oferta vigente (Black Friday u otra): el servidor manda r.oferta; los catálogos antiguos solo traían r.descuento
     KC.ofFijar(r.oferta || (r.descuento && r.descuento.pct ? { nombre:'Descuento', pct:r.descuento.pct, minimo:r.descuento.minimo||0, hasta:'', marcas:{} } : null));
     var ofA = KC.ofActiva(); CAT.descuento = (ofA && ofA.pct) ? { pct:ofA.pct, minimo:ofA.minimo||0 } : null;
-    KC.ofVencio = function(){ CAT.descuento = null; pintar(false); pintarBarra(true); if(PASO==='datos' && HOJAS.some(function(h){ return h.id==='hBolsa'; })) pintarBolsa(); };
+    KC.ofVencio = function(){ CAT.descuento = null; pintar(false); pintarBarra(true); if($('hProd').classList.contains('on')) pintarProducto(false); if(PASO==='datos' && HOJAS.some(function(h){ return h.id==='hBolsa'; })) pintarBolsa(); };
     var ofSig = JSON.stringify(ofA); if(ofSig !== window.__ofSig){ window.__ofSig = ofSig; KC.ofBanner('ofBox'); }
     r.productos.forEach(function(g, i){ g.i = i; g.nombre = KC.titulo(g.nombre); g.variantes.forEach(function(v){ VAR[v.sku] = { g:g, v:v }; }); });
     var c = leer(K_CAR) || {}; CARRITO = {};
@@ -537,7 +537,7 @@
     usar.forEach(function(x){ h+='<button class="chip'+(FILTRO[campo]===x?' on':'')+'" data-c="'+esc(x)+'" role="tab">'+esc(x)+'</button>'; });
     $('chips').innerHTML=h; flechasChips();
   }
-  function precioMin(g){ return Math.min.apply(null, g.variantes.map(function(v){ return v.precio; })); }
+  function precioMin(g){ return Math.min.apply(null, g.variantes.map(function(v){ return precioVis(v.precio, KC.ofRef(g,v)); })); }   // lo que se ve en la tarjeta (con la oferta)
   /* Rangos de precio según lo que de verdad hay en el catálogo: tres tramos con la misma cantidad de productos (redondeados a $5.000) */
   function rangosPrecio(){
     var p=CAT.productos.map(precioMin).sort(function(a,b){ return a-b; }); if(p.length<6) return [];
@@ -557,9 +557,8 @@
       if(q.length){ var tx=sinTildes(g.nombre+' '+g.marca+' '+(g.tipo||'')+' '+g.variantes.map(function(v){ return v.tono; }).join(' ')); return q.every(function(w){ return tx.indexOf(w)>=0; }); }
       return true;
     });
-    var pm=function(g){ return Math.min.apply(null, g.variantes.map(function(v){ return v.precio; })); };
-    if(FILTRO.orden==='menor') lista=lista.slice().sort(function(a,b){ return pm(a)-pm(b); });
-    else if(FILTRO.orden==='mayor') lista=lista.slice().sort(function(a,b){ return pm(b)-pm(a); });
+    if(FILTRO.orden==='menor') lista=lista.slice().sort(function(a,b){ return precioMin(a)-precioMin(b); });
+    else if(FILTRO.orden==='mayor') lista=lista.slice().sort(function(a,b){ return precioMin(b)-precioMin(a); });
     else if(FILTRO.orden==='az') lista=lista.slice().sort(function(a,b){ return a.nombre.localeCompare(b.nombre); });
     return lista;
   }
@@ -660,8 +659,8 @@
   function marcarTope(){ var b=document.querySelector('#hpCuerpo [data-q="1"]'); if(b){ var t=PROD.cant>=topeDe(PROD.sku); b.classList.toggle('tope', t); var l=$('hpDisp'); if(l && t) l.textContent='Unidades máximas'; else pintarDisp(); } }
   function pintarDisp(){ var v=VAR[PROD.sku].v; $('hpDisp').textContent = v.etiqueta==='Disponible' ? '' : '¡Quedan pocas!'; }
   function pintarPieProducto(){
-    var v=VAR[PROD.sku].v, enBolsa=CARRITO[PROD.sku]||0;
-    $('hpPie').innerHTML='<button class="btn" id="hpAgregar" type="button">'+(enBolsa?'Actualizar bolsa':'Agregar a la bolsa')+' · '+cop(v.precio*PROD.cant)+'</button>';
+    var v=VAR[PROD.sku].v, enBolsa=CARRITO[PROD.sku]||0, unidad=precioVis(v.precio, KC.ofRef(CAT.productos[PROD.i], v));
+    $('hpPie').innerHTML='<button class="btn" id="hpAgregar" type="button">'+(enBolsa?'Actualizar bolsa':'Agregar a la bolsa')+' · '+cop(unidad*PROD.cant)+'</button>';
   }
   function enlazarGaleria(){
     var pista=$('galPista'); if(!pista) return;
@@ -677,7 +676,7 @@
   function irFoto(k){ var p=$('galPista'); if(p) p.scrollTo({ left:k*p.clientWidth, behavior:'smooth' }); }
   function cambiarTono(sku){
     if(!VAR[sku]) return; var g=CAT.productos[PROD.i]; PROD.sku=sku; TONO_SEL[g.id]=sku; PROD.cant=Math.max(1, CARRITO[sku]||1); vibrar(6); SON.tono();
-    var pista=$('galPista'), pos=pista?pista.scrollTop:0; pintarProducto(false); $('hpCuerpo').scrollTop = pos;
+    var pos=$('hpCuerpo').scrollTop; pintarProducto(false); $('hpCuerpo').scrollTop = pos;
     try{ history.replaceState(history.state, '', location.pathname+location.search+'#s='+encodeURIComponent(sku)); }catch(e){}
     pintar(false);
   }
@@ -686,7 +685,7 @@
     if(!rel.length){ $('rel').innerHTML=''; return; }
     $('rel').innerHTML='<h3>También te puede gustar</h3><div class="rel-fila">'+rel.map(function(x){
       var f=(x.fotos&&x.fotos[0])||x.foto;
-      return '<button type="button" data-rel="'+x.i+'"><div class="ph" data-mk="'+esc(x.marca)+'">'+(f?imgTag(f,x.nombre,300,'132px',' loading="lazy"'):'<div class="vacio">'+esc(x.marca)+'</div>')+'</div><span>'+esc(x.nombre)+'<small> · '+cop(Math.min.apply(null,x.variantes.map(function(v){return v.precio;})))+'</small></span></button>';
+      return '<button type="button" data-rel="'+x.i+'"><div class="ph" data-mk="'+esc(x.marca)+'">'+(f?imgTag(f,x.nombre,300,'132px',' loading="lazy"'):'<div class="vacio">'+esc(x.marca)+'</div>')+'</div><span>'+esc(x.nombre)+'<small> · '+cop(precioMin(x))+'</small></span></button>';
     }).join('')+'</div>';
   }
   /* Ficha técnica: descripción, beneficios, modo de uso… (se pide al abrir; queda en memoria) */
@@ -773,15 +772,18 @@
   function topeDe(sku){ var v=VAR[sku]&&VAR[sku].v; return (v && v.max!=null) ? Math.min(MAX_LINEA, v.max) : MAX_LINEA; }
   function avisoTope(){ SON.error(); vibrar([30,40,30]); aviso('Llegaste a las unidades máximas de este producto 🤎'); }
   function cambiarLinea(sku, cant){
-    var tope=topeDe(sku); if(cant>tope){ cant=tope; avisoTope(); }
+    var tope=topeDe(sku), topado=cant>tope; if(topado){ cant=tope; avisoTope(); }
     cant=Math.max(0, cant); if(cant) CARRITO[sku]=cant; else delete CARRITO[sku];
     guardar(K_CAR, CARRITO); IDEM_PEDIDO='';
+    return topado;
   }
   function agregarRapido(i){
     var g=CAT.productos[i]; if(!g) return;
     if(g.variantes.length>1){ abrirProducto(i); return; }
-    var sku=g.variantes[0].sku; cambiarLinea(sku, (CARRITO[sku]||0)+1); vibrar(10); rebote(); SON.agregar();
-    pintar(false); pintarContadores(); pintarBarra(false); aviso('✓ '+g.nombre+' en tu bolsa', 1500);
+    var sku=g.variantes[0].sku, topado=cambiarLinea(sku, (CARRITO[sku]||0)+1);
+    pintar(false); pintarContadores(); pintarBarra(false);
+    if(topado) return;   // ya sonó y se avisó que no caben más: no se tapa con «en tu bolsa»
+    vibrar(10); rebote(); SON.agregar(); aviso('✓ '+g.nombre+' en tu bolsa', 1500);
   }
   function rebote(){ var b=$('bBolsa'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
   function agregarDesdeProducto(){

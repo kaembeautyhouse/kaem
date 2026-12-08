@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-08-64",
-  "servidor": "2026.10.92",
+  "app": "2026-12-08-65",
+  "servidor": "2026.10.93",
   "fecha": "2026-12-08",
   "novedades": [
+    {
+      "titulo": "Catálogos y avisos mejor cuidados",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "En la tienda Detal el botón, los filtros y los sugeridos usan el precio con oferta. En el catálogo de distribuidor y mayorista, «atrás» cierra el pedido sin salirse. Un enlace incompleto ahora lo dice claro. Tocar un aviso de Bodega abre la app y no un catálogo. El servidor ya no responde datos por la dirección directa."
+    },
     {
       "titulo": "Pantallas más claras y seguras",
       "icono": "rapido",
