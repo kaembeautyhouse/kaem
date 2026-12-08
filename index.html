@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-06-62';
+    const APP_VERSION = '2026-12-07-63';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -516,7 +516,7 @@
       // ——— Versión mínima del servidor que esta app necesita ———
       // La app y el servidor se publican por separado: si la app es nueva y el servidor sigue viejo,
       // algunas funciones fallarían con "Acción no reconocida". Se avisa una vez, con claridad.
-      var SRV_MINIMA = '2026.10.91', __avisoSrv = false;
+      var SRV_MINIMA = '2026.10.92', __avisoSrv = false;
       window.__kaemSrvMinima = SRV_MINIMA;
       function avisarServidorViejo(v) {
         window.__kaemSrvVersion = v;
@@ -8137,8 +8137,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function cliDuplicados(){
       var gr = {}, vistos = {}, res = [];
       CLIENTES.lista.forEach(function(c){
-        var ks = [], nn = cliNormNombre(c.nombre), nit = String(c.nit || '').replace(/\D/g, '');
-        // Un documento genérico (222222222222, el del catálogo Detal) lo usan clientes distintos: no sirve para detectar repetidos
+        var ks = [], nn = cliNormNombre(c.nombre), nit = String(c.nit || '').trim().replace(/-\s*\d\s*$/, '').replace(/\D/g, '');
+        // Un documento genérico (222222222222 o 222222222222-7, el del catálogo Detal; el dígito de verificación no cuenta) lo usan clientes distintos: no sirve para detectar repetidos
         var nitGenerico = nit.length >= 6 && /^(\d)\1+$/.test(nit);
         if(nn.length >= 4) ks.push('n:' + nn); if(nit.length >= 5 && !nitGenerico) ks.push('i:' + nit);
         ks.forEach(function(k){ (gr[k] = gr[k] || []).push(c); });
@@ -10293,7 +10293,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
 
     // ——— Clientes (autocompletado, con Cédula/NIT) ———
     // Un documento genérico (222222222222, el del catálogo Detal) lo usan clientes distintos: no sirve de llave para reconocer a alguien
-    function nitUtil_(c){ var n=String((c&&c.nit)||'').replace(/\D/g,''); return (n.length>=6 && /^(\d)\1+$/.test(n)) ? '' : ((c&&c.nit)||''); }
+    function nitUtil_(c){ var n=String((c&&c.nit)||'').trim().replace(/-\s*\d\s*$/,'').replace(/\D/g,'');   /* 222222222222-7: el dígito de verificación no cuenta */ return (n.length>=6 && /^(\d)\1+$/.test(n)) ? '' : ((c&&c.nit)||''); }
     function loadClients(){ try{ return JSON.parse(localStorage.getItem('kaem_clients')||'[]'); }catch(e){ return []; } }
 
     // Directorio de clientes desde el SERVIDOR (hoja PEDIDOS): igual en todos los
@@ -10376,10 +10376,15 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       if(!p.cliente.nombre) return 'Ingresa el nombre del cliente.';
       if(!p.cliente.nit) return 'La Cédula / NIT del cliente es obligatoria.';
       if(AJUSTES.inventarioEstricto){
-        for(var i=0;i<p.items.length;i++){
-          var pr=findProduct(p.items[i].sku); if(!pr) continue;
-          if(p.items[i].cantidad > (Number(pr.stock)||0))
-            return 'Inventario estricto: '+p.items[i].nombre+' supera el stock disponible ('+(Number(pr.stock)||0)+' un.).';
+        // Por SKU se suman la línea normal y sus probadores, contra lo DISPONIBLE (físico − reservado). Si se edita un
+        // pedido que aún no se empaca, lo que él mismo ya reservó vuelve a contar como disponible.
+        var porSku={}, nomSku={}, propio={};
+        p.items.forEach(function(it){ var k=String(it.sku||''); porSku[k]=(porSku[k]||0)+(Number(it.cantidad)||0); if(!it.esProbador||!nomSku[k]) nomSku[k]=it.nombre; });
+        if(editingRef){ var ob=findHistByRef(editingRef); if(ob && !/EMPACADO/i.test(String(ob.estado||''))) (ob.items||[]).forEach(function(it){ var k=String(it.sku||''); propio[k]=(propio[k]||0)+(Number(it.cantidad)||0); }); }
+        for(var k in porSku){
+          var pr=findProduct(k); if(!pr) continue;
+          var disp=(pr.disponibleReal!=null?Number(pr.disponibleReal):(Number(pr.stock)||0))+(propio[k]||0);
+          if(porSku[k] > disp) return 'Inventario estricto: '+nomSku[k]+' supera lo disponible ('+Math.max(0,disp)+' un., contando los probadores).';
         }
       }
       return null;
@@ -10464,6 +10469,11 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
             // El abono de la pantalla era MENOR que lo ya cobrado: el servidor NO borra pagos registrados (se conserva lo cobrado). Se explica y se ofrece el camino.
             var ap=res.avisoPagos;
             toast('Ojo: esta remisión ya tiene '+cop(ap.registrado)+' en pagos registrados, por eso el abono sigue en '+cop(ap.registrado)+' (pusiste '+cop(ap.enviado)+'). Si algún pago está repetido o mal, corrígelo ahí.','error',16000,{ accion:'Ver pagos', fn:function(){ if(window.abrirRecibosDe) window.abrirRecibosDe(ap.remision||p.remision); } });
+            beep('error');
+          }
+          if(res.aFavorCliente && res.aFavorCliente.monto>0){
+            var af=res.aFavorCliente;   // el pedido quedó por debajo de lo ya pagado: el cliente tiene saldo a favor
+            toast('Ojo: el cliente ya había pagado '+cop(af.pagado)+' y el pedido quedó en '+cop(af.total)+'. Tiene '+cop(af.monto)+' a favor: devuélvelo o descuéntalo del próximo pedido.','error',16000);
             beep('error');
           }
           if(res.cartera && res.cartera.ok===false){
@@ -10743,7 +10753,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         id:        String(o.backendId || o.remision || o.id || '').trim()
       };
 
-      var enServidor = (o.synced === true) && !isPendingRef(payload.clientRef);
+      // Ya está en la hoja si se sincronizó alguna vez (tiene número del servidor) o si lo pendiente es solo una EDICIÓN:
+      // antes, editar sin conexión y luego anular lo borraba solo del dispositivo y el pedido seguía vivo en el servidor.
+      var pendDel = loadPending().filter(function(x){ return x.clientRef===payload.clientRef; })[0];
+      var enServidor = o.synced === true || !!o.backendId || !!(pendDel && pendDel._op === 'update');
       // Nunca llegó a la hoja → basta con borrarlo del dispositivo
       if(!enServidor){ finishOrderDelete(payload.clientRef, 'Remisión anulada'); return; }
       if(navigator.onLine===false){ toast('Sin conexión · conéctate para anular la remisión y devolver el stock.','error'); beep('error'); return; }
@@ -11610,7 +11623,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         if (!hayLinea && !(pctG > 0)){ var base0 = (d.subtotal != null) ? toNum(d.subtotal) : calcSub; if (base0 > 0) pctG = R.descuento * 100 / base0; }
         var ult = -1, sumD = 0;
         R.filas.forEach(function(f, i){
-          if (f.prob) return;
+          if (f.prob && f.prob !== 'half') return;   // el probador ½ se cobra: el descuento general también le aplica (como en el servidor)
           var pct = hayLinea ? toNum((items[i] || {}).descPct) : pctG;
           f.pct = pct; f.dscto = pct > 0 ? Math.round(f.tot * pct / 100) : 0;
           if (f.dscto > 0){ sumD += f.dscto; ult = i; }

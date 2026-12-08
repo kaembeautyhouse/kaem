@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-06-62",
-  "servidor": "2026.10.91",
-  "fecha": "2026-12-06",
+  "app": "2026-12-07-63",
+  "servidor": "2026.10.92",
+  "fecha": "2026-12-07",
   "novedades": [
+    {
+      "titulo": "Cuentas, inventario y cupos más exactos",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "Al editar un pedido ya pagado, la app avisa si el cliente queda con saldo a favor. Finanzas ya no cuenta dos veces un crédito que se pasó a contado. El cobro de varias remisiones con descuento cuadra exacto. El flete contraentrega se ajusta bien si se corrige, si el pedido cambia o si se devuelve todo. Los precios propios, la lista de compra (ahora resta lo reservado y separa cada línea), el cupo al cambiar el teléfono o unir clientes y el aviso de faltantes (sin nombre ni dinero en la notificación) quedaron corregidos."
+    },
     {
       "titulo": "Catálogos más pulidos",
       "icono": "rapido",
