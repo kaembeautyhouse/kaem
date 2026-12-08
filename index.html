@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-07-63';
+    const APP_VERSION = '2026-12-08-64';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -1463,6 +1463,7 @@
        :root.theme-dark se activa por JS según lo elegido en Ajustes (Automático
        usa el sistema operativo como antes, pero Claro/Oscuro fuerzan uno fijo). */
     :root.theme-dark{
+      color-scheme:dark;   /* controles del sistema (calendario, listas, barras) también en oscuro */
       --crema:#1C1714; --crema-2:#241D19; --blanco:#2C2219;
       --rojo-txt:#F0907A; --sobre-acento:#1C1714;   /* rojo legible sobre fondo oscuro · texto sobre acentos claros */
       --salvia-txt:#A9BBA7; --terracota-txt:#D8957D;
@@ -2891,6 +2892,9 @@
     /* — Modo cliente: solo el catálogo — */
     .modo-cliente .hub-priv{display:none !important}
     .modo-cliente .hub-side{display:none}
+    /* Modo cliente: en la barra solo quedan Inicio e Inventario (los módulos privados no se ven ni se abren) */
+    html.modo-cliente .bottom-nav .nav-item:not(#nav-hub):not(#nav-consultar){display:none !important}
+    html.modo-cliente .bottom-nav .nav-sep{display:none !important}
 
     /* — Gastos y viáticos — */
     .gs-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
@@ -3393,7 +3397,7 @@
     .wa-chip{min-height:44px;display:inline-flex;align-items:center}
     .cfg-enl b small,.cfg-card small{font-size:max(11px,.9em)}
     /* ═══ Avisos (toast) ═══ */
-    .toast-wrap{position:fixed;top:max(10px,calc(env(safe-area-inset-top,0px) + 6px));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:80;pointer-events:none;padding:0 12px}
+    .toast-wrap{position:fixed;top:max(10px,calc(env(safe-area-inset-top,0px) + 6px));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:180;pointer-events:none;padding:0 12px}
     .toast{--tn:var(--salvia);--tt:var(--salvia-txt);--tb:var(--st-wa-bg);--tl:var(--st-wa-border);
       position:relative;overflow:hidden;pointer-events:auto;width:100%;max-width:440px;display:flex;align-items:flex-start;gap:12px;padding:12px 8px 14px 12px;
       background:var(--tb);border:1px solid var(--tl);border-radius:18px;color:var(--espresso);box-shadow:0 14px 34px -10px rgba(44,33,30,.30),0 2px 6px rgba(44,33,30,.06);
@@ -3974,7 +3978,7 @@
     .ent-filtro{display:flex;width:100%;overflow-x:auto;box-sizing:border-box}
     .ent-filtro .seg{flex:1 0 auto;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12.5px;line-height:1.1;white-space:nowrap;padding:4px 10px}
     .ent-filtro .seg em{font-style:normal;font-weight:700;font-size:14px}
-    .ent-lote{width:100%;margin:10px 0 0;min-height:44px;font-size:13.5px;background:var(--salvia-txt)!important;border-color:var(--salvia-txt)!important;color:#fff!important}
+    .ent-lote{width:100%;margin:10px 0 0;min-height:44px;font-size:13.5px;background:var(--salvia-txt)!important;border-color:var(--salvia-txt)!important;color:var(--crema)!important}
     .ent-cuenta{font-size:12px;color:var(--texto-suave);margin:8px 2px 6px;min-height:14px}
     .ent-card{background:var(--crema-2);border:1px solid var(--linea);border-radius:16px;padding:12px 14px;margin-bottom:10px}
     .ent-card.ent-por,.ent-card.ent-sin{border-color:var(--st-soon-border);background:var(--st-soon-bg)}
@@ -3991,7 +3995,7 @@
     .ent-st.road{background:var(--crema-3);color:var(--espresso);border:1px solid var(--linea)}
     .ent-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
     .ent-btns button{flex:1 1 150px;min-height:46px;border-radius:12px;font-family:'Jost',sans-serif;font-size:14px;font-weight:600;cursor:pointer}
-    .ent-ok{background:var(--salvia-txt);color:#fff;border:none}
+    .ent-ok{background:var(--salvia-txt);color:var(--crema);border:none}
     .ent-edit{background:var(--blanco);color:var(--espresso);border:1.5px solid var(--piedra)}
     .ent-ok:active,.ent-edit:active{transform:scale(.98)}
     .ent-box .lbl.ent-paso{margin:14px 0 8px;font-size:14px!important;font-weight:700;text-transform:none!important;letter-spacing:0!important;color:var(--espresso)}
@@ -4027,7 +4031,7 @@
     .pago-descbox .pago-paso small{font-weight:400;color:var(--texto-suave)}
     .pago-descbox .pago-desc-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
     .pago-descbox .pago-desc-btns button{flex:1 1 auto;min-height:46px;min-width:64px;padding:0 12px;border:1.5px solid var(--piedra);border-radius:12px;background:var(--blanco);color:var(--espresso);font-family:'Jost',sans-serif;font-size:14px;font-weight:600;cursor:pointer}
-    .pago-descbox .pago-desc-btns button.on,.pago-red button.on{background:var(--espresso);border-color:var(--espresso);color:#fff}
+    .pago-descbox .pago-desc-btns button.on,.pago-red button.on{background:var(--espresso);border-color:var(--espresso);color:var(--crema)}
     .pago-pct-otro{display:flex;align-items:center;gap:6px;flex:1 1 120px;min-height:46px;padding:0 10px;border:1.5px solid var(--piedra);border-radius:12px;background:var(--blanco)}
     .pago-pct-otro span{font-size:13px;font-weight:600;color:var(--texto-suave);white-space:nowrap}
     .pago-pct-otro input{width:100%;min-width:0;border:none;background:transparent;font-size:16px;font-weight:600;color:var(--espresso);text-align:right;outline:none}
@@ -4042,7 +4046,7 @@
     .pr-desc{color:var(--st-soon-text)}
     .pr-total{border-top:1px solid var(--linea);margin-top:4px;padding-top:6px;font-size:15.5px}
     .pr-nota{margin:6px 0 0;font-size:12.5px;color:var(--texto-suave)}
-    .pago-err{color:var(--rojo,#B3261E);font-weight:600}
+    .pago-err{color:var(--rojo-txt,#B3261E);font-weight:600}
     #pagoOtrasWrap{margin-top:10px}
 
     /* ——— Ajuste automático del pedido por faltantes (al empacar) ——— */
@@ -4074,7 +4078,8 @@
          con un halo que respira detrás, una línea con resplandor que se desliza y el mensaje de lo que se está haciendo.
        · Línea terracota de 2 px arriba mientras el servidor trabaja (solo si tarda más de medio segundo: no parpadea).
        · Esqueletos con brillo suave en las listas. Todo se detiene si el celular pide «reducir movimiento». */
-    .overlay{z-index:120;background:rgba(44,33,30,.22);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+    /* Capas, de abajo hacia arriba: modales 75–90 · cajón de tonos 120 · carga 130 · Novedades 160 · avisos 180 · bloqueo 200 */
+    .overlay{z-index:130;background:rgba(44,33,30,.22);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
     .k-load{--k-aura:rgba(201,152,95,.34);position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;padding:20px 30px 17px;border-radius:22px;border:1px solid transparent;
       background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(249,244,237,.9));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
       box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 24px 54px rgba(44,33,30,.24),0 2px 8px rgba(44,33,30,.08);animation:kLoadIn .3s ease both}
@@ -4168,7 +4173,7 @@
     .pk-push .btn-solid{width:100%}
 
     /* ═══ Ventana de novedades / versión nueva ═══ */
-    .nv-fondo{position:fixed;inset:0;z-index:99990;background:rgba(30,22,19,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Jost',system-ui,sans-serif;animation:nvFondo .2s ease both}
+    .nv-fondo{position:fixed;inset:0;z-index:160;background:rgba(30,22,19,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Jost',system-ui,sans-serif;animation:nvFondo .2s ease both}
     .nv-hoja{background:var(--crema);color:var(--espresso);border-radius:26px;padding:18px 18px 16px;width:100%;max-width:430px;max-height:90vh;max-height:90dvh;overflow:auto;box-shadow:0 22px 60px rgba(0,0,0,.35);animation:nvHoja .28s cubic-bezier(.2,.8,.2,1) both}
     .nv-top{display:flex;align-items:flex-start;gap:12px}
     .nv-badge{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--rosa);color:var(--terracota-txt)}
@@ -4361,7 +4366,7 @@
     .bod-aviso.urgente{background:var(--st-late-bg);border-color:var(--st-late-border);color:var(--st-late-text)}
     .bod-card.urgente{border-color:var(--st-late-border);box-shadow:0 0 0 1px var(--st-late-border),var(--sombra)}
     .bod-card.urgente .bod-card-ico{background:var(--st-late-bg);color:var(--st-late-text)}
-    .bod-urg{display:inline-block;align-self:flex-start;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:2px 8px;border-radius:999px;background:var(--st-late-text,#9A4535);color:#fff;margin-bottom:3px}
+    .bod-urg{display:inline-block;align-self:flex-start;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:2px 8px;border-radius:999px;background:var(--st-late-text,#9A4535);color:var(--crema,#fff);margin-bottom:3px}
     .bod-card-nota{display:flex;align-items:flex-start;gap:6px;margin-top:6px;padding:6px 9px;border-radius:10px;background:var(--st-espera-bg);font-size:12.5px;color:var(--espresso);line-height:1.35}
     .bod-card-nota svg{flex:none;width:14px;height:14px;margin-top:2px;color:var(--texto-suave)}
     /* lista de revisión */
@@ -4416,7 +4421,7 @@
     .sug-chip span{flex:1;min-width:0;display:flex;flex-direction:column}
     .sug-chip b{font-size:13.5px;font-weight:600;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .sug-chip small{font-size:11px;color:var(--texto-suave)}
-    .sug-chip em{flex:none;font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--espresso);color:#fff;font-weight:700}
+    .sug-chip em{flex:none;font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--espresso);color:var(--crema);font-weight:700}
     .sug-todos{display:block;width:100%;margin-top:8px;padding:6px;background:none;border:0;color:var(--terracota-txt);font:600 12.5px 'Jost',sans-serif;cursor:pointer}
     .sug-fin{margin:0;font-size:13px;color:var(--st-wa-text)}
     #galMas.auto{background:none;border:0;color:var(--texto-suave);font-size:12.5px;pointer-events:none}
@@ -4440,15 +4445,21 @@
 .uso-msg{margin:0 0 10px;padding:9px 12px;border-radius:12px;background:rgba(143,160,142,.18);font-weight:500}
 .uso-msg.atencion{background:rgba(214,160,60,.2)}.uso-msg.alto{background:rgba(169,75,54,.18)}
 .uso-fila{margin:10px 0}
-.uso-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:5px}.uso-top span{color:var(--suave,#6B5B52);font-size:12.5px;text-align:right}
+.uso-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:5px}.uso-top span{color:var(--texto-suave,#6B5B52);font-size:12.5px;text-align:right}
 .uso-bar{height:10px;border-radius:999px;background:rgba(44,33,30,.1);overflow:hidden}
 .uso-bar i{display:block;height:100%;border-radius:999px;background:var(--salvia-txt,#5E7160);transition:width .5s var(--ease,ease)}
 .uso-bar.atencion i{background:#C98B1F}.uso-bar.alto i{background:#A94B36}
-.uso-sub{margin:14px 0 4px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--suave,#6B5B52)}
-.uso-lista{list-style:none;margin:0;padding:0}.uso-lista li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--linea,#e4dccf);font-size:12.5px}.uso-lista span{color:var(--suave,#6B5B52);text-align:right}
+.uso-sub{margin:14px 0 4px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--texto-suave,#6B5B52)}
+.uso-lista{list-style:none;margin:0;padding:0}.uso-lista li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--linea,#e4dccf);font-size:12.5px}.uso-lista span{color:var(--texto-suave,#6B5B52);text-align:right}
 @media (prefers-reduced-motion:reduce){.uso-bar i{transition:none}}
 /* Celular y tablet: los campos siempre a 16 px, así el iPhone no hace zoom al tocarlos */
-@media (hover:none) and (pointer:coarse){ input,select,textarea{font-size:16px !important} }
+@media (hover:none) and (pointer:coarse){ input,select,textarea{font-size:16px !important}
+  /* Los campos que ya son GRANDES (16 px o más no provocan zoom) conservan su tamaño */
+  .gs-rap-monto input{font-size:34px !important} input.ent-plazo-in{font-size:20px !important} .stepper input{font-size:19px !important} .stk-stepper input{font-size:24px !important}
+}
+/* Modo oscuro: ventanas de foto y flecha de las listas desplegables */
+:root.theme-dark .fv-x, :root.theme-dark .fv-ico-sm{background:rgba(36,29,25,.92);color:var(--espresso)}
+:root.theme-dark select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23F2E9DF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>")}
 /* Foto grande de la vitrina: al ampliar cabe SIEMPRE en la pantalla (antes, en tablet, el nombre y el precio quedaban cortados abajo) */
 .fv-sheet.grande{max-height:96vh;max-height:96dvh;overflow-y:auto;overscroll-behavior:contain}
 .fv-sheet.grande .fv-img{aspect-ratio:auto;height:calc(96vh - 190px);height:calc(96dvh - 190px);max-height:none}
@@ -4462,8 +4473,8 @@
 /* Flete contraentrega */
 .hist-ce{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 2px;padding:8px 10px;border-radius:12px;background:rgba(143,160,142,.16);font-size:13px}
 .hist-ce.pend{background:rgba(214,160,60,.2);box-shadow:inset 0 0 0 1px rgba(201,139,31,.45)}
-.hist-ce-b{display:flex;gap:6px;flex-wrap:wrap}.hist-ce button{border:1px solid var(--linea,#d9d0c3);background:var(--blanco,#fff);border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:600;min-height:34px;cursor:pointer}
-.hist-ce button.ce-reg{background:var(--espresso,#2C211E);color:#fff;border-color:transparent}
+.hist-ce-b{display:flex;gap:6px;flex-wrap:wrap}.hist-ce button{color:var(--espresso);border:1px solid var(--linea,#d9d0c3);background:var(--blanco,#fff);border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:600;min-height:34px;cursor:pointer}
+.hist-ce button.ce-reg{background:var(--espresso,#2C211E);color:var(--crema,#fff);border-color:transparent}
 .fce-info{margin:0 0 10px;font-size:14px;line-height:1.45}
 .pg-ce-hint{margin:6px 2px 0}
 .pkb-ce{box-shadow:inset 0 0 0 2px rgba(201,139,31,.55)}
@@ -4518,7 +4529,7 @@
 #pgCats button small{font-size:11px;color:var(--texto-suave);letter-spacing:.04em}
 #pgCats button b{font-size:15px;font-weight:600}
 #pgCats button .ahorro{font-size:10.5px;color:var(--st-wa-text)}
-#pgCats button.on{background:var(--espresso);border-color:var(--espresso);color:var(--crema)}#pgCats button.on small,#pgCats button.on .ahorro{color:rgba(247,244,238,.8)}
+#pgCats button.on{background:var(--espresso);border-color:var(--espresso);color:var(--crema)}#pgCats button.on small,#pgCats button.on .ahorro{color:var(--crema);opacity:.82}
 #pgCats .pg-chip-todas{justify-content:center;min-width:64px;font-weight:600;font-size:14px}
 .pg-card{padding:14px 15px}
 .pg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -4531,8 +4542,8 @@
 .pg-link{flex:0 0 auto;border:0;background:transparent;color:var(--texto-suave);font:inherit;font-size:13px;padding:10px 8px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
 .pg-mas>summary{list-style:none;cursor:pointer}.pg-mas>summary::-webkit-details-marker{display:none}.pg-mas>summary::after{content:' ▾';color:var(--texto-suave)}.pg-mas[open]>summary::after{content:' ▴'}
 .pg-elegir{display:flex;flex-direction:column;gap:10px}
-.pg-op{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--linea);background:var(--blanco);color:var(--espresso);font:inherit;cursor:pointer;box-shadow:var(--sombra)}
-.pg-op:active{transform:scale(.99)}.pg-op b{display:block;font-size:15.5px;font-weight:600}.pg-op small{display:block;margin-top:3px;font-size:12.5px;color:var(--texto-suave);line-height:1.35}
+.pge-op{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--linea);background:var(--blanco);color:var(--espresso);font:inherit;cursor:pointer;box-shadow:var(--sombra)}
+.pge-op:active{transform:scale(.99)}.pge-op b{display:block;font-size:15.5px;font-weight:600}.pge-op small{display:block;margin-top:3px;font-size:12.5px;color:var(--texto-suave);line-height:1.35}
 .cfg-check{display:flex;align-items:flex-start;gap:10px;margin:6px 0;font-size:14px;line-height:1.35}.cfg-check input{width:20px;height:20px;margin:1px 0 0;flex:0 0 auto}
 /* ═══ Rótulos de envío ═══ */
 .rot-sheet #rotBuscar{width:100%;margin:10px 0 8px}
@@ -4562,7 +4573,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
 .cmp-btns{display:flex;gap:8px;margin-top:8px}.cmp-btns button{flex:1}
 .bod-extras{margin:10px 0}.bex-q{padding:12px 14px;border-radius:14px;background:var(--blanco,#fff);border:1px solid var(--linea,#D2C2B2);margin-bottom:10px;font-size:14px}.bex-q b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.7;margin-bottom:3px}
 .bex-ins{border:1px solid var(--linea,#D2C2B2);border-radius:14px;background:var(--blanco,#fff);padding:0 14px}.bex-ins summary{display:flex;justify-content:space-between;align-items:center;padding:12px 0;cursor:pointer;font-weight:600;font-size:14px}.bex-ins summary em{font-style:normal;font-size:12px;opacity:.7}
-.bex-fila{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--linea,#D2C2B2);font-size:14px}.bex-fila small{display:block;font-size:11px;opacity:.65}.bex-fila input{width:96px;padding:9px;border-radius:10px;border:1px solid var(--linea,#D2C2B2);font:inherit;text-align:right}.bex-fila.bajo span{color:#A04632;font-weight:700}
+.bex-fila{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--linea,#D2C2B2);font-size:14px}.bex-fila small{display:block;font-size:11px;opacity:.65}.bex-fila input{width:96px;padding:9px;border-radius:10px;border:1px solid var(--linea,#D2C2B2);font:inherit;text-align:right}.bex-fila.bajo span{color:var(--rojo-txt,#A04632);font-weight:700}
 .bex-btns{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 14px}.bex-btns button{flex:1 1 auto}
 .bex-edit{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--linea,#D2C2B2)}.bex-edit input[type=text]{flex:1;min-width:0}.bex-edit input[type=number]{width:70px}.bex-edit input{padding:9px;border-radius:10px;border:1px solid var(--linea,#D2C2B2);font:inherit}.bex-edit button{border:0;background:none;font-size:16px;cursor:pointer;color:#A04632}
 .chk-prob{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:7px;background:#E5DDD0;color:#2C211E;margin-left:4px}
@@ -6820,10 +6831,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
   <div class="modal" id="pgElegirModal">
     <div class="sheet pg-elegir" id="pgElegir">
       <h3>¿Qué vas a registrar?</h3>
-      <button type="button" class="pg-op" data-pre="prov"><b>Factura de un proveedor</b><small>Lo que le debes a una marca (con descuento y factura PDF)</small></button>
-      <button type="button" class="pg-op" data-pre="prest"><b>Préstamo o crédito en cuotas</b><small>Banco, familiar o amigo: lleva la cuenta de las cuotas</small></button>
-      <button type="button" class="pg-op" data-pre="fijo"><b>Pago fijo que se repite</b><small>Arriendo, servicios, nómina… salta solo al siguiente mes</small></button>
-      <button type="button" class="pg-op" data-pre="otro"><b>Otro pago único</b><small>Una deuda o pago puntual</small></button>
+      <button type="button" class="pge-op" data-pre="prov"><b>Factura de un proveedor</b><small>Lo que le debes a una marca (con descuento y factura PDF)</small></button>
+      <button type="button" class="pge-op" data-pre="prest"><b>Préstamo o crédito en cuotas</b><small>Banco, familiar o amigo: lleva la cuenta de las cuotas</small></button>
+      <button type="button" class="pge-op" data-pre="fijo"><b>Pago fijo que se repite</b><small>Arriendo, servicios, nómina… salta solo al siguiente mes</small></button>
+      <button type="button" class="pge-op" data-pre="otro"><b>Otro pago único</b><small>Una deuda o pago puntual</small></button>
       <button type="button" class="gs-rap-cancel" id="pgElegirCancel">Cancelar</button>
     </div>
   </div>
@@ -7178,7 +7189,9 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     });
     function switchTab(tab){
       if(window.KAEM_ROL==='bodega' && tab!=='packing') tab='packing';   // el perfil Bodega solo trabaja en Empaque
+      if(typeof MODO_CLIENTE!=='undefined' && MODO_CLIENTE && window.KAEM_ROL!=='bodega' && tab!=='hub' && tab!=='consultar') tab='consultar';   // con un cliente al lado no se abre nada privado
       if(tab==='packing'){ try{ if(window.pushPintar) window.pushPintar(); }catch(e){} }
+      if(tab==='packing'){ try{ if(window.bexCargar) setTimeout(window.bexCargar, 400); }catch(e){} }   // insumos: también al entrar desde Inicio, no solo por la barra
       if(tab==='packing'){ try{ if(window.ftRefrescar) setTimeout(function(){ window.ftRefrescar(true); }, 300); }catch(e){} }   // faltantes pendientes
       // Ajustes y Estadísticas son pantallas completas que viven encima de los módulos: al pasar a otro módulo se cierran
       try{ hubCerrarPantallas(); }catch(e){}
@@ -7293,7 +7306,13 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       ['cupo','viaticos','caja'].forEach(function(g){ Object.keys(c[g]).forEach(function(k){ if(o[g] && o[g][k]!==undefined && o[g][k]!=='' && o[g][k]!==null) c[g][k]=o[g][k]; }); });
       return c;
     }
-    var AJUSTES = (function(){ try{ return Object.assign({}, AJUSTES_DEF, JSON.parse(localStorage.getItem('kaem_ajustes')||'{}')); }catch(e){ return Object.assign({}, AJUSTES_DEF); } })();
+    /** Copia de los ajustes SIN secretos de Shopify: las credenciales nunca se guardan en el dispositivo (solo viajan al servidor). */
+    function ajustesSinSecretos_(o){ var c=Object.assign({}, o); delete c.shopifyClientId; delete c.shopifyClientSecret; delete c.shopifyToken; return c; }
+    var AJUSTES = (function(){ try{
+      var g=JSON.parse(localStorage.getItem('kaem_ajustes')||'{}')||{}, limpio=ajustesSinSecretos_(g);
+      if(Object.keys(limpio).length !== Object.keys(g).length) localStorage.setItem('kaem_ajustes', JSON.stringify(limpio));   // borra lo que una versión anterior dejó guardado
+      return Object.assign({}, AJUSTES_DEF, limpio);
+    }catch(e){ return Object.assign({}, AJUSTES_DEF); } })();
 
     /**
      * Aplica los ajustes que llegan del servidor SIN pisar el operador de esta
@@ -7313,7 +7332,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       if (haySesion) AJUSTES.operador = operadorSesion;   // el operador es por dispositivo, nunca por servidor
       guardarAjustesLocal();
     }
-    function guardarAjustesLocal(){ try{ localStorage.setItem('kaem_ajustes', JSON.stringify(AJUSTES)); }catch(e){} try{ escanerAplicar(); }catch(e){} }
+    function guardarAjustesLocal(){ try{ localStorage.setItem('kaem_ajustes', JSON.stringify(ajustesSinSecretos_(AJUSTES))); }catch(e){} try{ escanerAplicar(); }catch(e){} }
     /** Escáner de códigos: una sola opción en Ajustes lo enciende o apaga en TODA la app (cámara y lector). Apagado por defecto.
         Apagado se esconden sus botones y campos y los textos dejan de hablar de «escanear». */
     function escanerActivo(){ return !!(AJUSTES && AJUSTES.escaner === true); }
@@ -7417,9 +7436,56 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       pintarSeguridad(); pintarRespaldo(); cargarCatalogoCfg(); pintarVersiones();
       cargarEstadoShopify();
       _cfgBase = null;
+      var foto0 = cfgFoto_(); _cfgForm0 = JSON.stringify(recogerAjustes());
       google.script.run.withSuccessHandler(function(res){
-        if(res&&(res.ok||res.success)&&res.ajustes){ aplicarAjustesServidor_(res.ajustes); pintarAjustes(); actualizarTextoPlazoCredito(); _cfgBase = recogerAjustes(); }
+        if(res&&(res.ok||res.success)&&res.ajustes){
+          // Si la respuesta llega cuando ya se está editando, lo escrito se conserva (la base sigue siendo lo del servidor)
+          var tocados = cfgFoto_().filter(function(x){ var a = foto0.filter(function(y){ return y.el===x.el; })[0]; return a && a.v !== x.v; });
+          var waCampos = waCanonico(WA_EDIT), waTxt = waTextosCanonico(), waTocado = JSON.stringify([waCampos, waTxt]) !== JSON.stringify([JSON.parse(_cfgForm0).waCampos, JSON.parse(_cfgForm0).waTextos]);
+          aplicarAjustesServidor_(res.ajustes); pintarAjustes(); actualizarTextoPlazoCredito(); _cfgBase = recogerAjustes(); _cfgForm0 = JSON.stringify(_cfgBase);
+          if(waTocado){ waEditarDesde(waCampos, waTxt); pintarWaMensajes(); }
+          tocados.forEach(function(x){
+            if(x.el.classList.contains('seg')) x.el.classList.toggle('active', x.v);
+            else if(x.el.type==='checkbox' || x.el.type==='radio') x.el.checked = x.v;
+            else x.el.value = x.v;
+          });
+          try{ if(cfgHayCambios()) cfgMarcarSucio(); }catch(e){}   // solo avisa de cambios: sin ellos «Guardar» se queda como antes (encendido)
+        }
       }).withFailureHandler(function(){ toast('Sin conexión: se ven los ajustes de este dispositivo y no se pueden guardar hasta reconectar.','info'); }).obtenerAjustes();
+    }
+    /** Doble toque en un botón que escribe: se apaga mientras dura la petición. Devuelve la función para soltarlo, o null si ya estaba ocupado. */
+    function ocupar_(b){
+      if(!b) return function(){};
+      if(b.getAttribute('data-ocupado')) return null;
+      b.setAttribute('data-ocupado','1'); b.disabled=true;
+      return function(){ b.removeAttribute('data-ocupado'); b.disabled=false; };
+    }
+    /** Solo se abren enlaces https (lo que llega de afuera nunca puede ser «javascript:» ni otro esquema). */
+    function urlSegura_(u){ var s=String(u||'').trim(); return /^https:\/\//i.test(s) ? s : ''; }
+    $('cfgDescuento').addEventListener('change', function(){ var n=enteroDe('cfgDescuento'); if(n>100) this.value='100'; });
+    /* Escape cierra las ventanas que no pierden nada al cerrarse (las de formularios y avisos obligatorios no) */
+    var ESC_CIERRA = { cliDupModal:'cliDupCerrar', cliNivelModal:'cliNivelCancel', deleteModal:'deleteCancelBtn', orderDeleteModal:'orderDeleteCancelBtn', qrModal:'qrCloseBtn',
+      audModal:'audCerrar', skuLoteModal:'skuLoteCerrar', conexionModal:'conCerrar', datosRevModal:'datosRevCerrar', invRevModal:'invRevCerrar', galModal:'galCerrar',
+      cpHistModal:'cpHistCerrar', cpReglasModal:'cpReglasCerrar', pgHistModal:'pgHistCerrar', catInboxModal:'catInboxCerrar', faltResModal:'faltResCerrar',
+      rotulosModal:'rotCancelar', fleteCeListoModal:'fceListoCerrar', pgElegirModal:'pgElegirCancel' };
+    document.addEventListener('keydown', function(e){
+      if(e.key!=='Escape' || e.defaultPrevented) return;
+      var bloqueo=document.querySelector('.lock'); if(bloqueo && getComputedStyle(bloqueo).display!=='none') return;
+      var arriba=null, z=-1;
+      Array.prototype.forEach.call(document.querySelectorAll('.modal.show'), function(m){ var v=parseInt(getComputedStyle(m).zIndex,10)||0; if(v>=z){ z=v; arriba=m; } });
+      if(!arriba || !ESC_CIERRA[arriba.id]) return;
+      var b=$(ESC_CIERRA[arriba.id]); if(b){ e.preventDefault(); b.click(); }
+    });
+    var _cfgForm0 = '';   // el formulario tal como se pintó (para saber si hay algo escrito antes de que llegue el servidor)
+    function cfgFoto_(){
+      return Array.prototype.map.call($('configModal').querySelectorAll('input,select,textarea,.seg'), function(el){
+        return { el:el, v: el.classList.contains('seg') ? el.classList.contains('active') : ((el.type==='checkbox'||el.type==='radio') ? el.checked : el.value) };
+      });
+    }
+    function cfgSinGuardar_(){ return _cfgBase ? cfgHayCambios() : (!!_cfgForm0 && JSON.stringify(recogerAjustes()) !== _cfgForm0); }
+    function cfgSalir(){
+      if(cfgSinGuardar_() && !window.confirm('Tienes cambios sin guardar. ¿Salir sin guardarlos?')) return;
+      $('configModal').classList.remove('show');
     }
     function actualizarTextoPlazoCredito(){
       var b=$('btnPagoCredito'); if(b) b.textContent='Crédito '+plazoCreditoActual()+' días';
@@ -7479,7 +7545,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         costoEnvioNac:      enteroDe('cfgEnvioNac'),
         costoEnvioAm:       enteroDe('cfgEnvioAm'),
         llavesPago:         textoDe('cfgLlaves'),
-        descuentoDefecto:   enteroDe('cfgDescuento'),
+        descuentoDefecto:   Math.min(100, enteroDe('cfgDescuento')),   // un porcentaje: 0 a 100
         inventarioEstricto: segValor('cfgEstrictoSeg','estricto'),
         finanzasCfg:        JSON.stringify(finCfgDesdeForm())
       };
@@ -7497,20 +7563,18 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       });
       if(!Object.keys(envio).length){ $('configModal').classList.remove('show'); toast('No había cambios por guardar.','info'); return; }
 
-      // Copia plana para memoria/localStorage: se parte de TODO lo recogido (d)
-      // sobre la base de AJUSTES_DEF, para que nunca falte un campo aquí aunque
-      // se agregue uno nuevo más adelante. El token nunca se guarda en el
-      // dispositivo — solo viaja al servidor, donde se cifra en Propiedades.
-      AJUSTES = Object.assign({}, AJUSTES_DEF, d);
-      delete AJUSTES.shopifyToken;
-      guardarAjustesLocal();
-      try{ if(AJUSTES.operador) sessionStorage.setItem('kaem_operador_sesion', '1'); }catch(e){}
+      // Los ajustes se aplican en este equipo SOLO cuando el servidor confirma (si falla, la app sigue con los vigentes).
+      var aplicar=function(){
+        AJUSTES = Object.assign({}, AJUSTES_DEF, ajustesSinSecretos_(d));
+        guardarAjustesLocal();
+        try{ if(AJUSTES.operador) sessionStorage.setItem('kaem_operador_sesion', '1'); }catch(e){}
+      };
 
       var b=$('cfgSaveBtn'); b.disabled=true; b.textContent='Guardando…';
       var cerrar=function(){ b.disabled=false; b.textContent='Guardar'; $('configModal').classList.remove('show'); };
       google.script.run.withSuccessHandler(function(res){
-        if(res&&(res.ok||res.success)){ _cfgBase = Object.assign({}, _cfgBase, envio); cerrar(); actualizarTextoPlazoCredito(); haptic(15); beep('success'); toast('Ajustes guardados','success'); }
-        else { b.disabled=false; b.textContent='Guardar'; toast((res&&res.message)||'Se guardó en el dispositivo, pero no en la hoja.','error'); }
+        if(res&&(res.ok||res.success)){ aplicar(); _cfgBase = Object.assign({}, _cfgBase, envio); cerrar(); actualizarTextoPlazoCredito(); haptic(15); beep('success'); toast('Ajustes guardados','success'); }
+        else { b.disabled=false; b.textContent='Guardar'; toast((res&&res.message)||'No se guardó. Intenta de nuevo.','error'); }
       }).withFailureHandler(function(){
         b.disabled=false; b.textContent='Guardar'; toast('Sin conexión · no se guardó. Los ajustes son compartidos: intenta cuando haya señal.','error');
       }).guardarAjustes(envio);
@@ -7667,11 +7731,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       setTimeout(seguir, 4000);
     }
     $('settingsBtn').addEventListener('click', abrirConfig);
-    $('cfgCloseBtn').addEventListener('click', function(){
-      if(cfgHayCambios() && !window.confirm('Tienes cambios sin guardar. ¿Salir sin guardarlos?')) return;
-      $('configModal').classList.remove('show');
-    });
-    $('configModal').addEventListener('click', function(e){ if(e.target===this) this.classList.remove('show'); });
+    $('cfgCloseBtn').addEventListener('click', cfgSalir);
+    $('configModal').addEventListener('click', function(e){ if(e.target===this) cfgSalir(); });
     $('cfgSaveBtn').addEventListener('click', function(){ guardarConfiguracion(); });
     $('cfgTestBtn').addEventListener('click', probarShopifyUI);
     $('cfgShopSyncNowBtn').addEventListener('click', sincronizarShopifyAhoraUI);
@@ -7707,7 +7768,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           return '<div class="aud-item"><small>'+safe(AUD_TXT[x.estado]||x.estado)+'</small><b>'+safe(x.producto||'')+(x.tono?' · '+safe(x.tono):'')+'</b>'
             +(x.skuApp?'<small>SKU App: '+safe(x.skuApp)+'</small>':'')+'<div class="accion">👉 '+safe(x.accion)+'</div></div>';
         }).join('') || '<p class="cart-empty">✨ Todo coincide.</p>';
-        if(r.urlHoja){ $('audHoja').href=r.urlHoja; $('audHoja').style.display='block'; }
+        if(urlSegura_(r.urlHoja)){ $('audHoja').href=urlSegura_(r.urlHoja); $('audHoja').style.display='block'; }
         AUD_AUTO = !!r.preciosAuto; $('audPreciosBox').style.display = 'block'; $('audPreciosMsg').textContent='';
         $('audPrecios').style.display = (r.faltantes && r.faltantes.precio) ? '' : 'none'; $('audPrecios').textContent = 'Corregir ' + ((r.faltantes && r.faltantes.precio) || 0) + ' precios en Shopify (la App manda)';
         audAutoPintar();
@@ -7762,8 +7823,9 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       }).withFailureHandler(function(){ b.disabled=false; b.textContent=et; box.innerHTML='<p class="cfg-hint">Sin conexión · no se pudo revisar.</p>'; }).shopifyPermisosEstado();
     });
     $('audPreciosAuto').addEventListener('click', function(){
-      google.script.run.withSuccessHandler(function(r){ if(r && r.ok){ AUD_AUTO=!!r.preciosAuto; audAutoPintar(); toast(r.message,'success'); } else toast((r&&r.message)||'No se pudo cambiar.','error'); })
-        .withFailureHandler(function(){ toast('Sin conexión con el servidor.','error'); }).configurarPreciosAuto({ activo:!AUD_AUTO, operador:String((AJUSTES&&AJUSTES.operador)||'').trim() });
+      var soltar=ocupar_($('audPreciosAuto')); if(!soltar) return;
+      google.script.run.withSuccessHandler(function(r){ soltar(); if(r && r.ok){ AUD_AUTO=!!r.preciosAuto; audAutoPintar(); toast(r.message,'success'); } else toast((r&&r.message)||'No se pudo cambiar.','error'); })
+        .withFailureHandler(function(){ soltar(); toast('Sin conexión con el servidor.','error'); }).configurarPreciosAuto({ activo:!AUD_AUTO, operador:String((AJUSTES&&AJUSTES.operador)||'').trim() });
     });
 
     /* ═══ Cambiar SKU (uno) y en lote ═══ */
@@ -7871,11 +7933,13 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
 
     /* ═══ Prueba de conexión completa ═══ */
     $('cfgConexionBtn').addEventListener('click', function(){
+      var soltarCon=ocupar_($('cfgConexionBtn')); if(!soltarCon){ $('conexionModal').classList.add('show'); return; }
+      setTimeout(soltarCon, 90000);   // por si alguna prueba nunca responde
       var filas=[], ICO={ok:'✅',aviso:'⚠️',error:'❌'};
       function pintar(){ $('conLista').innerHTML = filas.map(function(f){
         return '<div class="aud-item"><small>'+ICO[f.nivel]+' '+safe(f.nombre)+'</small><b>'+safe(f.detalle)+'</b></div>'; }).join(''); }
       function peor(){ return filas.some(function(f){return f.nivel==='error';})?'error':(filas.some(function(f){return f.nivel==='aviso';})?'aviso':'ok'); }
-      function fin(){ var p=peor(); $('conSub').textContent = p==='ok' ? 'Todo en orden: la conexión y el servidor están sanos.' : (p==='aviso' ? 'Funciona, con avisos para revisar.' : 'Hay problemas que conviene corregir.'); pintar(); if(p==='ok') beep('success'); }
+      function fin(){ soltarCon(); var p=peor(); $('conSub').textContent = p==='ok' ? 'Todo en orden: la conexión y el servidor están sanos.' : (p==='aviso' ? 'Funciona, con avisos para revisar.' : 'Hay problemas que conviene corregir.'); pintar(); if(p==='ok') beep('success'); }
       $('conSub').textContent='Midiendo la conexión…'; $('conLista').innerHTML=''; $('conexionModal').classList.add('show');
       filas.push({nivel:'ok', nombre:'Versiones', detalle:'App '+APP_VERSION+' · servidor '+(window.__kaemSrvVersion||'—')+(window.__kaemSrvViejo?' (desactualizado: publica una Nueva versión en Apps Script)':'')});
       if(window.__kaemSrvViejo) filas[0].nivel='error';
@@ -8074,16 +8138,20 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function cliVacio(txt){ var e = $('cliEmpty'); e.textContent = txt; e.style.display = 'block'; }
 
     function cargarClientes(){
-      if(CLIENTES.cargando) return; CLIENTES.cargando = true;
+      if(CLIENTES.cargando){ CLIENTES.otra = true; return; }   // hay una consulta en curso (y puede traer datos de antes del cambio): se repite al terminar
+      CLIENTES.cargando = true;
+      var repetir = function(){ if(CLIENTES.otra){ CLIENTES.otra = false; cargarClientes(); } };
       if(!CLIENTES.cargado){ $('cliList').innerHTML = '<div class="skel-list" aria-busy="true" aria-label="Cargando clientes">' + '<div class="skel-card fila"></div>'.repeat(5) + '</div>'; $('cliEmpty').style.display = 'none'; }
       google.script.run.withSuccessHandler(function(res){
         CLIENTES.cargando = false;
         if(res && res.ok){ CLIENTES.lista = res.clientes || []; CLIENTES.enriquecido = res.enriquecido !== false; CLIENTES.cargado = true; clientesRender(); }
         else if(!CLIENTES.cargado) cliVacio((res && res.message) || 'No se pudo cargar la lista de clientes.');
+        repetir();
       }).withFailureHandler(function(){
         CLIENTES.cargando = false;
         if(!CLIENTES.cargado) cliVacio('Sin conexión · se necesita internet para ver clientes.');
         else toast('Sin conexión: se muestra la última lista.', 'info');
+        repetir();
       }).listarClientes();
     }
 
@@ -8191,14 +8259,17 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         return '<button type="button" class="cli-dup-op" data-i="' + i + '"><b>' + safe(x.nombre || '(sin nombre)') + '</b><small>' + safe(cliTel(x.telefono)) + ' · ' + x.pedidos + (x.pedidos === 1 ? ' pedido' : ' pedidos') + '</small></button>';
       }).join('') : '<p class="cfg-hint">Ningún cliente coincide.</p>';
     }
-    function cliUnir(principal, duplicados){
+    function cliUnir(principal, duplicados, boton){
+      var textoBoton = boton ? boton.innerHTML : '';
+      var soltar = function(){ if(boton){ boton.disabled = false; boton.innerHTML = textoBoton; } };
+      if(boton){ boton.disabled = true; if(boton.classList.contains('cli-dup-un')) boton.textContent = 'Uniendo…'; }
       var i = 0, tot = duplicados.length, op = String((AJUSTES && AJUSTES.operador) || '').trim();
       var sig = function(){
         if(i >= tot){ toast('Clientes unidos. Quedó un solo registro.', 'success'); beep('success'); haptic(15); $('cliDupModal').classList.remove('show'); CLIENTES.sel = cliKey(principal); CLIENTES.ver = (CLIENTES.ver || 0) + 1; cargarClientes(); refreshData(); sincronizarClientes(); return; }
         var d = duplicados[i++];
         google.script.run.withSuccessHandler(function(res){
-          if(res && res.ok) sig(); else { toast((res && res.message) || 'No se pudo unir.', 'error'); beep('error'); cargarClientes(); }
-        }).withFailureHandler(function(){ toast('Sin conexión · no se pudo unir.', 'error'); cargarClientes(); })
+          if(res && res.ok) sig(); else { soltar(); toast((res && res.message) || 'No se pudo unir.', 'error'); beep('error'); cargarClientes(); }
+        }).withFailureHandler(function(){ soltar(); toast('Sin conexión · no se pudo unir.', 'error'); cargarClientes(); })
           .unirClientes({ principal: principal.telefono, duplicado: d.telefono, nombre: principal.nombre, operador: op });
       };
       sig();
@@ -8374,12 +8445,13 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         var g = +u.getAttribute('data-g'), m = (CLIENTES.dupGrupos || [])[g]; if(!m) return;
         var r = document.querySelector('input[name="dp' + g + '"]:checked'), p = m[r ? +r.value : 0];
         var otros = m.filter(function(x){ return x !== p; });
-        u.disabled = true; u.textContent = 'Uniendo…'; haptic(10); cliUnir(p, otros); return;
+        haptic(10); cliUnir(p, otros, u); return;
       }
       var o = e.target.closest('.cli-dup-op');
       if(o){
         var principal = cliSeleccionado(), dup = (CLIENTES.dupRes || [])[+o.getAttribute('data-i')]; if(!principal || !dup) return;
-        o.disabled = true; haptic(10); cliUnir(principal, [dup]);
+        if(!window.confirm('¿Unir a «' + (dup.nombre || dup.telefono) + '» (' + cliTel(dup.telefono) + ') dentro de «' + (principal.nombre || principal.telefono) + '»?\n\nSus pedidos y su cartera pasan a este cliente. No se puede deshacer.')) return;
+        haptic(10); cliUnir(principal, [dup], o);
       }
     });
     document.addEventListener('keydown', function(e){
@@ -8695,6 +8767,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       var sw=$('cfgModoCliente'); if(sw) sw.checked = MODO_CLIENTE;
       var a=$('modoClienteAviso'); if(a) a.style.display = MODO_CLIENTE ? 'flex' : 'none';
       renderConsult(); haptic(10);
+      if(MODO_CLIENTE && STATE.tab && STATE.tab!=='hub' && STATE.tab!=='consultar') switchTab('consultar');
     }
     $('cfgModoCliente').addEventListener('change', function(e){ setModoCliente(e.target.checked); });
     $('modoClienteSalir').addEventListener('click', function(){ setModoCliente(false); });
@@ -8861,8 +8934,9 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
                      +(p.reservado>0?(' · '+p.reservado+' reservadas'):'')+'</span></span>'
                      +'<span class="tone-chip '+cls+'">'+(disp<=0?'Sin stock':('Quedan '+disp))+'</span>';
         btn.addEventListener('click', function(){
+          var elegir=toneOnPick;   // closeToneDrawer lo pone en null: hay que guardarlo antes
           closeToneDrawer();
-          if(typeof toneOnPick==='function') toneOnPick(p);
+          if(typeof elegir==='function') elegir(p);
         });
         cont.appendChild(btn);
       });
@@ -9105,7 +9179,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     // «dd/MM/yyyy HH:mm» del servidor → «· actualizado hoy 10:09 p. m.» (o «8 nov 10:09 p. m.»)
     function alActualizado(g){
       var m=/^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})$/.exec(String(g||'')); if(!m) return g?(' · '+g):'';
-      var d=new Date(+m[3],+m[2]-1,+m[1],+m[4],+m[5]), h=new Date(), hora=d.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'}).replace(/s/g,' ');
+      var d=new Date(+m[3],+m[2]-1,+m[1],+m[4],+m[5]), h=new Date(), hora=d.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'}).replace(/\s/g,' ');
       var dif=Math.round((new Date(h.getFullYear(),h.getMonth(),h.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
       return ' · actualizado '+(dif===0?'hoy':(dif===1?'ayer':d.toLocaleDateString('es-CO',{day:'numeric',month:'short'})))+' '+hora;
     }
@@ -9422,13 +9496,13 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       deleteSkuKey=p.sku; $('deleteName').textContent=p.producto||p.sku; $('deleteModal').classList.add('show'); }
     $('deleteCancelBtn').addEventListener('click', function(){ $('deleteModal').classList.remove('show'); });
     $('deleteConfirmBtn').addEventListener('click', function(){
-      setLoading(true); haptic(20);
+      overlayCargando(true, 'Eliminando producto'); haptic(20);
       google.script.run.withSuccessHandler(function(res){
-        setLoading(false); $('deleteModal').classList.remove('show');
+        overlayCargando(false); $('deleteModal').classList.remove('show');
         if(!res||!res.ok){ toast((res&&res.message)||'No se pudo eliminar.','error'); beep('error'); return; }
         beep('success'); toast('Producto eliminado · '+deleteSkuKey+((res.shopify&&res.shopify.accion)?' · '+res.shopify.message:''),'info'); refreshData();
         if(res.shopify && res.shopify.ok===false) setTimeout(function(){ toast(res.shopify.message||'Shopify no recibió el cambio.','error'); },900);
-      }).withFailureHandler(function(){ setLoading(false); toast('Sin conexión · no se completó. Revisa el internet e intenta de nuevo.','error'); beep('error'); }).deleteProduct({sku:deleteSkuKey, operador:String((AJUSTES&&AJUSTES.operador)||'').trim()});
+      }).withFailureHandler(function(){ overlayCargando(false); toast('Sin conexión · no se completó. Revisa el internet e intenta de nuevo.','error'); beep('error'); }).deleteProduct({sku:deleteSkuKey, operador:String((AJUSTES&&AJUSTES.operador)||'').trim()});
     });
 
     /* ——————— ESCÁNER PRO (Html5Qrcode · primario facingMode, respaldo getCameras) ——————— */
@@ -15361,14 +15435,23 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       if(waCustom('catalogo') && !waUsaLink('catalogo')) texto += '\n'+url;
       waAbrir('', texto); haptic(12);   // se abre directo en WhatsApp (el contacto se elige allá)
     }
+    var CAT_OCUPADO=false;
+    function catOcupar(on){
+      CAT_OCUPADO=on;
+      Array.prototype.forEach.call($('cfgCatSeg').querySelectorAll('.seg'), function(x){ x.disabled=on; });
+      $('cfgCatRegen').disabled=on;
+    }
     function catConfigurar(datos, msg){
+      if(CAT_OCUPADO){ toast('Espera: todavía se está guardando el cambio anterior.','info'); return; }
+      catOcupar(true);
       datos.operador=String((AJUSTES&&AJUSTES.operador)||'').trim();
       google.script.run.withSuccessHandler(function(r){
+        catOcupar(false);
         if(r && r.ok){ pintarCatalogoCfg(r); if(msg) toast(msg,'success'); } else toast((r&&r.message)||'No se pudo cambiar.','error');
-      }).withFailureHandler(function(){ toast('No hay conexión con el servidor · no se cambió.','error'); }).configurarCatalogo(datos);
+      }).withFailureHandler(function(){ catOcupar(false); toast('No hay conexión con el servidor · no se cambió.','error'); cargarCatalogoCfg(); }).configurarCatalogo(datos);
     }
     Array.prototype.forEach.call($('cfgCatSeg').querySelectorAll('.seg'), function(b){
-      b.addEventListener('click', function(){ var on=b.dataset.cat==='on'; segEstado('cfgCatSeg','cat',on); catConfigurar({ activo:on }, on?'Catálogo activado':'Catálogo apagado'); });
+      b.addEventListener('click', function(){ if(CAT_OCUPADO) return; var on=b.dataset.cat==='on'; segEstado('cfgCatSeg','cat',on); catConfigurar({ activo:on }, on?'Catálogo activado':'Catálogo apagado'); });
     });
     $('cfgCatCompDet').addEventListener('click', function(){ catCompartir('DETAL', 'completo'); });
     $('cfgCatCopDet').addEventListener('click', function(){ catCompartir('DETAL', 'enlace'); });
@@ -15547,7 +15630,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         if(!r || !r.ok){ $('cfgRespEstado').textContent='No se pudo consultar el respaldo (¿servidor actualizado?).'; return; }
         $('cfgRespEstado').innerHTML = (r.ultimo ? 'Último respaldo: <b>'+safe(r.ultimo)+'</b>' : 'Aún no hay respaldos.')
           + '<br>Automático semanal: <b>'+(r.automatico?'activo · lunes 6 a. m.':'no activado')+'</b>'
-          + (r.carpetaUrl ? '<br><a href="'+safe(r.carpetaUrl)+'" target="_blank" rel="noopener noreferrer">Abrir carpeta en Drive →</a>' : '');
+          + (urlSegura_(r.carpetaUrl) ? '<br><a href="'+safe(urlSegura_(r.carpetaUrl))+'" target="_blank" rel="noopener noreferrer">Abrir carpeta en Drive →</a>' : '');
         $('cfgRespAuto').style.display = r.automatico ? 'none' : 'block';
       }).withFailureHandler(function(){ $('cfgRespEstado').textContent='Sin conexión · no se pudo consultar el respaldo.'; }).estadoRespaldo();
     }
@@ -15565,9 +15648,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       }).withFailureHandler(function(){ b.disabled=false; b.textContent='Respaldar ahora'; toast('Sin conexión · no se creó el respaldo.','error'); }).respaldarAhora();
     });
     $('cfgRespAuto').addEventListener('click', function(){
+      var soltar=ocupar_($('cfgRespAuto')); if(!soltar) return;
       google.script.run.withSuccessHandler(function(r){
-        toast((r&&r.message)||'No se pudo activar.', r&&r.ok?'success':'error'); pintarRespaldo();
-      }).withFailureHandler(function(){ toast('Sin conexión · no se activó.','error'); }).activarRespaldoAutomatico();
+        soltar(); toast((r&&r.message)||'No se pudo activar.', r&&r.ok?'success':'error'); pintarRespaldo();
+      }).withFailureHandler(function(){ soltar(); toast('Sin conexión · no se activó.','error'); }).activarRespaldoAutomatico();
     });
 
 
@@ -16210,8 +16294,9 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       return h;
     }
     $('biRefresh').addEventListener('click', function(){
+      var soltar=ocupar_($('biRefresh')); if(!soltar) return;
       haptic(10); BI.datos=null; FIN.datos=null; window.__finTs=0; ST_R=null;
-      google.script.run.withSuccessHandler(function(){ biCargar(true); finCargar(true); abrirStatsSoloDetalle(); }).withFailureHandler(function(){ biCargar(true); finCargar(true); }).refrescarCache();
+      google.script.run.withSuccessHandler(function(){ soltar(); biCargar(true); finCargar(true); abrirStatsSoloDetalle(); }).withFailureHandler(function(){ soltar(); biCargar(true); finCargar(true); }).refrescarCache();
     });
     $('biTabs').addEventListener('click', function(e){
       var b=e.target.closest?e.target.closest('[data-bitab]'):null; if(!b) return;
@@ -17841,7 +17926,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         var t=r.tonos?(' (con '+r.tonos+' tonos)'):'';
         if(r.completo){
           $('shopEstado').textContent='Ya está en Shopify'+(r.estado==='ACTIVE'?' y activo':' como borrador')+(r.foto?' y tiene foto ✓':', pero sin foto. Súbela aquí.');
-          if(r.urlAdmin){ $('shopEnlace').href=r.urlAdmin; $('shopEnlace').hidden=false; }
+          if(urlSegura_(r.urlAdmin)){ $('shopEnlace').href=urlSegura_(r.urlAdmin); $('shopEnlace').hidden=false; }
           if(!r.foto){ $('shopForm').hidden=false; $('shopDescWrap').hidden=true; $('shopCrear').textContent='Subir foto a Shopify'; }
         } else {
           $('shopEstado').textContent=(r.enShopify?('Solo '+r.enShopify+' de '+r.total+' tonos están en Shopify. '):'Todavía no está en Shopify'+t+'. ')+'Se crea como borrador: después solo completas la descripción y los metadatos y lo activas.';
@@ -17892,8 +17977,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         if(!r||!r.ok){ toast((r&&r.message)||'No se pudo enviar a Shopify.','error',7000); beep('error'); return; }
         beep('success'); haptic(20);
         $('shopForm').hidden=true; $('shopEstado').textContent=r.message||'Listo.';
-        if(r.urlAdmin){ $('shopEnlace').href=r.urlAdmin; $('shopEnlace').hidden=false; }
-        toast(r.message||'Listo en Shopify','success',7000, r.urlAdmin?{ accion:'Abrir en Shopify', fn:function(){ window.open(r.urlAdmin,'_blank','noopener'); } }:null);
+        if(urlSegura_(r.urlAdmin)){ $('shopEnlace').href=urlSegura_(r.urlAdmin); $('shopEnlace').hidden=false; }
+        toast(r.message||'Listo en Shopify','success',7000, urlSegura_(r.urlAdmin)?{ accion:'Abrir en Shopify', fn:function(){ window.open(urlSegura_(r.urlAdmin),'_blank','noopener'); } }:null);
       }).withFailureHandler(function(){ fin(); toast('Se cortó la conexión. Abre el panel de nuevo para ver si alcanzó a crearse antes de repetir.','error',7000); }).crearEnShopify(datos);
     });
     // Nombre: la App ya no pisa un nombre de Shopify que tenga formato o que se editó allá; este botón lo manda a propósito
@@ -18059,11 +18144,14 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     }
     function ftCancelar(si){
       var s = FT.lista[si]; if(!s) return;
+      if(FT.cancelando) return;
       if(!window.confirm('¿Ya apareció la mercancía? Se cierra la solicitud sin cambiar ningún pedido.')) return;
+      FT.cancelando = true;
       google.script.run.withSuccessHandler(function(res){
+        FT.cancelando = false;
         if(res && res.ok){ toast(res.message,'success'); $('faltResModal').classList.remove('show'); ftRefrescar(true); }
         else toast((res && res.message) || 'No se pudo cerrar.','error');
-      }).withFailureHandler(function(){ toast('Sin conexión.','error'); })
+      }).withFailureHandler(function(){ FT.cancelando = false; toast('Sin conexión.','error'); })
         .cancelarFaltante({ id:s.id, operador:String((AJUSTES&&AJUSTES.operador)||'').trim() });
     }
 
@@ -18161,15 +18249,20 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       }).catch(function(e){ PUSH.ocupado = false; pushPintar(); toast(String((e && e.message) || e), 'error', 8000); });
     }
     function pushDesactivar(){
+      if(PUSH.ocupado) return; PUSH.ocupado = true;
       var tok = pushTokenLocal();
       pushServidor('quitarPush', { token: tok }).catch(function(){}).then(function(){
+        PUSH.ocupado = false;
         try{ if(window.firebase && window.firebase.apps && window.firebase.apps.length) window.firebase.messaging().deleteToken(); }catch(e){}
         pushGuardar(''); pushPintar(); toast('Avisos desactivados en este celular.','info');
       });
     }
     function pushProbar(){
-      pushServidor('probarPush').then(function(r){ toast((r && r.message) || 'No se pudo enviar la prueba.', r && r.ok ? 'success' : 'error', 7000); })
-        .catch(function(){ toast('Sin conexión.','error'); });
+      if(PUSH.ocupado || PUSH.probando) return; PUSH.probando = true;
+      var b = $('cfgPushTest'); if(b) b.disabled = true;
+      var soltar = function(){ PUSH.probando = false; if(b) b.disabled = false; };
+      pushServidor('probarPush').then(function(r){ soltar(); toast((r && r.message) || 'No se pudo enviar la prueba.', r && r.ok ? 'success' : 'error', 7000); })
+        .catch(function(){ soltar(); toast('Sin conexión.','error'); });
     }
     /** Cada día se renueva el token en silencio (Firebase a veces lo cambia) y se mantiene registrado. */
     function pushRefrescar(){
@@ -18534,7 +18627,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       google.script.run.withSuccessHandler(function(r){ if(r && r.ok){ USO.r=r; window.__kaemUso=r; usoPintar(); } fin(); }).withFailureHandler(function(){ fin(); }).usoGas();
     });
     $('cfgVelBtn').addEventListener('click', function(){ haptic(8); velPintar(); });
-    $('cfgVelReset').addEventListener('click', function(){ haptic(8); try{ window.__kaemRend.reiniciar(); }catch(e){} velPintar(); try{ google.script.run.withSuccessHandler(function(){ usoCargar(); }).reiniciarLentas(); }catch(e){} toast('Velocidad medida desde cero ✓','success'); });
+    $('cfgVelReset').addEventListener('click', function(){ haptic(8); try{ window.__kaemRend.reiniciar(); }catch(e){} velPintar(); try{ google.script.run.withSuccessHandler(function(){ usoCargar(); }).withFailureHandler(function(){}).reiniciarLentas(); }catch(e){} toast('Velocidad medida desde cero ✓','success'); });
     function usoCargar(){
       if(USO.cargando || window.KAEM_ROL==='bodega') return;
       USO.cargando=true;
@@ -18742,7 +18835,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function rotMitadHTML(o){
       var c=o.cliente||{}, nit=rotNit(c), tx=function(v){ return safe(String(v||'').trim()); };
       var banda='<div class="rot-banda"><span>FRÁGIL · COSMÉTICOS</span><span>FRÁGIL · COSMÉTICOS</span><span>FRÁGIL · COSMÉTICOS</span></div>';
-      return '<div class="rot-mitad"><div class="rot-marco">'+banda+'<div class="rot-int">'
+      return '<div class="rot-mitad"><div class="rot-marco">'+banda+'<div class="rot-int'+(o.fleteCE?' con-flete':'')+'">'
         +'<div class="rot-top"><div class="rot-logo"><img src="logo.png" alt="KAÉM Beauty House" crossorigin="anonymous" onerror="this.outerHTML=\'<b>KAÉM Beauty House</b>\'"></div>'
         +'<div class="rot-der"><b>'+safe(rotRef(o))+'</b></div></div>'
         +'<div class="rot-cuerpo"><p class="rot-et">Para</p><p class="rot-nombre">'+tx(c.nombre)+'</p>'
@@ -18763,10 +18856,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function rotCSS(){
       return '.rot-hoja{width:794px;height:1123px;background:#fff;position:relative;overflow:hidden;font-family:Jost,Arial,sans-serif;color:#1F1613}.rot-hoja *{box-sizing:border-box;margin:0;padding:0}'
         +'.rot-mitad{height:561px;padding:12px 14px;overflow:hidden}.rot-mitad+.rot-mitad{height:562px}'
-        +'.rot-marco{height:100%;border:3px solid #2C211E;border-radius:18px;padding:0;overflow:hidden;display:flex;flex-direction:column}.rot-banda{flex:none;height:38px;background:#A04632;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 22px;white-space:nowrap;overflow:hidden;font-size:15px;font-weight:700;letter-spacing:.2em;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rot-int{flex:1;min-height:0;padding:8px 24px 8px;display:flex;flex-direction:column}'
+        +'.rot-marco{height:100%;border:3px solid #2C211E;border-radius:18px;padding:0;overflow:hidden;display:flex;flex-direction:column}.rot-banda{flex:none;height:38px;background:#A04632;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 14px;white-space:nowrap;overflow:hidden;font-size:14px;font-weight:700;letter-spacing:.14em;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rot-int{flex:1;min-height:0;padding:8px 24px 8px;display:flex;flex-direction:column}'
         +'.rot-top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #2C211E;padding-bottom:8px}'
         +'.rot-logo{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.rot-logo img{height:80px;width:auto;display:block}.rot-logo b{font:600 24px Fraunces,Georgia,serif}'
-        +'.rot-der{text-align:right}.rot-der>b{display:block;font-size:24px;font-weight:700;line-height:1.2;margin-bottom:4px}.rot-fragil{display:inline-block;background:#A04632;color:#fff;border-radius:10px;padding:6px 18px 9px!important;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:.08em;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+        +'.rot-der{text-align:right}.rot-der>b{display:block;font-size:24px;font-weight:700;line-height:1.2;margin-bottom:4px}.con-flete .rot-logo img{height:58px}'
         +'.rot-cuerpo{flex:1;min-height:0;padding-top:4px;overflow:hidden}.rot-et{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5B52;margin-top:5px!important}'
         +'.rot-cuerpo p{overflow-wrap:anywhere}.rot-nombre{font-size:44px;font-weight:700;line-height:1.1;text-transform:uppercase}.rot-fila{display:flex;gap:44px}.rot-tel{font-size:40px;font-weight:700;line-height:1.15}.rot-nit{font-size:27px;font-weight:600;line-height:1.7}'
         +'.rot-dir{font-size:33px;font-weight:600;line-height:1.18}.rot-ciudad{font-size:46px;font-weight:700;line-height:1.12;text-transform:uppercase}'
@@ -18777,7 +18870,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     /** Nombres o direcciones muy largos: se achica el texto del cliente hasta que todo quepa en su mitad. */
     function rotAjustar(raiz){
       Array.prototype.forEach.call(raiz.querySelectorAll('.rot-cuerpo'), function(cu){
-        var textos=cu.querySelectorAll('.rot-nombre,.rot-tel,.rot-nit,.rot-dir,.rot-ciudad'), k=0;
+        var textos=cu.querySelectorAll('.rot-nombre,.rot-tel,.rot-nit,.rot-dir,.rot-ciudad,.rot-et'), k=0;
         while(cu.scrollHeight>cu.clientHeight+1 && k<14){ Array.prototype.forEach.call(textos, function(p){ p.style.fontSize=(parseFloat(getComputedStyle(p).fontSize)*0.93)+'px'; }); k++; }
       });
     }
@@ -18868,6 +18961,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       var msg=fseGuardados()[ref]; if(!msg) return;
       FSE.msg=msg; fseRecordar(ref, '');
       var c=bodegaCfg();
+      $('fseMsgModal').querySelector('h3').textContent='Pedido cerrado · avisa lo que faltó';   // «Insumos por pedir» cambia este título
       $('fseMsg').textContent=msg;
       $('fseEnviar').innerHTML='<button type="button" class="btn-solid wa" data-fsewa="'+safe(c.waKevin)+'">Enviar a Kevin</button><button type="button" class="btn-solid wa" data-fsewa="'+safe(c.waCamilo)+'">Enviar a Camilo</button>';
       $('fseMsgModal').classList.add('show');
@@ -18966,11 +19060,14 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function bexLeerCantidades(){
       var out = []; Array.prototype.forEach.call(document.querySelectorAll('#bodExtras [data-bexid]'), function(i){ out.push({ id:i.getAttribute('data-bexid'), stock:i.value }); }); return out;
     }
+    function bexBotones(off){ Array.prototype.forEach.call(document.querySelectorAll('#bexGuardar, #bexPedir, #bexGuardarLista'), function(b){ b.disabled = off; }); }
     function bexGuardar(items, listo){
+      if(BEX.guardando) return; BEX.guardando = true; bexBotones(true);
       google.script.run.withSuccessHandler(function(r){
+        BEX.guardando = false; bexBotones(false);
         if(!r || !r.ok){ toast((r && r.message) || 'No se pudo guardar.','error'); beep('error'); return; }
         BEX.insumos = r.insumos || BEX.insumos; BEX.editando = false; bexPintar(); toast(r.message || 'Guardado.','success'); haptic(12); if(listo) listo();
-      }).withFailureHandler(function(){ toast('Sin conexión: no se guardó.','error'); }).guardarInsumos({ items:items, operador:String((AJUSTES&&AJUSTES.operador)||'').trim() });
+      }).withFailureHandler(function(){ BEX.guardando = false; bexBotones(false); toast('Sin conexión: no se guardó.','error'); }).guardarInsumos({ items:items, operador:String((AJUSTES&&AJUSTES.operador)||'').trim() });
     }
     function bexMensaje(){
       var l = ['📦 *Insumos por pedir · Bodega*',''];
@@ -19004,7 +19101,6 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         bexGuardar(items);
       }
     });
-    var _bexNav = $('nav-packing'); if(_bexNav) _bexNav.addEventListener('click', function(){ setTimeout(bexCargar, 400); });
     window.bexCargar = bexCargar;
 
     /* ——— Fotos de evidencia del empaque (Bodega, paso 3) ——— */
@@ -19030,15 +19126,20 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     }
     window.bexFotoBloqueHTML = bexFotoBloqueHTML;
     $('fotoInput').addEventListener('change', function(){
-      var f = this.files && this.files[0]; this.value = ''; if(!f || !PACK.pedido) return;
+      var f = this.files && this.files[0]; this.value = ''; if(!f || !PACK.pedido || BEX.subiendoFoto) return;
+      BEX.subiendoFoto = true;
+      var botonFoto = function(off){ var b = document.querySelector('[data-bod="foto"]'); if(b) b.disabled = off; };
+      var soltar = function(){ BEX.subiendoFoto = false; botonFoto(false); };
+      botonFoto(true);
       var est = $('bexFotoEstado'), ref = String(PACK.pedido.remision || PACK.pedido.id || '');
       if(est) est.textContent = 'Guardando la foto…';
       bexFotoReducir(f, function(d){
         google.script.run.withSuccessHandler(function(r){
+          soltar();
           if(est) est.textContent = (r && r.ok) ? ('✓ '+r.message+(r.faltan?' Puedes tomar otra.':'')) : ((r && r.message) || 'No se pudo guardar la foto.');
           if(r && r.ok) { haptic(12); beep('success'); } else beep('error');
-        }).withFailureHandler(function(){ if(est) est.textContent = 'Sin conexión: la foto no se guardó.'; }).subirFotoEmpaque({ remision:ref, base64:d, operador:'Bodega' });
-      }, function(){ if(est) est.textContent = 'No se pudo leer esa foto. Intenta de nuevo.'; });
+        }).withFailureHandler(function(){ soltar(); if(est) est.textContent = 'Sin conexión: la foto no se guardó.'; }).subirFotoEmpaque({ remision:ref, base64:d, operador:'Bodega' });
+      }, function(){ soltar(); if(est) est.textContent = 'No se pudo leer esa foto. Intenta de nuevo.'; });
     });
 
     /* ——— Equipo: ver las fotos de un pedido en el Historial ——— */
@@ -19067,7 +19168,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       var sv=window.__kaemSrvVersion||'—';
       f.push(saludFila(window.__kaemSrvViejo?'error':'', 'Versiones', 'App '+APP_VERSION+' · servidor '+sv+(window.__kaemSrvViejo?' (desactualizado: publica una Nueva versión en Apps Script)':'')));
       var pend=0; try{ pend=loadPending().length; }catch(e){}
-      f.push(saludFila(pend?'aviso':'', 'En este equipo', ((STATE.products||[]).length+' productos en caché')+(pend?(' · '+hubPlural(pend,'pedido sin enviar','pedidos sin enviar')):' · sin pedidos pendientes')));
+      f.push(saludFila(pend?'aviso':'', 'En este equipo', (window.KAEM_ROL==='bodega' ? '' : (STATE.products||[]).length+' productos en caché · ')+(pend?hubPlural(pend,'pedido sin enviar','pedidos sin enviar'):'sin pedidos pendientes')));
       var cola=null; try{ cola=window.__kaemCola?window.__kaemCola():null; }catch(e){}
       if(cola) f.push(saludFila('', 'Fila de peticiones', (cola.enCurso.length?('En curso: '+cola.enCurso.join(', ')):'Libre')+(cola.espera?(' · '+cola.espera+' en espera'):'')));
       var us=window.__kaemUso;
@@ -19076,7 +19177,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       f.push(saludFila(ue?'aviso':'', 'Último error', ue?(ue.hora+' · '+ue.accion+': '+ue.texto):'Ninguno'));
       var h=f.join(''); if($('slGrid').getAttribute('data-sig')!==h){ $('slGrid').innerHTML=h; $('slGrid').setAttribute('data-sig', h); }
     }
-    function abrirSalud(){ $('saludModal').classList.add('show'); try{ usoCargar(); }catch(e){} SAL.prueba=''; saludPintar(); saludInst(); clearInterval(SAL.t); SAL.t=setInterval(saludPintar, 1000); }
+    function abrirSalud(){ var bod=window.KAEM_ROL==='bodega'; $('slConex').style.display=bod?'none':''; $('slInv').style.display=bod?'none':'';   /* Bodega no revisa conexión ni inventario */
+      $('saludModal').classList.add('show'); try{ usoCargar(); }catch(e){} SAL.prueba=''; saludPintar(); saludInst(); clearInterval(SAL.t); SAL.t=setInterval(saludPintar, 1000); }
     function cerrarSalud(){ $('saludModal').classList.remove('show'); clearInterval(SAL.t); SAL.t=null; }
     /* — Instalar como app (PWA) — */
     var INST = { ev:null };

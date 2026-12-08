@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-07-63",
+  "app": "2026-12-08-64",
   "servidor": "2026.10.92",
-  "fecha": "2026-12-07",
+  "fecha": "2026-12-08",
   "novedades": [
+    {
+      "titulo": "Pantallas más claras y seguras",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "Elegir un tono con el escáner ya lo agrega al pedido. En modo oscuro se leen bien los botones que quedaban en blanco sobre crema. En modo cliente la barra solo muestra Inicio e Inventario. Unir clientes pide confirmación, los botones de guardar ya no se pueden tocar dos veces, Ajustes no se cierra perdiendo cambios y los rótulos con flete contraentrega ya no recortan la ciudad."
+    },
     {
       "titulo": "Cuentas, inventario y cupos más exactos",
       "icono": "rapido",
