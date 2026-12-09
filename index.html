@@ -36,7 +36,7 @@
   </script>
   <!-- viewport SIN maximum-scale: bloquear el zoom impide ampliar el texto y es
        una barrera de accesibilidad (guía: texto escalable / Dynamic Type). -->
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
   <!-- GitHub Pages sirve el HTML con caché de 10 min: por eso la pestaña normal
        se quedaba con una versión vieja y solo funcionaba en incógnito. Estas
@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-09-68';
+    const APP_VERSION = '2026-12-09-69';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -937,7 +937,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 
   <style>
     /* Fuente de la marca (la del logo): solo para títulos grandes; archivo en la raíz del sitio */
@@ -952,7 +952,7 @@
       --linea:#E4DACE; --texto-suave:#726559; /* antes #8A7A6C: 3,4:1 de contraste sobre crema (mín. 4,5:1) */ --rojo:#A04632; /* antes #B4553F: 4,1:1 sobre rosa · ahora 5,4:1 */ --rojo-txt:#A04632; --sobre-acento:#fff;
       --rosa:#F7E9E4; --rosa-linea:#EAD3C8; --crema-3:#FBF1EC; --placeholder:#74675B;
       --wa:#6E8B74; --wa-hover:#7A9A80;
-      --led-ok:#4CAF50; --led-sync:#FFC107; --led-off:#F44336;
+      --led-ok:#8FA08E; --led-sync:#C9985F; --led-off:#A04632;   /* salvia · cobre · rojo aviso (paleta KAÉM) */
       --sombra:0 8px 24px rgba(44,33,30,.08);
       --nav-h:66px;
       --st-late-bg:#F7E9E4; --st-late-border:#B4553F; --st-late-text:#9A4535;
@@ -1014,7 +1014,7 @@
 
     .price-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:7px;margin:13px 0 4px}
     .price{background:var(--crema-2);border-radius:10px;padding:8px 6px;text-align:center}
-    .price small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-suave);margin-bottom:3px}
+    .price small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-suave);margin-bottom:3px}
     .price b{font-family:'Fraunces',serif;font-size:13px;font-weight:500}
     .price.detal{background:var(--espresso)}
     .price.detal small{color:var(--arena)}
@@ -1357,9 +1357,9 @@
     .led[data-state="ok"]{background:var(--led-ok);animation:pulse-ok 2.6s infinite}
     .led[data-state="sync"]{background:var(--led-sync);animation:pulse-sync 1.1s infinite}
     .led[data-state="off"]{background:var(--led-off);animation:pulse-off 2.2s infinite}
-    @keyframes pulse-ok{0%{box-shadow:0 0 0 0 rgba(76,175,80,.45)}70%{box-shadow:0 0 0 7px rgba(76,175,80,0)}100%{box-shadow:0 0 0 0 rgba(76,175,80,0)}}
-    @keyframes pulse-sync{0%{box-shadow:0 0 0 0 rgba(255,193,7,.55);opacity:1}70%{box-shadow:0 0 0 7px rgba(255,193,7,0);opacity:.6}100%{box-shadow:0 0 0 0 rgba(255,193,7,0);opacity:1}}
-    @keyframes pulse-off{0%{box-shadow:0 0 0 0 rgba(244,67,54,.45)}70%{box-shadow:0 0 0 7px rgba(244,67,54,0)}100%{box-shadow:0 0 0 0 rgba(244,67,54,0)}}
+    @keyframes pulse-ok{0%{box-shadow:0 0 0 0 rgba(143,160,142,.45)}70%{box-shadow:0 0 0 7px rgba(143,160,142,0)}100%{box-shadow:0 0 0 0 rgba(143,160,142,0)}}
+    @keyframes pulse-sync{0%{box-shadow:0 0 0 0 rgba(201,152,95,.55);opacity:1}70%{box-shadow:0 0 0 7px rgba(201,152,95,0);opacity:.6}100%{box-shadow:0 0 0 0 rgba(201,152,95,0);opacity:1}}
+    @keyframes pulse-off{0%{box-shadow:0 0 0 0 rgba(160,70,50,.45)}70%{box-shadow:0 0 0 7px rgba(160,70,50,0)}100%{box-shadow:0 0 0 0 rgba(160,70,50,0)}}
     @media (prefers-reduced-motion:reduce){ .led{animation:none !important} }
 
     /* ——— Micro-interacciones ——— */
@@ -1483,6 +1483,8 @@
       --st-espera-bg:#221C18; --st-espera-border:#3A302A;
       --st-wa-bg:#1E2F22; --st-wa-border:#3A5A40; --st-wa-text:#8FCB9B;
       --texto-suave-2:var(--texto-suave); --danger-line-soft:#4A332C;
+      /* superficies de hojas, tarjetas y chips (antes hex sueltos en 41-pulido-final) */
+      --osc-hoja:#2A211E; --osc-tarjeta:#352A26; --osc-borde:#4A3D37; --osc-chip:#3F322D; --osc-oro:#E0B486; --osc-cobre:#C9985F; --osc-fondo:#231B18;
     }
     :root.theme-dark body{background:var(--crema)}
     :root.theme-dark .topbar, :root.theme-dark .bottom-nav{border-color:rgba(242,233,223,.10)}
@@ -1540,7 +1542,7 @@
     .devol-total{margin-top:14px;padding:12px 14px;background:var(--rosa);border-radius:var(--r-md);
                  font-family:'Fraunces',serif;font-size:16px;color:var(--rojo-txt);text-align:center}
 
-    .badge-res{display:block;font-style:normal;font-size:10px;letter-spacing:.03em;
+    .badge-res{display:block;font-style:normal;font-size:11px;letter-spacing:.03em;
                color:var(--terracota-txt);margin-top:2px;font-weight:600}
 
     /* Remisión a crédito aún no entregada: el plazo no ha empezado */
@@ -1562,12 +1564,12 @@
       /* Insignia de stock más estrecha y en una línea */
       .stock-badge{min-width:60px;padding:6px 8px;border-radius:12px}
       .stock-badge b{font-size:17px}
-      .stock-badge span{font-size:10px;letter-spacing:.06em}
-      .badge-res{font-size:10px;margin-top:1px}
+      .stock-badge span{font-size:11px;letter-spacing:.06em}
+      .badge-res{font-size:11px;margin-top:1px}
       /* Precios: 4 columnas apretadas en vez de bloques altos */
       .price-grid{gap:5px}
       .price{padding:7px 4px;border-radius:10px}
-      .price small{font-size:10px;letter-spacing:.05em}
+      .price small{font-size:11px;letter-spacing:.05em}
       .price b{font-size:12.5px}
       /* Menos aire perdido arriba y abajo */
       .search-wrap{padding:8px var(--pad-x) 9px}
@@ -1578,9 +1580,9 @@
     /* ═══════ ALERTAS INTELIGENTES ═══════ */
     .al-kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 0 14px}
     .al-kpi{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r-md);padding:11px 10px;text-align:center}
-    .al-kpi span{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-suave)}
+    .al-kpi span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-suave)}
     .al-kpi b{display:block;font-family:'Fraunces',serif;font-size:17px;color:var(--espresso);margin:4px 0 2px;word-break:break-word}
-    .al-kpi small{display:block;font-size:10px;color:var(--texto-suave);line-height:1.3}
+    .al-kpi small{display:block;font-size:11px;color:var(--texto-suave);line-height:1.3}
     .al-kpi.urg{background:var(--rosa);border-color:#E3C9BD}
     .al-kpi.urg b{color:var(--rojo-txt)}
     .al-card{display:flex;align-items:stretch;gap:14px;background:var(--blanco);border:1px solid var(--linea);
@@ -1594,12 +1596,12 @@
     .al-nota{font-size:11.5px;color:var(--texto-suave);margin:3px 0 0;line-height:1.4}
     .al-meta{font-size:11px;color:var(--texto-suave);margin:4px 0 0;opacity:.8;
              overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .al-tag{flex-shrink:0;display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    .al-tag{flex-shrink:0;display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
             padding:3px 8px;border-radius:8px;background:var(--crema-2);color:var(--espresso)}
     .al-num{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
             min-width:60px;text-align:center;border-left:1px solid var(--linea);padding-left:13px}
     .al-num b{display:block;font-family:'Fraunces',serif;font-size:21px;color:var(--espresso);line-height:1.1}
-    .al-num span{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-suave);margin-top:1px}
+    .al-num span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-suave);margin-top:1px}
     .al-pedir{display:block;margin-top:6px;font-size:11px;font-weight:700;color:#fff;background:var(--terracota-txt);
               border-radius:8px;padding:3px 8px;white-space:nowrap}
     .al-plata{display:block;margin-top:6px;font-size:11px;color:var(--texto-suave);white-space:nowrap}
@@ -1742,7 +1744,7 @@
     /* La insignia de stock ya no aplasta el texto: ancho mínimo y centrada */
     .stock-badge{min-width:76px;text-align:center;padding:8px 10px;border-radius:var(--r-md)}
     .stock-badge b{font-size:19px;line-height:1.1}
-    .stock-badge span{font-size:10px;letter-spacing:.09em}
+    .stock-badge span{font-size:11px;letter-spacing:.09em}
     /* Los nombres largos ya no desbordan la tarjeta */
     .card-name{line-height:1.35;word-break:break-word;overflow-wrap:anywhere}
     .card-top{align-items:flex-start;gap:12px}
@@ -1785,7 +1787,7 @@
     .rec-row .rec-info{flex:1;min-width:0}
     .rec-row .rec-cli{display:block;font-weight:600;color:var(--espresso);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .rec-row .rec-meta{display:block;font-size:11px;color:var(--texto-suave);margin-top:1px}
-    .rec-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.rec-tags i{font-style:normal;font-size:10.5px;line-height:1;padding:3px 7px;border-radius:999px;background:var(--st-wa-bg,#e6ece3);color:var(--st-wa-text,#4a5d49);font-weight:600}
+    .rec-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.rec-tags i{font-style:normal;font-size:11px;line-height:1;padding:3px 7px;border-radius:999px;background:var(--st-wa-bg,#e6ece3);color:var(--st-wa-text,#4a5d49);font-weight:600}
     .rec-row .rec-monto{font-weight:600;color:var(--salvia-txt);white-space:nowrap;flex-shrink:0}
     .ab-hist-t{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--terracota-txt);margin:0 0 8px}
     .ab-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;
@@ -1935,6 +1937,10 @@
     /* ═══════ BIENVENIDA · OPERADOR EN TURNO ═══════ */
     .op-sheet{text-align:center;padding-top:26px}
     .op-eyebrow{font-size:11px;letter-spacing:.26em;color:var(--terracota-txt);margin:0 0 10px}
+    .op-logo{display:block;height:40px;width:auto;margin:0 auto 18px}
+    :root.theme-dark .op-logo{filter:invert(1) sepia(.35) saturate(.9) brightness(1.04)}
+    /* Eslogan de marca: Fraunces cursiva, discreto, bajo el logo (PIN y Bienvenida) */
+    .k-eslogan{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;font-size:15px;letter-spacing:.01em;line-height:1.35;color:var(--texto-suave);margin:-6px 0 16px}
     .op-title{font-family:'Fraunces',serif;font-size:23px;color:var(--espresso);margin:0 0 6px}
     .op-sub{font-size:12.5px;color:var(--texto-suave);margin:0 0 20px;line-height:1.5}
     .op-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -1948,9 +1954,9 @@
     .nav-badge.show{display:block}
     .car-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
     .car-kpi{background:var(--blanco);border:1px solid var(--linea);border-radius:16px;padding:12px 9px;text-align:center}
-    .car-kpi-lbl{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-suave);margin-bottom:5px;line-height:1.3}
+    .car-kpi-lbl{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-suave);margin-bottom:5px;line-height:1.3}
     .car-kpi b{display:block;font-family:'Fraunces',serif;font-size:19px;line-height:1.15;color:var(--espresso);word-break:break-all}
-    .car-kpi small{display:block;font-size:10px;color:var(--texto-suave);margin-top:3px;line-height:1.3}
+    .car-kpi small{display:block;font-size:11px;color:var(--texto-suave);margin-top:3px;line-height:1.3}
     .car-kpi.total{grid-column:1 / -1;padding:16px 15px}
     .car-kpi.total b{font-size:27px;color:var(--terracota-txt)}
     .car-kpi.warn b{color:var(--st-soon-text)}
@@ -2192,7 +2198,7 @@
     .car-kpi-lbl{font-size:11px}
     .car-kpi small{font-size:11px}
     .al-tag{font-size:11px}
-    .al-num span{font-size:10px}
+    .al-num span{font-size:11px}
     .al-meta{font-size:11px}
 
     /* 6 · Indicadores (Cartera, Pagos): se reparten el ancho según cuántos estén
@@ -2219,7 +2225,7 @@
           --lk-perfil:#FFFFFF;--lk-perfil-bd:#D9CBBB;--lk-sel-fondo:#2C211E;--lk-sel-fg:#F7F4EE;--lk-sel-aro:rgba(201,152,95,.35);--lk-error:#A04632;--lk-logo:none;}
     :root.theme-dark .lock{--lk-fondo:radial-gradient(130% 80% at 50% -10%,#4D3A31 0%,#2C211E 52%,#211815 100%);--lk-fg:#F7F4EE;--lk-suave:rgba(247,244,238,.76);--lk-acento:#D9B27F;
           --lk-tecla:rgba(255,255,255,.07);--lk-tecla-bd:rgba(247,244,238,.16);--lk-tecla-hov:rgba(255,255,255,.13);--lk-tecla-act:rgba(201,152,95,.30);--lk-sombra:none;
-          --lk-perfil:rgba(255,255,255,.07);--lk-perfil-bd:rgba(247,244,238,.28);--lk-sel-fondo:#C9985F;--lk-sel-fg:#2C211E;--lk-sel-aro:rgba(201,152,95,.22);--lk-error:#F6B9A6;--lk-logo:brightness(0) invert(1);}
+          --lk-perfil:rgba(255,255,255,.07);--lk-perfil-bd:rgba(247,244,238,.28);--lk-sel-fondo:#C9985F;--lk-sel-fg:#2C211E;--lk-sel-aro:rgba(201,152,95,.22);--lk-error:#F6B9A6;--lk-logo:invert(1) sepia(.35) saturate(.9) brightness(1.04);}   /* logo crema cálido, no blanco puro */
     .lock{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;overflow:auto;background:var(--lk-fondo);color:var(--lk-fg);
           padding:max(env(safe-area-inset-top,0px),16px) 20px max(env(safe-area-inset-bottom,0px),16px)}
     .lock.show{display:flex}
@@ -2227,7 +2233,8 @@
     .lock-in{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;text-align:center;margin:auto 0}
     .lock-in.shake{animation:lockShake .38s}
     @keyframes lockShake{20%,80%{transform:translateX(-4px)}40%,60%{transform:translateX(7px)}50%{transform:translateX(-7px)}}
-    .lock-logo{display:block;height:46px;width:auto;margin:0 auto 10px;filter:var(--lk-logo)}
+    .lock-logo{display:block;height:46px;width:auto;margin:0 auto 18px;filter:var(--lk-logo)}
+    .lock-eslogan{color:var(--lk-suave);margin:-6px 0 22px}
     .lock-eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--lk-acento);margin:0 0 26px}
     .lock-perfiles{display:flex;gap:18px;justify-content:center;margin-bottom:26px}
     .lock-perfil{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:none;cursor:pointer;min-width:84px;
@@ -2435,7 +2442,7 @@
     /* 8 · Menú inferior con 7 módulos en celulares angostos: que ninguna
        etiqueta se corte ni se monte sobre la vecina */
     @media (max-width:420px){
-      .bottom-nav .nav-item span{font-size:10px;letter-spacing:0}
+      .bottom-nav .nav-item span{font-size:11px;letter-spacing:0}
       .bottom-nav .nav-item svg{width:21px;height:21px}
       .bottom-nav .nav-badge{right:calc(50% - 19px)}
     }
@@ -2733,7 +2740,7 @@
       .stock-badge b{font-size:17px}
       .price-grid{margin:9px 0 2px;gap:5px}
       .price{padding:6px 3px;border-radius:9px}
-      .price small{font-size:10px;margin-bottom:2px}
+      .price small{font-size:11px;margin-bottom:2px}
       .price b{font-size:12.5px}
       .card-actions{margin-top:8px}
       .card-actions .act{padding:7px 6px}
@@ -2792,7 +2799,7 @@
     .bi-bh{fill:var(--espresso)}.bi-bp{fill:var(--terracota);opacity:.55}.bi-whisk{stroke:var(--terracota);stroke-width:1.6;opacity:.8}
     .bi-bpos{fill:#5E8A55}.bi-bneg{fill:#C4604A}.bi-linea{fill:none;stroke:var(--espresso);stroke-width:2;stroke-linejoin:round}
     .bi-hoy{stroke:var(--texto-suave);stroke-width:1;stroke-dasharray:3 3}
-    .bi-tx{font:10px 'Jost',sans-serif;fill:var(--texto-suave)}
+    .bi-tx{font:11px 'Jost',sans-serif;fill:var(--texto-suave)}
     .bi-leyenda{margin:6px 2px 0;font-size:11.5px;color:var(--texto-suave);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
     .bi-sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
     .bi-sw.h{background:var(--espresso)}.bi-sw.p{background:var(--terracota);opacity:.55}.bi-sw.w{background:none;border-left:2px solid var(--terracota);border-radius:0;width:2px;height:12px}
@@ -2890,7 +2897,7 @@
     .hub-card.big .hc-v{color:#fff}
     .hc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
     .hc-ico{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--tone) 15%,var(--blanco));border:1px solid color-mix(in srgb,var(--tone) 22%,transparent);flex:0 0 auto;transition:transform .3s var(--hub-ease)}
-    .hc-ico svg{width:21px;height:21px;stroke:var(--tone-txt);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .hc-ico svg{width:21px;height:21px;stroke:var(--tone-txt);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .hc-badge{min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--terracota);color:#fff;font:700 12px/22px 'Jost',sans-serif;text-align:center;display:none}
     .hc-badge.on{display:block;animation:hubPop .4s var(--hub-ease)}
     .hc-badge.bad{background:var(--rojo)}
@@ -2900,7 +2907,7 @@
     .hc-s.warn{color:var(--terracota-txt);font-weight:600}
     .hub-card.big .hc-s.warn{color:#F2C9A6}
     .hc-go{position:absolute;right:12px;bottom:11px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateX(-4px);transition:opacity .22s,transform .26s var(--hub-ease);background:color-mix(in srgb,var(--tone) 14%,var(--blanco))}
-    .hc-go svg{width:14px;height:14px;stroke:var(--tone-txt);fill:none;stroke-width:2}
+    .hc-go svg{width:14px;height:14px;stroke:var(--tone-txt);fill:none;stroke-width:1.8}
     .hub-card.big .hc-go{background:rgba(255,255,255,.16)} .hub-card.big .hc-go svg{stroke:#fff}
     .hub-card:active{transform:scale(.975);transition-duration:.12s}
     @media (hover:hover) and (pointer:fine){
@@ -3242,7 +3249,7 @@
       .cd-back{display:none !important}
     }
     .cd-back{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-6px 0 4px -4px;padding:0 10px 0 4px;border:0;background:none;color:var(--texto-suave);font:600 13.5px 'Jost',sans-serif;cursor:pointer}
-    .cd-back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .cd-back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .cd-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
     .cd-id{min-width:0}
     .cd-id h3{margin:0;font-family:'Fraunces',serif;font-weight:500;font-size:22px;line-height:1.15;overflow-wrap:anywhere}
@@ -3281,7 +3288,7 @@
     /* Botones de Duplicados y Asignar nivel + ventana de unir registros */
     .cli-acciones{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
     .cli-accion{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--linea);border-radius:99px;background:var(--blanco);color:var(--espresso);font:600 14px 'Jost',sans-serif;cursor:pointer}
-    .cli-accion svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+    .cli-accion svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .cli-accion:active{transform:scale(.97)}
     .cli-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--terracota);color:#fff;font:700 12px 'Jost',sans-serif;font-style:normal}
     .cli-badge[hidden]{display:none}
@@ -3364,7 +3371,7 @@
     .cfg-head{display:flex;flex-direction:row;align-items:center;gap:10px;margin:6px auto 16px}
     .cfg-head .cfg-buscar{flex:1 1 auto;min-width:0;width:auto}
     .cfg-x{margin-left:auto;flex:0 0 46px;width:46px;height:46px;border-radius:50%;border:1px solid var(--linea);background:var(--blanco);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--espresso)}
-    .cfg-x svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+    .cfg-x svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
     .cfg-head h3{margin:0;font:500 clamp(26px,4vw,34px)/1.1 'Fraunces',serif}
     .cfg-head p{margin:4px 0 0;font-size:13.5px;line-height:1.4;color:var(--texto-suave)}
     .cfg-buscar{margin:0}
@@ -3380,7 +3387,7 @@
     .cfg-nav-grp .cfg-nav-i:last-child{border-bottom:0}
     .cfg-nav-i[hidden]{display:none}
     .cfg-nav-i .ic{flex:0 0 36px;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--tone,var(--terracota)) 16%,var(--blanco))}
-    .cfg-nav-i .ic svg{width:20px;height:20px;stroke:var(--tone-txt,var(--terracota-txt));fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .cfg-nav-i .ic svg{width:20px;height:20px;stroke:var(--tone-txt,var(--terracota-txt));fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .cfg-nav-i .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
     .cfg-nav-i b{font-size:14.5px;font-weight:600}
     .cfg-nav-i small{font-size:12px;line-height:1.3;color:var(--texto-suave);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -3394,7 +3401,7 @@
     .cfg-en-sec .cfg-nav,.cfg-en-sec .cfg-buscar{display:none}
     .cfg-en-sec .cfg-panel{display:block}
     .cfg-back{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:0 0 6px -4px;padding:0 12px 0 4px;border:0;background:none;color:var(--texto-suave);font:600 14px 'Jost',sans-serif;cursor:pointer}
-    .cfg-back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .cfg-back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .cfg-card{display:none;margin:0 !important;padding:18px;border:1px solid var(--linea);background:var(--blanco);border-radius:22px;box-shadow:var(--hub-sh)}
     .cfg-card.on{display:block}
     .cfg-card > summary{display:none}
@@ -3467,14 +3474,14 @@
     .toast.error{--tn:var(--terracota);--tt:var(--rojo-txt);--tb:var(--st-late-bg);--tl:var(--st-late-border)}
     .toast.info{--tn:var(--piedra);--tt:var(--texto-suave);--tb:var(--blanco);--tl:var(--linea)}
     .toast .t-ico{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--tn) 22%,var(--blanco))}
-    .toast .t-ico svg{width:18px;height:18px;fill:none;stroke:var(--tt);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+    .toast .t-ico svg{width:18px;height:18px;fill:none;stroke:var(--tt);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .toast .t-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding-top:1px}
     .toast .t-txt b{font-size:14.5px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
     .toast .t-txt small{font-size:13px;line-height:1.4;color:var(--texto-suave);overflow-wrap:anywhere}
     .toast .t-acc{align-self:flex-start;margin-top:6px;min-height:36px;padding:0 14px;border:1px solid var(--tl);border-radius:99px;background:var(--blanco);color:var(--tt);font:600 13px 'Jost',sans-serif;cursor:pointer}
     .toast .t-x{flex:0 0 36px;width:36px;height:36px;margin-top:-2px;border:0;border-radius:50%;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--texto-suave);position:relative}
     .toast .t-x::after{content:'';position:absolute;inset:-4px}
-    .toast .t-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+    .toast .t-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
     @media (hover:hover) and (pointer:fine){ .toast .t-x:hover{background:color-mix(in srgb,var(--tn) 16%,transparent)} }
     .toast .t-tp{position:absolute;left:0;right:0;bottom:0;height:3px;background:color-mix(in srgb,var(--tn) 16%,transparent)}
     .toast .t-tp i{display:block;height:100%;background:var(--tn);transform-origin:left center}
@@ -3531,7 +3538,7 @@
     .flete-hint.difiere{background:var(--st-soon-bg)}
     /* ═══ Fotos en el pedido y vitrina de productos ═══ */
     .fv-ico{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--texto-suave)}
-    .fv-ico svg,.fv-sinfoto svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .fv-ico svg,.fv-sinfoto svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .fv-ico-sm{position:absolute;right:3px;bottom:3px;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 1px 3px rgba(44,33,30,.25)}
     .fv-ico-sm svg{width:12px;height:12px;stroke:var(--espresso)}
 
@@ -3566,7 +3573,7 @@
     /* Ventana de foto */
     .fv-sheet{position:relative;max-width:460px;width:100%;padding:14px 14px 20px;text-align:center}
     .fv-x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 1px 6px rgba(44,33,30,.2);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--espresso)}
-    .fv-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+    .fv-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
     .fv-img{width:100%;aspect-ratio:1/1;max-height:56vh;border-radius:16px;overflow:hidden;background:var(--crema-2);display:flex;align-items:center;justify-content:center}
     .fv-img img{width:100%;height:100%;object-fit:contain;background:#fff}
     .fv-sinfoto{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--texto-suave);font-size:14px}
@@ -3632,7 +3639,7 @@
     /* Probador / mitad: pequeños y dentro de la columna del producto (aprovecha el espacio junto a la foto) */
     .cart-body .cart-extras{margin-top:8px;padding-top:0;border-top:0;gap:6px}
     .cart-body .cart-ext{padding:3px 10px;min-height:28px;font-size:11px}
-    .cart-body .cart-ext-info{flex-basis:100%;margin-left:0;font-size:10.5px;line-height:1.3}
+    .cart-body .cart-ext-info{flex-basis:100%;margin-left:0;font-size:11px;line-height:1.3}
 
     /* Foto grande: siempre por encima de la vitrina; un toque la amplía */
     #fotoModal{z-index:90}
@@ -3735,10 +3742,10 @@
     .fin-kpi b.neg,.fin-tabla td.neg,.gs-bar-top b.over{color:var(--rojo-txt)}
     /* Modo oscuro: colores fijos que quedaban apagados o invisibles */
     :root.theme-dark .stk-modos .seg.active{background:var(--espresso);border-color:var(--espresso);color:var(--crema)}
-    :root.theme-dark .marca-chip.marca-disp{border-color:#5F8F6B;color:#8FCB9B}
-    :root.theme-dark .marca-chip.marca-disp.active{background:#8FCB9B;border-color:#8FCB9B;color:#1C1714}
-    :root.theme-dark .hist-gan-soon b,:root.theme-dark .bi-g-niv.bi-soon,:root.theme-dark .bi-kpi.soon b,:root.theme-dark .bi-badge.soon{color:#E0A868}
-    :root.theme-dark .bi-g-niv.bi-ok,:root.theme-dark .bi-chip.ok,:root.theme-dark .bi-badge.ok,:root.theme-dark .bi-tr .pos{color:#8FCB9B}
+    :root.theme-dark .marca-chip.marca-disp{border-color:#5F8F6B;color:var(--st-wa-text)}
+    :root.theme-dark .marca-chip.marca-disp.active{background:var(--st-wa-text);border-color:var(--st-wa-text);color:var(--crema)}
+    :root.theme-dark .hist-gan-soon b,:root.theme-dark .bi-g-niv.bi-soon,:root.theme-dark .bi-kpi.soon b,:root.theme-dark .bi-badge.soon{color:var(--st-soon-text)}
+    :root.theme-dark .bi-g-niv.bi-ok,:root.theme-dark .bi-chip.ok,:root.theme-dark .bi-badge.ok,:root.theme-dark .bi-tr .pos{color:var(--st-wa-text)}
     .fecha-btn{color:var(--crema)}
     :root.theme-dark #deleteModal .btn-solid,:root.theme-dark #orderDeleteModal .btn-solid{color:#fff}
     :root.theme-dark #devolModal .btn-ghost{color:var(--terracota-txt) !important}
@@ -3835,7 +3842,7 @@
     .ped-cond .row-field{padding:2px 0}
     .ped-card .kv{background:var(--crema-2)}
     .cart-empty{text-align:center;padding:26px 16px;border:1.5px dashed var(--linea);border-radius:18px;background:color-mix(in srgb,var(--blanco) 55%,transparent);margin:0 0 14px}
-    .cart-empty svg{width:34px;height:34px;fill:none;stroke:var(--cobre,#C9985F);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 6px}
+    .cart-empty svg{width:34px;height:34px;fill:none;stroke:var(--cobre,#C9985F);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 6px}
     .cart-empty b{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:18px;color:var(--espresso)}
     .cart-empty span{display:block;margin-top:2px;font-size:13.5px;color:var(--texto-suave)}
     @media (min-width:1100px){
@@ -3886,7 +3893,7 @@
     .car-card.soon::before{background:var(--st-soon-border)}
     .car-card.late::before{background:var(--rojo)}
     .car-card.espera::before{background:var(--piedra)}
-    .car-chip{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 9px;border-radius:99px;font:700 10.5px/1.5 'Jost',sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--st-wa-bg);color:var(--st-wa-text);border:1px solid var(--st-wa-border)}
+    .car-chip{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 9px;border-radius:99px;font:700 11px/1.5 'Jost',sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--st-wa-bg);color:var(--st-wa-text);border:1px solid var(--st-wa-border)}
     .car-card.soon .car-chip{background:var(--st-soon-bg);color:var(--st-soon-text);border-color:var(--st-soon-border)}
     .car-card.late .car-chip{background:var(--st-late-bg);color:var(--st-late-text);border-color:var(--st-late-border)}
     .car-card.espera .car-chip{background:var(--st-espera-bg);color:var(--texto-suave);border-color:var(--st-espera-border)}
@@ -3918,10 +3925,10 @@
     .hist-actions button.hact-wa{background:var(--st-wa-bg);border-color:var(--st-wa-border);color:var(--st-wa-text);font-weight:600}
     .hist-actions button.hact-wa:active{background:color-mix(in srgb,var(--st-wa-bg) 80%,var(--salvia))}
     .hist-actions button.hact-danger{flex:0 1 auto;min-width:0;border-color:transparent;background:transparent;color:var(--rojo-txt);font-weight:500;padding-left:10px;padding-right:10px;margin-left:auto}
-    .his-kpi span,.cli-kpi span{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--texto-suave);font-weight:600}
+    .his-kpi span,.cli-kpi span{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--texto-suave);font-weight:600}
     /* Clientes: avatares cálidos, etiqueta de lo comprado, lista más ancha y panel a todo el alto */
     .cli-av{background:color-mix(in srgb,var(--terracota) 14%,var(--blanco));color:var(--terracota-txt)}
-    .cli-side .cli-sl{font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1px}
+    .cli-side .cli-sl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1px}
     @media (min-width:1100px){
       .cli-layout{display:grid;grid-template-columns:minmax(380px,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}
       .cli-detalle{min-height:320px}
@@ -3970,7 +3977,7 @@
     #screen-registrar .btn-primary{margin-top:18px}
 
     /* ═══ Estadísticas: un solo estilo de rótulos (mayúscula pequeña), títulos de sección iguales y leyenda del gráfico discreta ═══ */
-    .bi-kpi span,.fin-kpi span{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:var(--texto-suave);line-height:1.3}
+    .bi-kpi span,.fin-kpi span{font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:var(--texto-suave);line-height:1.3}
     .bi-kpi b{margin:6px 0 4px}
     .fin-sec,.st-sec-tit{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--texto-suave);margin:20px 2px 10px}
     .bi-leyenda{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:11.5px;color:var(--texto-suave);margin:8px 2px 2px}
@@ -4153,7 +4160,7 @@
     .k-mark.texto{width:auto;height:auto;font-family:'Fraunces',Georgia,serif;font-size:24px;letter-spacing:.06em;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-mask:none;mask:none}
     .k-load-bar{position:relative;z-index:1;width:92px;height:2px;border-radius:99px;background:rgba(184,107,83,.16);overflow:hidden}
     .k-load-bar i{position:absolute;top:0;bottom:0;left:-40%;width:40%;border-radius:99px;background:linear-gradient(90deg,transparent,var(--terracota),transparent);box-shadow:0 0 10px rgba(184,107,83,.55);animation:kDesliza 1.5s ease-in-out infinite}
-    .k-load-txt{position:relative;z-index:1;margin:0;font-family:'Jost',sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#8A7A6C;display:flex;align-items:baseline}
+    .k-load-txt{position:relative;z-index:1;margin:0;font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#8A7A6C;display:flex;align-items:baseline}
     .k-dots{display:inline-flex;gap:3px;margin-left:5px}
     .k-dots i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.25;animation:kPunto 1.2s ease-in-out infinite}
     .k-dots i:nth-child(2){animation-delay:.18s}.k-dots i:nth-child(3){animation-delay:.36s}
@@ -4265,11 +4272,11 @@
     .nv-vacio{margin:14px 0 6px;font-size:14px;color:var(--texto-suave)}
     .nv-pie{margin:8px 0 0;text-align:center;font-size:12px;color:var(--texto-suave)}
     .nv-ok{display:block;width:100%;margin-top:12px;min-height:50px;border-radius:15px;border:0;background:var(--espresso);color:#fff;font:600 16px 'Jost',system-ui,sans-serif;cursor:pointer}
-    :root.theme-dark .nv-hoja{background:#2a211e}
-    :root.theme-dark .nv-item,:root.theme-dark .nv-x,:root.theme-dark .nv-act:not(.fuerte){background:#352a26;border-color:#4a3d37;color:#f3ece4}
-    :root.theme-dark .nv-ico{background:#3f322d;color:#e0b486}
-    :root.theme-dark .nv-badge{background:#3f322d;color:#e0b486}
-    :root.theme-dark .nv-act.fuerte,:root.theme-dark .nv-ok{background:#c9985f;color:#2a211e;border-color:#c9985f}
+    :root.theme-dark .nv-hoja{background:var(--osc-hoja)}
+    :root.theme-dark .nv-item,:root.theme-dark .nv-x,:root.theme-dark .nv-act:not(.fuerte){background:var(--osc-tarjeta);border-color:var(--osc-borde);color:var(--espresso)}
+    :root.theme-dark .nv-ico{background:var(--osc-chip);color:var(--osc-oro)}
+    :root.theme-dark .nv-badge{background:var(--osc-chip);color:var(--osc-oro)}
+    :root.theme-dark .nv-act.fuerte,:root.theme-dark .nv-ok{background:var(--osc-cobre);color:var(--osc-hoja);border-color:var(--osc-cobre)}
     @keyframes nvFondo{from{opacity:0}to{opacity:1}}
     @keyframes nvHoja{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
     @media (prefers-reduced-motion:reduce){.nv-fondo,.nv-hoja{animation:none}}
@@ -4344,10 +4351,10 @@
       html[data-rol="bodega"] #screen-packing:not([data-paso="1"]) .bod-solo1{display:none}
     }
     @media (min-width:900px){ html[data-rol="bodega"] .bod-back{display:none} html[data-rol="bodega"] #screen-packing > .bod-top{max-width:420px} }
-    :root.theme-dark .bod-card,:root.theme-dark .bod-ref{background:#352a26;border-color:#4a3d37}
-    :root.theme-dark .bod-card-ico,:root.theme-dark .bod-ti-ico{background:#3f322d;color:#e0b486}
-    :root.theme-dark .bod-count,:root.theme-dark .pkb-pdf{background:#c9985f;color:#2a211e}
-    html.theme-dark[data-rol="bodega"] .bod-acciones{background:linear-gradient(to top,#231b18 72%,rgba(35,27,24,0))}
+    :root.theme-dark .bod-card,:root.theme-dark .bod-ref{background:var(--osc-tarjeta);border-color:var(--osc-borde)}
+    :root.theme-dark .bod-card-ico,:root.theme-dark .bod-ti-ico{background:var(--osc-chip);color:var(--osc-oro)}
+    :root.theme-dark .bod-count,:root.theme-dark .pkb-pdf{background:var(--osc-cobre);color:var(--osc-hoja)}
+    html.theme-dark[data-rol="bodega"] .bod-acciones{background:linear-gradient(to top,var(--osc-fondo) 72%,rgba(35,27,24,0))}
 
     /* ═══ Bodega: pasos 1 Pedidos → 2 Empacar → 3 Envío ═══ */
     .bod-pasos,.bod-prev,.bod-next,.bod-resumen{display:none}
@@ -4392,9 +4399,9 @@
     .pkb-bloque{margin-bottom:12px;padding:14px 16px 12px;background:var(--blanco);border:1px solid var(--linea);border-radius:16px}
     .pkb-hint{margin:2px 0 8px;font-size:12.5px;line-height:1.4;color:var(--texto-suave)}
     .pkb-bloque .pkb-pdf{width:100%;justify-content:center;padding:12px;font-size:14px;border-radius:13px}
-    :root.theme-dark .pkb-bloque{background:#352a26;border-color:#4a3d37}
-    :root.theme-dark .bod-pasos i{background:#352a26;border-color:#4a3d37}
-    :root.theme-dark .bod-pasos li.on i{background:#c9985f;border-color:#c9985f;color:#2a211e}
+    :root.theme-dark .pkb-bloque{background:var(--osc-tarjeta);border-color:var(--osc-borde)}
+    :root.theme-dark .bod-pasos i{background:var(--osc-tarjeta);border-color:var(--osc-borde)}
+    :root.theme-dark .bod-pasos li.on i{background:var(--osc-cobre);border-color:var(--osc-cobre);color:var(--osc-hoja)}
 
     /* Bodega: las tarjetas nunca se salen del ancho, y el aviso de activar notificaciones solo estorba en el paso 1 */
     html[data-rol="bodega"] .bod-cola{grid-template-columns:minmax(0,1fr)}
@@ -4407,7 +4414,7 @@
     .nv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
     .nv-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px 3px 6px;border-radius:999px;background:var(--crema-2);color:var(--terracota-txt);font:600 11px 'Jost',system-ui,sans-serif;letter-spacing:.02em}
     .nv-chip svg{width:13px;height:13px}
-    :root.theme-dark .nv-chip{background:#3f322d;color:#e0b486}
+    :root.theme-dark .nv-chip{background:var(--osc-chip);color:var(--osc-oro)}
 
     /* ——— Escáner de códigos apagado (Ajustes): no se ve en ninguna pantalla ——— */
     html:not([data-escaner="1"]) .search-scan,
@@ -4428,7 +4435,7 @@
     .bod-aviso.urgente{background:var(--st-late-bg);border-color:var(--st-late-border);color:var(--st-late-text)}
     .bod-card.urgente{border-color:var(--st-late-border);box-shadow:0 0 0 1px var(--st-late-border),var(--sombra)}
     .bod-card.urgente .bod-card-ico{background:var(--st-late-bg);color:var(--st-late-text)}
-    .bod-urg{display:inline-block;align-self:flex-start;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:2px 8px;border-radius:999px;background:var(--st-late-text,#9A4535);color:var(--crema,#fff);margin-bottom:3px}
+    .bod-urg{display:inline-block;align-self:flex-start;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.08em;padding:2px 8px;border-radius:999px;background:var(--st-late-text,#9A4535);color:var(--crema,#fff);margin-bottom:3px}
     .bod-card-nota{display:flex;align-items:flex-start;gap:6px;margin-top:6px;padding:6px 9px;border-radius:10px;background:var(--st-espera-bg);font-size:12.5px;color:var(--espresso);line-height:1.35}
     .bod-card-nota svg{flex:none;width:14px;height:14px;margin-top:2px;color:var(--texto-suave)}
     /* lista de revisión */
@@ -4451,7 +4458,7 @@
     .bod-hoy-it button{display:inline-flex;align-items:center;gap:5px;flex:none;padding:7px 11px;border-radius:11px;border:1px solid var(--linea);background:var(--crema);color:var(--espresso);font:600 12.5px 'Jost',sans-serif;cursor:pointer}
     .bod-hoy-it button svg{width:15px;height:15px}
     @media (min-width:900px){ html[data-rol="bodega"] .bod-hoy{max-width:420px} }
-    :root.theme-dark .bod-hoy-det,:root.theme-dark .bod-check,:root.theme-dark .bod-hoy-it button{background:#352a26;border-color:#4a3d37}
+    :root.theme-dark .bod-hoy-det,:root.theme-dark .bod-check,:root.theme-dark .bod-hoy-it button{background:var(--osc-tarjeta);border-color:var(--osc-borde)}
 
     /* ═══ Pedido guardado: resumen con sus botones ═══ */
     .ped-resumen-card{display:none}
@@ -4487,8 +4494,8 @@
     .sug-todos{display:block;width:100%;margin-top:8px;padding:6px;background:none;border:0;color:var(--terracota-txt);font:600 12.5px 'Jost',sans-serif;cursor:pointer}
     .sug-fin{margin:0;font-size:13px;color:var(--st-wa-text)}
     #galMas.auto{background:none;border:0;color:var(--texto-suave);font-size:12.5px;pointer-events:none}
-    :root.theme-dark .cart-sug,:root.theme-dark .pr-box{background:#352a26;border-color:#4a3d37}
-    :root.theme-dark .sug-chip{background:#2a211e;border-color:#4a3d37}
+    :root.theme-dark .cart-sug,:root.theme-dark .pr-box{background:var(--osc-tarjeta);border-color:var(--osc-borde)}
+    :root.theme-dark .sug-chip{background:var(--osc-hoja);border-color:var(--osc-borde)}
 
 /* Ofertas de los catálogos (Ajustes) */
 .of-marcas{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
@@ -4498,7 +4505,7 @@
 .of-add select,.of-add input{min-height:44px;border-radius:12px;border:1px solid var(--linea,#d9d0c3);padding:0 10px;font:inherit;background:var(--blanco,#fff);color:inherit}
 @media (max-width:420px){.of-add{grid-template-columns:1fr 64px}.of-add .btn-ghost{grid-column:1 / -1}}
 .of-add-3{grid-template-columns:110px 1fr 64px auto}
-.of-chip small{opacity:.7;text-transform:uppercase;font-size:10px;letter-spacing:.06em}
+.of-chip small{opacity:.7;text-transform:uppercase;font-size:11px;letter-spacing:.06em}
 @media (max-width:480px){.of-add-3{grid-template-columns:1fr 64px}.of-add-3 select:first-child{grid-column:1 / -1}.of-add-3 .btn-ghost{grid-column:1 / -1}}
 #cfgOfLetra{width:100%;border-radius:12px;border:1px solid var(--linea,#d9d0c3);padding:10px;font:inherit;background:var(--blanco,#fff);color:inherit;resize:vertical}
 #cfgOfDesde,#cfgOfHasta{min-width:0;width:100%}
@@ -4531,7 +4538,7 @@
 .cart-sub{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}
 .cart-sub .cart-tach{font-size:11.5px;font-weight:400;opacity:.65;text-decoration:line-through}
 .cart-sub b{font-weight:700}
-.cart-sub .cart-pct{font-style:normal;font-size:10.5px;font-weight:600;color:var(--terracota-txt,#9E5842)}
+.cart-sub .cart-pct{font-style:normal;font-size:11px;font-weight:600;color:var(--terracota-txt,#9E5842)}
 /* Flete contraentrega */
 .hist-ce{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 2px;padding:8px 10px;border-radius:12px;background:rgba(143,160,142,.16);font-size:13px}
 .hist-ce.pend{background:rgba(214,160,60,.2);box-shadow:inset 0 0 0 1px rgba(201,139,31,.45)}
@@ -4557,7 +4564,7 @@
 .gs-tiles button:active{transform:scale(.98)}
 .gs-tiles svg{width:26px;height:26px;fill:none;stroke:currentColor;flex:0 0 auto}
 .gs-tiles span{display:flex;flex-direction:column;gap:2px;min-width:0}.gs-tiles b{font-size:15px;font-weight:600}.gs-tiles small{font-size:11.5px;color:var(--texto-suave);line-height:1.25}
-.gs-tiles button[data-t="VIATICOS"]{border-left:4px solid #B86B53}.gs-tiles button[data-t="OPERACION"]{border-left:4px solid #C9985F}.gs-tiles button[data-t="MERCANCIA"]{border-left:4px solid #8A6F9E}.gs-tiles button[data-t="PERSONAL"]{border-left:4px solid #8FA08E}
+.gs-tiles button[data-t="VIATICOS"]{border-left:4px solid #B86B53}.gs-tiles button[data-t="OPERACION"]{border-left:4px solid #C9985F}.gs-tiles button[data-t="MERCANCIA"]{border-left:4px solid #8B6B58}.gs-tiles button[data-t="PERSONAL"]{border-left:4px solid #8FA08E}
 .gs-completo{display:block;width:100%;margin:10px 0 14px;padding:10px;border:0;background:transparent;color:var(--texto-suave);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .gs-ruta{margin:0 0 14px;background:var(--blanco);border:1px solid var(--linea);border-radius:16px;padding:0 14px}
 .gs-ruta>summary{list-style:none;cursor:pointer;padding:13px 0;font-weight:600;display:flex;justify-content:space-between;align-items:center}
@@ -4638,7 +4645,19 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
 .bex-fila{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--linea,#D2C2B2);font-size:14px}.bex-fila small{display:block;font-size:11px;opacity:.65}.bex-fila input{width:96px;padding:9px;border-radius:10px;border:1px solid var(--linea,#D2C2B2);font:inherit;text-align:right}.bex-fila.bajo span{color:var(--rojo-txt,#A04632);font-weight:700}
 .bex-btns{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 14px}.bex-btns button{flex:1 1 auto}
 .bex-edit{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--linea,#D2C2B2)}.bex-edit input[type=text]{flex:1;min-width:0}.bex-edit input[type=number]{width:70px}.bex-edit input{padding:9px;border-radius:10px;border:1px solid var(--linea,#D2C2B2);font:inherit}.bex-edit button{border:0;background:none;font-size:16px;cursor:pointer;color:var(--rojo-txt,#A04632)}
-.chk-prob{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:7px;background:#E5DDD0;color:#2C211E;margin-left:4px}
+.chk-prob{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:7px;background:color-mix(in srgb,var(--espresso) 12%,var(--blanco));color:var(--espresso);margin-left:4px}
+
+/* ═══ Soft luxury (app 69): íconos de trazo 1,8 px en vez de emojis, zonas táctiles de 44 px, SKU en Jost tabular y filtros de Gastos en una fila ═══ */
+.ico-ui{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico-ui.urg{color:#A04632} :root.theme-dark .ico-ui.urg{color:var(--rojo-txt)}
+.ico-ui.ok{color:#8FA08E}
+.chk-step{width:44px;height:44px;min-width:44px}
+.nv-x,.bod-ref{width:44px;height:44px}
+.hist-ce button,.card-actions .act{min-height:44px}
+.card-meta .sku,.sheet .ssku{font-family:'Jost',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+#gsFiltro{display:flex;flex-wrap:nowrap;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+#gsFiltro::-webkit-scrollbar{display:none}
+#gsFiltro .seg{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}
   </style>
 </head>
 <body>
@@ -4655,7 +4674,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         </button>
         <button class="icon-btn" id="settingsBtn" type="button" aria-label="Configuración">
-          <svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     
@@ -4683,13 +4702,13 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       <section class="screen" id="screen-consultar">
         <div class="search-wrap">
           <div class="search-bar">
-            <svg class="lupa" viewBox="0 0 24 24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <svg class="lupa" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <input id="searchInput" type="text" autocomplete="off" placeholder="Producto, marca o SKU…">
             <button class="search-voz" id="vozSearchBtn" type="button" aria-label="Buscar por voz" title="Buscar por voz">
               <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
             </button>
             <button class="search-scan" id="searchScanBtn" type="button" aria-label="Escanear">
-              <svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+              <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
             </button>
           </div>
         </div>
@@ -4702,7 +4721,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       <!-- ————— REGISTRAR ————— -->
       <section class="screen" id="screen-registrar">
         <button class="form-scan" id="scanBtn" type="button">
-          <svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+          <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
           Escanear código
         </button>
 
@@ -4820,7 +4839,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         <div class="bod-extras" id="bodExtras"></div>
         <input type="file" id="fotoInput" accept="image/*" capture="environment" style="display:none" tabindex="-1" aria-hidden="true">
         <div id="packEmpty" class="empty">
-          <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/></svg>
+          <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/></svg>
           <div id="packEmptyTxt">Selecciona un pedido para empezar a empacarlo.</div>
           <div id="packSugeridos" class="pack-sug"></div>
         </div>
@@ -4842,14 +4861,14 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           <div class="pack-capture">
             <input id="packInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Toca la fila…">
             <button class="btn-solid" id="packCamBtn" type="button" aria-label="Escanear con la cámara">
-              <svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:19px;height:19px;stroke:currentColor;fill:none"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+              <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:19px;height:19px;stroke:currentColor;fill:none"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
             </button>
           </div>
 
           <div id="packList"></div>
 
           <div class="ent-box" id="packEntregaBox">
-            <label class="lbl" for="packEntregaFecha">📅 ¿Cuándo lo recibe el cliente?</label>
+            <label class="lbl" for="packEntregaFecha"><svg class="ico-ui" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg> ¿Cuándo lo recibe el cliente?</label>
             <p class="ent-nota">Pon el día estimado de entrega (el crédito empieza a contar ese día). Cuando pase, te recordamos confirmar que le llegó.</p>
             <div class="ent-row">
               <input type="date" id="packEntregaFecha">
@@ -4904,7 +4923,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
 
         <div class="car-toolbar">
           <div class="search-bar" style="box-shadow:none;border:1px solid var(--linea)">
-            <svg class="lupa" viewBox="0 0 24 24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <svg class="lupa" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <input id="carSearch" type="text" autocomplete="off" placeholder="Cliente o remisión…">
           </div>
           <button class="car-recibos-btn" type="button" id="carRecibosBtn" aria-label="Recibos recientes">
@@ -5034,7 +5053,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           <button class="btn-ghost" id="cpReglasBtn" type="button">Cómo funciona</button>
         </div>
         <div class="search-bar" style="box-shadow:none;border:1px solid var(--linea);margin:10px 0">
-          <svg class="lupa" viewBox="0 0 24 24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <svg class="lupa" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input id="cpSearch" type="text" autocomplete="off" placeholder="Buscar cliente…">
         </div>
         <div class="segmented segmented-3" id="cpFiltro" role="group" aria-label="Filtro de cupos">
@@ -5052,7 +5071,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       <section class="screen" id="screen-alertas">
         <h2 class="section-title">Qué necesita atención</h2>
         <p class="section-sub" id="alertSub">Calculado con las ventas de los últimos 60 días</p>
-        <button class="btn-ghost" id="compraBtn" type="button" style="width:100%;margin:0 0 10px">🛒 Lista de compra por proveedor</button>
+        <button class="btn-ghost" id="compraBtn" type="button" style="width:100%;margin:0 0 10px"><svg class="ico-ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.2 11h11l2-8H6.3"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg> Lista de compra por proveedor</button>
         <div class="al-kpis" id="alertKpis"></div>
         <div class="segmented segmented-3" id="alertFiltro" role="group" aria-label="Filtro de alertas">
           <button type="button" class="seg active" data-f="urgente">Urgente</button>
@@ -5066,7 +5085,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         <div class="cli-kpis" id="cliKpis" role="group" aria-label="Resumen de clientes"></div>
         <div class="cli-toolbar">
           <div class="search-bar">
-            <svg class="lupa" viewBox="0 0 24 24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <svg class="lupa" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <input id="cliSearch" type="search" inputmode="search" autocomplete="off" aria-label="Buscar clientes" placeholder="Nombre, teléfono, NIT o ciudad…">
           </div>
           <select id="cliOrden" class="cli-orden" aria-label="Ordenar clientes">
@@ -5092,7 +5111,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       <section class="screen" id="screen-historial" aria-label="Historial de pedidos">
         <div class="his-kpis" id="hisKpis" role="group" aria-label="Resumen del historial"></div>
         <div class="cli-toolbar">
-          <div class="search-bar hist-busca"><svg class="lupa" viewBox="0 0 24 24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <div class="search-bar hist-busca"><svg class="lupa" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <input id="histBuscar" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cliente, remisión, producto o fecha…" aria-label="Buscar en el historial"></div>
           <select id="hisOrden" class="cli-orden" aria-label="Ordenar pedidos">
             <option value="reciente">Más recientes</option>
@@ -5149,13 +5168,13 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           <!-- Escáner integrado en la barra de búsqueda (igual que en Consultar):
                ahorra una fila completa en pantallas pequeñas. -->
           <div class="search-bar" style="box-shadow:none;border:1px solid var(--linea)">
-            <svg class="lupa" viewBox="0 0 24 24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <svg class="lupa" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <input id="cartSearch" type="text" autocomplete="off" placeholder="Buscar producto…">
             <button class="search-voz" id="vozCartBtn" type="button" aria-label="Buscar por voz" title="Buscar por voz">
               <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
             </button>
             <button class="search-scan" id="cartScanBtn" type="button" aria-label="Escanear producto">
-              <svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+              <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
             </button>
           </div>
           <div id="cartSearchResults" class="cart-results"></div>
@@ -5197,7 +5216,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           <label class="lbl">Para Bodega</label>
           <div class="segmented" id="bodUrgSeg" role="group" aria-label="Prioridad del pedido">
             <button type="button" class="seg active" data-urg="no">Normal</button>
-            <button type="button" class="seg" data-urg="si">🔴 Urgente</button>
+            <button type="button" class="seg" data-urg="si"><svg class="ico-ui urg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg> Urgente</button>
           </div>
           <textarea id="bodNotaInput" rows="2" maxlength="300" autocomplete="off" placeholder="Instrucción para Bodega (opcional). Ej. Poner tarjeta de regalo · Entregar antes del viernes"></textarea>
           <p class="cfg-hint">Solo lo ve Bodega: no sale en la remisión del cliente. Si es urgente, a Bodega le llega de primero y le avisamos al celular.</p>
@@ -5208,7 +5227,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         <h3 class="section-title">Condiciones del pedido</h3>
 
 <div class="field row-field pg-row" id="pgFleteRow"><label class="lbl inline">Flete / Envío</label><div class="segmented" id="pgFlete" role="group" aria-label="Flete / Envío"><button type="button" class="seg" data-v="gratis">Gratis</button><button type="button" class="seg" data-v="valor">Con valor</button><button type="button" class="seg" data-v="ce">Contraentrega</button></div></div>
-<p class="cfg-hint pg-ce-hint" id="pgCeHint" style="display:none">🚚 <b>Contraentrega</b> (solo crédito de Distribuidor o Mayorista, sin abono inicial): al cliente el flete le sale $0. Él paga la transportadora al recibir y ese valor se le descuenta de su total cuando nos pague. El valor lo registras al despachar (Historial → «Registrar flete»). Imprime el «Papel para la caja» para pegarlo por fuera.</p>
+<p class="cfg-hint pg-ce-hint" id="pgCeHint" style="display:none"><svg class="ico-ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v9.5h-11z"/><path d="M13.5 10h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg> <b>Contraentrega</b> (solo crédito de Distribuidor o Mayorista, sin abono inicial): al cliente el flete le sale $0. Él paga la transportadora al recibir y ese valor se le descuenta de su total cuando nos pague. El valor lo registras al despachar (Historial → «Registrar flete»). Imprime el «Papel para la caja» para pegarlo por fuera.</p>
         <div class="field row-field" id="fleteRow" style="display:none">
           <label class="lbl inline" for="fleteInput">Valor del flete</label>
           <div class="cost-wrap cost-compact"><span class="sign">$</span><input id="fleteInput" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
@@ -5291,57 +5310,57 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     <!-- Bottom nav -->
     <nav class="bottom-nav">
       <button class="nav-item active" id="nav-hub" type="button" data-tab="hub">
-        <svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
         <span>Inicio</span>
       </button>
       <div class="nav-sep" aria-hidden="true"></div>
       <button class="nav-item" id="nav-consultar" type="button" data-tab="consultar">
-        <svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
         <span>Inventario</span>
       </button>
       <button class="nav-item" id="nav-registrar" type="button" data-tab="registrar">
-        <svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         <span>Nuevo producto</span>
       </button>
       <button class="nav-item" id="nav-pedidos" type="button" data-tab="pedidos">
         <span class="nav-badge" id="pedBadge">0</span>
-        <svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         <span>Pedidos</span>
       </button>
       <button class="nav-item" id="nav-packing" type="button" data-tab="packing">
         <span class="nav-badge" id="packBadge">0</span>
-        <svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
         <span>Empaque</span>
       </button>
       <button class="nav-item" id="nav-cartera" type="button" data-tab="cartera">
-        <svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
         <span>Cartera</span>
         <i class="nav-badge" id="carteraBadge"></i>
       </button>
       <button class="nav-item" id="nav-pagos" type="button" data-tab="pagos">
-        <svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg>
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg>
         <span>Pagos</span>
         <i class="nav-badge" id="pagosBadge"></i>
       </button>
       <button class="nav-item" id="nav-gastos" type="button" data-tab="gastos">
-        <svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
         <span>Gastos</span>
       </button>
       <button class="nav-item" id="nav-cupos" type="button" data-tab="cupos">
-        <svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
         <span>Cupos</span>
       </button>
       <button class="nav-item" id="nav-alertas" type="button" data-tab="alertas">
         <span class="nav-badge" id="alertBadge">0</span>
-        <svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         <span>Alertas</span>
       </button>
 
       <div class="nav-sep" aria-hidden="true"></div>
-      <button class="nav-item nav-extra" id="nav-bi" type="button"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>Estadísticas</span></button>
-      <button class="nav-item nav-extra" id="nav-historial" type="button" data-tab="historial"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg><span>Historial</span></button>
-      <button class="nav-item nav-extra" id="nav-clientes" type="button" data-tab="clientes"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Clientes</span></button>
-      <button class="nav-item nav-extra" id="nav-cfg" type="button"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg><span>Ajustes</span></button>
+      <button class="nav-item nav-extra" id="nav-bi" type="button"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>Estadísticas</span></button>
+      <button class="nav-item nav-extra" id="nav-historial" type="button" data-tab="historial"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg><span>Historial</span></button>
+      <button class="nav-item nav-extra" id="nav-clientes" type="button" data-tab="clientes"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Clientes</span></button>
+      <button class="nav-item nav-extra" id="nav-cfg" type="button"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg><span>Ajustes</span></button>
 
       <div class="nav-footer">
         <button type="button" class="nav-tema-btn" data-tema="auto" title="Automático" aria-label="Tema automático">
@@ -5373,9 +5392,9 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         <button type="button" class="link-btn" id="switchPhotoBtn">Prefiero tomar una foto</button>
       </div>
       <div id="scanFallback" class="scan-fallback" style="display:none">
-        <div class="fb-cam" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+        <div class="fb-cam" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
         <p class="fb-text">La cámara en vivo no está disponible en este entorno. Toma una foto del código y la procesamos al instante.</p>
-        <label class="btn-capture" for="fileCapture" id="captureBtn"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span id="captureLabel">Tomar foto del código</span></label>
+        <label class="btn-capture" for="fileCapture" id="captureBtn"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span id="captureLabel">Tomar foto del código</span></label>
       </div>
       <div class="modal-actions single"><button class="btn-ghost" id="closeScanBtn" type="button">Cerrar</button></div>
     </div>
@@ -5625,9 +5644,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
   <!-- Bienvenida · selección de operador al entrar -->
   <div class="modal" id="operadorModal">
     <div class="sheet op-sheet">
-      <p class="op-eyebrow">KAÉM BEAUTY HOUSE</p>
-      <h3 class="op-title">Seleccionar el usuario</h3>
-      <p class="op-sub">Quedará registrado en cada pedido y remisión.</p>
+      <img class="op-logo" id="opLogo" alt="KAÉM Beauty House" hidden>
+      <p class="k-eslogan op-eslogan">Donde la belleza inspira confianza.</p>
+      <h3 class="op-title">¿Quién entra hoy?</h3>
+      <p class="op-sub">Tu nombre queda en cada pedido y remisión.</p>
       <div class="op-opts">
         <button class="op-card" type="button" data-op="Kevin"><span class="op-ini">K</span>Kevin</button>
         <button class="op-card" type="button" data-op="Camilo"><span class="op-ini">C</span>Camilo</button>
@@ -6006,6 +6026,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
   <div class="lock" id="lockScreen" aria-hidden="true">
     <div class="lock-in" id="lockIn">
       <img class="lock-logo" id="lockLogo" alt="KAÉM Beauty House" hidden>
+      <p class="k-eslogan lock-eslogan">Donde la belleza inspira confianza.</p>
       <p class="lock-eyebrow">Acceso al equipo</p>
       <div class="lock-perfiles" id="lockPerfiles">
         <button type="button" class="lock-perfil" data-op="Kevin"><span>K</span>Kevin</button>
@@ -6229,7 +6250,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           <b id="pagoTotalTxt">$0</b>
         </button>
       </div>
-      <button type="button" class="pago-opt-desc" id="pagoOptDesc">🏷️ Pagó el saldo con descuento o redondeo</button>
+      <button type="button" class="pago-opt-desc" id="pagoOptDesc"><svg class="ico-ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg> Pagó el saldo con descuento o redondeo</button>
       <p class="cfg-hint pago-rest" id="pagoRestante"></p>
       <div class="pago-descbox" id="pagoDescWrap" style="display:none">
         <p class="pago-paso">¿Con descuento o redondeo? <small>(pago anticipado, por ejemplo)</small></p>
@@ -6252,8 +6273,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
 
       <p class="pago-paso">¿Cómo pagó?</p>
       <div class="pago-opts">
-        <button class="pago-opt" id="pagoEfectivo" type="button" aria-pressed="false"><span>💵</span>Efectivo</button>
-        <button class="pago-opt" id="pagoTransfer" type="button" aria-pressed="false"><span>🏦</span>Transferencia</button>
+        <button class="pago-opt" id="pagoEfectivo" type="button" aria-pressed="false"><span><svg class="ico-ui" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span>Efectivo</button>
+        <button class="pago-opt" id="pagoTransfer" type="button" aria-pressed="false"><span><svg class="ico-ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></svg></span>Transferencia</button>
       </div>
 
       <details class="pago-mas" id="pagoProxWrap">
@@ -6602,7 +6623,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         <button class="btn-ghost" id="cfgShopAutoBtn" type="button">Activar automática</button>
         <button class="btn-ghost" id="cfgShopLimpiarBtn" type="button">Limpiar cola</button>
       </div>
-      <button class="btn-ghost" id="cfgShopAuditBtn" type="button" style="width:100%;margin-top:8px">🔎 Auditoría App ↔ Shopify (SKU, tonos y fotos)</button>
+      <button class="btn-ghost" id="cfgShopAuditBtn" type="button" style="width:100%;margin-top:8px"><svg class="ico-ui" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg> Auditoría App ↔ Shopify (SKU, tonos y fotos)</button>
       <button class="btn-ghost" id="cfgShopPermBtn" type="button" style="width:100%;margin-top:8px">🔐 Revisar permisos y qué se copia a Shopify</button>
       <div id="cfgShopPerm" aria-live="polite"></div>
       <button class="btn-solid" id="cfgShopResyncBtn" type="button" style="width:100%;margin-top:8px">Resincronizar catálogo completo → Shopify</button>
@@ -6773,8 +6794,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       <div id="packAjusteLista" class="kv" style="margin-bottom:10px"></div>
       <p class="pack-aj-total" id="packAjusteTotal"></p>
       <div id="packAjusteOpts">
-        <button type="button" class="pack-aj-opt" data-motivo="SIN_STOCK"><b>📦 No hay unidades disponibles</b></button>
-        <button type="button" class="pack-aj-opt" data-motivo="REDUCCION"><b>✂️ Reducción de unidades</b></button>
+        <button type="button" class="pack-aj-opt" data-motivo="SIN_STOCK"><b><svg class="ico-ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg> No hay unidades disponibles</b></button>
+        <button type="button" class="pack-aj-opt" data-motivo="REDUCCION"><b><svg class="ico-ui" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.6L20 18M8.2 16.4L20 6"/></svg> Reducción de unidades</b></button>
       </div>
       <div id="packAjusteProg" class="pack-aj-prog" style="display:none" role="status" aria-live="polite">
         <p class="pack-aj-prog-t" id="packAjusteProgT">Ajustando el pedido…</p>
@@ -6934,6 +6955,24 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function safe(v){ return String(v==null?'':v).replace(/[<>&"]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c];}); }
     function cleanSkuLive(raw){ return String(raw||'').toUpperCase().replace(/\s+/g,'-').replace(/[^A-Z0-9\-]/g,'').replace(/\-{2,}/g,'-').replace(/^\-+/,''); }
     function cleanSku(raw){ return cleanSkuLive(raw).replace(/\-+$/,''); }
+    /* Íconos de trazo 1.8 px (GUIA_DE_ESTILO) para la interfaz: reemplazan los emojis de UI. ico('lupa'), ico('punto','urg') */
+    var ICO_UI = {"efectivo":"<rect x=\"2.5\" y=\"6\" width=\"19\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2.6\"/><path d=\"M6 9.5v5M18 9.5v5\"/>",
+      "banco":"<path d=\"M3 10l9-6 9 6\"/><path d=\"M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18\"/>",
+      "etiqueta":"<path d=\"M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.3\"/>",
+      "cobrar":"<circle cx=\"9\" cy=\"12\" r=\"6\"/><path d=\"M9 9v6M15.5 6.4a6 6 0 0 1 0 11.2\"/>",
+      "alerta":"<path d=\"M12 3.5l9.5 16.5h-19z\"/><path d=\"M12 10v4.2M12 17.2v.1\"/>",
+      "calendario":"<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2.5\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/>",
+      "brillo":"<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/>",
+      "caja":"<path d=\"M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z\"/><path d=\"M3.5 7.5L12 12l8.5-4.5M12 12v9\"/>",
+      "tijera":"<circle cx=\"6\" cy=\"6\" r=\"2.6\"/><circle cx=\"6\" cy=\"18\" r=\"2.6\"/><path d=\"M8.2 7.6L20 18M8.2 16.4L20 6\"/>",
+      "camion":"<path d=\"M2.5 6.5h11v9.5h-11z\"/><path d=\"M13.5 10h4l3 3v3h-7\"/><circle cx=\"6.5\" cy=\"17.5\" r=\"1.8\"/><circle cx=\"17\" cy=\"17.5\" r=\"1.8\"/>",
+      "carrito":"<path d=\"M3 4h2.2l2.2 11h11l2-8H6.3\"/><circle cx=\"9.5\" cy=\"19\" r=\"1.4\"/><circle cx=\"17\" cy=\"19\" r=\"1.4\"/>",
+      "candado":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2.5\"/><path d=\"M8 10.5V7.5a4 4 0 0 1 8 0v3\"/>",
+      "lupa":"<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M20 20l-4.3-4.3\"/>",
+      "punto":"<circle cx=\"12\" cy=\"12\" r=\"4.5\" fill=\"currentColor\" stroke=\"none\"/>",
+      "anillo":"<circle cx=\"12\" cy=\"12\" r=\"4.5\"/>"};
+    function ico(k, cls){ return '<svg class="ico-ui'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICO_UI[k]||'')+'</svg>'; }
+    window.kaemIco = ico;
     function trimStr(v){ return String(v==null?'':v).trim(); }
     function toNum(v){ if(typeof v==='number') return isFinite(v)?v:0; var n=parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,'')); return isFinite(n)?n:0; }
     // Mapeo tolerante: acepta claves normalizadas o crudas de la hoja, con .trim() en nombres y valores
@@ -7825,7 +7864,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       $('audSub').textContent='Trayendo el catálogo de Shopify y cruzándolo con la App…'; $('audChips').innerHTML=''; $('audLista').innerHTML=''; $('audHoja').style.display='none';
       $('audModal').classList.add('show');
       google.script.run.withSuccessHandler(function(r){
-        b.disabled=false; b.textContent='🔎 Auditoría App ↔ Shopify (SKU, tonos y fotos)';
+        b.disabled=false; b.innerHTML=ico('lupa')+' Auditoría App ↔ Shopify (SKU, tonos y fotos)';
         if(!r || !r.ok){ $('audSub').textContent=(r&&r.message)||'No se pudo hacer la auditoría.'; return; }
         $('audSub').textContent = r.message + ' La App es la fuente oficial: los cambios se hacen en Shopify.';
         $('audChips').innerHTML = Object.keys(AUD_TXT).filter(function(k){ return r.resumen[k]; })
@@ -7841,7 +7880,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         audAutoPintar();
         beep('success');
       }).withFailureHandler(function(){
-        b.disabled=false; b.textContent='🔎 Auditoría App ↔ Shopify (SKU, tonos y fotos)'; $('audSub').textContent='No hay conexión con el servidor.';
+        b.disabled=false; b.innerHTML=ico('lupa')+' Auditoría App ↔ Shopify (SKU, tonos y fotos)'; $('audSub').textContent='No hay conexión con el servidor.';
       }).auditarShopify();
     });
     $('audCerrar').addEventListener('click', function(){ $('audModal').classList.remove('show'); });
@@ -8864,7 +8903,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         ? (MODO_CLIENTE ? (list.length+(list.length===1?' producto':' productos')) : ((list.length===STATE.products.length?list.length:(list.length+' de '+STATE.products.length))+(STATE.products.length===1?' producto · ':' productos · ')+totUnid.toLocaleString('es-CO')+' unidades'))
         : 'Sin productos registrados';
       if(!list.length){
-        c.innerHTML='<div class="empty"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><div>'+(STATE.products.length?'Ningún producto coincide con la búsqueda.':(sinCatalogoAun_()?'⏳ Conectando con el servidor de Google… Si estuvo inactivo puede tardar hasta un minuto. La app lo intenta sola: no hace falta tocar nada.':'Registra tu primer producto en la pestaña Registrar.'))+'</div></div>';
+        c.innerHTML='<div class="empty"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><div>'+(STATE.products.length?'Ningún producto coincide con la búsqueda.':(sinCatalogoAun_()?'⏳ Conectando con el servidor de Google… Si estuvo inactivo puede tardar hasta un minuto. La app lo intenta sola: no hace falta tocar nada.':'Registra tu primer producto en la pestaña Registrar.'))+'</div></div>';
         return;
       }
       // Se pintan de a CONSULT.paso tarjetas (con 700+ productos, pintarlas todas en cada tecla era lo más lento de la app); al llegar al final se agregan más solas
@@ -8904,7 +8943,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         return ''
           +'<div class="swipe-item'+(QR_ON?'':' sw2')+'" data-sku="'+safe(p.sku)+'">'
           +  (MODO_CLIENTE ? '' : '<div class="swipe-back" aria-hidden="true">'
-          +    (QR_ON ? '<button class="sw-act" data-qr="'+safe(p.sku)+'" aria-label="Código QR"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><line x1="14" y1="14" x2="17" y2="14"/><line x1="21" y1="14" x2="21" y2="17"/><line x1="14" y1="18" x2="14" y2="21"/><line x1="18" y1="21" x2="21" y2="21"/></svg><span>QR</span></button>' : '')
+          +    (QR_ON ? '<button class="sw-act" data-qr="'+safe(p.sku)+'" aria-label="Código QR"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><line x1="14" y1="14" x2="17" y2="14"/><line x1="21" y1="14" x2="21" y2="17"/><line x1="14" y1="18" x2="14" y2="21"/><line x1="18" y1="21" x2="21" y2="21"/></svg><span>QR</span></button>' : '')
           +    '<button class="sw-act edit" data-edit="'+safe(p.sku)+'" aria-label="Editar"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span>Editar</span></button>'
           +    '<button class="sw-act del" data-del="'+safe(p.sku)+'" aria-label="Eliminar"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Borrar</span></button>'
           +  '</div>')
@@ -8926,7 +8965,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           +    '<div class="price detal"><small>'+(MODO_CLIENTE?'Precio':'Detal')+'</small><b>'+cop(p.detal)+'</b></div>'
           +  '</div>'
           +  (MODO_CLIENTE?'':'<div class="card-actions">'
-          +    (QR_ON ? '<button class="act" data-qr="'+safe(p.sku)+'"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><line x1="14" y1="14" x2="17" y2="14"/><line x1="21" y1="14" x2="21" y2="17"/><line x1="14" y1="18" x2="14" y2="21"/><line x1="18" y1="21" x2="21" y2="21"/></svg>QR</button>' : '')
+          +    (QR_ON ? '<button class="act" data-qr="'+safe(p.sku)+'"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><line x1="14" y1="14" x2="17" y2="14"/><line x1="21" y1="14" x2="21" y2="17"/><line x1="14" y1="18" x2="14" y2="21"/><line x1="18" y1="21" x2="21" y2="21"/></svg>QR</button>' : '')
           +    '<button class="act" data-edit="'+safe(p.sku)+'"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Editar</button>'
           +    '<button class="act danger" data-del="'+safe(p.sku)+'"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Eliminar</button>'
           +  '</div>')
@@ -9278,7 +9317,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
 
       var c=$('alertList');
       if(!lista.length){
-        c.innerHTML='<div class="empty"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><div>Nada que atender en este filtro.</div></div>';
+        c.innerHTML='<div class="empty"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><div>Nada que atender en este filtro.</div></div>';
         return;
       }
       c.innerHTML = lista.map(function(a){
@@ -10047,7 +10086,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       var cred = /cr[eé]dito/i.test(String(o.metodoPago || ''));
       el.innerHTML =
           '<div class="pr-cab"><span class="pr-ok">' + I('check') + '</span><div><b>' + (PED_ERA_EDICION ? 'Pedido actualizado' : 'Pedido guardado') + (pedState.remisionId ? ' · ' + safe(pedState.remisionId) : '') + '</b><small>' + safe(c.nombre || 'Sin cliente') + (c.ciudad ? ' · ' + safe(c.ciudad) : '') + (c.telefono ? ' · ' + safe(c.telefono) : '') + '</small></div></div>'
-        + (o.urgente ? '<p class="pr-urg">🔴 Urgente para Bodega' + (o.notaBodega ? ' · ' + safe(o.notaBodega) : '') + '</p>' : (o.notaBodega ? '<p class="pr-nota">Para Bodega: ' + safe(o.notaBodega) + '</p>' : ''))
+        + (o.urgente ? '<p class="pr-urg">'+ico('punto','urg')+' Urgente para Bodega' + (o.notaBodega ? ' · ' + safe(o.notaBodega) : '') + '</p>' : (o.notaBodega ? '<p class="pr-nota">Para Bodega: ' + safe(o.notaBodega) + '</p>' : ''))
         + '<div class="pr-box"><p class="pr-t">Productos (' + lineas.length + (probs ? ' · ' + probs + (probs === 1 ? ' probador' : ' probadores') : '') + ')</p>' + lineas.slice(0, 12).map(fila).join('') + (lineas.length > 12 ? '<p class="pr-mas">y ' + (lineas.length - 12) + ' más…</p>' : '') + '</div>'
         + '<div class="pr-box pr-tot"><div><span>Subtotal</span><b>' + cop(o.subtotal || 0) + '</b></div>' + (o.descuento ? '<div><span>Descuento</span><b>− ' + cop(o.descuento) + '</b></div>' : '') + '<div><span>Flete</span><b>' + (o.flete ? cop(o.flete) : 'Gratis') + '</b></div><div class="pr-grande"><span>Total</span><b>' + cop(o.total || 0) + '</b></div>'
         +   '<div><span>Pago</span><b>' + (cred ? 'Crédito' : 'Contado') + '</b></div>' + (cred ? '<div><span>Abono</span><b>' + cop(o.abono || 0) + '</b></div><div><span>Saldo</span><b>' + cop(o.saldo || 0) + '</b></div>' + (o.fechaVencimiento ? '<div><span>Vence</span><b>' + safe(o.fechaVencimiento) + '</b></div>' : '') : '') + '</div>'
@@ -11240,7 +11279,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
        · windowWidth:800 en el clon → media queries evalúan a escritorio en todo equipo.
        · width/height de captura fijados por contenido, NUNCA por window.innerWidth/Height.
        · Tabla en % (5/50/10/17/18); pie legal en UN párrafo, vectorial + foliado.
-       · Nota de cierre (config.notaPieRemision) centrada, cursiva 8.5pt #b85c5c, sin solape.
+       · Nota de cierre (config.notaPieRemision) centrada, cursiva 8.5pt #9E5842, sin solape.
        · v8: firmas + nota ancladas al fondo de la A4.
        · v9: barra de vencimiento en crédito, resumen de unidades, sub-firma con C.C./fecha,
          franja de cierre de marca.
@@ -11306,14 +11345,14 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     #kaem-remision-root .rem-brandwrap{ display:flex; flex-direction:column; max-width:58%; }
     #kaem-remision-root .rem-logo{ display:flex; align-items:center; min-height:58px; }
     #kaem-remision-root .rem-logo-img{ max-height:62px; max-width:270px; width:auto; height:auto; display:block; }
-    #kaem-remision-root .rem-logo-text{ display:none; font-family:'Fraunces',Georgia,'Times New Roman',serif; font-size:28px; letter-spacing:.05em; color:#F7F4EE; line-height:1.05; }
+    #kaem-remision-root .rem-logo-text{ display:none; font-family:'TAN Pearl','Fraunces',Georgia,serif; font-size:28px; letter-spacing:.05em; color:#F7F4EE; line-height:1.05; }
     #kaem-remision-root .rem-logo-text b{ font-weight:600; letter-spacing:.13em; }
     #kaem-remision-root .rem-logo.no-img .rem-logo-img{ display:none; }
     #kaem-remision-root .rem-logo.no-img .rem-logo-text{ display:block; }
     #kaem-remision-root .rem-city{ font-size:11px; letter-spacing:.04em; color:#D9CBBB; margin-top:8px; }
     #kaem-remision-root .rem-docbox{ text-align:right; min-width:210px; padding-left:14px; }
-    #kaem-remision-root .rem-doclabel{ font-family:'Fraunces',Georgia,serif; font-size:11px; letter-spacing:.2em; color:#E8C29E; text-transform:uppercase; }
-    #kaem-remision-root .rem-docid{ font-family:'Fraunces',Georgia,serif; font-size:28px; color:#F7F4EE; letter-spacing:.03em; margin-top:3px; white-space:nowrap; }
+    #kaem-remision-root .rem-doclabel{ font-family:'Jost','Helvetica Neue',Arial,sans-serif; font-size:11px; letter-spacing:.2em; color:#E8C29E; text-transform:uppercase; }
+    #kaem-remision-root .rem-docid{ font-family:'TAN Pearl','Fraunces',Georgia,serif; font-size:28px; color:#F7F4EE; letter-spacing:.03em; margin-top:3px; white-space:nowrap; }
     #kaem-remision-root .rem-docline{ height:2px; margin:6px 0 0 auto; width:70%; background:linear-gradient(to right, transparent, #C9985F 40%, #C9985F); }
     #kaem-remision-root .rem-docdate{ font-size:11.5px; color:#D9CBBB; margin-top:6px; }
 
@@ -11330,16 +11369,16 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     /* ——— Tarjeta de cliente ——— */
     #kaem-remision-root .rem-card{ height:auto; background:#F7F2EC; border:1px solid #D2C2B2; border-radius:14px; padding:10px 14px; }
     #kaem-remision-root .cliente-box{ margin:9px 0; }
-    #kaem-remision-root .rem-cardtitle{ font-family:'Fraunces',Georgia,serif; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#B86B53; margin-bottom:7px; }
+    #kaem-remision-root .rem-cardtitle{ font-family:'Jost','Helvetica Neue',Arial,sans-serif; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#B86B53; margin-bottom:7px; }
     #kaem-remision-root .rem-cli-grid{ display:flex; flex-wrap:wrap; align-items:flex-start; gap:7px 18px; }
     #kaem-remision-root .rem-cell{ flex:1 1 20%; min-width:120px; display:flex; flex-direction:column; }
     #kaem-remision-root .rem-cell.wide{ flex:1 1 100%; }
-    #kaem-remision-root .rem-cell span{ font-size:9.5px; letter-spacing:.09em; text-transform:uppercase; color:#8A7A6C; margin-bottom:2px; }
+    #kaem-remision-root .rem-cell span{ font-size:9.5px; letter-spacing:.09em; text-transform:uppercase; color:#726559; margin-bottom:2px; }
     #kaem-remision-root .rem-cell b{ font-size:13px; color:#2C211E; font-weight:600; word-break:break-word; }
 
     /* ——— Tabla de productos (anchos fijos en %: se auto-ajustan al ancho real) ——— */
     #kaem-remision-root .rem-table{ width:100%; table-layout:fixed; border-collapse:collapse; border:1px solid #D2C2B2; }
-    #kaem-remision-root .rem-table thead th{ background:#2C211E; color:#F7F4EE; font-family:'Fraunces',Georgia,serif; font-weight:400; font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; padding:7px 9px; text-align:left; }
+    #kaem-remision-root .rem-table thead th{ background:#2C211E; color:#F7F4EE; font-family:'Jost','Helvetica Neue',Arial,sans-serif; font-weight:400; font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; padding:7px 9px; text-align:left; }
     #kaem-remision-root .rem-table thead th.c{ text-align:center; }
     #kaem-remision-root .rem-table thead th.r{ text-align:right; }
     #kaem-remision-root .rem-table tbody td{ padding:5px 9px; border-bottom:1px solid #E4D8C8; font-size:12px; vertical-align:top; word-break:break-word; }
@@ -11347,16 +11386,16 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     #kaem-remision-root .rem-table tbody tr:nth-child(even){ background:#FBF8F4; }
     #kaem-remision-root .rem-table td.c{ text-align:center; white-space:nowrap; }
     #kaem-remision-root .rem-table td.r{ text-align:right; }
-    #kaem-remision-root .rem-tach{ color:#9A8C80; font-size:10.5px; font-weight:400; text-decoration:line-through; }
+    #kaem-remision-root .rem-tach{ color:#726559; font-size:10.5px; font-weight:400; text-decoration:line-through; }
     #kaem-remision-root .rem-pname{ color:#2C211E; font-weight:600; line-height:1.28; }
-    #kaem-remision-root .rem-pmarca{ color:#8A7A6C; font-weight:400; }
-    #kaem-remision-root .rem-psku{ color:#A3968A; font-size:10px; font-weight:400; letter-spacing:.02em; white-space:nowrap; }
+    #kaem-remision-root .rem-pmarca{ color:#726559; font-weight:400; }
+    #kaem-remision-root .rem-psku{ color:#726559; font-size:10px; font-weight:400; letter-spacing:.02em; white-space:nowrap; }
     #kaem-remision-root .rem-prob td{ background:#FBF7F2 !important; }
-    #kaem-remision-root .rem-prob .rem-pname{ color:#8A7A6C; font-weight:400; }
+    #kaem-remision-root .rem-prob .rem-pname{ color:#726559; font-weight:400; }
     #kaem-remision-root .rem-prob-arrow{ color:#B9AA9D; }
     #kaem-remision-root .rem-prob-tag{ display:inline-block; margin-left:4px; font-size:9.5px; letter-spacing:.04em; text-transform:uppercase; color:#B86B53; background:#F4E7E1; border-radius:10px; padding:1px 7px; }
-    #kaem-remision-root .rem-empty{ text-align:center; color:#8A7A6C; padding:14px; font-style:italic; }
-    #kaem-remision-root .rem-unidades{ text-align:right; font-size:10.5px; letter-spacing:.03em; color:#8A7A6C; margin:6px 2px 0; }
+    #kaem-remision-root .rem-empty{ text-align:center; color:#726559; padding:14px; font-style:italic; }
+    #kaem-remision-root .rem-unidades{ text-align:right; font-size:10.5px; letter-spacing:.03em; color:#726559; margin:6px 2px 0; }
 
     /* ——— Notas del pedido ——— */
     #kaem-remision-root .notas-box{ height:auto; margin:9px 0 0; }
@@ -11365,19 +11404,19 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     /* ——— Medio de pago y totales: tarjeta de pago más ancha, QR de 172px, llaves en UNA columna ——— */
     #kaem-remision-root .rem-summary{ display:grid; grid-template-columns:1.4fr 1fr; gap:12px; align-items:start; margin-top:12px; }
     #kaem-remision-root .rem-paybox{ height:auto; background:#F7F2EC; border:1px solid #D2C2B2; border-radius:14px; padding:11px 16px 14px; }
-    #kaem-remision-root .rem-paytitle{ font-family:'Fraunces',Georgia,serif; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:#8A7A6C; margin-bottom:8px; text-align:center; }
+    #kaem-remision-root .rem-paytitle{ font-family:'Jost','Helvetica Neue',Arial,sans-serif; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:#726559; margin-bottom:8px; text-align:center; }
     #kaem-remision-root .rem-paybody{ display:flex; flex-direction:row; align-items:center; gap:16px; }
     #kaem-remision-root .rem-payleft{ flex-shrink:0; display:flex; flex-direction:column; align-items:center; text-align:center; gap:5px; }
     #kaem-remision-root .rem-payhint{ display:flex; align-items:center; gap:5px; font-size:11.5px; font-weight:700; color:#2C211E; }
     #kaem-remision-root .rem-payhint svg{ flex-shrink:0; }
-    #kaem-remision-root .rem-paysub{ font-size:9.5px; color:#8A7A6C; max-width:172px; line-height:1.3; }
+    #kaem-remision-root .rem-paysub{ font-size:9.5px; color:#726559; max-width:172px; line-height:1.3; }
     #kaem-remision-root .rem-qr-img{ flex-shrink:0; width:172px; height:172px; display:block; border:1px solid #D2C2B2; border-radius:10px; background:#ffffff; object-fit:contain; padding:4px; image-rendering:crisp-edges; }
     #kaem-remision-root .rem-payright{ flex:1; min-width:0; text-align:left; border-left:1px solid #E4D8C8; padding-left:16px; }
-    #kaem-remision-root .rem-payright-t{ font-size:10.5px; color:#8A7A6C; margin-bottom:4px; }
+    #kaem-remision-root .rem-payright-t{ font-size:10.5px; color:#726559; margin-bottom:4px; }
     #kaem-remision-root .rem-paykeys{ display:flex; flex-direction:column; }
     #kaem-remision-root .rem-paykeyrow{ padding:5px 0; border-bottom:1px dashed #D9CBBB; min-width:0; }
     #kaem-remision-root .rem-paykeyrow:last-child{ border-bottom:none; padding-bottom:0; }
-    #kaem-remision-root .rem-paykey-banco{ display:block; font-size:9.5px; letter-spacing:.07em; text-transform:uppercase; color:#8A7A6C; }
+    #kaem-remision-root .rem-paykey-banco{ display:block; font-size:9.5px; letter-spacing:.07em; text-transform:uppercase; color:#726559; }
     #kaem-remision-root .rem-paykey-val{ display:block; font-size:14px; letter-spacing:-.01em; color:#B86B53; font-weight:700; margin-top:1px; overflow-wrap:anywhere; }
     #kaem-remision-root .rem-paykeys .rem-paykey-val.larga{ font-size:11.5px; letter-spacing:0; }
     #kaem-remision-root .rem-paykeys.mini .rem-paykeyrow{ padding:3px 0; }
@@ -11388,19 +11427,19 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     #kaem-remision-root .rem-trow > span:last-child{ font-weight:600; color:#2C211E; white-space:nowrap; }
     #kaem-remision-root .rem-desc > span:last-child{ color:#B86B53; }
     #kaem-remision-root .rem-grand{ background:#2C211E; border-bottom:none; padding:10px 14px; }
-    #kaem-remision-root .rem-grand > span{ color:#F7F4EE; font-family:'Fraunces',Georgia,serif; }
+    #kaem-remision-root .rem-grand > span{ color:#F7F4EE; font-family:'Jost','Helvetica Neue',Arial,sans-serif; }
     #kaem-remision-root .rem-grand > span:first-child{ letter-spacing:.12em; font-size:13px; }
     #kaem-remision-root .rem-grand > span:last-child{ font-size:19px; font-weight:700; color:#ffffff; }
     #kaem-remision-root .rem-abono{ background:#FBF8F4; }
     #kaem-remision-root .rem-saldo{ background:#FBF8F4; border-bottom:none; border-top:1px solid #E4D8C8; }
     #kaem-remision-root .rem-saldo > span{ font-weight:700; color:#2C211E; }
     #kaem-remision-root .rem-saldo.due{ background:#F7E9E4; }
-    #kaem-remision-root .rem-saldo.due > span{ color:#B23A2E; }
+    #kaem-remision-root .rem-saldo.due > span{ color:#A04632; }
 
     /* Columna de totales: envuelve la caja + la barra de vencimiento (crédito) */
     #kaem-remision-root .rem-totwrap{ display:flex; flex-direction:column; gap:8px; }
     #kaem-remision-root .rem-vence{ display:flex; align-items:center; justify-content:space-between; gap:10px; background:#F4E7E1; border:1px solid #E3C9BD; border-radius:14px; padding:9px 14px; }
-    #kaem-remision-root .rem-vence-lbl{ font-family:'Fraunces',Georgia,serif; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#B86B53; }
+    #kaem-remision-root .rem-vence-lbl{ font-family:'Jost','Helvetica Neue',Arial,sans-serif; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#B86B53; }
     #kaem-remision-root .rem-vence-val{ font-size:13.5px; font-weight:700; color:#8A4B38; white-space:nowrap; }
 
     /* ——— Firmas ——— */
@@ -11410,12 +11449,12 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     #kaem-remision-root .rem-firma-img{ display:block; max-height:34px; max-width:190px; width:auto; margin:0 auto; }
     #kaem-remision-root .rem-firma-line{ height:9px; border-bottom:1px solid #6B5B4E; }
     #kaem-remision-root .rem-firma-label{ text-align:center; font-size:11px; color:#5A4A3E; margin-top:5px; }
-    #kaem-remision-root .rem-firma-sub{ text-align:center; font-size:9px; letter-spacing:.02em; color:#8A7A6C; margin-top:2px; }
+    #kaem-remision-root .rem-firma-sub{ text-align:center; font-size:9px; letter-spacing:.02em; color:#726559; margin-top:2px; }
 
     /* ——— Nota dinámica de cierre: una sola vez, al final del cuerpo ——— */
-    #kaem-remision-root .pdf-nota-final{ margin:14px 0 4px; padding-top:9px; border-top:1px dashed #D2C2B2; text-align:center; font-style:italic; font-size:9pt; line-height:1.4; color:#b85c5c; page-break-inside:avoid !important; break-inside:avoid !important; }
+    #kaem-remision-root .pdf-nota-final{ margin:14px 0 4px; padding-top:9px; border-top:1px dashed #D2C2B2; text-align:center; font-style:italic; font-size:9pt; line-height:1.4; color:#9E5842; page-break-inside:avoid !important; break-inside:avoid !important; }
     
-    /* Cifras en Jost (números alineados); Playfair queda para rótulos y títulos */
+    /* Dos letras: TAN Pearl (marca, número) + Jost (todo lo demás, cifras alineadas) */
     #kaem-remision-root .rem-docid, #kaem-remision-root .rem-grand > span:last-child, #kaem-remision-root .rem-paykey-val,
     #kaem-remision-root .rem-vence-val{ font-family:'Jost','Helvetica Neue',Arial,sans-serif !important; font-weight:600; letter-spacing:.01em; }
 `;
@@ -11506,7 +11545,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
 
       return '<div id="kaem-remision-root"><style>' + REM_CSS + `
         #kaem-remision-root{ width:1050px !important; height:700px !important; min-width:1050px !important;
-          max-width:1050px !important; padding:24px 28px 22px !important; background:#ffffff !important;
+          max-width:1050px !important; padding:24px 28px 22px !important; background:#F7F4EE !important;
           border-radius:0; display:flex; flex-direction:column; overflow:hidden; }
         .rc-band{ background:#2C211E; padding:16px 34px 14px; flex-shrink:0; border-radius:22px; }
         .rc-band:first-of-type{ border-bottom:5px solid #C9985F; }
@@ -11515,36 +11554,36 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         .rc-band .rem-logo-text{ color:#F7F4EE !important; }
         .rc-head{ display:flex; justify-content:space-between; align-items:center; }
         .rc-titlebox{ text-align:right; }
-        .rc-title{ font-family:'TAN Pearl','Fraunces',Georgia,serif; font-weight:400; font-size:42px; letter-spacing:.02em; color:#E8C29E; text-transform:uppercase; line-height:1; }
+        .rc-title{ font-family:'TAN Pearl','Fraunces',Georgia,serif; font-weight:400; font-size:42px; letter-spacing:.02em; color:#E8C29E; line-height:1; }
         .rc-remnum{ display:inline-block; margin-top:12px; font-size:16px; letter-spacing:.04em; color:#F7F4EE;
                     border:1.5px solid #8A6A52; border-radius:20px; padding:6px 20px; }
         .rc-body{ flex:1; display:flex; flex-direction:column; padding:18px 12px 0; min-height:0; }
         .rc-grid{ display:grid; grid-template-columns:1.2fr .9fr 1fr 1fr; padding-bottom:0; }
         .rc-cell{ text-align:center; padding:0 8px; min-width:0; }
         .rc-cell + .rc-cell{ border-left:1px solid #E4D8C8; }
-        .rc-cell span{ display:block; font-family:'Jost',sans-serif; font-weight:600; font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:#B86B53; margin-bottom:7px; }
+        .rc-cell span{ display:block; font-family:'Jost',sans-serif; font-weight:600; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:#9E5842; margin-bottom:7px; }
         .rc-cell b{ font-size:18px; color:#2C211E; font-weight:600; overflow-wrap:break-word; }
-        .rc-monto{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:0; margin:14px 0 14px; padding:10px 0; background:linear-gradient(180deg,#FBF8F4,#F7F2EC); border:1px solid #E4D8C8; border-radius:22px; }
-        .rc-estado{ display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; padding:5px 14px; border-radius:20px; margin-bottom:8px; }
-        .rc-estado.ok{ background:#E7F0E3; color:#3D6B34; border:1px solid #9FC393; }
-        .rc-estado.abono{ background:#FBEBDD; color:#9A5A2E; border:1px solid #E0B88E; }
-        .rc-monto-lbl{ font-family:'Jost',sans-serif; font-weight:600; font-size:14px; letter-spacing:.28em; text-transform:uppercase; color:#8A7A6C; }
-        .rc-monto-val{ font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:54px; color:#2C211E; margin-top:10px; line-height:1; overflow-wrap:break-word; }
-        .rc-desc{ display:inline-flex; align-items:center; gap:8px; margin-top:14px; font-size:13px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:#8A5A1E; background:#FDF2E3; border:1px solid #E0B486; border-radius:20px; padding:6px 16px; }
-        .rc-hist{ background:#FBF8F4; border:1px solid #E4D8C8; border-radius:14px; padding:8px 20px; margin-bottom:14px; }
-        .rc-hist-t{ display:block; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#B86B53; margin-bottom:6px; }
+        .rc-monto{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:0; margin:14px 0 14px; padding:10px 0; background:#ffffff; border:1px solid #E4D8C8; border-radius:22px; }
+        .rc-estado{ display:inline-flex; align-items:center; gap:8px; font-size:13px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; padding:5px 14px; border-radius:20px; margin-bottom:8px; }
+        .rc-estado.ok{ background:#E8F3EA; color:#2F6B3A; border:1px solid #BFD9C4; }
+        .rc-estado.abono{ background:#FDF8F2; color:#8C5A1E; border:1px solid #E0B486; }
+        .rc-monto-lbl{ font-family:'Jost',sans-serif; font-weight:600; font-size:14px; letter-spacing:.28em; text-transform:uppercase; color:#726559; }
+        .rc-monto-val{ font-family:'Jost','Helvetica Neue',Arial,sans-serif; font-variant-numeric:tabular-nums; font-weight:600; font-size:54px; color:#2C211E; margin-top:10px; line-height:1; overflow-wrap:break-word; }
+        .rc-desc{ display:inline-flex; align-items:center; gap:8px; margin-top:14px; font-size:13px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:#8C5A1E; background:#FDF8F2; border:1px solid #E0B486; border-radius:20px; padding:6px 16px; }
+        .rc-hist{ background:#ffffff; border:1px solid #E4D8C8; border-radius:14px; padding:8px 20px; margin-bottom:14px; }
+        .rc-hist-t{ display:block; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:#B86B53; margin-bottom:6px; }
         .rc-hist-row{ display:flex; justify-content:space-between; gap:12px; font-size:13.5px; color:#5A4A3E; padding:2px 0; }
         .rc-hist-row b{ color:#2C211E; flex-shrink:0; }
-        .rc-hist-mas{ font-size:12.5px; color:#8A7A6C; font-style:italic; margin-top:3px; }
+        .rc-hist-mas{ font-size:12.5px; color:#726559; font-style:italic; margin-top:3px; }
         .rc-breakdown{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-bottom:16px; }
-        .rc-bbox{ text-align:center; border-radius:16px; padding:12px 8px; background:#FBF8F4; border:1px solid #E4D8C8; }
-        .rc-bbox span{ display:block; font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:#8A7A6C; margin-bottom:7px; }
-        .rc-bbox b{ font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:22px; color:#2C211E; }
-        .rc-bbox.ok{ background:#E7F0E3; border-color:#9FC393; }
-        .rc-bbox.ok b{ color:#3D6B34; }
-        .rc-bbox.pend{ background:#F9E2D8; border-color:#E0A88E; }
-        .rc-bbox.pend b{ color:#A63A26; }
-        .rc-closing{ text-align:center; font-family:'Fraunces',Georgia,serif; font-style:italic; font-weight:500; font-size:13.5px; color:#B86B53; padding-bottom:16px; }
+        .rc-bbox{ text-align:center; border-radius:16px; padding:12px 8px; background:#ffffff; border:1px solid #E4D8C8; }
+        .rc-bbox span{ display:block; font-size:12.5px; letter-spacing:.09em; text-transform:uppercase; color:#726559; margin-bottom:7px; }
+        .rc-bbox b{ font-family:'Jost','Helvetica Neue',Arial,sans-serif; font-variant-numeric:tabular-nums; font-weight:600; font-size:22px; color:#2C211E; }
+        .rc-bbox.ok{ background:#E8F3EA; border-color:#BFD9C4; }
+        .rc-bbox.ok b{ color:#2F6B3A; }
+        .rc-bbox.pend{ background:#F7E9E4; border-color:#B4553F; }
+        .rc-bbox.pend b{ color:#9A4535; }
+        .rc-closing{ text-align:center; font-family:'Jost','Helvetica Neue',Arial,sans-serif; font-weight:400; font-size:14px; letter-spacing:.02em; color:#9E5842; padding-bottom:16px; }
         .rc-foot{ display:flex; justify-content:space-between; align-items:center; font-size:13.5px; color:#D9CBBB; padding:13px 30px; }
         .rc-foot b{ color:#F7F4EE; }
         </style>`
@@ -11564,10 +11603,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       +     '<div class="rc-cell"><span>Método de pago</span><b>'+escHTML(d.metodo||'—')+'</b></div>'
       +   '</div>'
       +   '<div class="rc-monto no-break">'
-      +     '<div class="rc-estado '+(esTotal?'ok':'abono')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'+(esTotal?'Remisión pagada':'Abono recibido')+'</div>'
+      +     '<div class="rc-estado '+(esTotal?'ok':'abono')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'+(esTotal?'Remisión pagada':'Abono recibido')+'</div>'
       +     '<div class="rc-monto-lbl">Monto recibido</div>'
       +     '<div class="rc-monto-val">'+formatCOP(d.monto)+'</div>'
-      +     (conDesc ? '<div class="rc-desc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>Con descuento aplicado</div>' : '')
+      +     (conDesc ? '<div class="rc-desc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>Con descuento aplicado</div>' : '')
       +   '</div>'
       +   histHtml
       +   '<div class="rc-breakdown no-break">'
@@ -11575,7 +11614,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       +     '<div class="rc-bbox ok"><span>Abonado a la fecha</span><b>'+formatCOP(abonadoAcum)+'</b></div>'
       +     '<div class="rc-bbox '+(esTotal?'ok':'pend')+'"><span>Saldo pendiente</span><b>'+(esTotal?'$ 0':formatCOP(saldo))+'</b></div>'
       +   '</div>'
-      +   '<div class="rc-closing no-break">"Gracias por confiar en KAÉM — cada detalle, cuidado para ti."</div>'
+      +   '<div class="rc-closing no-break">«Gracias por confiar en KAÉM — cada detalle, cuidado para ti.»</div>'
       + '</div>'
       + '<div class="rc-band rc-foot no-break">'
       +   '<span>'+(d.operador?('Recibido por <b>'+escHTML(d.operador)+'</b> · '):'')+'Bucaramanga, Colombia</span>'
@@ -11605,7 +11644,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         // backgroundColor:null → transparente fuera de la tarjeta: las esquinas
         // redondeadas se ven de verdad y no como un recorte blanco cuadrado.
         var canvas = await H2C(root, {
-          scale:2, useCORS:true, backgroundColor:'#ffffff',
+          scale:2, useCORS:true, backgroundColor:'#F7F4EE',
           width:1050, height:700, windowWidth:1090, windowHeight:740,
           scrollX:0, scrollY:0
         });
@@ -11676,13 +11715,13 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
          última hoja; si no cabe se compacta sola y, si aún no, se prueba con filas más juntas; se elige el arreglo con MENOS hojas.
        · Si hay que pasar a otra hoja, la cola nunca viaja sola: se lleva consigo las últimas filas de la tabla.
        · El número de página va en todas; las políticas, en la franja inferior de la última. */
-    var RP = { W:816, H:1056, pt:34, pb:46, px:38, ancho:740 };                 // Carta a 96 ppp y márgenes (≥ 12 mm abajo, 10 mm a los lados)
+    var RP = { W:816, H:1056, pt:45, pb:46, px:45, ancho:726 };                 // Carta a 96 ppp y márgenes de ~12 mm por todos los lados
     var RP_ALTO = RP.H - RP.pt - RP.pb, RP_PIE = 26;                              // alto útil y espacio del folio
     var RP_CSS = REM_CSS.replace(/@page[^\n]*\n/, '').replace(/html,body\{[^\n]*\n/, '').replace(/#kaem-remision-root/g, '.rp') + `
-    .rp{ width:816px !important; min-width:816px !important; max-width:816px !important; height:1056px !important; padding:34px 38px 46px 38px !important;
+    .rp{ width:816px !important; min-width:816px !important; max-width:816px !important; height:1056px !important; padding:45px 45px 46px 45px !important;
          background:#ffffff !important; position:relative; display:flex !important; flex-direction:column; overflow:hidden; font-size:12.5px; }
     .rp.rpm{ height:auto !important; overflow:visible !important; display:block !important; }
-    .rp .rp-body{ flex:1; display:flex; flex-direction:column; min-height:0; width:740px; }
+    .rp .rp-body{ flex:1; display:flex; flex-direction:column; min-height:0; width:726px; }
     .rp .rem-header{ margin:0 !important; border-radius:18px; padding:26px 28px 16px; border-bottom:4px solid #C9985F !important; }
     .rp .rem-logo{ min-height:0; } .rp .rem-logo-img{ max-height:78px; max-width:320px; }
     .rp .rem-city{ margin-top:6px; }
@@ -11690,15 +11729,15 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     .rp .rem-meta{ padding:12px 2px 0; align-items:flex-start; }
     .rp .rem-chips{ flex:1; align-items:center; }
     .rp .rem-doccond, .rp .rem-docnivel{ white-space:nowrap; line-height:1.3; padding:4px 12px; font-size:11.5px; }
-    .rp .rem-doclabel{ font-family:'TAN Pearl','Fraunces',Georgia,serif; font-weight:400; font-size:19px; line-height:1.05; letter-spacing:.02em; color:#F0CFA6; }
+    .rp .rem-doclabel{ font-family:'TAN Pearl','Fraunces',Georgia,serif; font-weight:400; font-size:23px; line-height:1.05; letter-spacing:.02em; color:#F0CFA6; }
     .rp .rem-docline{ display:none; }
     .rp .rem-docid{ margin-top:5px; line-height:1.1; }
     .rp .rem-docdate{ margin-top:4px; }
-    .rp .rem-cardtitle, .rp .rem-paytitle, .rp .rem-vence-lbl{ font-family:'Jost','Helvetica Neue',Arial,sans-serif; font-weight:600; font-size:10.5px; letter-spacing:.16em; color:#A85F48; }
+    .rp .rem-cardtitle, .rp .rem-paytitle, .rp .rem-vence-lbl{ font-family:'Jost','Helvetica Neue',Arial,sans-serif; font-weight:600; font-size:10.5px; letter-spacing:.16em; color:#9E5842; }
     .rp .rem-paytitle{ color:#6B5B52; } .rp .rem-vence-lbl{ white-space:nowrap; }
     .rp .rem-table thead th{ font-family:'Jost','Helvetica Neue',Arial,sans-serif; font-weight:600; letter-spacing:.1em; }
-    .rp .rem-grand > span:first-child{ font-family:'Fraunces',Georgia,serif; font-weight:600; letter-spacing:.1em; font-size:14px; }
-    .rp .rem-logo-text{ font-family:'Fraunces',Georgia,serif; }
+    .rp .rem-grand > span:first-child{ font-family:'Jost','Helvetica Neue',Arial,sans-serif; font-weight:600; letter-spacing:.1em; font-size:14px; }
+    .rp .rem-logo-text{ font-family:'Jost','Helvetica Neue',Arial,sans-serif; }
     .rp .rem-header{ flex-direction:column; align-items:stretch; }
     .rp .rem-hrow{ display:flex; justify-content:space-between; align-items:center; }
     .rp .rem-hbar{ display:flex; justify-content:space-between; align-items:center; gap:14px; margin-top:12px; padding-top:9px; border-top:1px solid rgba(232,194,158,.30); font-size:11px; letter-spacing:.02em; color:#D9CBBB; white-space:nowrap; }
@@ -11712,13 +11751,13 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     .rp .rem-cell{ min-width:0; flex:none; } .rp .rem-cell.wide{ grid-column:1 / -1; }
     .rp .rem-cliR{ flex:0 0 218px; border-left:1px solid #E4D8C8; padding-left:18px; display:flex; flex-direction:column; gap:8px; }
     .rp .rem-cond{ display:flex; flex-direction:column; gap:3px; }
-    .rp .rem-cond span{ font-family:'Jost',sans-serif; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#8A7A6C; font-weight:500; }
+    .rp .rem-cond span{ font-family:'Jost',sans-serif; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#726559; font-weight:500; }
     .rp .rem-cond em{ font-style:normal; display:inline-block; align-self:flex-start; max-width:100%; font-size:12px; font-weight:500; color:#2C211E; background:#fff; border:1px solid #D2C2B2; border-radius:12px; padding:4px 11px; line-height:1.3; }
     .rp .rem-cond em.cr{ color:#8A4B38; border-color:#E3C9BD; background:#FBF1EC; }
     .rp .rem-table thead th{ padding:8px 10px; font-size:10.5px; white-space:nowrap; }
     .rp .rem-table tbody td{ padding:6px 10px; font-size:12.5px; }
     .rp .rem-psku{ font-size:10.5px; }
-    .rp .rp-uni{ text-align:right; font-size:11px; letter-spacing:.03em; color:#8A7A6C; margin:9px 6px 0; }
+    .rp .rp-uni{ text-align:right; font-size:11px; letter-spacing:.03em; color:#726559; margin:9px 6px 0; }
     .rp .rp-gap{ margin-top:18px; }
     .rp .rem-card, .rp .rem-paybox, .rp .totales-box, .rp .rem-vence{ border-radius:18px; }
     .rp .rem-tw{ border:1px solid #D2C2B2; border-radius:18px; overflow:hidden; }
@@ -11731,38 +11770,38 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     .rp .rem-firma-label{ font-size:12px; margin-top:5px; } .rp .rem-firma-sub{ font-size:10px; }
     .rp .pdf-nota-final{ margin:8px 0 0; padding-top:7px; font-size:11px; }
     .rp .rp-cont{ display:flex; justify-content:space-between; align-items:center; background:#2C211E; border-radius:18px; border-bottom:4px solid #C9985F; padding:12px 24px 11px; margin-bottom:14px; }
-    .rp .rp-cont b{ font-family:'Fraunces',Georgia,serif; font-size:15px; letter-spacing:.16em; color:#F7F4EE; font-weight:600; }
+    .rp .rp-cont img{ height:34px; width:auto; display:block; } .rp .rp-cont b{ font-family:'TAN Pearl','Fraunces',Georgia,serif; font-size:22px; color:#F7F4EE; font-weight:400; }
     .rp .rp-cont span{ font-size:11.5px; color:#E8C29E; letter-spacing:.06em; text-transform:uppercase; }
-    .rp .rp-folio{ text-align:right; font-size:11px; color:#8A7A6C; letter-spacing:.03em; margin-top:auto; padding-top:8px; }
+    .rp .rp-folio{ text-align:right; font-size:11px; color:#726559; letter-spacing:.03em; margin-top:auto; padding-top:8px; }
     .rp .rp-legal{ margin-top:10px; padding-top:8px; border-top:1px solid #D2C2B2; }
     .rp .rp-legal-h{ display:flex; justify-content:space-between; align-items:baseline; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:#5A4A3E; font-weight:700; margin-bottom:3px; }
-    .rp .rp-legal-h span{ font-weight:400; letter-spacing:.03em; text-transform:none; color:#8A7A6C; font-size:11px; }
-    .rp .rp-legal p{ margin:0; font-size:9.6px; line-height:1.4; color:#5A4A3E; text-align:justify; }
+    .rp .rp-legal-h span{ font-weight:400; letter-spacing:.03em; text-transform:none; color:#726559; font-size:11px; }
+    .rp .rp-legal p{ margin:0; font-size:10px; line-height:1.4; color:#5A4A3E; text-align:left; }
     .rp .rp-ancla{ margin-top:auto; }
     .rp .rp-sigue-wrap{ flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
-    .rp .rp-sigue{ display:flex; align-items:center; gap:14px; width:78%; color:#A85F48; opacity:.82; }
+    .rp .rp-sigue{ display:flex; align-items:center; gap:14px; width:78%; color:#9E5842; opacity:.82; }
     .rp .rp-sigue i{ flex:1; height:0; border-top:1.5px dashed #D2C2B2; }
     .rp .rp-sigue div{ text-align:center; line-height:1.25; }
-    .rp .rp-sigue em{ display:block; font-family:'Fraunces',Georgia,serif; font-style:italic; font-weight:500; font-size:14px; letter-spacing:.01em; }
-    .rp .rp-sigue small{ display:block; margin-top:3px; font-family:'Jost',sans-serif; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:#8A7A6C; }
+    .rp .rp-sigue em{ display:block; font-family:'Jost','Helvetica Neue',Arial,sans-serif; font-style:italic; font-weight:500; font-size:14px; letter-spacing:.01em; }
+    .rp .rp-sigue small{ display:block; margin-top:3px; font-family:'Jost',sans-serif; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:#726559; }
     .rp .rp-sigue svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:0 0 auto; }
     /* l1 · cola compacta */
     .rp.l1 .rem-paybox, .rp.l2 .rem-paybox, .rp.l3 .rem-paybox{ padding:8px 14px 9px; }
     .rp.l1 .rem-paysub, .rp.l2 .rem-paysub, .rp.l3 .rem-paysub{ font-size:9px; }
     .rp.l1 .rem-trow, .rp.l2 .rem-trow, .rp.l3 .rem-trow{ padding:4px 14px; }
     .rp.l1 .rem-grand, .rp.l2 .rem-grand, .rp.l3 .rem-grand{ padding:6px 14px; }
-    .rp.l1 .rem-firma-sign, .rp.l2 .rem-firma-sign, .rp.l3 .rem-firma-sign{ height:30px; }
-    .rp.l1 .rem-firma-img, .rp.l2 .rem-firma-img, .rp.l3 .rem-firma-img{ max-height:28px; }
+    .rp.l1 .rem-firma-sign, .rp.l2 .rem-firma-sign, .rp.l3 .rem-firma-sign{ height:32px; }
+    .rp.l1 .rem-firma-img, .rp.l2 .rem-firma-img, .rp.l3 .rem-firma-img{ max-height:30px; }
     /* l2 · filas y tarjeta del cliente más juntas, políticas más chicas */
     .rp.l2 .rem-table tbody td, .rp.l3 .rem-table tbody td{ padding:3px 10px; font-size:12px; }
     .rp.l2 .rem-psku, .rp.l3 .rem-psku{ font-size:10px; }
     .rp.l2 .cliente-box, .rp.l3 .cliente-box{ margin:10px 0 9px; padding:9px 16px 10px; } .rp.l3 .rem-cliR{ gap:5px; }
-    .rp.l2 .rp-legal p, .rp.l3 .rp-legal p{ font-size:9px; line-height:1.34; }
+    .rp.l2 .rp-legal p, .rp.l3 .rp-legal p{ font-size:10px; line-height:1.32; }
     .rp.l2 .rp-gap, .rp.l3 .rp-gap{ margin-top:13px; }
     /* l3 · encabezado compacto */
     .rp.l3 .rem-header{ padding:12px 24px 11px; } .rp.l3 .rem-logo-img{ max-height:54px; } .rp.l3 .rem-docid{ font-size:23px; }
     .rp.l3 .rem-city{ margin-top:3px; font-size:10px; } .rp.l3 .rem-meta{ padding-top:9px; }
-    .rp.l3 .rem-firma-sign{ height:24px; } .rp.l3 .rem-firma-img{ max-height:22px; }
+    .rp.l3 .rem-firma-sign{ height:32px; } .rp.l3 .rem-firma-img{ max-height:30px; }
     `;
 
     /* Detal y Mayorista salen con el WhatsApp de Detal y sus propias políticas; Distribuidor conserva las de siempre.
@@ -11868,7 +11907,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       var mostrarSaldo = R.credito || R.abono > 0 || R.saldo > 0;
       var tot = '<div class="rem-trow"><span>Subtotal</span><span>' + formatCOP(R.subtotal) + '</span></div>'
         + (R.descuento > 0 ? '<div class="rem-trow rem-desc"><span>Descuento</span><span>- ' + formatCOP(R.descuento) + '</span></div>' : '')
-        + (R.fleteCE > 0 ? '<div class="rem-trow rem-desc"><span>Flete contraentrega (lo pagó usted a la transportadora)</span><span>- ' + formatCOP(R.fleteCE) + '</span></div>' : '')
+        + (R.fleteCE > 0 ? '<div class="rem-trow rem-desc"><span>Flete contraentrega (lo pagaste a la transportadora)</span><span>- ' + formatCOP(R.fleteCE) + '</span></div>' : '')
         + '<div class="rem-trow"><span>Envío / Flete</span><span>' + (R.envio > 0 ? formatCOP(R.envio) : 'GRATIS') + '</span></div>'
         + '<div class="rem-trow rem-grand"><span>TOTAL</span><span>' + formatCOP(R.total) + '</span></div>'
         + (mostrarSaldo ? '<div class="rem-trow rem-abono"><span>Abono / Anticipo</span><span>' + formatCOP(R.abono) + '</span></div><div class="rem-trow rem-saldo' + (R.saldo > 0 ? ' due' : '') + '"><span>SALDO PENDIENTE</span><span>' + formatCOP(R.saldo) + '</span></div>' : '');
@@ -11883,15 +11922,17 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         + (R.notaPie ? '<div class="pdf-nota-final">' + escHTML(R.notaPie) + '</div>' : '');
     }
     function rpLegal_(R, folio){ return '<div class="rp-legal"><div class="rp-legal-h">Políticas de garantía y entrega<span>' + escHTML(folio) + '</span></div><p>' + escHTML(R.politica) + '</p></div>'; }
+    /** Encabezado corto de las hojas 2 en adelante: logo + remisión, para que cada hoja suelta se identifique. */
+    function rpCont_(R, p){ return '<div class="rp-cont"><img src="logo%20recibo.png" alt="KAÉM Beauty House" crossorigin="anonymous" onerror="this.outerHTML=\'<b>KAÉM</b>\'"><span>Remisión ' + escHTML(R.id) + (p ? ' · hoja ' + p : '') + '</span></div>'; }
     function rpFolio_(R, p, n){ return '<div class="rp-folio">' + escHTML(R.id) + ' · Página ' + p + ' de ' + n + '</div>'; }
 
     /* ——— Medición real de cada bloque (con las mismas fuentes y anchos que tendrá la hoja) ——— */
     function rpMedir_(stage, R, nivel){
       var box = document.createElement('div'); box.className = 'rp rpm l' + nivel; stage.appendChild(box);
-      var alto = function(html){ var d = document.createElement('div'); d.style.cssText = 'display:flow-root;width:740px;'; d.innerHTML = html; box.appendChild(d); var h = d.getBoundingClientRect().height; box.removeChild(d); return Math.ceil(h); };
-      var M = { top1:alto(rpCabecera_(R)), topC:0, th:alto(RP_THEAD + '</tbody></table></div>'), uni:alto(rpUnidades_(R)), notas:alto(rpNotas_(R)),
+      var alto = function(html){ var d = document.createElement('div'); d.style.cssText = 'display:flow-root;width:' + RP.ancho + 'px;'; d.innerHTML = html; box.appendChild(d); var h = d.getBoundingClientRect().height; box.removeChild(d); return Math.ceil(h); };
+      var M = { top1:alto(rpCabecera_(R)), topC:alto(rpCont_(R, 2)), th:alto(RP_THEAD + '</tbody></table></div>'), uni:alto(rpUnidades_(R)), notas:alto(rpNotas_(R)),
                 sum:alto(rpResumen_(R)), fir:alto(rpFirmas_(R)), legal:alto(rpLegal_(R, 'RV-000 · Página 1 de 1')) + 10, filas:[] };
-      var w = document.createElement('div'); w.style.width = '740px'; w.innerHTML = RP_THEAD + R.filas.map(rpFila_).join('') + '</tbody></table></div>'; box.appendChild(w);
+      var w = document.createElement('div'); w.style.width = RP.ancho + 'px'; w.innerHTML = RP_THEAD + R.filas.map(rpFila_).join('') + '</tbody></table></div>'; box.appendChild(w);
       Array.prototype.forEach.call(w.querySelectorAll('tbody tr'), function(tr){ M.filas.push(Math.ceil(tr.getBoundingClientRect().height)); });
       stage.removeChild(box);
       return M;
@@ -11929,7 +11970,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function rpHoja_(R, plan, k){
       var pg = plan.pages[k], ultima = (k === plan.n - 1), total = plan.n;
       var tabla = pg.rows.length ? ('<div>' + RP_THEAD + pg.rows.map(function(i){ return rpFila_(R.filas[i]); }).join('') + '</tbody></table></div></div>') : '';
-      var h = '<div class="rp l' + plan.nivel + '"><div class="rp-body">' + (k === 0 ? rpCabecera_(R) : '') + tabla;
+      var h = '<div class="rp l' + plan.nivel + '"><div class="rp-body">' + (k === 0 ? rpCabecera_(R) : rpCont_(R, k + 1)) + tabla;
       if (k === plan.uniEn) h += rpUnidades_(R);
       if (ultima){
         h += rpNotas_(R) + rpResumen_(R) + '<div class="rp-ancla">' + rpFirmas_(R) + '</div>' + rpLegal_(R, R.id + ' · Página ' + (k + 1) + ' de ' + total);
@@ -11954,7 +11995,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       stage.innerHTML = '<style>' + RP_CSS + '</style>';
       document.body.appendChild(stage);
       try{
-        if (document.fonts && document.fonts.load){ try{ await Promise.all([document.fonts.load('600 20px Fraunces'), document.fonts.load('italic 500 14px Fraunces'), document.fonts.load('400 12px Jost'), document.fonts.load('600 12px Jost'), document.fonts.load("19px 'TAN Pearl'")]); }catch(e){} }
+        if (document.fonts && document.fonts.load){ try{ await Promise.all([document.fonts.load('600 20px Fraunces'), document.fonts.load('italic 500 14px Fraunces'), document.fonts.load('400 12px Jost'), document.fonts.load('600 12px Jost'), document.fonts.load("23px 'TAN Pearl'"), document.fonts.load('700 12px Jost')]); }catch(e){} }
         if (document.fonts && document.fonts.ready){ try{ await document.fonts.ready; }catch(e){} }
         var pre = document.createElement('div'); pre.className = 'rp rpm'; pre.innerHTML = rpCabecera_(R) + rpFirmas_(R, false) + rpResumen_(R, false); stage.appendChild(pre);
         await esperarImagenes_(pre); stage.removeChild(pre);                    // logo, firma y QR ya cargados (y en caché) antes de medir y fotografiar
@@ -13293,7 +13334,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       var total = lista.reduce(function(a,c){ return a + (Number(c.saldoPendiente)||0); }, 0);
       b.style.display='flex';
       b.classList.toggle('on', CARTERA.filtro==='hoy');
-      b.innerHTML = '<span>💸 Cobrar hoy · '+lista.length+(lista.length===1?' cliente':' clientes')
+      b.innerHTML = '<span>'+ico('cobrar')+' Cobrar hoy · '+lista.length+(lista.length===1?' cliente':' clientes')
         +'<small>'+(CARTERA.filtro==='hoy'?'Toca para ver todas':'Vencidas, que vencen hoy o con abono acordado')+'</small></span><b>'+cop(total)+'</b>';
     }
     function carteraFiltrados(){
@@ -13348,7 +13389,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       var banner='<div class="se-total"><div><div class="lbl2">Comprometido sin despachar</div>'
         +'<div class="n">'+arr.length+' pedido'+(arr.length===1?'':'s')+'</div></div>'
         +'<div class="val">'+cop(total)+'</div></div>';
-      if(!arr.length){ cont.innerHTML=banner+'<p class="cart-empty">Todo lo montado ya está empacado. ✨</p>'; return; }
+      if(!arr.length){ cont.innerHTML=banner+'<p class="cart-empty">'+ico('brillo')+' Todo lo montado ya está empacado.</p>'; return; }
       var ord=arr.slice().sort(function(a,b){ return (Number(b.total)||0)-(Number(a.total)||0); });
       cont.innerHTML = banner + ord.map(function(o){
         var c=o.cliente||{}, esCred=/cr[eé]dito/i.test(o.metodoPago||'');
@@ -13387,7 +13428,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       if(!lista.length){
         $('carEmpty').textContent = CARTERA.creditos.length
           ? 'Ninguna remisión coincide con el filtro.'
-          : (CARTERA.ts ? 'No hay remisiones en cartera. ✨' : '⏳ Conectando con el servidor… la cartera aparecerá sola en cuanto responda.');
+          : (CARTERA.ts ? 'No hay remisiones en cartera.' : '⏳ Conectando con el servidor… la cartera aparecerá sola en cuanto responda.');
         $('carEmpty').style.display = 'block';
         $('carLoteBtn').style.display = 'none';
         return;
@@ -13408,7 +13449,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         + '</div>'
         + (c.porEntregar ? '' : '<div class="car-bar"><div class="car-bar-fill" style="width:'+(c.vencido?100:c.pctTiempo)+'%"></div></div>')
         + (c.proximoAbono ? ('<div class="car-prox'+(c.abonoVencido?' late':'')+'">'
-              + (c.abonoVencido ? '⚠ Abono pactado vencido: ' : '📅 Abono pactado: ')
+              + (c.abonoVencido ? ico('alerta')+' Abono pactado vencido: ' : ico('calendario')+' Abono pactado: ')
               + safe(carteraFechaLarga(c.proximoAbono)) + '</div>') : '')
         + '<div class="car-meta">'
         +   (c.porEntregar
@@ -14530,7 +14571,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       var inf = entInfo(o), pl = plazoSel || inf.plazo;
       if(!iso){ el.innerHTML = 'Elige el día en el calendario.'; return; }
       var futura = iso > isoOf(new Date());
-      el.innerHTML = (futura ? '🚚 Aún no lo recibe: el crédito empezará a contar desde esa fecha estimada y te recordamos confirmarla. ' : '') + (inf.cred
+      el.innerHTML = (futura ? ico('camion')+' Aún no lo recibe: el crédito empezará a contar desde esa fecha estimada y te recordamos confirmarla. ' : '') + (inf.cred
         ? ('Crédito de <b>'+pl+' días</b> contados desde esa fecha: vence el <b>'+safe(entVence(iso, pl))+'</b>.')
         : '');
     }
@@ -14549,7 +14590,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       var inp=$(id); if(!inp || inp.parentNode.classList.contains('fecha-btn')) return;
       var w=document.createElement('label'); w.className='fecha-btn'; w.setAttribute('for', id);
       inp.parentNode.insertBefore(w, inp);
-      w.innerHTML='<span class="fb-ico" aria-hidden="true">📅</span><span class="fb-txt"></span><span class="fb-chev" aria-hidden="true">›</span>';
+      w.innerHTML='<span class="fb-ico" aria-hidden="true">'+ico('calendario')+'</span><span class="fb-txt"></span><span class="fb-chev" aria-hidden="true">›</span>';
       w.appendChild(inp); fbRefrescar(id);
       inp.addEventListener('input', function(){ fbRefrescar(id); }); inp.addEventListener('change', function(){ fbRefrescar(id); });
     });
@@ -14608,7 +14649,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         estado='<span class="ent-st pend">⏳ Falta confirmar · llegaba el <b>'+safe(entCorta(fIso))+'</b> <small>('+entRel(entDias(fIso))+')</small></span>';
         btn='<button type="button" class="ent-ok" data-ent-act="ok">✓ Llegó el '+safe(entCorta(fIso))+'</button>';
       } else if(st==='camino'){
-        estado='<span class="ent-st road">🚚 En camino · llega el <b>'+safe(entCorta(fIso))+'</b> <small>('+entRel(entDias(fIso))+')</small></span>';
+        estado='<span class="ent-st road">'+ico('camion')+' En camino · llega el <b>'+safe(entCorta(fIso))+'</b> <small>('+entRel(entDias(fIso))+')</small></span>';
         btn='<button type="button" class="ent-ok" data-ent-act="ok">✓ Ya llegó hoy</button>';
       } else {
         estado='<span class="ent-st pend">⚠️ Sin fecha de entrega</span>';
@@ -14718,10 +14759,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       if(!iso){ h.innerHTML='Elige el día en el calendario.'; return; }
       var futura = iso > isoOf(new Date()), t='';
       if(inf.cred){
-        t = '📅 <b>'+safe(carteraFechaLarga(iso))+'</b> <span class="ent-mas">+ '+REPACK.plazo+' días de crédito</span> → vence el <b>'+safe(entVence(iso, REPACK.plazo))+'</b>';
+        t = ico('calendario')+' <b>'+safe(carteraFechaLarga(iso))+'</b> <span class="ent-mas">+ '+REPACK.plazo+' días de crédito</span> → vence el <b>'+safe(entVence(iso, REPACK.plazo))+'</b>';
         if(o.fechaVencimiento) t += '<br><small>Antes vencía el '+safe(o.fechaVencimiento)+'.</small>';
       } else t = 'Este pedido '+(/cr[eé]dito/i.test(String(o.metodoPago||''))?'ya está pagado':'es de contado')+': no hay crédito que contar.';
-      if(futura) t += '<br><small>🚚 Aún no lo recibe: el crédito empezará a contar desde esa fecha estimada.</small>';
+      if(futura) t += '<br><small>'+ico('camion')+' Aún no lo recibe: el crédito empezará a contar desde esa fecha estimada.</small>';
       h.innerHTML = t;
       $('repackGuardarBtn').textContent = REPACK.estado==='si' ? '✓ Guardar: ya lo recibió' : 'Guardar fecha estimada';
     }
@@ -15268,7 +15309,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       // elegirlo se mandaban TODOS los ajustes locales y un celular con datos viejos pisaba
       // lo configurado en otro equipo (así se apagó Shopify y se borró el dominio).
     }
-    function abrirOperador(){ $('operadorModal').classList.add('show'); }
+    function abrirOperador(){
+      try{ var lg=$('opLogo'), bl=document.querySelector('.brand-logo'); if(lg && bl && !lg.src){ lg.src=bl.src; lg.hidden=false; } }catch(e){}   // el logo del encabezado, cálido en oscuro
+      $('operadorModal').classList.add('show');
+    }
     // El subtítulo muestra quién está en turno: más útil que un rótulo fijo.
     function pintarSubtitulo(){
       var el=$('brandSub'); if(!el) return;
@@ -15617,7 +15661,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       if(!CATCFG){ return; }
       ofCargar(); pintarOfCfg();
       segEstado('cfgCatSeg','cat', CATCFG.activo);
-      $('cfgCatEstado').innerHTML = (CATCFG.activo ? '🟢 Catálogo activo' : '⚪ Catálogo apagado · los enlaces muestran un aviso')
+      $('cfgCatEstado').innerHTML = (CATCFG.activo ? ico('punto','ok')+' Catálogo activo' : ico('anillo')+' Catálogo apagado · los enlaces muestran un aviso')
         + '<br>Fotos de Shopify: <b>'+(CATCFG.fotos||0)+'</b> · Fichas: <b>'+(CATCFG.fichas||0)+'</b>'+(CATCFG.fotosFecha?' · actualizadas '+safe(CATCFG.fotosFecha):' · aún no se han traído')
         + '<br>Ganchos (Mayorista y Distribuidor): <b>'+(CATCFG.ganchosProductos!=null?CATCFG.ganchosProductos:(CATCFG.ganchos||0))+' con gancho</b>'
         + (CATCFG.sinGancho!=null ? (CATCFG.sinGancho ? ' · <b style="color:var(--rojo-txt)">'+CATCFG.sinGancho+' sin gancho</b>' : ' · <b style="color:var(--salvia-txt)">todos tienen ✓</b>') : '')
@@ -15801,7 +15845,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     /* ——— Ajustes → Seguridad y respaldo ——— */
     function pintarSeguridad(){
       var on=LOCK.configurado;
-      $('cfgPinEstado').innerHTML = on ? '🔒 PIN activo · la app lo pide al abrir y tras '+LOCK_RELOCK_MIN+' min en segundo plano.'
+      $('cfgPinEstado').innerHTML = on ? ico('candado')+' PIN activo · la app lo pide al abrir y tras '+LOCK_RELOCK_MIN+' min en segundo plano.'
                                       : 'Sin PIN · cualquiera con el celular (o la dirección del servidor) puede usar la app.';
       $('cfgPinCrear').style.display = on ? 'none' : 'block';
       $('cfgPinCambiar').style.display = on ? 'block' : 'none';
@@ -17648,7 +17692,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         else if(el.tagName==='H3' || el.classList.contains('cfg-hint')){ el.remove(); }
       });
       var cab = document.createElement('header'); cab.className = 'cfg-head';
-      cab.innerHTML = '<div class="search-bar cfg-buscar"><svg class="lupa" viewBox="0 0 24 24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'
+      cab.innerHTML = '<div class="search-bar cfg-buscar"><svg class="lupa" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'
         + '<input id="cfgBuscar" type="search" autocomplete="off" placeholder="Buscar: plazo, WhatsApp, PIN…" aria-label="Buscar un ajuste"></div>'
         + '<button type="button" class="cfg-x" id="cfgX" aria-label="Cerrar ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
       var lay = document.createElement('div'); lay.className = 'cfg-layout';
@@ -18869,7 +18913,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
        · Al despachar se conoce el valor: Historial → «Registrar flete». Baja el total (y el saldo si es a crédito) y cuenta en el mes de la venta.
        · Papel aparte para pegar por fuera de la caja (explica la modalidad): «Papel para la caja». Bodega lo imprime en el paso 3.
        · La remisión impresa de la caja va normal; la remisión corregida (con el flete como línea aparte) se manda al cliente por WhatsApp. */
-    var FC_TEXTO_DEF = 'Tu pedido NO tiene costo de flete. La transportadora te cobrará el flete cuando recibas el paquete: guárdalo y avísanos por WhatsApp con la foto del recibo. KAÉM te descuenta ese valor del total de tu pedido cuando nos hagas el pago, así que al final el envío te sale gratis.';
+    var FC_TEXTO_DEF = 'Tu pedido va sin costo de flete: lo pagas a la transportadora al recibir y te lo descontamos del total. Al final, el envío te sale gratis.';
     function fcTexto(){ var t=''; try{ t=String((AJUSTES&&AJUSTES.notaFleteCE)||'').trim(); }catch(e){} return t || FC_TEXTO_DEF; }
 
     /* ¿Se puede ofrecer «Contraentrega»? Solo pedidos a CRÉDITO de Distribuidor o Mayorista SIN abono inicial: Detal y quienes pagan de una ya tienen el dinero para el flete. */
@@ -18888,8 +18932,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function fleteCeChipHTML(o, ref){
       var f=o && o.fleteCE; if(!f) return '';
       var papel='<button type="button" data-hact="ceaviso" data-ref="'+ref+'">Papel para la caja</button>';
-      if(f.estado==='PENDIENTE') return '<div class="hist-ce pend"><span>🚚 Flete contraentrega · <b>por registrar</b></span><div class="hist-ce-b"><button type="button" class="ce-reg" data-hact="ce" data-ref="'+ref+'">Registrar flete</button>'+papel+'</div></div>';
-      return '<div class="hist-ce"><span>🚚 Flete contraentrega registrado: <b>'+cop(f.valor)+'</b></span><div class="hist-ce-b"><button type="button" data-hact="ce" data-ref="'+ref+'">Corregir</button>'+papel+'</div></div>';
+      if(f.estado==='PENDIENTE') return '<div class="hist-ce pend"><span>'+ico('camion')+' Flete contraentrega · <b>por registrar</b></span><div class="hist-ce-b"><button type="button" class="ce-reg" data-hact="ce" data-ref="'+ref+'">Registrar flete</button>'+papel+'</div></div>';
+      return '<div class="hist-ce"><span>'+ico('camion')+' Flete contraentrega registrado: <b>'+cop(f.valor)+'</b></span><div class="hist-ce-b"><button type="button" data-hact="ce" data-ref="'+ref+'">Corregir</button>'+papel+'</div></div>';
     }
 
     /* ——— Registrar el valor ——— */
@@ -18955,25 +18999,31 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     $('fceListoCerrar').addEventListener('click', function(){ $('fleteCeListoModal').classList.remove('show'); });
 
     /* ——— Papel para pegar por fuera de la caja (PDF carta, mitad superior) ——— */
+    /** «ANA PÉREZ» → «Ana Pérez» (sin mayúscula sostenida en el papel) */
+    function fcNombre(t){ var MIN={de:1,del:1,la:1,las:1,el:1,los:1,y:1}; return String(t||'').trim().toLowerCase().split(/\s+/).map(function(w,i){ return (i && MIN[w]) ? w : w.charAt(0).toUpperCase()+w.slice(1); }).join(' '); }
+    /* Media hoja carta (816×528) con bloque firma; la línea punteada marca dónde cortar. */
     function fcAvisoHTML(o){
       var c=o.cliente||{}, f=o.fleteCE||{}, base=toNum(o.total)+toNum(f.valor), ej=25000, rem=safe(o.remision||o.id||'');
       var css='.fca{width:816px;height:1056px;background:#fff;position:relative;font-family:Jost,Arial,sans-serif;color:#2C211E;box-sizing:border-box}'
-        +'.fca *{box-sizing:border-box}.fca-card{position:absolute;left:44px;right:44px;top:40px;border:3px solid #2C211E;border-radius:24px;padding:30px 36px 26px;background:#FBF8F4}'
-        +'.fca-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #D9CDB8;padding-bottom:12px}.fca-brand{font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:600;letter-spacing:.02em}.fca-brand i{font-weight:400}.fca-rem{font-size:22px;font-weight:700;letter-spacing:.04em}'
-        +'.fca h1{margin:20px 0 4px;font-family:Fraunces,Georgia,serif;font-size:36px;line-height:1.12;letter-spacing:.01em;color:#B86B53}.fca-para{margin:0 0 16px;font-size:16px;color:#6B5B52;text-transform:uppercase;letter-spacing:.08em}'
-        +'.fca-txt{margin:0 0 18px;font-size:24px;line-height:1.38;font-weight:500}.fca-ej{background:#fff;border:2px dashed #C9A56A;border-radius:14px;padding:14px 18px;margin:0 0 16px;font-size:19px;line-height:1.4}.fca-ej b{color:#B86B53}'
-        +'.fca-pasos{margin:0 0 16px;padding:0;list-style:none;counter-reset:p}.fca-pasos li{counter-increment:p;position:relative;padding:5px 0 5px 44px;font-size:19px;line-height:1.35}.fca-pasos li::before{content:counter(p);position:absolute;left:0;top:3px;width:32px;height:32px;border-radius:50%;background:#2C211E;color:#F7F4EE;font-weight:700;font-size:18px;text-align:center;line-height:32px}'
-        +'.fca-pie{border-top:2px solid #D9CDB8;padding-top:12px;font-size:18px;color:#6B5B52;text-align:center}.fca-pie b{color:#2C211E}'
-        +'.fca-corte{position:absolute;left:44px;right:44px;bottom:0;display:none}';
+        +'.fca *{box-sizing:border-box;margin:0}.fca-mitad{min-height:528px;padding:46px 46px 42px}.fca-card{min-height:440px;border:1.5px solid #D2C2B2;border-radius:18px;overflow:hidden;background:#F7F4EE;display:flex;flex-direction:column}'
+        +'.fca-firma{display:flex;justify-content:space-between;align-items:center;background:#2C211E;border-bottom:3px solid #C9985F;padding:10px 26px;color:#F7F4EE;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+        +'.fca-firma img{height:44px;width:auto;display:block}.fca-firma .fca-wm{font:600 22px Fraunces,Georgia,serif}.fca-rem{font-size:21px;font-weight:700;letter-spacing:.04em}'
+        +'.fca-in{flex:1;padding:16px 30px 14px;display:flex;flex-direction:column}'
+        +'.fca h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:28px;line-height:1.15;color:#9E5842}.fca-para{margin-top:3px;font-size:16px;color:#726559}'
+        +'.fca-txt{margin-top:10px;font-size:18px;line-height:1.4}'
+        +'.fca-cols{display:flex;gap:22px;margin-top:12px;align-items:flex-start}.fca-pasos{flex:1.15;padding:0;list-style:none;counter-reset:p}.fca-pasos li{counter-increment:p;position:relative;padding:3px 0 3px 38px;font-size:16.5px;line-height:1.35}.fca-pasos li::before{content:counter(p);position:absolute;left:0;top:2px;width:27px;height:27px;border-radius:50%;background:#2C211E;color:#F7F4EE;font-weight:600;font-size:15px;text-align:center;line-height:27px}'
+        +'.fca-ej{flex:1;background:#fff;border:1.5px dashed #C9985F;border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.4}.fca-ej b{color:#9E5842;font-weight:600}'
+        +'.fca-pie{margin-top:auto;border-top:1px solid #E5DDD0;padding-top:9px;font-size:15px;color:#726559;text-align:center}.fca-pie b{color:#2C211E;font-weight:600}'
+        +'.fca-corte{position:relative;border-top:1px dashed #726559}.fca-corte span{position:absolute;right:46px;top:-9px;background:#fff;padding:0 6px;font-size:11px;line-height:16px;color:#726559}';
       var pasos=['Recibe tu pedido.','Paga el flete a la transportadora y <b>guarda el recibo</b>.','Envíanos la foto del recibo por WhatsApp.','Cuando nos pagues, <b>descontamos ese valor</b> de tu total.'];
-      return '<style>'+css+'</style><div class="fca"><div class="fca-card">'
-        +'<div class="fca-top"><span class="fca-brand">KAÉM <i>Beauty House</i></span><span class="fca-rem">'+rem+'</span></div>'
-        +'<h1>Envío con flete contraentrega</h1><p class="fca-para">Para: '+safe(String(c.nombre||'').toUpperCase())+(c.ciudad?' · '+safe(String(c.ciudad).toUpperCase()):'')+'</p>'
+      return '<style>'+css+'</style><div class="fca"><div class="fca-mitad"><div class="fca-card">'
+        +'<div class="fca-firma"><img src="logo%20recibo.png" alt="KAÉM Beauty House" crossorigin="anonymous" onerror="this.outerHTML=\'<span class=&quot;fca-wm&quot;>KAÉM Beauty House</span>\'"><span class="fca-rem">'+rem+'</span></div>'
+        +'<div class="fca-in"><h1>Envío con flete contraentrega</h1><p class="fca-para">Para '+safe(fcNombre(c.nombre))+(c.ciudad?' · '+safe(fcNombre(c.ciudad)):'')+'</p>'
         +'<p class="fca-txt">'+safe(fcTexto()).replace(/\n/g,'<br>')+'</p>'
-        +'<div class="fca-ej"><b>Ejemplo:</b> total de tu pedido '+cop(base)+'. Si la transportadora te cobra '+cop(ej)+' de flete, <b>pagas '+cop(base-ej)+'</b> a KAÉM.</div>'
-        +'<ol class="fca-pasos">'+pasos.map(function(p){ return '<li>'+p+'</li>'; }).join('')+'</ol>'
+        +'<div class="fca-cols"><ol class="fca-pasos">'+pasos.map(function(p){ return '<li>'+p+'</li>'; }).join('')+'</ol>'
+        +'<div class="fca-ej"><b>Ejemplo:</b> total de tu pedido '+cop(base)+'. Si la transportadora te cobra '+cop(ej)+' de flete, <b>pagas '+cop(base-ej)+'</b> a KAÉM.</div></div>'
         +'<div class="fca-pie">¿Dudas? Escríbenos por WhatsApp <b>311 207 9880</b> · Instagram <b>@kaembeautyhouse</b></div>'
-        +'</div></div>';
+        +'</div></div></div><div class="fca-corte"><span>✂ cortar aquí</span></div></div>';
     }
     async function avisoFleteCE(o){
       if(!o){ toast('No se encontró el pedido.','error'); return; }
@@ -18984,6 +19034,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       stage.innerHTML=fcAvisoHTML(o); document.body.appendChild(stage);
       try{
         if(document.fonts && document.fonts.ready){ try{ await document.fonts.ready; }catch(e){} }
+        await Promise.all(Array.prototype.map.call(stage.querySelectorAll('img'), function(im){ return im.complete ? null : new Promise(function(r){ im.onload=r; im.addEventListener('error', r); setTimeout(r,4000); }); }));
         await new Promise(function(r){ setTimeout(r,80); });
         var el=stage.querySelector('.fca'), canvas;
         try{ canvas=await H2C(el,{ scale:2.5, useCORS:true, backgroundColor:'#ffffff', width:816, height:1056, windowWidth:900, windowHeight:1100, scrollX:0, scrollY:0 }); }
@@ -19060,19 +19111,21 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function rotCerrar(){ $('rotulosModal').classList.remove('show'); }
 
     /* ——— La hoja (A4 a 96 ppp: 794×1123; cada mitad 794×561) ——— */
+    /* Bloque firma compacto (espresso + línea cobre) en vez de las bandas rojas: menos tinta en el autoadhesivo y más marca. */
     function rotMitadHTML(o){
       var c=o.cliente||{}, nit=rotNit(c), tx=function(v){ return safe(String(v||'').trim()); };
-      var banda='<div class="rot-banda"><span>FRÁGIL · COSMÉTICOS</span><span>FRÁGIL · COSMÉTICOS</span><span>FRÁGIL · COSMÉTICOS</span></div>';
-      return '<div class="rot-mitad"><div class="rot-marco">'+banda+'<div class="rot-int'+(o.fleteCE?' con-flete':'')+'">'
-        +'<div class="rot-top"><div class="rot-logo"><img src="logo.png" alt="KAÉM Beauty House" crossorigin="anonymous" onerror="this.outerHTML=\'<b>KAÉM Beauty House</b>\'"></div>'
-        +'<div class="rot-der"><b>'+safe(rotRef(o))+'</b></div></div>'
+      var fila = '<p class="rot-et">Celular</p>'+(nit?'<p class="rot-et">NIT / C.C.</p>':'')+'<p class="rot-tel">'+(tx(c.telefono)||'—')+'</p>'+(nit?'<p class="rot-nit">'+safe(nit)+'</p>':'');
+      return '<div class="rot-mitad"><div class="rot-marco"><div class="rot-firma">'
+        +'<div class="rot-logo"><img src="logo%20recibo.png" alt="KAÉM Beauty House" crossorigin="anonymous" onerror="this.outerHTML=\'<b>KAÉM Beauty House</b>\'"></div>'
+        +'<div class="rot-der"><b>'+safe(rotRef(o))+'</b><span class="rot-fragil">FRÁGIL · COSMÉTICOS</span></div></div>'
+        +'<div class="rot-int'+(o.fleteCE?' con-flete':'')+'">'
         +'<div class="rot-cuerpo"><p class="rot-et">Para</p><p class="rot-nombre">'+tx(c.nombre)+'</p>'
-        +'<div class="rot-fila"><div><p class="rot-et">Celular</p><p class="rot-tel">'+(tx(c.telefono)||'—')+'</p></div>'+(nit?'<div><p class="rot-et">NIT / C.C.</p><p class="rot-nit">'+safe(nit)+'</p></div>':'')+'</div>'
+        +'<div class="rot-fila" style="grid-template-columns:repeat('+(nit?2:1)+',auto)">'+fila+'</div>'
         +'<p class="rot-et">Dirección</p><p class="rot-dir">'+(tx(c.direccion)||'—')+'</p>'
         +'<p class="rot-et">Ciudad</p><p class="rot-ciudad">'+(tx(c.ciudad)||'—')+'</p></div>'
         +(o.fleteCE?'<div class="rot-flete"><b>FLETE CONTRAENTREGA</b><span>Paga el flete al recibir y <strong>guarda el recibo</strong>. Envíanos la foto por WhatsApp '+ROT_REM.tel+' y lo descontamos del total de tu pedido: el envío te sale gratis.</span></div>':'')
         +'<div class="rot-rem"><b>Remitente: KAÉM Beauty House</b> · NIT '+ROT_REM.nit+'<br>'+ROT_REM.dir+' · WhatsApp '+ROT_REM.tel+' · '+ROT_REM.ig+'</div>'
-        +'</div>'+banda+'</div></div>';
+        +'</div></div></div>';
     }
     function rotPaginasHTML(pedidos, abajo){
       var huecos=(abajo?[null]:[]).concat(pedidos), pags=[];
@@ -19081,19 +19134,24 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       }
       return pags;
     }
+    /* Márgenes exteriores de 30–32 px (~8 mm): la HP Smart Tank 210 no corta los bordes en A4. */
     function rotCSS(){
-      return '.rot-hoja{width:794px;height:1123px;background:#fff;position:relative;overflow:hidden;font-family:Jost,Arial,sans-serif;color:#1F1613}.rot-hoja *{box-sizing:border-box;margin:0;padding:0}'
-        +'.rot-mitad{height:561px;padding:12px 14px;overflow:hidden}.rot-mitad+.rot-mitad{height:562px}'
-        +'.rot-marco{height:100%;border:3px solid #2C211E;border-radius:18px;padding:0;overflow:hidden;display:flex;flex-direction:column}.rot-banda{flex:none;height:38px;background:#A04632;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 14px;white-space:nowrap;overflow:hidden;font-size:14px;font-weight:700;letter-spacing:.14em;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rot-int{flex:1;min-height:0;padding:8px 24px 8px;display:flex;flex-direction:column}'
-        +'.rot-top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #2C211E;padding-bottom:8px}'
-        +'.rot-logo{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.rot-logo img{height:80px;width:auto;display:block}.rot-logo b{font:600 24px Fraunces,Georgia,serif}'
-        +'.rot-der{text-align:right}.rot-der>b{display:block;font-size:24px;font-weight:700;line-height:1.2;margin-bottom:4px}.con-flete .rot-logo img{height:58px}'
-        +'.rot-cuerpo{flex:1;min-height:0;padding-top:4px;overflow:hidden}.rot-et{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5B52;margin-top:5px!important}'
-        +'.rot-cuerpo p{overflow-wrap:anywhere}.rot-nombre{font-size:44px;font-weight:700;line-height:1.1;text-transform:uppercase}.rot-fila{display:flex;gap:44px}.rot-tel{font-size:40px;font-weight:700;line-height:1.15}.rot-nit{font-size:27px;font-weight:600;line-height:1.7}'
-        +'.rot-dir{font-size:33px;font-weight:600;line-height:1.18}.rot-ciudad{font-size:46px;font-weight:700;line-height:1.12;text-transform:uppercase}'
-        +'.rot-flete{border:2px dashed #2C211E;border-radius:12px;padding:7px 12px!important;margin-bottom:8px!important;font-size:17px;line-height:1.3}.rot-flete b{display:block;font-size:20px;letter-spacing:.06em}'
-        +'.rot-rem{border-top:2px solid #2C211E;padding-top:6px!important;font-size:15px;line-height:1.4;color:#2C211E;text-align:center}'
-        +'.rot-corte{position:absolute;left:0;right:0;top:561px;border-top:1px dashed #8A7A70}.rot-corte span{position:absolute;right:34px;top:-8px;background:#fff;padding:0 6px!important;font-size:11px;line-height:14px;color:#6B5B52}';
+      return '.rot-hoja{width:794px;height:1123px;background:#fff;position:relative;overflow:hidden;font-family:Jost,Arial,sans-serif;color:#2C211E}.rot-hoja *{box-sizing:border-box;margin:0;padding:0}'
+        +'.rot-mitad{height:561px;padding:30px 32px 26px;overflow:hidden}.rot-mitad+.rot-mitad{height:562px;padding-top:26px;padding-bottom:30px}'
+        +'.rot-marco{height:100%;border:1.5px solid #2C211E;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}'
+        +'.rot-firma{flex:none;display:flex;justify-content:space-between;align-items:center;gap:14px;background:#2C211E;border-bottom:3px solid #C9985F;padding:9px 20px;color:#F7F4EE;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+        +'.rot-logo img{height:50px;width:auto;display:block}.rot-logo b{font:600 22px Fraunces,Georgia,serif;color:#F7F4EE}'
+        +'.rot-der{display:flex;align-items:center;gap:12px}.rot-der>b{font-size:25px;font-weight:700;line-height:1.1;letter-spacing:.02em}'
+        +'.rot-fragil{display:inline-block;padding:4px 11px;border:1px solid #C9985F;border-radius:999px;color:#E8C29E;font-size:12px;font-weight:600;letter-spacing:.14em;white-space:nowrap}'
+        +'.rot-int{flex:1;min-height:0;padding:8px 24px 10px;display:flex;flex-direction:column}'
+        +'.rot-cuerpo{flex:1;min-height:0;padding-top:2px;overflow:hidden}.rot-et{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#726559;margin-top:6px!important}'
+        +'.rot-cuerpo p{overflow-wrap:anywhere}.rot-nombre{font-size:44px;font-weight:700;line-height:1.1;text-transform:uppercase}'
+        +'.rot-fila{display:grid;column-gap:44px;align-items:baseline;justify-content:start}.rot-tel{font-size:40px;font-weight:700;line-height:1.15}.rot-nit{font-size:27px;font-weight:600;line-height:1.15}'
+        +'.rot-dir{font-size:33px;font-weight:600;line-height:1.18}'
+        +'.rot-ciudad{display:inline-block;margin-top:2px!important;padding:2px 18px!important;border-radius:14px;background:#F6E4DB;border:1.5px solid #B86B53;font-size:44px;font-weight:700;line-height:1.12;text-transform:uppercase;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+        +'.rot-flete{background:#FDF8F2;border:1.5px dashed #C9985F;border-radius:12px;padding:7px 12px!important;margin-bottom:8px!important;font-size:17px;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rot-flete b{display:block;font-size:19px;letter-spacing:.06em;color:#8C5A1E}'
+        +'.rot-rem{border-top:1px solid #D2C2B2;padding-top:6px!important;font-size:15px;line-height:1.4;color:#2C211E;text-align:center}.rot-rem b{font-weight:600}'
+        +'.rot-corte{position:absolute;left:0;right:0;top:561px;border-top:1px dashed #726559}.rot-corte span{position:absolute;right:34px;top:-8px;background:#fff;padding:0 6px!important;font-size:11px;line-height:14px;color:#726559}';
     }
     /** Nombres o direcciones muy largos: se achica el texto del cliente hasta que todo quepa en su mitad. */
     function rotAjustar(raiz){
@@ -19110,6 +19168,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       document.body.appendChild(stage);
       try{
         if(document.fonts && document.fonts.ready){ try{ await document.fonts.ready; }catch(e){} }
+        // Jost real (600/700) antes de medir: sin esto el ajuste mide con la letra de respaldo y el PDF sale con negrita falsa
+        if(document.fonts && document.fonts.load){ try{ await Promise.all(['700 44px Jost','600 33px Jost','400 15px Jost'].map(function(x){ return document.fonts.load(x); })); }catch(e){} }
         await Promise.all(Array.prototype.map.call(stage.querySelectorAll('img'), function(im){ return im.complete ? null : new Promise(function(r){ im.onload=r; im.addEventListener('error', r); setTimeout(r,4000); }); }));
         await new Promise(function(r){ setTimeout(r,80); });
         rotAjustar(stage);

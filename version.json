@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-09-68",
+  "app": "2026-12-09-69",
   "servidor": "2026.10.94",
   "fecha": "2026-12-09",
   "novedades": [
+    {
+      "titulo": "Documentos e impresos más elegantes",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "Rótulos con márgenes seguros para la impresora y un encabezado de marca que gasta menos tinta; el papel del flete contraentrega es más corto y trae la línea para cortar; la remisión y el recibo usan las letras y colores de KAÉM. En la app, íconos finos en vez de emojis, botones más fáciles de tocar, el eslogan en la pantalla de entrada y ahora se puede ampliar con los dedos."
+    },
     {
       "titulo": "Mensaje para compartir catálogos renovado",
       "icono": "rapido",
