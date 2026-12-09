@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-09-67",
+  "app": "2026-12-09-68",
   "servidor": "2026.10.94",
   "fecha": "2026-12-09",
   "novedades": [
+    {
+      "titulo": "Mensaje para compartir catálogos renovado",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "Al tocar «Compartir» en un catálogo, el mensaje de WhatsApp ahora sigue el nuevo estilo de los catálogos: los mismos 3 pasos de la bienvenida y sin emojis de más."
+    },
     {
       "titulo": "Pagos más simple: primero el calendario",
       "icono": "rapido",

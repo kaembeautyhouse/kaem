@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-09-67';
+    const APP_VERSION = '2026-12-09-68';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -12164,10 +12164,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function waTextoCatalogo(nivel, fuente, url){
       var on = function(k){ return waOn('catalogo', k, fuente); }, n = CAT_NIVEL_INFO[nivel], detal = nivel==='DETAL';
       return waUnir([
-        on('titulo') ? (detal ? '🛍️ *Mira el catálogo KAÉM y arma tu pedido*' : '📦 *Catálogo KAÉM · ' + n.nombre + '*') : '',
+        on('titulo') ? (detal ? '*Mira el catálogo KAÉM y arma tu pedido*' : '*Catálogo KAÉM · ' + n.nombre + '*') : '',
         [on('titulo') ? '👇 *Toca aquí para entrar:*' : '', url || ''],
-        on('pasos') ? (detal ? ['1️⃣ Elige tus productos', '2️⃣ Agrégalos a tu bolsa', '3️⃣ Envía tu pedido y listo ✅']
-                             : ['1️⃣ Elige tonos y cantidades' + waPorRef(n), '2️⃣ Envía tu pedido', '3️⃣ Te confirmamos disponibilidad y pago ✅']) : '',
+        on('pasos') ? (detal ? ['1️⃣ Elige lo que te encanta', '2️⃣ Agrégalo a tu bolsa', '3️⃣ Envía tu pedido y te confirmamos por WhatsApp']
+                             : ['1️⃣ Elige tonos y cantidades' + waPorRef(n), '2️⃣ Envía tu pedido', '3️⃣ Te confirmamos disponibilidad y pago']) : '',
         [ on('minimo') ? waMinimoNivel(n) : '', on('envio') ? waEnvioNivel(n) : '' ]
       ]);
     }
@@ -12285,8 +12285,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         vars:[['nivel','Detal, Distribuidor o Mayorista'],['nivel_minusculas','El nivel en minúsculas'],['link','Enlace del catálogo'],['minimo','Pedido mínimo del nivel'],['envio','Condiciones de envío del nivel'],['por_ref','«de a 2 unidades por referencia» (solo Distribuidor)']],
         valores:function(d){ var n = CAT_NIVEL_INFO[d.nivel]; return { nivel:n.nombre, nivel_minusculas:n.nombre.toLowerCase(), link:d.url||'', minimo:waMinimoNivel(n), envio:waEnvioNivel(n), por_ref:waPorRef(n) }; },
         defecto:function(d, c){ return waTextoCatalogo(d.nivel, c, d.url); },
-        plantilla:function(c){ var on = function(k){ return waOn('catalogo', k, c); }; return waUnir([ on('titulo')?'📦 *Catálogo KAÉM · {nivel}*':'', [on('titulo')?'👇 *Toca aquí para entrar:*':'','{link}'],
-            on('pasos')?['1️⃣ Elige tus productos{por_ref}','2️⃣ Agrégalos a tu bolsa','3️⃣ Envía tu pedido y listo ✅']:'', [ on('minimo')?'{minimo}':'', on('envio')?'{envio}':'' ] ]); },
+        plantilla:function(c){ var on = function(k){ return waOn('catalogo', k, c); }; return waUnir([ on('titulo')?'*Catálogo KAÉM · {nivel}*':'', [on('titulo')?'👇 *Toca aquí para entrar:*':'','{link}'],
+            on('pasos')?['1️⃣ Elige tus productos{por_ref}','2️⃣ Agrégalos a tu bolsa','3️⃣ Envía tu pedido y te confirmamos por WhatsApp']:'', [ on('minimo')?'{minimo}':'', on('envio')?'{envio}':'' ] ]); },
         muestra:{ nivel:'DISTRIB', url:'https://kaembeautyhouse.github.io/kaem/catalogo.html?k=…' } }
     };
     /** El mensaje listo para enviar: el texto propio (si lo hay) con sus variables, o el predeterminado de siempre. */
