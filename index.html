@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-09-69';
+    const APP_VERSION = '2026-12-09-70';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -6308,9 +6308,6 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         <p class="cfg-hint">Queda registrado en cada pedido.</p></div>
       <div class="field"><label class="lbl" for="cfgNotaPDF">Nota al pie de la remisión (PDF)</label>
         <textarea id="cfgNotaPDF" rows="2" placeholder="Ej. Garantía de 8 días. ¡Gracias por tu compra!"></textarea></div>
-      <div class="field"><label class="lbl" for="cfgNotaFleteCE">Texto del papel de flete contraentrega (va pegado por fuera de la caja)</label>
-        <textarea id="cfgNotaFleteCE" rows="4" maxlength="700" placeholder="Déjalo vacío para usar el texto de siempre"></textarea>
-        <p class="cfg-hint">Explica al cliente cómo funciona el flete cuando el pedido va «Contraentrega». Si lo dejas vacío se usa el texto estándar.</p></div>
       <div class="field row-field">
         <label class="lbl inline">Sonidos y vibración</label>
         <div class="segmented" id="cfgSonidosSeg" role="group">
@@ -7483,7 +7480,6 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       waEditarDesde(AJUSTES.waCampos, AJUSTES.waTextos); pintarWaMensajes();
       $('cfgVerCosto').checked   = VER_COSTO;
       $('cfgNotaPDF').value     = AJUSTES.notaPDF||'';
-      $('cfgNotaFleteCE').value = AJUSTES.notaFleteCE||'';
       var bc = bodegaCfg(); $('cfgWaKevin').value = bc.waKevin; $('cfgWaCamilo').value = bc.waCamilo; $('cfgWaBodega').value = bc.waBodega;
       segEstado('cfgBodCheckSeg','bodcheck', bc.checklist.activo); $('cfgBodCheckItems').value = bc.checklist.items.join('\n');
       $('cfgShopDominio').value = AJUSTES.shopifyDominio||'';
@@ -7637,7 +7633,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         waCampos:           waCanonico(WA_EDIT),
         waTextos:           waTextosCanonico(),
         notaPDF:            textoDe('cfgNotaPDF'),
-        notaFleteCE:        textoDe('cfgNotaFleteCE'),
+        notaFleteCE:        String((AJUSTES&&AJUSTES.notaFleteCE)||''),   // ya sin campo (se quitó el papel del flete): se conserva lo guardado
         bodegaCfg:          { waKevin:textoDe('cfgWaKevin'), waCamilo:textoDe('cfgWaCamilo'), waBodega:textoDe('cfgWaBodega'), checklist:{ activo:segValor('cfgBodCheckSeg','bodcheck'), items:String($('cfgBodCheckItems').value||'').split(/\r?\n/) } },
         sonidos:            segValor('cfgSonidosSeg','sonidos'),
         escaner:            segValor('cfgEscanerSeg','escaner'),
@@ -11802,6 +11798,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     .rp.l3 .rem-header{ padding:12px 24px 11px; } .rp.l3 .rem-logo-img{ max-height:54px; } .rp.l3 .rem-docid{ font-size:23px; }
     .rp.l3 .rem-city{ margin-top:3px; font-size:10px; } .rp.l3 .rem-meta{ padding-top:9px; }
     .rp.l3 .rem-firma-sign{ height:32px; } .rp.l3 .rem-firma-img{ max-height:30px; }
+    /* l3 · QR más chico (sigue siendo fácil de escanear) para que un pedido corto quepa en UNA hoja */
+    .rp.l3 .rem-qr-img{ width:104px; height:104px; } .rp.l3 .rem-hbar{ margin-top:7px; padding-top:6px; } .rp.l3 .rem-cli-grid{ gap:4px 18px; } .rp.l3 .rem-firmas.rp-gap{ margin-top:6px; } .rp.l3 .rp-legal{ margin-top:6px; padding-top:6px; } .rp.l3 .rp-legal p{ line-height:1.25; } .rp.l3 .rem-trow{ padding:3px 14px; } .rp.l3 .rem-grand{ padding:5px 14px; } .rp.l3 .rem-vence{ padding:6px 14px; } .rp.l3 .rem-payhint{ font-size:12px; } .rp.l3 .rem-paybox{ padding:7px 14px 8px; } .rp.l3 .rem-paytitle{ margin-bottom:5px; }
+    /* Notas y medio de pago no se pegan: la regla de .rem-summary anulaba el espacio */
+    .rp .rem-summary.rp-gap{ margin-top:14px; } .rp.l2 .rem-summary.rp-gap, .rp.l3 .rem-summary.rp-gap{ margin-top:10px; }
     `;
 
     /* Detal y Mayorista salen con el WhatsApp de Detal y sus propias políticas; Distribuidor conserva las de siempre.
@@ -11902,7 +11902,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function rpResumen_(R){
       var llaves = '<div class="rem-paykeys' + (R.llaves.length > 5 ? ' mini' : '') + '">' + R.llaves.map(function(k){
         return '<div class="rem-paykeyrow"><span class="rem-paykey-banco">' + escHTML(k.banco) + '</span><span class="rem-paykey-val' + (String(k.valor).length > 20 ? ' larga' : '') + '">' + escHTML(k.valor) + '</span></div>'; }).join('') + '</div>';
-      var qr = '<div class="rem-payleft"><div class="rem-payhint"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Escanea para pagar</div>'
+      var qr = '<div class="rem-payleft"><div class="rem-payhint"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Escanea para pagar</div>'
         + '<img src="QR-Nu.jpg" alt="QR Nu" class="rem-qr-img" crossorigin="anonymous" onerror="this.onerror=null;this.style.display=\'none\';"><div class="rem-paysub">Funciona con cualquier entidad bancaria</div></div>';
       var mostrarSaldo = R.credito || R.abono > 0 || R.saldo > 0;
       var tot = '<div class="rem-trow"><span>Subtotal</span><span>' + formatCOP(R.subtotal) + '</span></div>'
@@ -12620,7 +12620,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       if(act==='devol'){ abrirDevolucion(ref); return; }
       if(act==='ce'){ fleteCeAbrir(ref); return; }
       var o=findHistByRef(ref); if(!o){ toast('No se encontró ese pedido. Actualiza e intenta de nuevo.','error'); return; }
-      if(act==='pdf') pdfFor(o); else if(act==='wa') enviarPDFCliente(o); else if(act==='ceaviso') avisoFleteCE(o);
+      if(act==='pdf') pdfFor(o); else if(act==='wa') enviarPDFCliente(o);
     });
     window.addEventListener('online', function(){ if(loadPending().length) syncPending(); });
     // Reintento automático: el celular a veces dice «conectado» sin datos y, cuando vuelven, no avisa (no hay evento «online»).
@@ -15279,7 +15279,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
                    payload:currentOrderPayload, rentabilidad:function(){ return rentabilidadCarrito(computeTotals()); } },
       whatsapp:  { pedido:waTextoPedido, cobro:waTextoCobro, catalogo:waTextoCatalogo, abrir:waAbrir,
                    mensajes:WA_MSGS, mensaje:waMensaje, llenar:waLlenar, numero:waNumero },
-      documentos:{ avisoFlete:function(o){ return avisoFleteCE(o); }, remision:descargarPDFRemision, enviar:enviarPDFCliente, recibo:function(id,i){ prepararRecibo(id, i==null?-1:i, generarReciboPago); } },
+      documentos:{ remision:descargarPDFRemision, enviar:enviarPDFCliente, recibo:function(id,i){ prepararRecibo(id, i==null?-1:i, generarReciboPago); } },
       ui:        { tab:switchTab, toast:toast, vibrar:haptic, beep:beep },
       packing:   { estado:PACK, cargar:packCargarPendientes, seleccionar:packSeleccionar,
                    procesar:packProcesar, resumen:packResumen, finalizar:packFinalizar,
@@ -18911,10 +18911,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
        Se despacha sin cobrar el flete: el cliente lo paga a la transportadora al recibir y ese valor se descuenta de lo que debe a KAÉM.
        · Al montar el pedido: «Flete / Envío → Contraentrega» (al cliente le sale $0).
        · Al despachar se conoce el valor: Historial → «Registrar flete». Baja el total (y el saldo si es a crédito) y cuenta en el mes de la venta.
-       · Papel aparte para pegar por fuera de la caja (explica la modalidad): «Papel para la caja». Bodega lo imprime en el paso 3.
+       · Al cliente se le explica la modalidad en el rótulo del envío (el «Papel para la caja» se quitó en la app 70: ya no hacía falta).
        · La remisión impresa de la caja va normal; la remisión corregida (con el flete como línea aparte) se manda al cliente por WhatsApp. */
-    var FC_TEXTO_DEF = 'Tu pedido va sin costo de flete: lo pagas a la transportadora al recibir y te lo descontamos del total. Al final, el envío te sale gratis.';
-    function fcTexto(){ var t=''; try{ t=String((AJUSTES&&AJUSTES.notaFleteCE)||'').trim(); }catch(e){} return t || FC_TEXTO_DEF; }
 
     /* ¿Se puede ofrecer «Contraentrega»? Solo pedidos a CRÉDITO de Distribuidor o Mayorista SIN abono inicial: Detal y quienes pagan de una ya tienen el dinero para el flete. */
     function pgCeDisponible(){
@@ -18931,9 +18929,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     /* Franja del Historial: estado del flete y sus botones */
     function fleteCeChipHTML(o, ref){
       var f=o && o.fleteCE; if(!f) return '';
-      var papel='<button type="button" data-hact="ceaviso" data-ref="'+ref+'">Papel para la caja</button>';
-      if(f.estado==='PENDIENTE') return '<div class="hist-ce pend"><span>'+ico('camion')+' Flete contraentrega · <b>por registrar</b></span><div class="hist-ce-b"><button type="button" class="ce-reg" data-hact="ce" data-ref="'+ref+'">Registrar flete</button>'+papel+'</div></div>';
-      return '<div class="hist-ce"><span>'+ico('camion')+' Flete contraentrega registrado: <b>'+cop(f.valor)+'</b></span><div class="hist-ce-b"><button type="button" data-hact="ce" data-ref="'+ref+'">Corregir</button>'+papel+'</div></div>';
+      if(f.estado==='PENDIENTE') return '<div class="hist-ce pend"><span>'+ico('camion')+' Flete contraentrega · <b>por registrar</b></span><div class="hist-ce-b"><button type="button" class="ce-reg" data-hact="ce" data-ref="'+ref+'">Registrar flete</button>'+'</div></div>';
+      return '<div class="hist-ce"><span>'+ico('camion')+' Flete contraentrega registrado: <b>'+cop(f.valor)+'</b></span><div class="hist-ce-b"><button type="button" data-hact="ce" data-ref="'+ref+'">Corregir</button>'+'</div></div>';
     }
 
     /* ——— Registrar el valor ——— */
@@ -18998,58 +18995,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     $('fceListoWA').addEventListener('click', function(){ var o2=FCL.o; $('fleteCeListoModal').classList.remove('show'); if(o2) pdfFor(o2, { enviar:true, texto:fcMensajeWA(o2, FCL.valor), telefono:(o2.cliente||{}).telefono }); });
     $('fceListoCerrar').addEventListener('click', function(){ $('fleteCeListoModal').classList.remove('show'); });
 
-    /* ——— Papel para pegar por fuera de la caja (PDF carta, mitad superior) ——— */
-    /** «ANA PÉREZ» → «Ana Pérez» (sin mayúscula sostenida en el papel) */
-    function fcNombre(t){ var MIN={de:1,del:1,la:1,las:1,el:1,los:1,y:1}; return String(t||'').trim().toLowerCase().split(/\s+/).map(function(w,i){ return (i && MIN[w]) ? w : w.charAt(0).toUpperCase()+w.slice(1); }).join(' '); }
-    /* Media hoja carta (816×528) con bloque firma; la línea punteada marca dónde cortar. */
-    function fcAvisoHTML(o){
-      var c=o.cliente||{}, f=o.fleteCE||{}, base=toNum(o.total)+toNum(f.valor), ej=25000, rem=safe(o.remision||o.id||'');
-      var css='.fca{width:816px;height:1056px;background:#fff;position:relative;font-family:Jost,Arial,sans-serif;color:#2C211E;box-sizing:border-box}'
-        +'.fca *{box-sizing:border-box;margin:0}.fca-mitad{min-height:528px;padding:46px 46px 42px}.fca-card{min-height:440px;border:1.5px solid #D2C2B2;border-radius:18px;overflow:hidden;background:#F7F4EE;display:flex;flex-direction:column}'
-        +'.fca-firma{display:flex;justify-content:space-between;align-items:center;background:#2C211E;border-bottom:3px solid #C9985F;padding:10px 26px;color:#F7F4EE;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
-        +'.fca-firma img{height:44px;width:auto;display:block}.fca-firma .fca-wm{font:600 22px Fraunces,Georgia,serif}.fca-rem{font-size:21px;font-weight:700;letter-spacing:.04em}'
-        +'.fca-in{flex:1;padding:16px 30px 14px;display:flex;flex-direction:column}'
-        +'.fca h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:28px;line-height:1.15;color:#9E5842}.fca-para{margin-top:3px;font-size:16px;color:#726559}'
-        +'.fca-txt{margin-top:10px;font-size:18px;line-height:1.4}'
-        +'.fca-cols{display:flex;gap:22px;margin-top:12px;align-items:flex-start}.fca-pasos{flex:1.15;padding:0;list-style:none;counter-reset:p}.fca-pasos li{counter-increment:p;position:relative;padding:3px 0 3px 38px;font-size:16.5px;line-height:1.35}.fca-pasos li::before{content:counter(p);position:absolute;left:0;top:2px;width:27px;height:27px;border-radius:50%;background:#2C211E;color:#F7F4EE;font-weight:600;font-size:15px;text-align:center;line-height:27px}'
-        +'.fca-ej{flex:1;background:#fff;border:1.5px dashed #C9985F;border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.4}.fca-ej b{color:#9E5842;font-weight:600}'
-        +'.fca-pie{margin-top:auto;border-top:1px solid #E5DDD0;padding-top:9px;font-size:15px;color:#726559;text-align:center}.fca-pie b{color:#2C211E;font-weight:600}'
-        +'.fca-corte{position:relative;border-top:1px dashed #726559}.fca-corte span{position:absolute;right:46px;top:-9px;background:#fff;padding:0 6px;font-size:11px;line-height:16px;color:#726559}';
-      var pasos=['Recibe tu pedido.','Paga el flete a la transportadora y <b>guarda el recibo</b>.','Envíanos la foto del recibo por WhatsApp.','Cuando nos pagues, <b>descontamos ese valor</b> de tu total.'];
-      return '<style>'+css+'</style><div class="fca"><div class="fca-mitad"><div class="fca-card">'
-        +'<div class="fca-firma"><img src="logo%20recibo.png" alt="KAÉM Beauty House" crossorigin="anonymous" onerror="this.outerHTML=\'<span class=&quot;fca-wm&quot;>KAÉM Beauty House</span>\'"><span class="fca-rem">'+rem+'</span></div>'
-        +'<div class="fca-in"><h1>Envío con flete contraentrega</h1><p class="fca-para">Para '+safe(fcNombre(c.nombre))+(c.ciudad?' · '+safe(fcNombre(c.ciudad)):'')+'</p>'
-        +'<p class="fca-txt">'+safe(fcTexto()).replace(/\n/g,'<br>')+'</p>'
-        +'<div class="fca-cols"><ol class="fca-pasos">'+pasos.map(function(p){ return '<li>'+p+'</li>'; }).join('')+'</ol>'
-        +'<div class="fca-ej"><b>Ejemplo:</b> total de tu pedido '+cop(base)+'. Si la transportadora te cobra '+cop(ej)+' de flete, <b>pagas '+cop(base-ej)+'</b> a KAÉM.</div></div>'
-        +'<div class="fca-pie">¿Dudas? Escríbenos por WhatsApp <b>311 207 9880</b> · Instagram <b>@kaembeautyhouse</b></div>'
-        +'</div></div></div><div class="fca-corte"><span>✂ cortar aquí</span></div></div>';
-    }
-    async function avisoFleteCE(o){
-      if(!o){ toast('No se encontró el pedido.','error'); return; }
-      var Ctor=obtenerJsPDF_(), H2C=window.html2canvas;
-      if(typeof Ctor!=='function' || typeof H2C!=='function'){ toast('El generador de PDF aún se está cargando. Intenta de nuevo en unos segundos.','error'); return; }
-      haptic(12); toast('Preparando el papel…','info',2500);
-      var stage=document.createElement('div'); stage.setAttribute('aria-hidden','true'); stage.style.cssText='position:fixed;left:-10000px;top:0;margin:0;padding:0;background:#fff;z-index:-1;';
-      stage.innerHTML=fcAvisoHTML(o); document.body.appendChild(stage);
-      try{
-        if(document.fonts && document.fonts.ready){ try{ await document.fonts.ready; }catch(e){} }
-        await Promise.all(Array.prototype.map.call(stage.querySelectorAll('img'), function(im){ return im.complete ? null : new Promise(function(r){ im.onload=r; im.addEventListener('error', r); setTimeout(r,4000); }); }));
-        await new Promise(function(r){ setTimeout(r,80); });
-        var el=stage.querySelector('.fca'), canvas;
-        try{ canvas=await H2C(el,{ scale:2.5, useCORS:true, backgroundColor:'#ffffff', width:816, height:1056, windowWidth:900, windowHeight:1100, scrollX:0, scrollY:0 }); }
-        catch(e1){ canvas=await H2C(el,{ scale:1.6, useCORS:true, backgroundColor:'#ffffff', width:816, height:1056, windowWidth:900, windowHeight:1100, scrollX:0, scrollY:0 }); }
-        var pdf=new Ctor({ unit:'mm', format:'letter', orientation:'portrait', compress:true });
-        pdf.setProperties({ title:'Flete contraentrega '+(o.remision||'')+' · KAÉM Beauty House', author:'KAÉM Beauty House', subject:'Aviso de flete contraentrega' });
-        pdf.addImage(canvas.toDataURL('image/jpeg',0.95),'JPEG',0,0,215.9,279.4,undefined,'FAST');
-        canvas.width=canvas.height=0;
-        await entregarArchivo_(pdf.output('blob'), nombreDoc_('Flete', o.remision||o.id, (o.cliente&&o.cliente.nombre)||'', 'pdf'), 'Papel de flete contraentrega '+(o.remision||''), {});
-      }catch(err){
-        console.error('Error al generar el papel de flete contraentrega:', err);
-        toast('No se pudo crear el PDF. Intenta de nuevo.','error');
-      }finally{ if(stage.parentNode) stage.parentNode.removeChild(stage); }
-    }
-    window.KAEM.flete = { disponible:pgCeDisponible, chip:fleteCeChipHTML, abrir:fleteCeAbrir, aviso:avisoFleteCE, html:fcAvisoHTML, texto:fcTexto };
+    window.KAEM.flete = { disponible:pgCeDisponible, chip:fleteCeChipHTML, abrir:fleteCeAbrir };
 
     /* ═══════ RÓTULOS DE ENVÍO ═══════
        Se eligen los pedidos y sale una hoja A4 autoadhesiva partida en dos: un rótulo por mitad (se corta y se pega en la caja).
@@ -19111,13 +19057,14 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function rotCerrar(){ $('rotulosModal').classList.remove('show'); }
 
     /* ——— La hoja (A4 a 96 ppp: 794×1123; cada mitad 794×561) ——— */
-    /* Bloque firma compacto (espresso + línea cobre) en vez de las bandas rojas: menos tinta en el autoadhesivo y más marca. */
+    /* Bloque firma compacto (espresso + línea cobre) y debajo una cinta terracota «FRÁGIL» de lado a lado (opción D elegida por el dueño). */
     function rotMitadHTML(o){
       var c=o.cliente||{}, nit=rotNit(c), tx=function(v){ return safe(String(v||'').trim()); };
       var fila = '<p class="rot-et">Celular</p>'+(nit?'<p class="rot-et">NIT / C.C.</p>':'')+'<p class="rot-tel">'+(tx(c.telefono)||'—')+'</p>'+(nit?'<p class="rot-nit">'+safe(nit)+'</p>':'');
       return '<div class="rot-mitad"><div class="rot-marco"><div class="rot-firma">'
         +'<div class="rot-logo"><img src="logo%20recibo.png" alt="KAÉM Beauty House" crossorigin="anonymous" onerror="this.outerHTML=\'<b>KAÉM Beauty House</b>\'"></div>'
-        +'<div class="rot-der"><b>'+safe(rotRef(o))+'</b><span class="rot-fragil">FRÁGIL · COSMÉTICOS</span></div></div>'
+        +'<div class="rot-der"><b>'+safe(rotRef(o))+'</b></div></div>'
+        +'<div class="rot-cinta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.2M12 17.2v.1"/></svg>FRÁGIL · COSMÉTICOS · MANIPULAR CON CUIDADO</div>'
         +'<div class="rot-int'+(o.fleteCE?' con-flete':'')+'">'
         +'<div class="rot-cuerpo"><p class="rot-et">Para</p><p class="rot-nombre">'+tx(c.nombre)+'</p>'
         +'<div class="rot-fila" style="grid-template-columns:repeat('+(nit?2:1)+',auto)">'+fila+'</div>'
@@ -19142,7 +19089,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         +'.rot-firma{flex:none;display:flex;justify-content:space-between;align-items:center;gap:14px;background:#2C211E;border-bottom:3px solid #C9985F;padding:9px 20px;color:#F7F4EE;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
         +'.rot-logo img{height:50px;width:auto;display:block}.rot-logo b{font:600 22px Fraunces,Georgia,serif;color:#F7F4EE}'
         +'.rot-der{display:flex;align-items:center;gap:12px}.rot-der>b{font-size:25px;font-weight:700;line-height:1.1;letter-spacing:.02em}'
-        +'.rot-fragil{display:inline-block;padding:4px 11px;border:1px solid #C9985F;border-radius:999px;color:#E8C29E;font-size:12px;font-weight:600;letter-spacing:.14em;white-space:nowrap}'
+        +'.rot-cinta{flex:none;display:flex;justify-content:center;align-items:center;gap:10px;background:#B86B53;color:#fff;font-size:15px;font-weight:700;letter-spacing:.2em;line-height:1;padding:8px 10px;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rot-cinta svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'
         +'.rot-int{flex:1;min-height:0;padding:8px 24px 10px;display:flex;flex-direction:column}'
         +'.rot-cuerpo{flex:1;min-height:0;padding-top:2px;overflow:hidden}.rot-et{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#726559;margin-top:6px!important}'
         +'.rot-cuerpo p{overflow-wrap:anywhere}.rot-nombre{font-size:44px;font-weight:700;line-height:1.1;text-transform:uppercase}'

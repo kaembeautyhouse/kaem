@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-09-69",
+  "app": "2026-12-09-70",
   "servidor": "2026.10.94",
   "fecha": "2026-12-09",
   "novedades": [
+    {
+      "titulo": "Remisión en una hoja y rótulo con cinta FRÁGIL",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "Las remisiones cortas vuelven a salir en una sola hoja. El rótulo trae una cinta terracota «FRÁGIL · COSMÉTICOS · MANIPULAR CON CUIDADO» que se ve de lejos. Se quitó el «Papel para la caja» del flete contraentrega: el rótulo ya explica cómo funciona."
+    },
     {
       "titulo": "Documentos e impresos más elegantes",
       "icono": "rapido",
