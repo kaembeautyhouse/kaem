@@ -80,7 +80,7 @@
     var s = Math.max(0, Math.floor(ms/1000)), d = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60), x = s%60, p = function(n){ return (n<10?'0':'') + n; };
     return (d ? '<b>'+d+'</b><i>d</i> ' : '') + '<b>'+p(h)+'</b><i>h</i> <b>'+p(m)+'</b><i>m</i> <b>'+p(x)+'</b><i>s</i>';
   };
-  /* Aviso grande con animaciones. donde = id del contenedor. Sin oferta vigente se oculta. */
+  /* Aviso de oferta: bloque firma KAÉM, sereno y en español. donde = id del contenedor. Sin oferta vigente se oculta. */
   KC.ofBanner = function(donde){
     var box = $(donde); if(!box) return;
     clearInterval(OF_T);
@@ -91,10 +91,9 @@
     var sel = (OF.reglas||[]).filter(function(x){ return (x.t === 'prod' || x.t === 'tono') && x.p > 0; }).length;
     if(sel) chips += '<span class="bf-chip"><b>Productos seleccionados</b> con descuento especial</span>';
     var cond = OF.minimo > 0 ? 'en compras desde '+KC.cop(OF.minimo) : (OF.pct ? 'en todos los productos' : 'en marcas seleccionadas');
-    var fx = ''; for(var i = 0; i < 14; i++) fx += '<i style="--x:'+(4+i*7)+'%;--t:'+(i%5)*.7+'s;--s:'+(6+(i*5)%9)+'px"></i>';
     box.hidden = false;
-    box.innerHTML = '<div class="bf" role="note"><div class="bf-fx" aria-hidden="true">'+fx+'</div>'
-      + '<div class="bf-izq"><span class="bf-tag">✦ '+esc(OF.nombre||'Oferta')+' ✦</span><div class="bf-big">'+(OF.pct ? '' : '<em>Hasta</em>')+'<b>'+mayor+'</b><sup>%</sup><span>OFF</span></div></div>'
+    box.innerHTML = '<div class="bf" role="note">'
+      + '<div class="bf-izq"><span class="bf-tag">'+esc(OF.nombre||'Oferta')+'</span><div class="bf-big" aria-label="'+(OF.pct ? '' : 'Hasta ')+mayor+' % menos">'+(OF.pct ? '' : '<em>Hasta</em>')+'<b>'+mayor+'</b><sup>%</sup><span>menos</span></div></div>'
       + '<div class="bf-der"><p class="bf-t">'+(OF.pct ? 'Descuento ' : 'Descuentos ')+cond+'</p>'
       + (chips ? '<p class="bf-chips">'+(OF.pct ? 'Y además:' : 'Marcas:')+' '+chips+'</p>' : '')
       + (OF.hasta ? '<p class="bf-cd" id="bfCd" aria-live="off"><span>Termina en</span> <span id="bfCdN"></span></p>' : '<p class="bf-s">Por tiempo limitado · el descuento se ve en tu bolsa</p>')
@@ -107,6 +106,35 @@
       };
       pintarCd(); OF_T = setInterval(pintarCd, 1000);
     }
+  };
+  /* Iconos de trazo 1.8 px para formularios y pagos (reemplazan emojis de la interfaz) */
+  var svgT = function(p){ return '<svg class="ico-t" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'; };
+  KC.ICO = {
+    caja: svgT('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'),
+    tarjeta: svgT('<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>'),
+    pin: svgT('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/>'),
+    banco: svgT('<path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>'),
+    billete: svgT('<rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/>'),
+    casa: svgT('<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>'),
+    camion: svgT('<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>'),
+    copiar: svgT('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'),
+    lupa: svgT('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>'),
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    info: svgT('<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6"/>')
+  };
+  /* Botón × para borrar la búsqueda (44×44). Se muestra solo cuando hay texto. */
+  KC.limpiadorBusqueda = function(inputId){
+    var q = $(inputId); if(!q || q._conX) return; q._conX = true;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'q-x'; b.id = inputId + 'X'; b.setAttribute('aria-label', 'Borrar búsqueda'); b.hidden = !q.value; b.innerHTML = KC.ICO.x;
+    q.parentNode.appendChild(b); q.style.paddingRight = '46px';
+    q.addEventListener('input', function(){ b.hidden = !q.value; });
+    b.addEventListener('click', function(e){ e.preventDefault(); q.value = ''; b.hidden = true; q.dispatchEvent(new Event('input', { bubbles:true })); q.focus(); });
+  };
+  /* Copiar texto al portapapeles (con respaldo si el navegador no deja) */
+  KC.copiar = function(txt, btn, okTxt){
+    var ok = function(){ SON.tono(); KC.vibrar(8); if(btn){ var t = btn.innerHTML; btn.classList.add('ok'); btn.textContent = okTxt || '¡Copiado!'; setTimeout(function(){ btn.classList.remove('ok'); btn.innerHTML = t; }, 1600); } };
+    try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok, function(){ window.prompt('Copia:', txt); }); return; } }catch(e){}
+    window.prompt('Copia:', txt);
   };
   KC.guardar = function(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
   KC.leer = function(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } };
@@ -245,41 +273,33 @@
     est(); setTimeout(est, 120);
   };
 
-  /* ——— Ventana de bienvenida: solo la primera vez que alguien entra a un catálogo (se puede volver a ver con KC.bienvenida(esDetal, true)) ——— */
+  /* ——— Bienvenida: una sola vista (logo, eslogan, 3 viñetas y un botón). Solo la primera vez (KC.bienvenida(esDetal, true) la vuelve a mostrar) ——— */
   KC.bienvenida = function(detal, forzar){
     var K = 'kaem_bienvenida_v1';
     try{ if(!forzar && localStorage.getItem(K)) return; }catch(e){}
     if(document.getElementById('bv')) return;
     var I = {
-      ver:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/><path d="M8.5 11h5M11 8.5v5" stroke-width="1.4"/></svg>',
-      bolsa:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M12 12v4M10 14h4" stroke-width="1.4"/></svg>',
-      enviar:'<svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 17-3-7z"/><path d="M11 14l9-10"/></svg>'
+      ver:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>',
+      bolsa:'<svg viewBox="0 0 24 24"><path d="M6 7h12l1.2 13H4.8z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>',
+      enviar:'<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>'
     };
     var P = detal ? [
-      ['ver', 'Elige lo que te encanta', 'Mira las fotos, los tonos y cómo se usa cada producto. Usa la búsqueda y los filtros para encontrarlo rápido.'],
-      ['bolsa', 'Agrégalo a tu bolsa', 'Escoge tu tono y la cantidad, y tócalo para guardarlo en la bolsa. Puedes cambiar todo antes de enviar.'],
-      ['enviar', 'Envía tu pedido', 'Abre tu bolsa, deja tus datos y envíalo. Te confirmamos todo por WhatsApp antes de cobrarte.']
+      ['ver', 'Elige lo que te encanta', 'Fotos, tonos y cómo se usa cada producto.'],
+      ['bolsa', 'Agrégalo a tu bolsa', 'Escoge tu tono y la cantidad; puedes cambiarlo antes de enviar.'],
+      ['enviar', 'Envía tu pedido', 'Te confirmamos todo por WhatsApp antes de cobrarte.']
     ] : [
-      ['ver', 'Mira lo disponible hoy', 'Cada referencia con su foto, sus tonos y tu precio. Busca o filtra por marca y categoría.'],
-      ['bolsa', 'Arma tu pedido', 'Elige tonos y cantidades (hay carga rápida de 6 y 12 unidades). La bolsa te muestra el total al instante.'],
-      ['enviar', 'Envíalo y listo', 'Deja tus datos y envía el pedido. Te confirmamos disponibilidad y pago antes de despachar.']
+      ['ver', 'Mira lo disponible hoy', 'Cada referencia con su foto, sus tonos y tu precio. Busca o filtra por marca.'],
+      ['bolsa', 'Arma tu pedido', 'Tonos y cantidades, con carga rápida de 6 y 12 unidades.'],
+      ['enviar', 'Envíalo y listo', 'Confirmamos disponibilidad y pago antes de despachar.']
     ];
-    var d = document.createElement('div'); d.className = 'bv'; d.id = 'bv'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Cómo funciona el catálogo');
-    d.innerHTML = '<div class="bv-c"><img class="bv-logo" src="logo.png" alt="KAÉM Beauty House" onerror="KC.logoRespaldo(this)"><div class="bv-hola">Te damos la bienvenida</div><div class="bv-pasos">' +
-      P.map(function(p, i){ return '<div class="bv-p' + (i ? '' : ' on') + '"><div class="bv-ico">' + I[p[0]] + '<span class="bv-n">' + (i + 1) + '</span></div><div class="bv-t">' + p[1] + '</div><div class="bv-x">' + p[2] + '</div></div>'; }).join('') +
-      '</div><div class="bv-pt">' + P.map(function(p, i){ return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div><button type="button" class="bv-b">Siguiente</button><button type="button" class="bv-s">Saltar</button></div>';
+    var d = document.createElement('div'); d.className = 'bv'; d.id = 'bv'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Te damos la bienvenida a KAÉM');
+    d.innerHTML = '<div class="bv-c"><img class="bv-logo" src="logo.png" alt="KAÉM Beauty House" onerror="KC.logoRespaldo(this)"><p class="bv-esl">Donde la belleza inspira confianza.</p>'
+      + '<ul class="bv-l">' + P.map(function(p){ return '<li>' + I[p[0]] + '<div><b class="bv-t">' + p[1] + '</b><span>' + p[2] + '</span></div></li>'; }).join('') + '</ul>'
+      + '<button type="button" class="bv-b">Explorar catálogo</button></div>';
     document.body.appendChild(d); document.documentElement.classList.add('bv-abierta');
-    var pasos = d.querySelectorAll('.bv-p'), pts = d.querySelectorAll('.bv-pt i'), btn = d.querySelector('.bv-b'), n = 0;
-    function ir(k){
-      pasos[n].classList.remove('on'); pasos[n].classList.add('ant'); n = k;
-      Array.prototype.forEach.call(pasos, function(p, i){ if(i > n) p.classList.remove('ant'); }); pasos[n].classList.remove('ant'); pasos[n].classList.add('on');
-      Array.prototype.forEach.call(pts, function(x, i){ x.classList.toggle('on', i === n); });
-      btn.textContent = n === P.length - 1 ? '¡Empezar a elegir!' : 'Siguiente'; KC.vibrar(6);
-    }
-    function cerrar(){ try{ localStorage.setItem(K, '1'); }catch(e){} d.classList.remove('on'); document.documentElement.classList.remove('bv-abierta'); document.removeEventListener('keydown', tecla); setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 380); }
+    function cerrar(){ try{ localStorage.setItem(K, '1'); }catch(e){} d.classList.remove('on'); document.documentElement.classList.remove('bv-abierta'); document.removeEventListener('keydown', tecla); setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 280); }
     function tecla(e){ if(e.key === 'Escape') cerrar(); }
-    btn.addEventListener('click', function(){ if(n < P.length - 1) ir(n + 1); else cerrar(); });
-    d.querySelector('.bv-s').addEventListener('click', cerrar);
+    d.querySelector('.bv-b').addEventListener('click', function(){ KC.vibrar(6); cerrar(); });
     d.addEventListener('click', function(e){ if(e.target === d) cerrar(); });
     document.addEventListener('keydown', tecla);
     requestAnimationFrame(function(){ d.classList.add('on'); var cc=d.querySelector('.bv-c'); cc.setAttribute('tabindex','-1'); cc.style.outline='none'; cc.focus({ preventScroll:true }); });

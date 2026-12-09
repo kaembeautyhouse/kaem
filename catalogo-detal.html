@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preload" href="logo.png" as="image">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="catalogo-base.css">
 <script src="catalogo-base.js"></script>
 <style>
@@ -76,7 +76,6 @@
   .fav svg{width:19px;height:19px;stroke:var(--espresso);fill:none;stroke-width:1.7;transition:fill .2s,stroke .2s}
   .fav[aria-pressed="true"] svg{fill:var(--terracota);stroke:var(--terracota)}
   .etq{position:absolute;left:8px;bottom:8px;font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--terracota-txt);letter-spacing:.02em}
-  .fotos-n{position:absolute;left:8px;top:8px;font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(44,33,30,.6);color:#fff}
   .cap{padding:10px 2px 0}
   .mk{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--suave)}
   .nom{margin:2px 0 6px;font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.25;min-height:2.5em}
@@ -87,7 +86,6 @@
   .add:active{transform:scale(.97)}
   .add.solido{background:var(--espresso);color:var(--crema)}
   @media (hover:hover) and (pointer:fine){.add:hover{background:var(--espresso);color:var(--crema)}}
-  .skel{aspect-ratio:4/5;border-radius:var(--r);background:linear-gradient(90deg,var(--arena) 0%,#EFE9DF 50%,var(--arena) 100%);background-size:200% 100%;animation:brillo 1.3s infinite}
   .estado{text-align:center;color:var(--suave);padding:56px 12px;font-size:15px}
   .estado b{display:block;font-family:var(--sans);font-weight:400;font-size:20px;color:var(--espresso);margin-bottom:6px}
   .mas{min-height:24px}
@@ -117,7 +115,7 @@
   .btn:disabled{opacity:.5}
   .btn.ok{background:var(--salvia-txt)}
   .btn.claro{background:var(--arena);color:var(--espresso)}
-  .btn.wa{background:#25D366;color:#fff;text-decoration:none}
+  .btn.wa{background:#1F7A4D;color:#fff;text-decoration:none}
   .btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
   /* Producto */
@@ -205,7 +203,7 @@
   .it img{flex:0 0 62px;width:62px;height:78px;border-radius:10px;object-fit:cover;background:var(--arena)}
   .it .t{flex:1;min-width:0;font-size:14px;line-height:1.3}
   .it .t small{display:block;color:var(--suave);font-size:12.5px;margin-top:2px}
-  .it .paso button{width:38px;height:38px}
+  .it .paso button{width:44px;height:44px}
   .it .paso b{min-width:26px;font-size:15px}
   .cuentas{margin:16px 0 4px;font-size:14.5px}
   .cuentas div{display:flex;justify-content:space-between;padding:4px 0}
@@ -322,7 +320,7 @@
   .acc .cont p{margin:0 0 8px}
   .garantias{margin:16px 0 0;border:0;box-shadow:var(--sombra-s);border-radius:20px;padding:16px 18px}
   .garantias .g-t{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--suave);margin:0 0 2px}
-  @media (max-width:360px){.p-nom{margin:4px 0 8px;font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1}.fx .lead{font-size:17px}.blq{padding:14px}}
+  @media (max-width:360px){.fx .lead{font-size:17px}.blq{padding:14px}}
   /* ═══ Página de la tienda (lo demás viene de catalogo-base.css) ═══ */
   :root{--r:20px}
   html{scroll-behavior:smooth}
@@ -364,6 +362,41 @@
   .pasos-pago i{width:26px;height:4px;border-radius:2px;background:var(--piedra);opacity:.5}
   .pasos-pago i.on{background:var(--espresso);opacity:1}
 
+  /* ═══ Soft luxury (dic-2026, GUIA_DE_ESTILO): Fraunces en títulos y cifras, botón espresso, tarjeta que abre la ficha ═══ */
+  .nom{font-family:var(--num);font-weight:500;font-size:16px;line-height:1.25}
+  .precio,.p-precio,.cuentas .tot b,.pagar-tot b,.bolsa-txt b,.cuentas div>span:last-child{font-family:var(--num);font-variant-numeric:tabular-nums lining-nums}
+  .precio{font-weight:600;font-size:17.5px}
+  .p-precio{font-weight:600;font-size:26px}
+  .cuentas .tot b{font-weight:600}
+  .p-nom{margin:4px 0 8px;font-family:var(--num);font-weight:500;font-size:30px;line-height:1.12}
+  @media (max-width:360px){.p-nom{font-size:24px}}
+  .hoja-cab h2,.rel h3,.exito h3{font-family:var(--num);font-weight:500}
+  .card{cursor:pointer}
+  .pr{flex-wrap:wrap;row-gap:2px}.tn{white-space:nowrap}
+  .poca{display:inline-block;margin:-4px 0 8px;font-size:12px;font-weight:500;color:var(--terracota-txt)}
+  .add{background:var(--espresso);color:var(--crema);border:0;border-radius:12px;font-weight:500;min-height:44px}
+  .add.solido,.add:active{background:var(--blanco);color:var(--espresso);box-shadow:inset 0 0 0 1.5px var(--espresso)}
+  @media (hover:hover) and (pointer:fine){.add:hover{background:#3d2e2a;color:var(--crema)}.add.solido:hover{background:var(--crema-2,#EFE9DF);color:var(--espresso)}}
+  /* Galería: en celular solo puntos; miniaturas desde 820 px */
+  .miniaturas{display:none}
+  @media (min-width:820px){.miniaturas{display:flex}.puntos{display:none}}
+  /* Envíos, pago y pedido: plegado */
+  details.garantias{padding:0}
+  details.garantias>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 18px;margin:0}
+  details.garantias>summary::-webkit-details-marker{display:none}
+  details.garantias>summary::after{content:'+';font-size:22px;font-weight:400;letter-spacing:0;color:var(--suave);transition:transform .25s var(--ease)}
+  details.garantias[open]>summary::after{transform:rotate(45deg)}
+  details.garantias>div{padding:0 18px}
+  details.garantias>div:last-child{padding-bottom:16px}
+  details.garantias>div+div{margin-top:8px}
+  /* Favoritos activos: corazón terracota */
+  #bFav.on svg{stroke:var(--terracota);fill:var(--terracota)}
+  /* Iconos de trazo en formularios y pagos */
+  .secc{display:flex;align-items:center;gap:8px}
+  .opc .oi{color:var(--espresso)}.opc .oi .ico-t{width:22px;height:22px}
+  .resu .dir{display:flex;gap:6px;align-items:flex-start}.resu .dir .ico-t{width:15px;height:15px;margin-top:2px}
+  .btn.claro .ico-t{width:18px;height:18px}
+
 </style>
 </head>
 <body>
@@ -393,9 +426,11 @@
   <div class="resumen" id="resumen" hidden><span id="resTxt"></span><button id="limpiar" type="button" hidden>Quitar filtros</button></div>
   <div id="grid" class="grid" aria-live="polite"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
   <div class="mas" id="mas" hidden aria-hidden="true"></div>
-  <div id="estado" class="estado" style="display:none">Preparando tu tienda… ✨</div>
+  <div id="estado" class="estado" style="display:none">Preparando tu tienda…</div>
 
-  <footer class="pie">
+  <footer class="pie firma">
+    <p class="eslogan">Donde la belleza inspira confianza.</p>
+    <p class="gracias">Gracias por confiar en KAÉM — cada detalle, cuidado para ti.</p>
     <p><b>KAÉM Beauty House</b> · Bucaramanga, Colombia</p>
     <p>Tu pedido llega directo a nuestro WhatsApp y te confirmamos pago y envío.</p>
   </footer>
@@ -487,7 +522,7 @@
     FAV = leer(K_FAV) || {};
     var previo = leer(K_CAT);
     if(previo && previo.ok) aplicar(previo);
-    else { var sk=''; for(var i=0;i<6;i++) sk+='<div><div class="skel"></div></div>'; $('grid').innerHTML=sk; }
+    else { var sk=''; for(var i=0;i<6;i++) sk+='<div class="sk"></div>'; $('grid').innerHTML=sk; }
     api('catalogoPublico', { clave:CLAVE }).then(function(r){
       if(!r || !r.ok){
         if(r && (r.apagado || /no es válido|venció/i.test(r.message||''))){
@@ -501,7 +536,7 @@
       }
       guardar(K_CAT, r); aplicar(r, !!previo);
     }).catch(function(){
-      if(!previo){ $('grid').innerHTML=''; $('estado').style.display='block'; $('estado').innerHTML='<b>No pudimos conectar 📶</b>Revisa tu internet y <a href="" style="color:inherit">vuelve a intentar</a>. Si la tienda estaba dormida, puede tardar hasta un minuto.'; }
+      if(!previo){ $('grid').innerHTML=''; $('estado').style.display='block'; $('estado').innerHTML='<b>No pudimos conectar</b>Revisa tu internet y <a href="" style="color:inherit">vuelve a intentar</a>. Si la tienda estaba dormida, puede tardar hasta un minuto.'; }
     });
   }
   function aplicar(r, refresco){
@@ -567,19 +602,19 @@
   }
   function nFiltros(){ return (FILTRO.marca?1:0)+(FILTRO.tipo?1:0)+(FILTRO.orden?1:0)+(FILTRO.precio?1:0)+(FILTRO.oferta?1:0); }
   function pintar(animar){
+    var bF=$('bFav'); if(bF){ bF.classList.toggle('on', !!FILTRO.fav); bF.setAttribute('aria-pressed', FILTRO.fav?'true':'false'); }
     var lista=filtrados(), h='', n=0; ORDEN_LISTA=lista;
     lista.slice(0, MOSTRADOS).forEach(function(g){
       var sel = TONO_SEL[g.id] && VAR[TONO_SEL[g.id]] ? TONO_SEL[g.id] : g.variantes[0].sku, v=VAR[sel].v;
       var foto = (v.fotos && v.fotos[0]) || v.foto || g.foto, precios=g.variantes.map(function(x){ return x.precio; }), pmin=Math.min.apply(null,precios), pmax=Math.max.apply(null,precios), og=KC.ofGrupo(g);
       var pocas = g.variantes.every(function(x){ return x.etiqueta!=='Disponible'; });
-      var nf = (g.fotos||[]).length;
-      h+='<article class="card" style="--d:'+(animar?Math.min(n*40,360):0)+'ms">'
+      h+='<article class="card" data-gi="'+g.i+'" style="--d:'+(animar?Math.min(n*40,360):0)+'ms">'
         +'<div class="ph" data-mk="'+esc(g.marca)+'"><button class="ver" type="button" data-ver="'+g.i+'" aria-label="Ver '+esc(g.nombre)+'">'
         +(foto?imgTag(foto, g.nombre, 480, '(min-width:1020px) 25vw, (min-width:720px) 33vw, 50vw', n>3?' loading="lazy"':''):'<div class="vacio">'+esc(g.marca)+'</div>')+'</button>'
         +'<button class="fav" type="button" data-fav="'+g.i+'" aria-pressed="'+(FAV[g.id]?'true':'false')+'" aria-label="'+(FAV[g.id]?'Quitar de favoritos':'Guardar en favoritos')+'"><svg viewBox="0 0 24 24"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21.6l8.8-8.6a5.2 5.2 0 0 0 0-7.4z"/></svg></button>'
-        +(pocas?'<span class="etq">Últimas unidades</span>':'')+(nf>1?'<span class="fotos-n">'+nf+' fotos</span>':'')+KC.ofEtqG(g)+'</div>'
+        +KC.ofEtqG(g)+'</div>'
         +'<div class="cap"><span class="mk">'+esc(g.marca)+'</span><h3 class="nom">'+esc(g.nombre)+'</h3>'
-        +'<div class="pr"><span class="precio">'+((pmin!==pmax||og.desde)?'Desde ':'')+(og.nuevo!==og.viejo?'<s>'+cop(og.viejo)+'</s>':'')+cop(og.nuevo)+'</span><span class="tn">'+(g.variantes.length>1?g.variantes.length+' tonos':esc(v.tono||''))+'</span></div>'
+        +'<div class="pr"><span class="precio">'+((pmin!==pmax||og.desde)?'Desde ':'')+(og.nuevo!==og.viejo?'<s>'+cop(og.viejo)+'</s>':'')+cop(og.nuevo)+'</span><span class="tn">'+(g.variantes.length>1?g.variantes.length+' tonos':esc(v.tono||''))+'</span></div>'+(pocas?'<span class="poca">Últimas unidades</span>':'')
         +'<button class="add'+(cantDe(g)?' solido':'')+'" type="button" data-add="'+g.i+'">'+(g.variantes.length>1?'Elegir tono':(cantDe(g)?'En tu bolsa · '+cantDe(g):'Agregar'))+'</button></div></article>';
       n++;
     });
@@ -588,7 +623,7 @@
     $('estado').style.display = hay ? 'none' : 'block';
     if(!hay){
       $('estado').innerHTML = FILTRO.fav ? '<b>Aún no tienes favoritos</b>Toca el corazón de un producto para guardarlo aquí ♡'
-        : (CAT.productos.length ? '<b>No encontramos eso</b>Prueba con otra palabra o quita los filtros 🔎' : '<b>Estamos reponiendo</b>Vuelve en un momento: no hay productos disponibles ahora.');
+        : (CAT.productos.length ? '<b>No encontramos eso</b>Prueba con otra palabra o quita los filtros' : '<b>Estamos reponiendo</b>Vuelve en un momento: no hay productos disponibles ahora.');
     }
     $('mas').hidden = lista.length<=MOSTRADOS;
     var fil = FILTRO.q || nFiltros() || FILTRO.fav;
@@ -638,7 +673,7 @@
         +'<div class="puntos" id="puntos">'+fotos.map(function(_,k){ return '<i'+(k===0?' class="on"':'')+'></i>'; }).join('')+'</div>'
         +'<div class="miniaturas" id="mini">'+fotos.map(function(u,k){ return '<button type="button" data-mini="'+k+'" class="'+(k===0?'on':'')+'" aria-label="Ver foto '+(k+1)+'">'+imgTag(u,'',120,'58px')+'</button>'; }).join('')+'</div>':'')
       +'</div><div class="info">'
-      +'<div class="p-fila"><span class="p-mk">'+esc(g.marca)+(g.tipo?' · '+esc(g.tipo):'')+'</span>'
+      +'<div class="p-fila"><span class="p-mk">'+(g.tipo?esc(g.tipo):'')+'</span>'
       +'<button class="fav" id="hpFav" style="position:static;background:var(--arena)" type="button" data-fav="'+g.i+'" aria-pressed="'+(FAV[g.id]?'true':'false')+'" aria-label="Guardar en favoritos"><svg viewBox="0 0 24 24"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21.6l8.8-8.6a5.2 5.2 0 0 0 0-7.4z"/></svg></button></div>'
       +'<h2 class="p-nom">'+esc(g.nombre)+'</h2>'
       +'<div class="p-fila"><span class="p-precio" id="hpPrecio">'+(precioVis(v.precio,KC.ofRef(g,v))!==v.precio?'<s style="font-size:.55em;color:var(--suave);font-weight:400;margin-right:8px">'+cop(v.precio)+'</s>':'')+cop(precioVis(v.precio,KC.ofRef(g,v)))+'</span><span class="p-etq'+(v.etiqueta!=='Disponible'?' pocas':'')+'" id="hpEtq">'+esc(v.etiqueta)+'</span></div>'
@@ -649,11 +684,11 @@
       +'<div class="lbl"><span>Cantidad</span><b id="hpDisp"></b></div><div class="cant"><div class="paso"><button type="button" data-q="-1" aria-label="Menos">−</button><b id="hpQ">'+PROD.cant+'</b><button type="button" data-q="1" aria-label="Más">+</button></div>'
       +(enBolsa?'<span class="tn" id="hpEnBolsa" style="margin-left:10px;font-size:13px;color:var(--salvia-txt)">✓ '+enBolsa+(enBolsa===1?' unidad':' unidades')+' en tu bolsa</span>':'<span id="hpEnBolsa"></span>')+'</div>'
       +'<div class="ficha" id="ficha">'+(g.ficha?'<div class="cargando-ficha"><div style="width:70%"></div><div></div><div style="width:85%"></div></div>':'')+'</div>'
-      +'<div class="garantias"><p class="g-t">Envíos, pago y pedido</p><div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span>Envío <b>gratis en Bucaramanga y área metropolitana'+(CAT.envio.amGratis?'':' desde '+cop(CAT.envio.localGratisDesde||0))+'</b> y al resto del país desde '+cop(CAT.envio.gratisDesde)+'. Si no llegas, flete fijo de '+cop(CAT.envio.tarifa)+'.</span></div>'
+      +'<details class="garantias"><summary class="g-t">Envíos, pago y pedido</summary><div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span>Envío <b>gratis en Bucaramanga y área metropolitana'+(CAT.envio.amGratis?'':' desde '+cop(CAT.envio.localGratisDesde||0))+'</b> y al resto del país desde '+cop(CAT.envio.gratisDesde)+'. Si no llegas, flete fijo de '+cop(CAT.envio.tarifa)+'.</span></div>'
       +(KC.ofActiva()?'<div><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span><b>'+esc(KC.ofActiva().nombre||'Descuento')+': '+(KC.ofActiva().pct?KC.ofActiva().pct+'% de descuento':'descuentos por marca')+'</b>'+(KC.ofActiva().minimo>0?' en compras desde '+cop(KC.ofActiva().minimo):(KC.ofActiva().pct?' en toda la tienda':''))+(KC.ofPct(KC.ofRef(g,v))!==(KC.ofActiva().pct||0)?' · este producto lleva <b>'+(KC.ofPct(KC.ofRef(g,v))||'0')+'%</b>':'')+'.</span></div>':'')
       +'<div><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span><b>Sin pedido mínimo</b>: desde 1 unidad.</span></div>'
       +'<div><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><span>Pagas por <b>transferencia</b> (llaves y QR al finalizar) o en <b>efectivo al recibir</b> si estás en Bucaramanga y AM.</span></div>'
-      +'<div><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Tu pedido llega a nuestro WhatsApp y te confirmamos pago y envío.</span></div></div>'
+      +'<div><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Tu pedido llega a nuestro WhatsApp y te confirmamos pago y envío.</span></div></details>'
       +'</div></div>'
       +'<div class="rel" id="rel"></div>';
     $('hpCuerpo').innerHTML=h; pintarPieProducto(); pintarRelacionados(g); enlazarGaleria(); pintarDisp(); marcarTope();
@@ -773,7 +808,7 @@
   /* ——— Bolsa ——— */
   /* Tope de unidades: el catálogo no dice cuántas hay, solo avisa cuando se llega al máximo */
   function topeDe(sku){ var v=VAR[sku]&&VAR[sku].v; return (v && v.max!=null) ? Math.min(MAX_LINEA, v.max) : MAX_LINEA; }
-  function avisoTope(){ SON.error(); vibrar([30,40,30]); aviso('Llegaste a las unidades máximas de este producto 🤎'); }
+  function avisoTope(){ SON.error(); vibrar([30,40,30]); aviso('Llegaste a las unidades máximas de este producto.'); }
   function cambiarLinea(sku, cant){
     var tope=topeDe(sku), topado=cant>tope; if(topado){ cant=tope; avisoTope(); }
     cant=Math.max(0, cant); if(cant) CARRITO[sku]=cant; else delete CARRITO[sku];
@@ -823,16 +858,16 @@
     var hechas = M.filter(function(x){ return t.subtotal>=x.en; }).length, sig = M.filter(function(x){ return t.subtotal<x.en; })[0];
     var linea;
     if(sig) linea='Te faltan '+cop(sig.en-t.subtotal)+' '+sig.falta;
-    else if(M.length) linea='🎉 ¡Tienes '+(d&&d.pct&&d.minimo>0?d.pct+'% de descuento y ':'')+'envío gratis!';
-    else linea = (d&&d.pct ? '🏷️ '+d.pct+'% de descuento · ' : '')+'🚚 Envío gratis';
+    else if(M.length) linea='¡Tienes '+(d&&d.pct&&d.minimo>0?d.pct+'% de descuento y ':'')+'envío gratis!';
+    else linea = (d&&d.pct ? d.pct+'% de descuento · ' : '')+'Envío gratis';
     $('progI').style.width=pct+'%'; $('progI').classList.toggle('ok', !sig);
     $('bolsaTxt').innerHTML='<b>'+cop(t.subtotal-t.descuento)+'</b>'+t.unidades+(t.unidades===1?' unidad':' unidades')+' · '+linea;
-    if(!inicial && ESTADO_BARRA>=0 && hechas>ESTADO_BARRA && t.subtotal>ULT_ST){ prog.classList.remove('celebra'); void prog.offsetWidth; prog.classList.add('celebra'); vibrar([10,40,10]); SON.hito(); aviso(hechas===M.length ? '🎉 ¡Genial! Alcanzaste todas las ventajas' : '🎉 ¡Meta alcanzada!'); }
+    if(!inicial && ESTADO_BARRA>=0 && hechas>ESTADO_BARRA && t.subtotal>ULT_ST){ prog.classList.remove('celebra'); void prog.offsetWidth; prog.classList.add('celebra'); vibrar([10,40,10]); SON.hito(); aviso(hechas===M.length ? '¡Genial! Alcanzaste todas las ventajas' : '¡Meta alcanzada!'); }
     ESTADO_BARRA=hechas; ULT_ST=t.subtotal;   // solo se celebra al AGREGAR productos, no al cambiar de ciudad
   }
 
   /* ——— Bolsa en 2 pasos: 1) productos y datos de entrega · 2) forma de pago y envío del pedido ——— */
-  var IDEM_PEDIDO = '', PASO = 'datos', DATOS = null, PAGO_SEL = '';
+  var IDEM_PEDIDO = '', PASO = 'datos', DATOS = null, PAGO_SEL = '', RESUMEN_TXT = '';
   function abrirBolsa(){ PASO='datos'; pintarBolsa(); abrir('hBolsa'); }
   function pintarBolsa(){
     if(PASO==='pago'){ pintarPago(); return; }
@@ -840,7 +875,7 @@
     var t=totales(), c=leer('kaem_cliente')||{}, h='', previo={};
     ['cNombre','cTel','cCiudad','cDir','cNotas','cNit'].forEach(function(id){ var e=$(id); if(e) previo[id]=e.value; });   // lo que ya escribió el cliente no se pierde al cambiar cantidades
     $('hbTitulo').textContent='Mi bolsa';
-    if(!t.unidades){ $('hbCuerpo').innerHTML='<div class="estado" style="padding:38px 8px"><b>Tu bolsa está vacía</b>Agrega tus favoritos ✨</div>'; $('hbPie').innerHTML='<button class="btn claro" type="button" data-cerrar>Seguir comprando</button>'; return; }
+    if(!t.unidades){ $('hbCuerpo').innerHTML='<div class="estado" style="padding:38px 8px"><b>Tu bolsa está vacía</b>Agrega tus favoritos</div>'; $('hbPie').innerHTML='<button class="btn claro" type="button" data-cerrar>Seguir comprando</button>'; return; }
     h+='<div class="pasos-pago" aria-hidden="true"><i class="on"></i><i></i></div>';
     Object.keys(CARRITO).forEach(function(s){ var x=VAR[s]; if(!x) return; var f=(x.v.fotos&&x.v.fotos[0])||x.v.foto||x.g.foto;
       h+='<div class="it">'+(f?imgTag(f,'',160,'62px'):'<span class="tono" style="width:62px;height:78px"></span>')+'<div class="t">'+esc(x.g.nombre)+'<small>'+esc(x.g.marca)+(x.v.tono?' · '+esc(x.v.tono):'')+' · '+cop(x.v.precio*CARRITO[s])+'</small></div>'
@@ -848,7 +883,7 @@
     });
     h+='<div class="cuentas" id="cuentas"></div><p class="pista" id="pistaEnvio"></p>';
     var campo=function(id,lbl,val,tipo,extra,ayuda){ return '<div class="campo"><label for="'+id+'">'+lbl+'</label><input id="'+id+'" type="'+(tipo||'text')+'" value="'+esc(val||'')+'" '+(extra||'')+'>'+(ayuda?'<p class="ayuda">'+ayuda+'</p>':'')+'</div>'; };
-    h+='<p class="secc">📦 ¿A dónde lo enviamos?</p>'
+    h+='<p class="secc">'+KC.ICO.caja+'¿A dónde lo enviamos?</p>'
       +campo('cNombre','Nombre completo',c.nombre,'text','class="mayus" autocomplete="name" maxlength="80" placeholder="Ej. María Fernanda Pérez"')
       +campo('cNit','Cédula o NIT <span style="text-transform:none;letter-spacing:0">(opcional)</span>',c.nit,'text','class="mayus" inputmode="numeric" maxlength="20"')
       +campo('cTel','Celular (WhatsApp)',String(c.telefono||'').replace(/\D/g,'').slice(-10),'tel','inputmode="numeric" autocomplete="tel-national" placeholder="3001234567"','Te escribimos para confirmar tu pedido.')
@@ -870,14 +905,14 @@
     var box=$('cuentas'); if(!box) return;
     var ciu=($('cCiudad')||{}).value||'', t=totales(ciu), envio;
     if(!t.ciudad) envio='<span style="color:var(--suave)">Elige tu ciudad</span>';
-    else envio = t.flete===0 ? '<span class="g">¡Gratis! 🚚</span>' : cop(t.flete);
+    else envio = t.flete===0 ? '<span class="g">¡Gratis!</span>' : cop(t.flete);
     box.innerHTML=lineasCuentas(t, envio);
     var p=$('pistaEnvio'); if(!p) return;
     var e=CAT.envio, d=CAT.descuento, msg='';
-    if(!t.ciudad) msg='🚚 Envío gratis en Bucaramanga y área metropolitana'+(e.amGratis?'':' desde '+cop(e.localGratisDesde||0))+' · al resto del país desde '+cop(e.gratisDesde)+'.';
-    else if(t.flete) msg='💡 Agrega '+cop(t.falta)+' más y el envío te sale gratis. Hoy el flete es de '+cop(e.tarifa)+'.';
-    else msg='🎉 ¡Tu pedido tiene envío gratis!';
-    if(d && d.pct && d.minimo>0 && t.subtotal<d.minimo) msg+=' · 🏷️ Con '+cop(d.minimo-t.subtotal)+' más tienes '+d.pct+'% de descuento.';
+    if(!t.ciudad) msg='Envío gratis en Bucaramanga y área metropolitana'+(e.amGratis?'':' desde '+cop(e.localGratisDesde||0))+' · al resto del país desde '+cop(e.gratisDesde)+'.';
+    else if(t.flete) msg='Agrega '+cop(t.falta)+' más y el envío te sale gratis. Hoy el flete es de '+cop(e.tarifa)+'.';
+    else msg='¡Tu pedido tiene envío gratis!';
+    if(d && d.pct && d.minimo>0 && t.subtotal<d.minimo) msg+=' · Con '+cop(d.minimo-t.subtotal)+' más tienes '+d.pct+'% de descuento.';
     p.textContent=msg;
   }
   var COL_BANCO = [[/nequi/i,'#C0006E','N'],[/daviplata/i,'#E1001A','D'],[/bancolombia/i,'#2C211E','B'],[/\bnu\b|nubank/i,'#820AD1','Nu'],[/bre-?b/i,'#00836C','B']];
@@ -889,32 +924,32 @@
         return '<div class="llave"><span class="lg" style="background:'+b[1]+'">'+esc(b[2])+'</span><div><b>'+esc(l.banco)+'</b><span class="v">'+esc(l.valor)+'</span></div><button class="copiar" type="button" data-copiar="'+esc(l.valor)+'">Copiar</button></div>';
       }).join('')+'</div>'
       +(qr?'<div class="qr"><img src="'+esc(qr)+'" alt="Código QR para pagar" width="250" height="250" decoding="async"><p>También puedes escanear este QR desde tu app (Nu y Bre-B).</p></div>':'')
-      +'<p class="aviso-pago">Cuando pagues, envía el pedido y mándanos el comprobante por WhatsApp. Despachamos al confirmar tu pago. 🤎</p></div>';
+      +'<p class="aviso-pago">Cuando pagues, envía el pedido y mándanos el comprobante por WhatsApp. Despachamos al confirmar tu pago.</p></div>';
   }
   function pintarPago(){
     var t=totales(DATOS.ciudad), local=!!t.local, scroll=$('hbCuerpo').scrollTop;
     $('hbTitulo').textContent='Pago';
     if(!local) PAGO_SEL='Transferencia';
-    var envio = t.flete===0 ? '<span class="g">¡Gratis! 🚚</span>' : cop(t.flete);
+    var envio = t.flete===0 ? '<span class="g">¡Gratis!</span>' : cop(t.flete);
     var opc=function(v, icono, tit, sub){ return '<button type="button" class="opc" role="radio" aria-checked="'+(PAGO_SEL===v)+'" data-pago="'+v+'"><span class="oi">'+icono+'</span><span><b>'+tit+'</b><small>'+sub+'</small></span><span class="chk"></span></button>'; };
     var h='<div class="pasos-pago" aria-hidden="true"><i></i><i class="on"></i></div><button class="volver" type="button" data-volver>← Editar mis datos</button>'
-      +'<div class="resu"><div class="cuentas">'+lineasCuentas(t, envio)+'</div><p class="dir">📍 '+esc(DATOS.ciudad)+' · '+esc(DATOS.direccion)+'</p></div>'
-      +'<p class="secc">💳 ¿Cómo quieres pagar?</p><div class="opciones" role="radiogroup" aria-label="Forma de pago">'
-      +opc('Transferencia','🏦','Transferencia', local?'Paga ahora (Bre-B, Nequi, Bancolombia, Daviplata o Nu) y despachamos al confirmar':'Pago anticipado: despachamos en cuanto confirmemos tu transferencia')
-      +(local?opc('Efectivo','💵','Efectivo','Pagas en efectivo cuando recibas tu pedido')+opc('Contraentrega','🏠','Pago al recibir','Pagas al recibir: en efectivo o por transferencia, como prefieras'):'')
-      +'</div>'+(local?'':'<p class="aviso-pago">Fuera de Bucaramanga y su área metropolitana el pago es anticipado por transferencia. 🚚</p>')
+      +'<div class="resu"><div class="cuentas">'+lineasCuentas(t, envio)+'</div><p class="dir">'+KC.ICO.pin+'<span>'+esc(DATOS.ciudad)+' · '+esc(DATOS.direccion)+'</span></p></div>'
+      +'<p class="secc">'+KC.ICO.tarjeta+'¿Cómo quieres pagar?</p><div class="opciones" role="radiogroup" aria-label="Forma de pago">'
+      +opc('Transferencia',KC.ICO.banco,'Transferencia', local?'Paga ahora (Bre-B, Nequi, Bancolombia, Daviplata o Nu) y despachamos al confirmar':'Pago anticipado: despachamos en cuanto confirmemos tu transferencia')
+      +(local?opc('Efectivo',KC.ICO.billete,'Efectivo','Pagas en efectivo cuando recibas tu pedido')+opc('Contraentrega',KC.ICO.casa,'Pago al recibir','Pagas al recibir: en efectivo o por transferencia, como prefieras'):'')
+      +'</div>'+(local?'':'<p class="aviso-pago">Fuera de Bucaramanga y su área metropolitana el pago es anticipado por transferencia.</p>')
       +(PAGO_SEL==='Transferencia'?panelPago(t.total):'');
     $('hbCuerpo').innerHTML=h; $('hbCuerpo').scrollTop=scroll;
-    $('hbPie').innerHTML='<button class="btn" id="enviar" type="button"'+(PAGO_SEL?'':' disabled')+'>'+(PAGO_SEL?'Enviar pedido ✨':'Elige cómo vas a pagar')+'</button>';
+    $('hbPie').innerHTML='<button class="btn" id="enviar" type="button"'+(PAGO_SEL?'':' disabled')+'>'+(PAGO_SEL?'Enviar pedido':'Elige cómo vas a pagar')+'</button>';
   }
   function irAPago(){
     var val=function(id){ return String((($(id))||{}).value||'').trim(); }, may=function(id){ return val(id).toUpperCase(); };
     var cli={ nombre:may('cNombre'), nit:may('cNit'), telefono:val('cTel'), ciudad:may('cCiudad'), direccion:may('cDir') };
     var mal=function(id, msg){ SON.error(); aviso(msg); var el=$(id); el.classList.remove('mal'); void el.offsetWidth; el.classList.add('mal'); el.focus(); vibrar(40); };
-    if(cli.nombre.length<3) return mal('cNombre','👤 Escribe tu nombre completo.');
-    if(!/^3\d{9}$/.test(cli.telefono)) return mal('cTel','📱 Escribe tu celular de 10 dígitos (empieza por 3).');
-    if(!cli.ciudad) return mal('cCiudad','📍 Escribe tu ciudad.');
-    if(cli.direccion.length<5) return mal('cDir','🏠 Escribe tu dirección de entrega.');
+    if(cli.nombre.length<3) return mal('cNombre','Escribe tu nombre completo.');
+    if(!/^3\d{9}$/.test(cli.telefono)) return mal('cTel','Escribe tu celular de 10 dígitos (empieza por 3).');
+    if(!cli.ciudad) return mal('cCiudad','Escribe tu ciudad.');
+    if(cli.direccion.length<5) return mal('cDir','Escribe tu dirección de entrega.');
     cli.notas=val('cNotas'); cli.web=val('cWeb');
     guardar('kaem_cliente', { nombre:cli.nombre, nit:cli.nit, telefono:cli.telefono, ciudad:cli.ciudad, direccion:cli.direccion }); CIUDAD_CLI=cli.ciudad;
     DATOS=cli; PASO='pago'; if(!esAreaMetro(cli.ciudad)) PAGO_SEL='Transferencia'; else if(PAGO_SEL==='Transferencia' && false) PAGO_SEL='';
@@ -923,12 +958,12 @@
   var TXT_PAGO = { Transferencia:'💳 Pago: *transferencia* (anticipado)', Efectivo:'💵 Pago: *efectivo* al recibir', Contraentrega:'🏠 Pago: *al recibir* (efectivo o transferencia)' };
   function enviar(){
     if(!DATOS || !PAGO_SEL) return;
-    var cli=DATOS, b=$('enviar'); b.disabled=true; b.textContent='Enviando… ⏳';
+    var cli=DATOS, b=$('enviar'); b.disabled=true; b.textContent='Enviando…';
     var items=Object.keys(CARRITO).map(function(s){ return { sku:s, cantidad:CARRITO[s] }; });
     if(!IDEM_PEDIDO) IDEM_PEDIDO='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
     api('enviarPedidoCatalogo', { clave:CLAVE, cliente:{ nombre:cli.nombre, nit:cli.nit, telefono:cli.telefono, ciudad:cli.ciudad, direccion:cli.direccion }, items:items, notas:cli.notas, web:cli.web, pago:PAGO_SEL }, IDEM_PEDIDO).then(function(r){
       if(!r || !r.ok){
-        b.disabled=false; b.textContent='Enviar pedido ✨'; vibrar(40); SON.error(); aviso((r&&r.message)||'No se pudo enviar el pedido.');
+        b.disabled=false; b.textContent='Enviar pedido'; vibrar(40); SON.error(); aviso((r&&r.message)||'No se pudo enviar el pedido.');
         if(r && r.campo && r.campo!=='pago'){ PASO='datos'; pintarBolsa(); var mapa={ nombre:'cNombre', nit:'cNit', telefono:'cTel', ciudad:'cCiudad', direccion:'cDir' }, el=$(mapa[r.campo]); if(el){ el.classList.add('mal'); el.focus(); } }
         return;
       }
@@ -941,17 +976,20 @@
         + '\n\nQuedo atenta(o) a la confirmación. ¡Gracias! 🤎';
       txt=txt.replace(/️/g,'');
       var wa='https://api.whatsapp.com/send?phone='+CAT.whatsapp+'&text='+encodeURIComponent(txt);
+      RESUMEN_TXT=txt;
       IDEM_PEDIDO=''; CARRITO={}; guardar(K_CAR, CARRITO); pintar(false); pintarContadores(); pintarBarra(true); vibrar([15,50,15]); SON.enviado();
       var primer=cli.nombre.split(' ')[0]; primer=primer.charAt(0).toUpperCase()+primer.slice(1).toLowerCase();
       PASO='listo'; $('hbTitulo').textContent='¡Pedido enviado!';
       $('hbCuerpo').innerHTML='<div class="exito"><svg class="ok" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29"/><path d="M19 33l9 9 17-19"/></svg><h3>¡Listo, '+esc(primer)+'!</h3>'
-        +'<p>Tu pedido <b>'+esc(r.id)+'</b> llegó a KAÉM 🤎<br>Total '+cop(r.total)+' · '+r.unidades+(r.unidades===1?' unidad':' unidades')+(r.flete?'':' · envío gratis 🚚')+'</p>'
-        +'<p>'+(r.pago==='Transferencia'?'Haz tu transferencia y envíanos el comprobante por WhatsApp ⬇️':'Envíalo también por WhatsApp para confirmarlo más rápido ⬇️')+'</p></div>'
+        +'<p>Tu pedido <b>'+esc(r.id)+'</b> llegó a KAÉM.<br>Total '+cop(r.total)+' · '+r.unidades+(r.unidades===1?' unidad':' unidades')+(r.flete?'':' · envío gratis')+'</p>'
+        +'<p>'+(r.pago==='Transferencia'?'Haz tu transferencia y envíanos el comprobante por WhatsApp.':'Envíalo también por WhatsApp para confirmarlo más rápido.')+'</p></div>'
         +(r.pago==='Transferencia'?panelPago(r.total):'');
       $('hbPie').innerHTML='<a class="btn wa" id="waBtn" href="'+esc(wa)+'" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Confirmar por WhatsApp</a>'
+        +'<button class="btn claro" id="copiarResumen" type="button" data-copiar-resumen style="margin-top:10px">'+KC.ICO.copiar+'Copiar resumen del pedido</button>'
+        +'<p style="font-size:12.5px;color:var(--suave);text-align:center;margin:8px 0 0">Si WhatsApp no abre desde Instagram o TikTok, copia el resumen y pégalo en nuestro chat.</p>'
         +'<button class="btn claro" type="button" data-cerrar style="margin-top:10px">Seguir viendo la tienda</button>';
       $('hbCuerpo').scrollTop=0;
-    }).catch(function(){ b.disabled=false; b.textContent='Enviar pedido ✨'; SON.error(); aviso('No pudimos conectar 📶 Revisa tu internet e intenta de nuevo; tu bolsa sigue guardada.'); });
+    }).catch(function(){ b.disabled=false; b.textContent='Enviar pedido'; SON.error(); aviso('No pudimos conectar. Revisa tu internet e intenta de nuevo; tu bolsa sigue guardada.'); });
   }
   function copiar(txt, btn){
     var ok=function(){ SON.tono(); vibrar(8); if(btn){ var t=btn.textContent; btn.classList.add('ok'); btn.textContent='¡Copiado!'; setTimeout(function(){ btn.classList.remove('ok'); btn.textContent=t; }, 1400); } };
@@ -975,6 +1013,7 @@
   }
 
   /* ——— Eventos ——— */
+  KC.limpiadorBusqueda('q');
   var tq=0; $('q').addEventListener('input', function(){ var v=this.value; clearTimeout(tq); tq=setTimeout(function(){ FILTRO.q=v; MOSTRADOS=PAGINA; pintar(false); }, 160); });
   $('chips').addEventListener('click', function(e){
     var b=e.target.closest('[data-c]'); if(!b) return; var campo=$('chips').getAttribute('data-campo'), v=b.getAttribute('data-c');
@@ -1015,7 +1054,9 @@
     if(t.closest('[data-volver]')){ PASO='datos'; SON.tic(); pintarBolsa(); $('hbCuerpo').scrollTop=0; return; }
     var pg=t.closest('[data-pago]'); if(pg){ PAGO_SEL=pg.getAttribute('data-pago'); SON.tono(); vibrar(8); pintarPago(); return; }
     var cp=t.closest('[data-copiar]'); if(cp){ copiar(cp.getAttribute('data-copiar'), cp); return; }
+    var cr=t.closest('[data-copiar-resumen]'); if(cr){ KC.copiar(RESUMEN_TXT, cr, '¡Resumen copiado!'); return; }
     if(t.closest('#enviar')){ enviar(); return; }
+    var card=t.closest('#grid .card[data-gi]'); if(card && !t.closest('button,a')){ abrirProducto(parseInt(card.getAttribute('data-gi'),10)); return; }
   });
   $('hProd').addEventListener('hidden', function(){});
   $('hbCuerpo').addEventListener('input', function(e){
