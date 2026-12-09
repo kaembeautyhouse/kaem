@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-08-66';
+    const APP_VERSION = '2026-12-09-67';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -2086,6 +2086,60 @@
     .pg-hist-row b{white-space:nowrap;color:var(--salvia-txt)}
     @media (min-width:700px){ .pg-dia{min-height:72px} .pg-dia .m{font-size:11px} }
 
+    /* ═══ Pagos simplificado (dic-2026): calendario primero, panel del día y agenda 1→31 ═══ */
+    .pg-cal-titulo{border:0;background:none;font:inherit;cursor:pointer;padding:6px 10px;border-radius:10px;color:var(--espresso)}
+    .pg-cal-head .icon-btn{min-width:44px;min-height:44px}
+    .pg-cal-resumen{margin:0 0 10px}.pg-cal-resumen b{color:var(--espresso);font-weight:600}
+    #screen-pagos .pg-venc-banda{margin:0 0 12px}
+    .pg-dia{min-height:58px;transition:transform .12s}
+    .pg-dia:active{transform:scale(.96)}
+    .pg-dia.pagado{background:rgba(143,160,142,.14)}
+    .pg-dia.sel{box-shadow:0 0 0 2px var(--terracota);background:var(--crema-2)}
+    .pg-dia-panel{margin:12px 0 6px;background:var(--blanco);border:1px solid var(--linea);border-radius:16px;padding:12px 12px 10px;box-shadow:var(--sombra)}
+    .pg-dia-panel:empty{display:none}
+    .pg-dia-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 2px 4px}
+    .pg-dia-cab b{font-family:'Fraunces',serif;font-size:17px;font-weight:600;color:var(--espresso)}
+    .pg-dia-cab span{font-weight:600;color:var(--espresso)}
+    .pg-dia-vacio{text-align:center;font-size:13px;color:var(--texto-suave);margin:10px 0}
+    .pg-dia-add{display:block;width:100%;margin-top:10px;min-height:48px;border-radius:12px;border:1.5px dashed var(--terracota);background:transparent;color:var(--terracota-txt);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+    .pg-dia-add:active{transform:scale(.99)}
+    .pg-agenda-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 2px 10px}
+    .pg-agenda-head h3{margin:0;font-family:'Fraunces',serif;font-size:20px;font-weight:600;color:var(--espresso)}
+    .pg-nuevo{flex:0 0 auto;min-height:44px;padding:0 16px}
+    .pga-dia{margin-bottom:12px}
+    .pga-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 2px 4px;border-bottom:1px solid var(--linea);font-size:13px;color:var(--texto-suave)}
+    .pga-cab>span{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--espresso)}
+    .pga-fecha{display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px 0;font:inherit;color:var(--texto-suave);text-transform:capitalize;cursor:pointer}
+    .pga-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--crema-2);color:var(--espresso);font-weight:700;font-size:14px}
+    .pga-dia.hoy .pga-num{background:var(--espresso);color:var(--crema)}
+    .pga-dia.late .pga-num{background:var(--st-late-bg);color:var(--st-late-text)}
+    .pga-dia.late>.pga-cab b{color:var(--st-late-text)}
+    .pga-add{width:32px;height:32px;border-radius:50%;border:1px solid var(--linea);background:var(--blanco);color:var(--espresso);font-size:18px;line-height:1;cursor:pointer}
+    .pga-it{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--blanco);border:1px solid var(--linea);border-radius:12px;padding:8px 10px 8px 12px;margin-top:8px}
+    .pga-it.late{border-color:var(--st-late-border)}
+    .pga-it.paid{background:rgba(143,160,142,.12)}
+    .pga-it .i{flex:1;min-width:0;text-align:left;border:0;background:none;padding:2px 0;font:inherit;color:inherit;cursor:pointer}
+    .pga-it .i b{display:block;font-weight:600;font-size:14.5px;color:var(--espresso);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .pga-it .i small{display:block;font-size:12px;color:var(--texto-suave);margin-top:1px}
+    .pga-late{color:var(--st-late-text);font-weight:600}.pga-soon{color:var(--st-soon-text);font-weight:600}
+    .pga-it .m{flex:0 0 auto;display:flex;align-items:center;gap:8px;text-align:right}
+    .pga-it .m b{font-family:'Fraunces',serif;font-size:16px;font-weight:600;white-space:nowrap}
+    .pga-it .m small{font-size:11px;color:var(--texto-suave)}
+    .pga-it .pg-pagar{min-height:40px;padding:8px 14px}
+    .pg-archivo-btn{width:100%;margin-top:16px}
+    /* Formulario rápido */
+    .pgf-clase{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 14px}
+    .pgf-clase button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 4px;border-radius:14px;border:1px solid var(--linea);background:var(--blanco);color:var(--espresso);font:inherit;cursor:pointer;min-height:56px}
+    .pgf-clase button b{font-size:14px;font-weight:600}.pgf-clase button small{font-size:10.5px;color:var(--texto-suave);line-height:1.2;text-align:center}
+    .pgf-clase button.on{background:var(--espresso);border-color:var(--espresso);color:var(--crema)}.pgf-clase button.on small{color:var(--crema);opacity:.8}
+    .pgf-monto input{font-size:24px !important;font-weight:600}
+    .pgf-mas{border:1px solid var(--linea);border-radius:14px;padding:0 12px;margin:4px 0 12px}
+    .pgf-mas>summary{list-style:none;cursor:pointer;padding:12px 0;font-weight:600;font-size:14px}.pgf-mas>summary::-webkit-details-marker{display:none}
+    .pgf-mas>summary small{display:block;font-weight:400;font-size:12px;color:var(--texto-suave)}
+    .pgf-mas>summary::after{content:'▾';float:right;margin-top:-30px;color:var(--texto-suave)}.pgf-mas[open]>summary::after{content:'▴'}
+    .pgf-otro{width:100%;margin-top:8px}
+    .pg-link-btn{width:100%;margin-top:8px}
+    @media (min-width:700px){ .pg-dia{min-height:74px} }
     /* ═══════════════════════════════════════════════════════════════════
        PULIDO DE INTERFAZ — va AL FINAL a propósito: gana la cascada sin
        tocar reglas de arriba que otras partes de la app usan.
@@ -4875,45 +4929,38 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
 
       <!-- ————— PAGOS (compromisos por pagar) ————— -->
       <section class="screen" id="screen-pagos">
-        <div class="pg-hero" id="pgHero">
-          <span class="pg-hero-l">Esta semana debes pagar</span>
-          <b id="pgHeroSem">$0</b>
-          <small id="pgHeroSemSub">—</small>
+        <!-- Pagos: primero el calendario del mes (tocar un día = ver y agregar pagos), debajo la agenda del 1 al 30/31 -->
+        <div id="pgVistaCal">
+          <div class="pg-cal-head">
+            <button type="button" class="icon-btn" id="pgCalPrev" aria-label="Mes anterior">‹</button>
+            <button type="button" class="pg-cal-titulo" id="pgCalHoy" aria-label="Volver a hoy"><b id="pgCalTitulo">—</b></button>
+            <button type="button" class="icon-btn" id="pgCalNext" aria-label="Mes siguiente">›</button>
+          </div>
+          <p class="pg-cal-resumen" id="pgCalResumen"></p>
           <button type="button" class="pg-venc-banda" id="pgVencBanda" style="display:none"><span id="pgVencTxt"></span><i>Ver ›</i></button>
-          <div class="pg-hero-pie"><span>Este mes por pagar <b id="pgHeroMes">$0</b></span><span id="pgHeroPag"></span></div>
-        </div>
+          <div class="pg-cal-grid pg-cal-dias"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+          <div class="pg-cal-grid" id="pgCalGrid"></div>
+          <div id="pgCalDia" class="pg-dia-panel"></div>
 
-        <button class="btn-solid" id="pgNuevoBtn" type="button" style="width:100%;margin-bottom:12px">+ Nuevo pago</button>
-
-        <div class="segmented segmented-3" id="pgVistaSeg" role="group" aria-label="Vista" style="margin-bottom:10px">
-          <button type="button" class="seg active" data-vista="lista">Agenda</button>
-          <button type="button" class="seg" data-vista="calendario">Calendario</button>
-          <button type="button" class="seg" data-vista="archivo">Archivo</button>
-        </div>
-
-        <div class="pg-cats" id="pgCats" role="group" aria-label="Categorías"></div>
-
-        <div id="pgVistaLista">
+          <div class="pg-agenda-head">
+            <h3>Agenda de <span id="pgAgendaMes">—</span></h3>
+            <button class="btn-solid pg-nuevo" id="pgNuevoBtn" type="button">+ Nuevo pago</button>
+          </div>
+          <div class="pg-cats" id="pgCats" role="group" aria-label="Categorías"></div>
           <div class="search-bar" id="pgBuscarBox" style="box-shadow:none;border:1px solid var(--linea);margin-bottom:10px;display:none">
             <svg class="lupa" viewBox="0 0 24 24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <input id="pgSearch" type="text" autocomplete="off" placeholder="Buscar: nombre, marca o a quién se debe…">
           </div>
+          <div id="pgAgenda"></div>
+        </div>
+
+        <div id="pgVistaLista" style="display:none">
+          <div class="pg-agenda-head"><h3>Archivados y saldados</h3></div>
           <div id="pgList"></div>
         </div>
 
-        <div id="pgVistaCal" style="display:none">
-          <div class="pg-cal-head">
-            <button type="button" class="icon-btn" id="pgCalPrev" aria-label="Mes anterior">‹</button>
-            <b id="pgCalTitulo">—</b>
-            <button type="button" class="icon-btn" id="pgCalNext" aria-label="Mes siguiente">›</button>
-          </div>
-          <div class="pg-cal-grid pg-cal-dias"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
-          <div class="pg-cal-grid" id="pgCalGrid"></div>
-          <p class="pg-cal-resumen" id="pgCalResumen"></p>
-          <div id="pgCalDia"></div>
-        </div>
-
         <p id="pgEmpty" class="cart-empty" style="display:none"></p>
+        <button class="btn-ghost pg-archivo-btn" id="pgArchivoBtn" type="button">Ver archivados y saldados</button>
       </section>
 
       <section class="screen" id="screen-gastos">
@@ -5816,24 +5863,26 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
 
   <!-- Modal · crear / editar compromiso de pago -->
   <div class="modal" id="pgEditModal">
-    <div class="sheet">
-      <h3 id="pgEditTitulo">Nuevo compromiso</h3>
+    <div class="sheet pgf">
+      <h3 id="pgEditTitulo">Nuevo pago</h3>
+      <!-- 1 · Qué clase de pago (un toque arma el resto del formulario) -->
+      <div class="pgf-clase" id="pgClaseSeg" role="group" aria-label="Clase de pago">
+        <button type="button" data-pre="prov"><b>Proveedor</b><small>factura de marca</small></button>
+        <button type="button" data-pre="prest"><b>Préstamo</b><small>en cuotas</small></button>
+        <button type="button" data-pre="fijo"><b>Fijo</b><small>se repite</small></button>
+        <button type="button" data-pre="otro"><b>Otro</b><small>una sola vez</small></button>
+      </div>
+      <!-- 2 · Qué se paga (sugiere los que ya existen y copia sus datos) -->
       <div class="field"><label class="lbl" for="pgNombre">¿Qué se paga?</label>
-        <input id="pgNombre" type="text" autocomplete="off" placeholder="Ej. Factura ENCHANTÉ octubre, Préstamo Bancolombia, Tarjeta de crédito"></div>
-      <div class="field"><label class="lbl">¿De qué clase es?</label>
-        <div class="segmented segmented-3" id="pgCatSeg" role="group" aria-label="Categoría">
-          <button type="button" class="seg active" data-cat="Proveedores">Proveedores</button>
-          <button type="button" class="seg" data-cat="Préstamo">Préstamo</button>
-          <button type="button" class="seg" data-cat="Personal">Personal</button>
-        </div>
-        <p class="cfg-hint" id="pgCatHint"></p>
-        <select id="pgCategoria" hidden><option>Proveedores</option><option>Préstamo</option><option>Personal</option></select></div>
+        <input id="pgNombre" type="text" autocomplete="off" list="pgNombresDl" placeholder="Ej. Factura ENCHANTÉ, Arriendo local, Cuota Bancolombia">
+        <datalist id="pgNombresDl"></datalist>
+        <p class="cfg-hint" id="pgCopiaHint" style="display:none"></p></div>
       <div id="pgProvBox">
         <div class="field"><label class="lbl" for="pgMarca">Marca</label>
           <select id="pgMarca"><option value="">Elige la marca…</option></select></div>
         <div class="field"><label class="lbl" for="pgBruto">Valor de la factura (antes del descuento)</label>
           <div class="cost-wrap"><span class="sign">$</span><input id="pgBruto" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div></div>
-        <div class="field"><label class="lbl">¿La marca te dio descuento en esta factura?</label>
+        <div class="field"><label class="lbl">¿La marca te dio descuento?</label>
           <div class="ent-plazo" id="pgDescSiNo"><button type="button" class="chip on" data-sn="no">No</button><button type="button" class="chip" data-sn="si">Sí</button></div>
           <div id="pgDescPctBox" style="display:none;margin-top:8px">
             <div class="ent-plazo" id="pgDescChips">
@@ -5842,26 +5891,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
             <div class="cost-wrap cost-compact" style="margin-top:8px;max-width:190px"><input id="pgDescPct" type="text" inputmode="decimal" autocomplete="off" placeholder="Otro %  (ej. 8)"></div>
           </div>
           <p class="pg-descinfo" id="pgDescInfo"></p></div>
-        <div class="field"><label class="lbl" for="pgFactura">Factura en PDF <span style="text-transform:none;letter-spacing:0;font-weight:400">(opcional)</span></label>
-          <input id="pgFactura" type="file" accept="application/pdf,.pdf">
-          <p class="cfg-hint" id="pgFacturaInfo">Se guarda en tu Drive, en la carpeta «KAÉM · Facturas de compra». Máximo 6 MB.</p>
-          <p class="cfg-hint" id="pgFacturaVerBox" style="display:none"><a id="pgFacturaVer" href="#" target="_blank" rel="noopener">Ver la factura guardada</a></p></div>
       </div>
-      <div id="pgPrestBox" style="display:none">
-        <div class="field"><label class="lbl" for="pgPrincipal">Capital recibido (lo que prestaron para invertir en KAÉM)</label>
-          <div class="cost-wrap"><span class="sign">$</span><input id="pgPrincipal" type="text" inputmode="numeric" autocomplete="off" placeholder="0 (opcional)"></div></div>
-      </div>
-      <div class="field"><label class="lbl" for="pgAcreedor" id="pgAcreedorLbl">¿A quién?</label>
-        <input id="pgAcreedor" type="text" autocomplete="off" placeholder="Proveedor, banco, persona… (opcional)"></div>
-      <div class="field"><label class="lbl">Tipo</label>
-        <div class="segmented" id="pgTipoSeg" role="group">
-          <button type="button" class="seg active" data-tipo="UNICO">Pago único</button>
-          <button type="button" class="seg" data-tipo="RECURRENTE">Recurrente</button>
-          <button type="button" class="seg" data-tipo="CUOTAS">Por cuotas</button>
-        </div>
-        <p class="cfg-hint" id="pgTipoHint"></p></div>
+      <!-- 3 · Cuánto y cuándo -->
       <div class="field"><label class="lbl" for="pgMonto" id="pgMontoLbl">Monto</label>
-        <div class="cost-wrap"><span class="sign">$</span><input id="pgMonto" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div></div>
+        <div class="cost-wrap pgf-monto"><span class="sign">$</span><input id="pgMonto" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div></div>
       <div class="field" id="pgFrecBox" style="display:none"><label class="lbl" for="pgFrecuencia">Se repite</label>
         <select id="pgFrecuencia">
           <option value="MENSUAL">Cada mes</option><option value="QUINCENAL">Cada 15 días</option><option value="SEMANAL">Cada semana</option>
@@ -5874,25 +5907,56 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         <div class="field row-field"><label class="lbl inline" for="pgCuotasPagadas">Ya pagadas</label>
           <div class="cost-wrap cost-compact"><input id="pgCuotasPagadas" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div></div>
       </div>
-      <div class="field" id="pgPlazoBox" style="display:none"><label class="lbl">Plazo para pagar</label>
-        <div class="ent-plazo" id="pgPlazoChips"><button type="button" class="chip" data-p="0">De contado (hoy)</button><button type="button" class="chip" data-p="8">8 días</button><button type="button" class="chip" data-p="15">15 días</button><button type="button" class="chip" data-p="30">30 días</button><button type="button" class="chip" data-p="45">45 días</button><button type="button" class="chip" data-p="60">60 días</button></div>
-        <div class="cost-wrap cost-compact" style="margin-top:8px;max-width:240px"><input id="pgPlazoOtro" type="text" inputmode="numeric" autocomplete="off" placeholder="Otro (días)" aria-label="Plazo en días"></div></div>
       <div class="field"><label class="lbl" for="pgVenc" id="pgVencLbl">Vence el</label>
         <input id="pgVenc" type="date"></div>
-      <div class="field"><label class="lbl" for="pgAvisar">Avisarme</label>
-        <select id="pgAvisar">
-          <option value="0">El mismo día</option><option value="1">1 día antes</option><option value="3" selected>3 días antes</option>
-          <option value="5">5 días antes</option><option value="7">7 días antes</option><option value="15">15 días antes</option>
-        </select></div>
-      <div class="field"><label class="lbl" for="pgResponsable">Responsable</label>
-        <select id="pgResponsable"><option value="">Sin asignar</option><option>Kevin</option><option>Camilo</option></select></div>
-      <div class="field"><label class="lbl" for="pgNotas">Notas</label>
-        <input id="pgNotas" type="text" autocomplete="off" placeholder="N° de cuenta, referencia, convenio… (opcional)"></div>
+      <div class="field" id="pgPlazoBox" style="display:none"><label class="lbl">O un plazo desde hoy</label>
+        <div class="ent-plazo" id="pgPlazoChips"><button type="button" class="chip" data-p="0">Hoy</button><button type="button" class="chip" data-p="8">8 días</button><button type="button" class="chip" data-p="15">15 días</button><button type="button" class="chip" data-p="30">30 días</button><button type="button" class="chip" data-p="45">45 días</button><button type="button" class="chip" data-p="60">60 días</button></div>
+        <div class="cost-wrap cost-compact" style="margin-top:8px;max-width:240px"><input id="pgPlazoOtro" type="text" inputmode="numeric" autocomplete="off" placeholder="Otro (días)" aria-label="Plazo en días"></div></div>
+      <div id="pgPrestBox" style="display:none">
+        <div class="field"><label class="lbl" for="pgPrincipal">Capital recibido (lo que prestaron para invertir en KAÉM)</label>
+          <div class="cost-wrap"><span class="sign">$</span><input id="pgPrincipal" type="text" inputmode="numeric" autocomplete="off" placeholder="0 (opcional)"></div></div>
+      </div>
       <p class="pg-resumen" id="pgResumen"></p>
+      <!-- 4 · Lo demás, plegado: no estorba cuando se tiene prisa -->
+      <details class="pgf-mas" id="pgMasDet">
+        <summary>Más detalles <small>a quién, aviso, responsable, notas, factura PDF</small></summary>
+        <div class="field"><label class="lbl" for="pgAcreedor" id="pgAcreedorLbl">¿A quién?</label>
+          <input id="pgAcreedor" type="text" autocomplete="off" placeholder="Proveedor, banco, persona… (opcional)"></div>
+        <div class="field"><label class="lbl" for="pgAvisar">Avisarme</label>
+          <select id="pgAvisar">
+            <option value="0">El mismo día</option><option value="1">1 día antes</option><option value="3" selected>3 días antes</option>
+            <option value="5">5 días antes</option><option value="7">7 días antes</option><option value="15">15 días antes</option>
+          </select></div>
+        <div class="field"><label class="lbl" for="pgResponsable">Responsable</label>
+          <select id="pgResponsable"><option value="">Sin asignar</option><option>Kevin</option><option>Camilo</option></select></div>
+        <div class="field"><label class="lbl" for="pgNotas">Notas</label>
+          <input id="pgNotas" type="text" autocomplete="off" placeholder="N° de cuenta, referencia, convenio… (opcional)"></div>
+        <div class="field" id="pgFacturaBox"><label class="lbl" for="pgFactura">Factura en PDF <span style="text-transform:none;letter-spacing:0;font-weight:400">(opcional)</span></label>
+          <input id="pgFactura" type="file" accept="application/pdf,.pdf">
+          <p class="cfg-hint" id="pgFacturaInfo">Se guarda en tu Drive, en la carpeta «KAÉM · Facturas de compra». Máximo 6 MB.</p>
+          <p class="cfg-hint" id="pgFacturaVerBox" style="display:none"><a id="pgFacturaVer" href="#" target="_blank" rel="noopener">Ver la factura guardada</a></p></div>
+        <div class="field"><label class="lbl">Categoría</label>
+          <div class="segmented segmented-3" id="pgCatSeg" role="group" aria-label="Categoría">
+            <button type="button" class="seg active" data-cat="Proveedores">Proveedores</button>
+            <button type="button" class="seg" data-cat="Préstamo">Préstamo</button>
+            <button type="button" class="seg" data-cat="Personal">Personal</button>
+          </div>
+          <p class="cfg-hint" id="pgCatHint"></p>
+          <select id="pgCategoria" hidden><option>Proveedores</option><option>Préstamo</option><option>Personal</option></select></div>
+        <div class="field"><label class="lbl">Tipo</label>
+          <div class="segmented" id="pgTipoSeg" role="group">
+            <button type="button" class="seg active" data-tipo="UNICO">Pago único</button>
+            <button type="button" class="seg" data-tipo="RECURRENTE">Recurrente</button>
+            <button type="button" class="seg" data-tipo="CUOTAS">Por cuotas</button>
+          </div>
+          <p class="cfg-hint" id="pgTipoHint"></p></div>
+      </details>
       <div class="modal-actions">
         <button class="btn-ghost" id="pgEditCancel" type="button">Cancelar</button>
         <button class="btn-solid" id="pgEditSave" type="button">Guardar</button>
       </div>
+      <button class="btn-ghost pgf-otro" id="pgEditSaveOtro" type="button">Guardar y agregar otro</button>
+      <button class="btn-ghost pg-link-btn" id="pgVerHistBtn" type="button" style="display:none">Ver historial de pagos</button>
       <button class="btn-ghost pg-archivar" id="pgArchivarBtn" type="button" style="display:none">Archivar — ya no aplica</button>
     </div>
   </div>
@@ -6836,17 +6900,6 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     </div>
   </div>
 
-  <div class="modal" id="pgElegirModal">
-    <div class="sheet pg-elegir" id="pgElegir">
-      <h3>¿Qué vas a registrar?</h3>
-      <button type="button" class="pge-op" data-pre="prov"><b>Factura de un proveedor</b><small>Lo que le debes a una marca (con descuento y factura PDF)</small></button>
-      <button type="button" class="pge-op" data-pre="prest"><b>Préstamo o crédito en cuotas</b><small>Banco, familiar o amigo: lleva la cuenta de las cuotas</small></button>
-      <button type="button" class="pge-op" data-pre="fijo"><b>Pago fijo que se repite</b><small>Arriendo, servicios, nómina… salta solo al siguiente mes</small></button>
-      <button type="button" class="pge-op" data-pre="otro"><b>Otro pago único</b><small>Una deuda o pago puntual</small></button>
-      <button type="button" class="gs-rap-cancel" id="pgElegirCancel">Cancelar</button>
-    </div>
-  </div>
-
   <div class="modal" id="orderDeleteModal">
     <div class="sheet">
       <h3>Anular remisión</h3>
@@ -7481,7 +7534,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     var ESC_CIERRA = { cliDupModal:'cliDupCerrar', cliNivelModal:'cliNivelCancel', deleteModal:'deleteCancelBtn', orderDeleteModal:'orderDeleteCancelBtn', qrModal:'qrCloseBtn',
       audModal:'audCerrar', skuLoteModal:'skuLoteCerrar', conexionModal:'conCerrar', datosRevModal:'datosRevCerrar', invRevModal:'invRevCerrar', galModal:'galCerrar',
       cpHistModal:'cpHistCerrar', cpReglasModal:'cpReglasCerrar', pgHistModal:'pgHistCerrar', catInboxModal:'catInboxCerrar', faltResModal:'faltResCerrar',
-      rotulosModal:'rotCancelar', fleteCeListoModal:'fceListoCerrar', pgElegirModal:'pgElegirCancel' };
+      rotulosModal:'rotCancelar', fleteCeListoModal:'fceListoCerrar' };
     document.addEventListener('keydown', function(e){
       if(e.key!=='Escape' || e.defaultPrevented) return;
       var bloqueo=document.querySelector('.lock'); if(bloqueo && getComputedStyle(bloqueo).display!=='none') return;
@@ -13576,7 +13629,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
        La proyección de vencimientos futuros (calendario, "este mes") usa el
        MISMO algoritmo que el servidor (avanzarVencimiento_), para que lo que
        muestra la app coincida siempre con lo que pasa al registrar un pago. */
-    var PG = { lista:[], vista:'lista', filtro:'activos', busqueda:'', mes:null, diaSel:null,
+    var PG = { lista:[], vista:'calendario', filtro:'activos', busqueda:'', mes:null, diaSel:null,
                cargando:false, ts:0, editId:null, tipo:'UNICO', pagarId:null, histId:null, cat:'', catForm:'Proveedores' };
     var PG_MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
     var PG_FREC_TXT = { SEMANAL:'Semanal', QUINCENAL:'Quincenal', MENSUAL:'Mensual', BIMESTRAL:'Bimestral', TRIMESTRAL:'Trimestral', SEMESTRAL:'Semestral', ANUAL:'Anual' };
@@ -13664,28 +13717,24 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     /* ——— Pintado ——— */
     function pgRender(){
       $('pgEmpty').style.display='none';
-      var hoy=pgHoy(), ym=hoy.slice(0,7), rango=pgMesRango(ym);
-      var enSemana=pgIso(new Date(pgDate(hoy).getTime()+7*864e5));
-      var mesTot=0, vencN=0, vencTot=0, semN=0, semTot=0, pagTot=0, pagN=0, badge=0, prox=null;
+      var vencN=0, vencTot=0, badge=0;
       PG.lista.forEach(function(o){
-        (o.historial||[]).forEach(function(h){ if(String(h.fecha).slice(0,7)===ym){ pagTot+=Number(h.monto)||0; pagN++; } });
         if(o.estado!=='ACTIVO') return;
         var d=pgDias(o.proximoVenc);
-        if(d<0){ vencN++; vencTot+=o.saldoCiclo; mesTot+=o.saldoCiclo; }
+        if(d<0){ vencN++; vencTot+=o.saldoCiclo; }
         if(d<=(o.avisarDias||0)) badge++;
-        pgOcurrencias(o, hoy, rango.hasta).forEach(function(oc){ mesTot+=oc.monto; });
-        pgOcurrencias(o, hoy, enSemana).forEach(function(oc){ semTot+=oc.monto; semN++; if(!prox || oc.fecha<prox.fecha) prox={ fecha:oc.fecha, nombre:o.nombre }; });
       });
-      // Arriba: UNA cifra (lo de esta semana), lo vencido aparte y lo del mes en letra pequeña
-      $('pgHeroSem').textContent=cop(semTot);
-      $('pgHeroSemSub').textContent = semN ? (semN+(semN===1?' pago':' pagos')+(prox?(' · el primero: '+prox.nombre+' ('+(pgDias(prox.fecha)===0?'hoy':pgCorta(prox.fecha))+')'):'')) : (vencN ? 'Nada más vence esta semana' : 'No tienes pagos esta semana 🎉');
       var bv=$('pgVencBanda'); bv.style.display = vencN ? '' : 'none';
       $('pgVencTxt').textContent = '⚠ '+vencN+(vencN===1?' pago vencido':' pagos vencidos')+' · '+cop(vencTot);
-      $('pgHeroMes').textContent=cop(mesTot);
-      $('pgHeroPag').textContent = pagN ? ('Pagado este mes '+cop(pagTot)) : '';
       var b=$('pagosBadge'); if(b){ b.textContent=badge; b.classList.toggle('show', badge>0); }
+      var arch = PG.vista==='archivo';
+      $('pgVistaCal').style.display = arch ? 'none' : 'block';
+      $('pgVistaLista').style.display = arch ? 'block' : 'none';
+      var nArch = PG.lista.filter(function(o){ return o.estado!=='ACTIVO'; }).length;
+      $('pgArchivoBtn').textContent = arch ? '‹ Volver al calendario' : ('Ver archivados y saldados'+(nArch?' ('+nArch+')':''));
+      if(arch){ pgRenderLista(); return; }
       pgRenderCats();
-      if(PG.vista==='calendario') pgRenderCal(); else pgRenderLista();
+      pgRenderCal();
     }
     /* Lo que falta por pagar de un compromiso (mismo cálculo del servidor) */
     function pgDeuda(o){
@@ -13741,48 +13790,56 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         +'<div class="pg-acts">'+acts+'</div></div>';
     }
 
+    /** Archivados y saldados (la agenda del mes vive en el calendario). */
     function pgRenderLista(){
-      var q=PG.busqueda.trim().toLowerCase(), hoy=pgHoy(), finMes=pgMesRango(hoy.slice(0,7)).hasta;
-      var archivo=PG.vista==='archivo';
-      var lista=PG.lista.filter(function(o){
-        if(q && (o.nombre+' '+o.acreedor+' '+o.categoria+' '+(o.marca||'')+' '+o.notas).toLowerCase().indexOf(q)<0) return false;
-        if(PG.cat && o.categoria!==PG.cat) return false;
-        return archivo ? o.estado!=='ACTIVO' : o.estado==='ACTIVO';
-      });
-      lista.sort(function(a,b){ return a.proximoVenc<b.proximoVenc?-1:(a.proximoVenc>b.proximoVenc?1:0); });
-      $('pgBuscarBox').style.display = (PG.lista.length>5 || q) ? '' : 'none';
-      if(!lista.length){
-        $('pgList').innerHTML='';
-        $('pgEmpty').textContent = !PG.lista.length ? (PG.ts ? 'Aún no hay pagos. Toca «+ Nuevo pago» y registra el primero: una factura de proveedor, el arriendo, una cuota…' : '⏳ Conectando con el servidor… los pagos aparecerán solos en un momento.')
-          : (archivo ? 'No hay pagos archivados ni saldados.' : (q || PG.cat ? 'Sin resultados con ese filtro.' : '✓ No tienes pagos pendientes.'));
-        $('pgEmpty').style.display='block'; return;
-      }
-      if(archivo){ $('pgList').innerHTML=lista.map(pgTarjeta).join(''); return; }
-      var grupos=[['late','Vencidos'],['hoy','Hoy'],['sem','Esta semana'],['mes','Resto del mes'],['mas','Más adelante']], html='';
-      grupos.forEach(function(g){
-        var items=lista.filter(function(o){
-          var d=pgDias(o.proximoVenc);
-          return g[0]==='late'?d<0 : g[0]==='hoy'?d===0 : g[0]==='sem'?(d>=1&&d<=7) : g[0]==='mes'?(d>7&&o.proximoVenc<=finMes) : (d>7&&o.proximoVenc>finMes);
-        });
-        if(!items.length) return;
-        var tot=items.reduce(function(s,o){ return s+o.saldoCiclo; },0);
-        var cab='<span>'+g[1]+' · '+items.length+'</span><span>'+cop(tot)+'</span>';
-        if(g[0]==='mas') html+='<details class="pg-mas"><summary class="pg-grupo">'+cab+'</summary>'+items.map(pgTarjeta).join('')+'</details>';
-        else html+='<p class="pg-grupo'+(g[0]==='late'?' late':'')+'" id="'+(g[0]==='late'?'pgGrupoLate':'pgGrupo'+g[0])+'">'+cab+'</p>'+items.map(pgTarjeta).join('');
-      });
-      $('pgList').innerHTML=html;
+      var lista=PG.lista.filter(function(o){ return o.estado!=='ACTIVO'; });
+      lista.sort(function(a,b){ return a.proximoVenc<b.proximoVenc?1:(a.proximoVenc>b.proximoVenc?-1:0); });
+      $('pgList').innerHTML=lista.map(pgTarjeta).join('');
+      if(!lista.length){ $('pgEmpty').textContent='No hay pagos archivados ni saldados.'; $('pgEmpty').style.display='block'; }
     }
-
-    function pgRenderCal(){
-      if(!PG.mes) PG.mes=pgHoy().slice(0,7);
-      var r=pgMesRango(PG.mes), p=PG.mes.split('-'), y=+p[0], m=+p[1]-1, hoy=pgHoy();
-      $('pgCalTitulo').textContent=PG_MESES[m]+' '+y;
-      var porDia={}, comprometido=0, pagado=0;
-      var add=function(f){ return porDia[f]||(porDia[f]={ pend:[], paid:[] }); };
+    /** ¿El compromiso pasa el filtro de categoría y la búsqueda? */
+    function pgPasa(o){
+      var q=PG.busqueda.trim().toLowerCase();
+      if(q && (o.nombre+' '+o.acreedor+' '+o.categoria+' '+(o.marca||'')+' '+o.notas).toLowerCase().indexOf(q)<0) return false;
+      return !PG.cat || o.categoria===PG.cat;
+    }
+    var PG_DIAS_SEM = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    function pgDiaLargo(iso){ var d=pgDate(iso), t=PG_DIAS_SEM[d.getDay()]+' '+d.getDate()+' de '+PG_MESES[d.getMonth()]; return t.charAt(0).toUpperCase()+t.slice(1); }
+    /** Una fila de pago (pendiente o ya pagado) para el panel del día y la agenda. */
+    function pgFila(x, hoy){
+      if(x.h){
+        return '<div class="pga-it paid"><button type="button" class="i" data-act="hist" data-id="'+safe(x.o.id)+'"><b>✓ '+safe(x.o.nombre)+'</b><small>Pagado'
+          +(x.h.metodo?' · '+safe(x.h.metodo):'')+(x.h.operador?' · '+safe(x.h.operador):'')+'</small></button><div class="m"><b>'+cop(x.h.monto)+'</b></div></div>';
+      }
+      var o=x.o, late=x.fecha<hoy, esProximo=x.fecha===o.proximoVenc, sub=[];
+      sub.push(safe(o.categoria==='Préstamo'?'Préstamo':(o.categoria==='Proveedores'?(o.marca||'Proveedor'):(o.tipo==='RECURRENTE'?'Fijo':'Personal'))));
+      if(x.cuota) sub.push('cuota '+x.cuota+' de '+o.cuotasTotal);
+      else if(o.tipo==='RECURRENTE') sub.push(safe((PG_FREC_CADA[o.frecuencia]||'').toLowerCase()));
+      if(esProximo && o.saldoCiclo<o.monto) sub.push('abonado '+cop(o.monto-o.saldoCiclo));
+      if(late) sub.push('<span class="pga-late">vencido · '+(-pgDias(x.fecha))+' d</span>');
+      else if(x.fecha===hoy) sub.push('<span class="pga-soon">vence hoy</span>');
+      return '<div class="pga-it'+(late?' late':'')+'"><button type="button" class="i" data-act="edit" data-id="'+safe(o.id)+'"><b>'+safe(o.nombre)+'</b><small>'+sub.join(' · ')+'</small></button>'
+        +'<div class="m"><b>'+cop(x.monto)+'</b>'
+        +(esProximo?'<button class="car-btn pay pg-pagar" type="button" data-act="pay" data-id="'+safe(o.id)+'">Pagar</button>':'<small>programado</small>')+'</div></div>';
+    }
+    /** Pagos del mes por día: pendientes (incluye los que se repiten) y ya pagados. */
+    function pgPorDia(r){
+      var porDia={}, add=function(f){ return porDia[f]||(porDia[f]={ pend:[], paid:[] }); }, tot={ pend:0, paid:0 };
       PG.lista.forEach(function(o){
-        pgOcurrencias(o, r.desde, r.hasta).forEach(function(oc){ add(oc.fecha).pend.push(oc); comprometido+=oc.monto; });
-        (o.historial||[]).forEach(function(h){ var f=String(h.fecha).slice(0,10); if(f>=r.desde && f<=r.hasta){ add(f).paid.push({ o:o, h:h }); pagado+=Number(h.monto)||0; } });
+        if(!pgPasa(o)) return;
+        pgOcurrencias(o, r.desde, r.hasta).forEach(function(oc){ add(oc.fecha).pend.push(oc); tot.pend+=oc.monto; });
+        (o.historial||[]).forEach(function(h){ var f=String(h.fecha).slice(0,10); if(f>=r.desde && f<=r.hasta){ add(f).paid.push({ o:o, h:h, fecha:f }); tot.paid+=Number(h.monto)||0; } });
       });
+      return { porDia:porDia, tot:tot };
+    }
+    function pgRenderCal(){
+      var hoy=pgHoy();
+      if(!PG.mes) PG.mes=hoy.slice(0,7);
+      if(!PG.diaSel) PG.diaSel = PG.mes===hoy.slice(0,7) ? hoy : PG.mes+'-01';
+      var r=pgMesRango(PG.mes), p=PG.mes.split('-'), y=+p[0], m=+p[1]-1;
+      $('pgCalTitulo').textContent=PG_MESES[m]+' '+y;
+      $('pgAgendaMes').textContent=PG_MESES[m];
+      var pd=pgPorDia(r), porDia=pd.porDia;
       var primero=(new Date(y,m,1).getDay()+6)%7, ult=+r.hasta.slice(8), html='';
       for(var i=0;i<primero;i++) html+='<div class="pg-dia vacio"></div>';
       for(var dd=1; dd<=ult; dd++){
@@ -13790,37 +13847,59 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         if(f===hoy) cls+=' hoy';
         if(f===PG.diaSel) cls+=' sel';
         if(info){
-          var late=info.pend.some(function(oc){ return oc.fecha<hoy; });
-          if(late) cls+=' late';
+          if(info.pend.some(function(oc){ return oc.fecha<hoy; })) cls+=' late';
+          else if(!info.pend.length && info.paid.length) cls+=' pagado';
           info.pend.slice(0,3).forEach(function(oc){ pts+='<i class="pt '+(oc.fecha<hoy?'late':(pgDias(oc.fecha)<=(oc.o.avisarDias||0)?'soon':''))+'"></i>'; });
           if(info.paid.length && info.pend.length<3) pts+='<i class="pt paid"></i>';
           var t=info.pend.reduce(function(s,oc){ return s+oc.monto; },0);
           if(t) monto=pgCompacto(t);
         }
-        html+='<button type="button" class="'+cls+'" data-dia="'+f+'"><span class="n">'+dd+'</span><span class="pts">'+pts+'</span><span class="m">'+monto+'</span></button>';
+        html+='<button type="button" class="'+cls+'" data-dia="'+f+'" aria-label="'+pgDiaLargo(f)+(info&&info.pend.length?(' · '+info.pend.length+' por pagar'):'')+'"><span class="n">'+dd+'</span><span class="pts">'+pts+'</span><span class="m">'+monto+'</span></button>';
       }
       $('pgCalGrid').innerHTML=html;
-      $('pgCalResumen').textContent='Comprometido: '+cop(comprometido)+' · Pagado: '+cop(pagado);
+      $('pgCalResumen').innerHTML='Por pagar <b>'+cop(pd.tot.pend)+'</b> · Pagado <b>'+cop(pd.tot.paid)+'</b>';
+      $('pgBuscarBox').style.display = (PG.lista.length>5 || PG.busqueda) ? '' : 'none';
       pgRenderDia(porDia);
+      pgRenderAgenda(porDia);
     }
+    /** Panel del día tocado: sus pagos y el botón para agregar uno ese día. */
     function pgRenderDia(porDia){
-      var f=PG.diaSel, box=$('pgCalDia');
-      if(!f || f.slice(0,7)!==PG.mes){ box.innerHTML='<p class="cfg-hint" style="text-align:center">Toca un día para ver sus pagos.</p>'; return; }
-      var info=porDia[f]||{ pend:[], paid:[] }, hoy=pgHoy();
-      var html='<p class="pg-grupo"><span>'+pgCorta(f)+'</span><span></span></p>';
-      if(!info.pend.length && !info.paid.length) html+='<p class="cfg-hint" style="text-align:center">Nada programado este día.</p>';
-      info.pend.forEach(function(oc){
-        var esProximo = oc.fecha===oc.o.proximoVenc;
-        html+='<div class="pg-dia-item"><div class="i"><b>'+safe(oc.o.nombre)+'</b><small>'
-          +(oc.cuota?'Cuota '+oc.cuota+' de '+oc.o.cuotasTotal+' · ':'')+cop(oc.monto)+(oc.fecha<hoy?' · vencido':'')+'</small></div>'
-          +(esProximo?'<button class="car-btn pay" type="button" data-act="pay" data-id="'+safe(oc.o.id)+'">Pagar</button>':'<small class="cfg-hint" style="margin:0">programado</small>')+'</div>';
-      });
-      info.paid.forEach(function(x){
-        html+='<div class="pg-dia-item paid"><div class="i"><b>✓ '+safe(x.o.nombre)+'</b><small>'+cop(x.h.monto)+(x.h.metodo?' · '+safe(x.h.metodo):'')+(x.h.operador?' · '+safe(x.h.operador):'')+'</small></div></div>';
-      });
+      var f=PG.diaSel, box=$('pgCalDia'), hoy=pgHoy();
+      if(!f || f.slice(0,7)!==PG.mes){ box.innerHTML=''; return; }
+      var info=porDia[f]||{ pend:[], paid:[] }, filas=info.pend.concat(info.paid);
+      var html='<div class="pg-dia-cab"><b>'+(f===hoy?'Hoy · ':'')+pgDiaLargo(f)+'</b>'+(info.pend.length?'<span>'+cop(info.pend.reduce(function(s,oc){ return s+oc.monto; },0))+'</span>':'')+'</div>';
+      html+= filas.length ? filas.map(function(x){ return pgFila(x, hoy); }).join('') : '<p class="pg-dia-vacio">Nada programado este día.</p>';
+      html+='<button type="button" class="pg-dia-add" data-add-dia="'+f+'">+ Agregar pago el '+pgCorta(f)+'</button>';
       box.innerHTML=html;
     }
-
+    /** Agenda del mes en orden: día 1 → 28/29/30/31. Arriba, lo vencido de meses anteriores. */
+    function pgRenderAgenda(porDia){
+      var hoy=pgHoy(), r=pgMesRango(PG.mes), html='', hay=false;
+      var antes=PG.lista.filter(function(o){ return o.estado==='ACTIVO' && pgPasa(o) && o.proximoVenc<r.desde && o.proximoVenc<hoy; })
+        .sort(function(a,b){ return a.proximoVenc<b.proximoVenc?-1:1; });
+      if(antes.length){
+        hay=true;
+        html+='<div class="pga-dia late" id="pgGrupoLate"><div class="pga-cab"><b>Vencidos de meses anteriores</b><span>'+cop(antes.reduce(function(s,o){ return s+o.saldoCiclo; },0))+'</span></div>'
+          +antes.map(function(o){ return pgFila({ o:o, fecha:o.proximoVenc, monto:o.saldoCiclo, cuota:o.tipo==='CUOTAS'?o.cuotasPagadas+1:0 }, hoy); }).join('')+'</div>';
+      }
+      var ult=+r.hasta.slice(8), primerLate=!antes.length;
+      for(var dd=1; dd<=ult; dd++){
+        var f=PG.mes+'-'+pgPad(dd), info=porDia[f]; if(!info) continue;
+        var filas=info.pend.concat(info.paid); if(!filas.length) continue;
+        hay=true;
+        var late=info.pend.some(function(oc){ return oc.fecha<hoy; }), tot=info.pend.reduce(function(s,oc){ return s+oc.monto; },0);
+        var id = (late && primerLate) ? ' id="pgGrupoLate"' : ''; if(late) primerLate=false;
+        html+='<div class="pga-dia'+(f===hoy?' hoy':'')+(late?' late':'')+'"'+id+'><div class="pga-cab"><button type="button" class="pga-fecha" data-dia="'+f+'"><span class="pga-num">'+dd+'</span>'+PG_DIAS_SEM[pgDate(f).getDay()]+(f===hoy?' · hoy':'')+'</button>'
+          +'<span>'+(tot?cop(tot):'')+'<button type="button" class="pga-add" data-add-dia="'+f+'" aria-label="Agregar pago el '+pgCorta(f)+'">+</button></span></div>'
+          +filas.map(function(x){ return pgFila(x, hoy); }).join('')+'</div>';
+      }
+      if(!hay){
+        html='<p class="pg-dia-vacio">'+(!PG.lista.length
+          ? (PG.ts ? 'Aún no hay pagos. Toca un día del calendario y agrega el primero: una factura de proveedor, el arriendo, una cuota…' : '⏳ Conectando con el servidor… los pagos aparecerán en un momento.')
+          : (PG.busqueda || PG.cat ? 'Sin pagos con ese filtro este mes.' : '✓ Nada por pagar en '+PG_MESES[+PG.mes.slice(5)-1]+'.'))+'</p>';
+      }
+      $('pgAgenda').innerHTML=html;
+    }
     /* ——— Crear / editar ——— */
     function pgPintarTipo(){
       Array.prototype.forEach.call($('pgTipoSeg').querySelectorAll('.seg'), function(b){ b.classList.toggle('active', b.getAttribute('data-tipo')===PG.tipo); });
@@ -13893,12 +13972,48 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       $('pgFacturaInfo').textContent = PG.archivo ? ('📎 '+PG.archivo.nombre+' · '+Math.max(1,Math.round(PG.archivo.size/1024))+' KB · se guardará en tu Drive al tocar Guardar.')
         : (PG.facturaUrl ? 'Ya hay una factura guardada. Si eliges otro PDF, reemplaza el enlace (el archivo anterior sigue en Drive).' : 'Se guarda en tu Drive, en la carpeta «KAÉM · Facturas de compra». Máximo 6 MB.');
     }
+    /* Clase de pago: un toque arma categoría + tipo (Proveedor · Préstamo · Fijo · Otro) */
+    var PG_PRE = { prov:{ cat:'Proveedores', tipo:'UNICO' }, prest:{ cat:'Préstamo', tipo:'CUOTAS' }, fijo:{ cat:'Personal', tipo:'RECURRENTE' }, otro:{ cat:'Personal', tipo:'UNICO' } };
+    function pgClaseDe(cat, tipo){ for(var k in PG_PRE){ if(PG_PRE[k].cat===cat && PG_PRE[k].tipo===tipo) return k; } return ''; }
+    function pgPintarClase(){
+      var k=pgClaseDe(PG.catForm, PG.tipo);
+      Array.prototype.forEach.call($('pgClaseSeg').querySelectorAll('[data-pre]'), function(b){ var on=b.getAttribute('data-pre')===k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on?'true':'false'); });
+    }
+    /** Sugerencias de «¿Qué se paga?»: los compromisos que ya existen (los más recientes primero). */
+    function pgSugerencias(){
+      var vistos={}, ops=[];
+      PG.lista.slice().sort(function(a,b){ return String(b.proximoVenc)<String(a.proximoVenc)?-1:1; }).forEach(function(o){ var n=String(o.nombre||'').trim(); if(n && !vistos[n.toUpperCase()]){ vistos[n.toUpperCase()]=1; ops.push(n); } });
+      $('pgNombresDl').innerHTML=ops.slice(0,60).map(function(n){ return '<option value="'+safe(n)+'">'; }).join('');
+    }
+    /** Al escribir el nombre de un pago que ya existe, se copian sus datos (no la fecha): llenar es casi solo confirmar. */
+    function pgCopiarDe(nombre){
+      if(PG.editId) return;
+      var n=String(nombre||'').trim().toUpperCase(); if(!n) return;
+      var o=null; PG.lista.forEach(function(x){ if(String(x.nombre||'').trim().toUpperCase()===n && (!o || String(x.proximoVenc)>String(o.proximoVenc))) o=x; });
+      var h=$('pgCopiaHint');
+      if(!o){ h.style.display='none'; return; }
+      PG.catForm=o.categoria; PG.tipo=o.tipo;
+      if(!$('pgAcreedor').value.trim()) $('pgAcreedor').value=o.acreedor||'';
+      if(o.marca) $('pgMarca').value=o.marca;
+      if(!pgNum($('pgMonto').value) && !pgNum($('pgBruto').value)){
+        if(o.categoria==='Proveedores' && o.bruto){ $('pgBruto').value=Number(o.bruto).toLocaleString('es-CO'); $('pgDescPct').value=o.descuentoPct?String(o.descuentoPct):''; PG.sn=o.descuentoPct>0?'si':'no'; }
+        else $('pgMonto').value=Number(o.monto).toLocaleString('es-CO');
+      }
+      $('pgFrecuencia').value=o.frecuencia||'MENSUAL';
+      if(o.tipo==='CUOTAS'){ $('pgCuotasTotal').value=o.cuotasTotal||''; }
+      $('pgAvisar').value=String(o.avisarDias!=null?o.avisarDias:3); $('pgResponsable').value=o.responsable||'';
+      if(!$('pgNotas').value.trim()) $('pgNotas').value=o.notas||'';
+      h.textContent='✓ Datos copiados de «'+o.nombre+'». Revisa el monto y la fecha.'; h.style.display='block';
+      pgPintarTipo(); pgPintarCat(); pgPintarClase();
+    }
     function pgAbrirForm(o, pre){
       PG.editId = o ? o.id : null;
+      if(!o && !pre){ var ult=''; try{ ult=localStorage.getItem('kaem_pg_clase')||''; }catch(e){} pre=PG_PRE[ult] || (PG.cat==='Préstamo'?PG_PRE.prest:(PG.cat==='Personal'?PG_PRE.otro:PG_PRE.prov)); }
       PG.tipo = o ? o.tipo : ((pre && pre.tipo) || 'UNICO');
-      PG.catForm = o ? o.categoria : ((pre && pre.cat) || PG.cat || 'Proveedores');
-      if(!o && !pre && PG.catForm==='Préstamo') PG.tipo='CUOTAS';
-      $('pgEditTitulo').textContent = o ? 'Editar compromiso' : 'Nuevo compromiso';
+      PG.catForm = o ? o.categoria : ((pre && pre.cat) || 'Proveedores');
+      $('pgEditTitulo').textContent = o ? 'Editar pago' : (pre && pre.fecha ? 'Nuevo pago · '+pgCorta(pre.fecha) : 'Nuevo pago');
+      $('pgCopiaHint').style.display='none'; pgSugerencias();
+      $('pgMasDet').open = !!o;
       $('pgNombre').value = o ? o.nombre : '';
       $('pgAcreedor').value = o ? o.acreedor : '';
       // marcas del catálogo
@@ -13913,15 +14028,19 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       $('pgFrecuencia').value = (o && o.frecuencia) || 'MENSUAL';
       $('pgCuotasTotal').value = o && o.cuotasTotal ? o.cuotasTotal : '';
       $('pgCuotasPagadas').value = o && o.cuotasPagadas ? o.cuotasPagadas : '';
-      $('pgVenc').value = o ? o.proximoVenc : pgHoy();
+      $('pgVenc').value = o ? o.proximoVenc : ((pre && pre.fecha) || pgHoy());
+      if(!o && pre && pre.fecha){ var dPl=pgDias(pre.fecha); PG.plazo = dPl>=0 ? dPl : -1; }
       $('pgAvisar').value = String(o ? o.avisarDias : 3);
       $('pgResponsable').value = o ? (o.responsable||'') : '';
       $('pgNotas').value = o ? o.notas : '';
       $('pgArchivarBtn').style.display = o ? 'block' : 'none';
-      pgPintarTipo(); pgPintarCat();
+      $('pgVerHistBtn').style.display = o ? 'block' : 'none';
+      $('pgEditSaveOtro').style.display = o ? 'none' : 'block';
+      pgPintarTipo(); pgPintarCat(); pgPintarClase();
       $('pgEditModal').classList.add('show'); haptic(10);
+      if(!o) setTimeout(function(){ try{ $('pgNombre').focus(); }catch(e){} }, 250);
     }
-    function pgGuardar(){
+    function pgGuardar(otro){
       var datos={
         id:PG.editId, nombre:$('pgNombre').value, acreedor:$('pgAcreedor').value, categoria:$('pgCategoria').value,
         tipo:PG.tipo, frecuencia:$('pgFrecuencia').value, monto:pgNum($('pgMonto').value), proximoVenc:$('pgVenc').value,
@@ -13939,13 +14058,21 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       if(!datos.monto){ toast('Escribe el monto.','error'); return; }
       if(!datos.proximoVenc){ toast('Elige la fecha de vencimiento.','error'); return; }
       if(PG.tipo==='CUOTAS' && !datos.cuotasTotal){ toast('Indica el total de cuotas.','error'); return; }
-      var b=$('pgEditSave'), libre=function(){ b.disabled=false; b.textContent='Guardar'; };
+      var b=$(otro===true?'pgEditSaveOtro':'pgEditSave'), txt0=b.textContent, libre=function(){ b.disabled=false; b.textContent=txt0; };
       b.disabled=true; b.textContent='Guardando…';
+      var nuevo=!PG.editId, clase=pgClaseDe(PG.catForm, PG.tipo);
+      if(nuevo && clase){ try{ localStorage.setItem('kaem_pg_clase', clase); }catch(e){} }
       var enviar=function(url){
         datos.facturaUrl=url||'';
         google.script.run.withSuccessHandler(function(r){
           libre();
-          if(r && r.ok){ toast(r.message,'success'); beep('success'); $('pgEditModal').classList.remove('show'); PG.ts=0; pgCargar(true); }
+          if(r && r.ok){
+            toast(r.message,'success'); beep('success'); $('pgEditModal').classList.remove('show'); PG.ts=0;
+            // El calendario salta al mes del pago y lo deja marcado
+            if(datos.proximoVenc){ PG.mes=datos.proximoVenc.slice(0,7); PG.diaSel=datos.proximoVenc; }
+            pgCargar(true);
+            if(otro===true) setTimeout(function(){ var pr=PG_PRE[clase]||{ cat:PG.catForm, tipo:PG.tipo }; pgAbrirForm(null, { cat:pr.cat, tipo:pr.tipo, fecha:datos.proximoVenc }); }, 350);
+          }
           else { toast((r&&r.message)||'No se pudo guardar.','error'); beep('error'); }
         }).withFailureHandler(function(){ libre(); toast('Sin conexión · no se guardó.','error'); }).guardarObligacion(datos);
       };
@@ -14022,7 +14149,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     /* ——— Cableado ——— */
     pgMoneyInput($('pgMonto')); pgMoneyInput($('pgPagarMonto')); pgMoneyInput($('pgBruto')); pgMoneyInput($('pgPrincipal'));
     Array.prototype.forEach.call($('pgCatSeg').querySelectorAll('.seg'), function(b){
-      b.addEventListener('click', function(){ PG.catForm=b.getAttribute('data-cat'); if(!PG.editId){ PG.tipo = PG.catForm==='Préstamo' ? 'CUOTAS' : 'UNICO'; pgPintarTipo(); } pgPintarCat(); haptic(8); });
+      b.addEventListener('click', function(){ PG.catForm=b.getAttribute('data-cat'); pgPintarCat(); pgPintarClase(); haptic(8); });
     });
     $('pgBruto').addEventListener('input', pgCalcProv);
     $('pgDescSiNo').addEventListener('click', function(e){ var b=e.target.closest?e.target.closest('[data-sn]'):null; if(!b) return; PG.sn=b.getAttribute('data-sn'); if(PG.sn==='no') $('pgDescPct').value=''; haptic(8); pgCalcProv(); if(PG.sn==='si'){ try{ $('pgDescPct').focus(); }catch(x){} } });
@@ -14045,23 +14172,27 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       if(!$('pgNombre').value.trim()) $('pgNombre').value=('Factura '+m).toUpperCase();
       haptic(8);
     });
-    $('pgCats').addEventListener('click', function(e){ var b=e.target.closest?e.target.closest('[data-cat]'):null; if(!b) return; PG.cat = PG.cat===b.getAttribute('data-cat') ? '' : b.getAttribute('data-cat'); haptic(8); pgRenderCats(); if(PG.vista==='lista') pgRenderLista(); });
+    $('pgCats').addEventListener('click', function(e){ var b=e.target.closest?e.target.closest('[data-cat]'):null; if(!b) return; PG.cat = PG.cat===b.getAttribute('data-cat') ? '' : b.getAttribute('data-cat'); haptic(8); pgRender(); });
     ['pgNombre','pgAcreedor'].forEach(forzarMayusculas);
     ['pgMonto','pgVenc','pgFrecuencia','pgCuotasTotal','pgCuotasPagadas'].forEach(function(id){
       $(id).addEventListener('input', pgResumenForm); $(id).addEventListener('change', pgResumenForm);
     });
     ['pgCuotasTotal','pgCuotasPagadas'].forEach(function(id){ $(id).addEventListener('input', function(){ this.value=this.value.replace(/\D+/g,'').slice(0,3); pgCalcProv(); }); });
-    /* «+ Nuevo pago»: primero se elige qué se va a registrar (arma el formulario ya con el tipo y la categoría correctos) */
-    var PG_PRE = { prov:{ cat:'Proveedores', tipo:'UNICO' }, prest:{ cat:'Préstamo', tipo:'CUOTAS' }, fijo:{ cat:'Personal', tipo:'RECURRENTE' }, otro:{ cat:'Personal', tipo:'UNICO' } };
-    $('pgNuevoBtn').addEventListener('click', function(){ $('pgElegirModal').classList.add('show'); haptic(8); });
-    $('pgElegir').addEventListener('click', function(e){ var b=e.target.closest?e.target.closest('[data-pre]'):null; if(!b) return; $('pgElegirModal').classList.remove('show'); pgAbrirForm(null, PG_PRE[b.getAttribute('data-pre')]); });
-    $('pgElegirCancel').addEventListener('click', function(){ $('pgElegirModal').classList.remove('show'); });
-    $('pgElegirModal').addEventListener('click', function(e){ if(e.target===this) this.classList.remove('show'); });
+    /* «+ Nuevo pago»: abre directo el formulario con la fecha del día marcado en el calendario (o hoy) */
+    $('pgNuevoBtn').addEventListener('click', function(){ var f=PG.diaSel && PG.diaSel>=pgHoy() ? PG.diaSel : pgHoy(); pgAbrirForm(null, null); $('pgVenc').value=f; var dPl=pgDias(f); PG.plazo=dPl; pgCalcProv(); });
+    $('pgClaseSeg').addEventListener('click', function(e){
+      var b=e.target.closest?e.target.closest('[data-pre]'):null; if(!b) return;
+      var p=PG_PRE[b.getAttribute('data-pre')]; PG.catForm=p.cat; PG.tipo=p.tipo; haptic(8);
+      pgPintarTipo(); pgPintarCat(); pgPintarClase();
+    });
+    $('pgNombre').addEventListener('change', function(){ pgCopiarDe(this.value); });
+    $('pgEditSaveOtro').addEventListener('click', function(){ pgGuardar(true); });
+    $('pgVerHistBtn').addEventListener('click', function(){ var id=PG.editId; if(!id) return; $('pgEditModal').classList.remove('show'); pgAbrirHist(id); });
     Array.prototype.forEach.call($('pgTipoSeg').querySelectorAll('.seg'), function(b){
-      b.addEventListener('click', function(){ PG.tipo=b.getAttribute('data-tipo'); pgPintarTipo(); haptic(8); });
+      b.addEventListener('click', function(){ PG.tipo=b.getAttribute('data-tipo'); pgPintarTipo(); pgPintarClase(); haptic(8); });
     });
     $('pgEditCancel').addEventListener('click', function(){ $('pgEditModal').classList.remove('show'); });
-    $('pgEditSave').addEventListener('click', pgGuardar);
+    $('pgEditSave').addEventListener('click', function(){ pgGuardar(false); });
     $('pgArchivarBtn').addEventListener('click', function(){
       if(!PG.editId) return;
       if(!window.confirm('¿Archivar este compromiso? Deja de aparecer y de avisar, pero conserva su historial. Se puede reactivar desde "Archivo".')) return;
@@ -14086,32 +14217,42 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     ['pgEditModal','pgPagarModal','pgHistModal'].forEach(function(id){
       $(id).addEventListener('click', function(e){ if(e.target===this) this.classList.remove('show'); });
     });
-    Array.prototype.forEach.call($('pgVistaSeg').querySelectorAll('.seg'), function(b){
-      b.addEventListener('click', function(){
-        PG.vista=b.getAttribute('data-vista');
-        Array.prototype.forEach.call($('pgVistaSeg').querySelectorAll('.seg'), function(x){ x.classList.toggle('active', x===b); });
-        $('pgVistaLista').style.display = (PG.vista==='lista' || PG.vista==='archivo') ? 'block' : 'none';
-        $('pgVistaCal').style.display = PG.vista==='calendario' ? 'block' : 'none';
-        if(PG.vista==='calendario' && !PG.diaSel) PG.diaSel=pgHoy();
-        pgRender(); haptic(8);
-      });
+    // Archivados y saldados: se abren y cierran con el botón del final
+    $('pgArchivoBtn').addEventListener('click', function(){ PG.vista = PG.vista==='archivo' ? 'calendario' : 'archivo'; pgRender(); haptic(8); try{ $('screen-pagos').scrollIntoView({ block:'start' }); }catch(e){} });
+    // «Ver ›» en la franja de vencidos: baja directo a lo vencido en la agenda
+    $('pgVencBanda').addEventListener('click', function(){
+      var hoy=pgHoy(); if(PG.mes!==hoy.slice(0,7)){ PG.mes=hoy.slice(0,7); PG.diaSel=hoy; pgRender(); }
+      var g=$('pgGrupoLate'); if(g){ try{ g.scrollIntoView({ block:'start', behavior:'smooth' }); }catch(e){} } haptic(8);
     });
-    // «Ver ›» en la franja de vencidos: baja directo a ese grupo de la agenda
-    $('pgVencBanda').addEventListener('click', function(){ var g=$('pgGrupoLate'); if(g){ try{ g.scrollIntoView({ block:'start', behavior:'smooth' }); }catch(e){} } haptic(8); });
-    $('pgSearch').addEventListener('input', function(){ PG.busqueda=this.value; pgRenderLista(); });
+    $('pgSearch').addEventListener('input', function(){ PG.busqueda=this.value; pgRenderCal(); });
     function pgMoverMes(delta){
       var p=(PG.mes||pgHoy().slice(0,7)).split('-'), d=new Date(+p[0], +p[1]-1+delta, 1);
       PG.mes=d.getFullYear()+'-'+pgPad(d.getMonth()+1); PG.diaSel=null; pgRenderCal(); haptic(8);
     }
+    $('pgCalHoy').addEventListener('click', function(){ PG.mes=pgHoy().slice(0,7); PG.diaSel=pgHoy(); pgRenderCal(); haptic(8); });
+    // Deslizar el calendario a los lados cambia de mes
+    (function(){ var x0=null, y0=0; var g=$('pgCalGrid');
+      g.addEventListener('touchstart', function(e){ var t=e.touches[0]; x0=t.clientX; y0=t.clientY; }, { passive:true });
+      g.addEventListener('touchend', function(e){ if(x0==null) return; var t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; x0=null; if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5) pgMoverMes(dx<0?1:-1); }, { passive:true });
+    })();
     $('pgCalPrev').addEventListener('click', function(){ pgMoverMes(-1); });
     $('pgCalNext').addEventListener('click', function(){ pgMoverMes(1); });
     $('pgCalGrid').addEventListener('click', function(e){
       var c=e.target.closest ? e.target.closest('[data-dia]') : null; if(!c) return;
-      PG.diaSel=c.getAttribute('data-dia'); pgRenderCal(); haptic(6);
+      // Tocar el día lo marca y muestra sus pagos con el botón para agregar; tocarlo otra vez abre directo el formulario
+      var f=c.getAttribute('data-dia');
+      if(PG.diaSel===f){ pgAbrirForm(null, pgPreDia(f)); return; }
+      PG.diaSel=f; pgRenderCal(); haptic(6);
     });
     // Un solo delegado para los botones de las tarjetas y del detalle del día.
-    ['pgList','pgCalDia'].forEach(function(cont){
+    /** Clase sugerida al agregar en un día: la última usada. */
+    function pgPreDia(f){ var ult=''; try{ ult=localStorage.getItem('kaem_pg_clase')||''; }catch(e){} var p=PG_PRE[ult]||PG_PRE.prov; return { cat:p.cat, tipo:p.tipo, fecha:f }; }
+    ['pgList','pgCalDia','pgAgenda'].forEach(function(cont){
       $(cont).addEventListener('click', function(e){
+        var ad=e.target.closest ? e.target.closest('[data-add-dia]') : null;
+        if(ad){ pgAbrirForm(null, pgPreDia(ad.getAttribute('data-add-dia'))); return; }
+        var fd=e.target.closest ? e.target.closest('.pga-fecha[data-dia]') : null;
+        if(fd){ PG.diaSel=fd.getAttribute('data-dia'); pgRenderCal(); try{ $('pgCalGrid').scrollIntoView({ block:'start', behavior:'smooth' }); }catch(er){} haptic(6); return; }
         var b=e.target.closest ? e.target.closest('[data-act]') : null; if(!b) return;
         var id=b.getAttribute('data-id'), act=b.getAttribute('data-act');
         if(act==='pay') pgAbrirPagar(id);

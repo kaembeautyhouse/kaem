@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-08-66",
+  "app": "2026-12-09-67",
   "servidor": "2026.10.94",
-  "fecha": "2026-12-08",
+  "fecha": "2026-12-09",
   "novedades": [
+    {
+      "titulo": "Pagos más simple: primero el calendario",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "Pagos abre en el calendario del mes. Toca un día para ver lo que vence y agregar un pago ese mismo día (tocarlo otra vez abre el formulario). Debajo está la agenda del día 1 al último del mes. El formulario es más rápido: eliges la clase arriba, al escribir un pago que ya existe se copian sus datos y puedes «Guardar y agregar otro»."
+    },
     {
       "titulo": "Pedidos, cobros y catálogos más firmes",
       "icono": "rapido",
