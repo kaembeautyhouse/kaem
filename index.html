@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-09-70';
+    const APP_VERSION = '2026-12-11-71';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -4658,6 +4658,15 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
 #gsFiltro{display:flex;flex-wrap:nowrap;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
 #gsFiltro::-webkit-scrollbar{display:none}
 #gsFiltro .seg{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}
+
+/* Descuentos de las marcas (Ajustes → Metas y costos) */
+.dm-lista{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}
+.dm-row{display:grid;grid-template-columns:minmax(0,1.4fr) 84px minmax(0,1.1fr) 44px;gap:6px;align-items:center}
+.dm-row select,.dm-row input,.dm-pct{min-height:44px;box-sizing:border-box;font:inherit;font-size:14px;min-width:0}
+.dm-row select,.dm-row input[type=date],.dm-p{border:1px solid var(--osc-borde,#E4DDD2);border-radius:10px;padding:0 8px;background:var(--osc-tarjeta,#fff);color:inherit;width:100%}
+.dm-pct{display:flex;align-items:center;gap:4px}.dm-pct span{color:#726559}
+.dm-x{min-height:44px;min-width:44px;border:1px solid var(--osc-borde,#E4DDD2);border-radius:10px;background:transparent;color:#A04632;font-size:20px;line-height:1}
+.rent-dm span{padding-left:8px;color:#726559}
   </style>
 </head>
 <body>
@@ -6411,6 +6420,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           <div class="cost-wrap"><span class="sign">$</span><input id="cfgEnvioAm" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div></div>
       </div>
       <p class="cfg-hint" style="margin-top:-4px">Con esto la App calcula la ganancia REAL de cada pedido (lo que pagas a la transportadora o al mensajero), aunque al cliente el envío le salga gratis.</p>
+      <p class="cfg-sub">Descuentos que te dan las marcas al comprarles</p>
+      <p class="cfg-hint">Si una marca te da, por ejemplo, 8 % de descuento en tus compras, ese 8 % es ganancia extra: la App lo suma a la ganancia de lo que vendas de esa marca desde la fecha que indiques. Si el acuerdo cambia, agrega otra fila con la nueva fecha (un 0 % lo termina). Las Estadísticas muestran la ganancia antes y después de este descuento.</p>
+      <div id="cfgDescMarcas" class="dm-lista"></div>
+      <button type="button" id="cfgDescAgregar" class="btn-ghost" style="width:100%;min-height:44px">+ Agregar descuento de una marca</button>
         </div>
       </details>
       <details class="cfg-sec" id="cfgFinSec">
@@ -7399,7 +7412,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     var AJUSTES_DEF = { shopifyDominio:'', shopifyWebhook:'', shopifyActivo:false, descuentoDefecto:0,
                         inventarioEstricto:false, operador:'', notaPDF:'', notaFleteCE:'', sonidos:true, escaner:false,
                         plazoCredito:30, alertaDias:5, coberturaDias:14, waCobro:'', waPedido:'', waCampos:'', waTextos:'',
-                        metaVentas:0, costoEnvioNac:21200, costoEnvioAm:0, llavesPago:'', avisoPagos:true, finanzasCfg:'' };
+                        metaVentas:0, costoEnvioNac:21200, costoEnvioAm:0, llavesPago:'', avisoPagos:true, finanzasCfg:'', descMarcas:'' };
     /* Parámetros de finanzas (cupos, presupuesto de viáticos, caja): un solo ajuste JSON, con valores por defecto */
     var FIN_DEF_LOCAL = { cupo:{ activo:true, inicial:1000000, aumento:200000, prontoExtra:100000, reduccion:200000, graciaDias:3, bloqueoDias:15, topeInicial:3000000, maximo:0 },
                           viaticos:{ transporte:0, alojamiento:0, comidas:0, extras:0 }, caja:{ inicial:0, desde:'' } };
@@ -7409,6 +7422,53 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       ['cupo','viaticos','caja'].forEach(function(g){ Object.keys(c[g]).forEach(function(k){ if(o[g] && o[g][k]!==undefined && o[g][k]!=='' && o[g][k]!==null) c[g][k]=o[g][k]; }); });
       return c;
     }
+    /* Descuentos que dan las marcas al comprarles: [{marca, pct, desde:'AAAA-MM-DD'}]. Cada uno vale desde su fecha; a una venta le rige el más reciente que ya había empezado.
+       Es ganancia extra: baja el costo de lo vendido de esa marca (el costo guardado en el pedido no se toca). */
+    function descMarcasReglas(){ var a=[]; try{ a=JSON.parse((AJUSTES&&AJUSTES.descMarcas)||'[]')||[]; }catch(e){ a=[]; } return Array.isArray(a)?a:[]; }
+    function descMarcaPct(marca, fecha){
+      var mk=String(marca||'').trim().toUpperCase(); if(!mk) return 0;
+      var d=(fecha instanceof Date)?fecha:(kaemParseFecha(fecha)||new Date()), z=function(n){ return ('0'+n).slice(-2); };
+      var f=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()), mejor=null;
+      descMarcasReglas().forEach(function(r){
+        if(String(r.marca||'').trim().toUpperCase()!==mk || String(r.desde||'')>f) return;
+        if(!mejor || String(r.desde||'')>=String(mejor.desde||'')) mejor=r;
+      });
+      return mejor ? (Number(mejor.pct)||0) : 0;
+    }
+    /* Editor en Ajustes: una fila por descuento (marca, %, desde cuándo) */
+    var DESC_EDIT=[];
+    function descMarcasMarcas_(){ var s={}, out=[]; (STATE.products||[]).forEach(function(p){ var m=String(p.marca||'').trim(); if(m&&!s[m.toUpperCase()]){ s[m.toUpperCase()]=1; out.push(m); } }); DESC_EDIT.forEach(function(r){ var m=String(r.marca||'').trim(); if(m&&!s[m.toUpperCase()]){ s[m.toUpperCase()]=1; out.push(m); } }); return out.sort(function(a,b){ return a.localeCompare(b,'es'); }); }
+    function descMarcasPintar(){
+      var box=$('cfgDescMarcas'); if(!box) return;
+      var marcas=descMarcasMarcas_();
+      box.innerHTML = DESC_EDIT.length ? DESC_EDIT.map(function(r,i){
+        return '<div class="dm-row" data-i="'+i+'">'
+          +'<select class="dm-marca" aria-label="Marca">'+'<option value="">Marca…</option>'+marcas.map(function(m){ return '<option value="'+safe(m)+'"'+(String(r.marca||'').toUpperCase()===m.toUpperCase()?' selected':'')+'>'+safe(m)+'</option>'; }).join('')+'</select>'
+          +'<label class="dm-pct"><input class="dm-p" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="'+safe(r.pct===''||r.pct==null?'':String(r.pct).replace('.',','))+'" aria-label="Porcentaje de descuento"><span>%</span></label>'
+          +'<input class="dm-d" type="date" value="'+safe(r.desde||'')+'" aria-label="Rige desde">'
+          +'<button type="button" class="dm-x" aria-label="Quitar este descuento">×</button></div>';
+      }).join('') : '<p class="cfg-hint">Aún no hay descuentos de marcas registrados.</p>';
+    }
+    function descMarcasEditarDesde(){ DESC_EDIT=descMarcasReglas().map(function(r){ return { marca:String(r.marca||''), pct:Number(r.pct)||0, desde:String(r.desde||'') }; }); descMarcasPintar(); }
+    function descMarcasDesdeForm(){
+      var out=[]; DESC_EDIT.forEach(function(r){
+        var pct=Math.round((parseFloat(String(r.pct).replace(',','.'))||0)*100)/100;
+        if(!r.marca || !(pct>=0) || !r.desde) return;
+        out.push({ marca:String(r.marca).trim(), pct:Math.min(60,pct), desde:r.desde });
+      });
+      return out;
+    }
+    document.addEventListener('click', function(e){
+      var a=e.target.closest&&e.target.closest('#cfgDescAgregar'); if(a){ DESC_EDIT.push({ marca:'', pct:'', desde:'' }); descMarcasPintar(); return; }
+      var x=e.target.closest&&e.target.closest('#cfgDescMarcas .dm-x'); if(x){ var i=+x.closest('.dm-row').dataset.i; DESC_EDIT.splice(i,1); descMarcasPintar(); }
+    });
+    document.addEventListener('input', function(e){
+      var row=e.target.closest&&e.target.closest('#cfgDescMarcas .dm-row'); if(!row) return;
+      var r=DESC_EDIT[+row.dataset.i]; if(!r) return;
+      if(e.target.classList.contains('dm-marca')) r.marca=e.target.value;
+      else if(e.target.classList.contains('dm-p')){ var v=e.target.value.replace(/[^\d,\.]/g,''); if(v!==e.target.value) e.target.value=v; r.pct=v; }
+      else if(e.target.classList.contains('dm-d')) r.desde=e.target.value;
+    });
     /** Copia de los ajustes SIN secretos de Shopify: las credenciales nunca se guardan en el dispositivo (solo viajan al servidor). */
     function ajustesSinSecretos_(o){ var c=Object.assign({}, o); delete c.shopifyClientId; delete c.shopifyClientSecret; delete c.shopifyToken; return c; }
     var AJUSTES = (function(){ try{
@@ -7493,6 +7553,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       $('cfgEnvioNac').value = Number(costoEnvio_('nac')).toLocaleString('es-CO');
       $('cfgEnvioAm').value  = costoEnvio_('am') ? Number(costoEnvio_('am')).toLocaleString('es-CO') : '';
       $('cfgLlaves').value = AJUSTES.llavesPago || '';
+      descMarcasEditarDesde();
       segEstado('cfgEstrictoSeg','estricto', AJUSTES.inventarioEstricto);
       segEstado('cfgSonidosSeg','sonidos', AJUSTES.sonidos !== false);
       segEstado('cfgEscanerSeg','escaner', escanerActivo());
@@ -7649,7 +7710,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         llavesPago:         textoDe('cfgLlaves'),
         descuentoDefecto:   Math.min(100, enteroDe('cfgDescuento')),   // un porcentaje: 0 a 100
         inventarioEstricto: segValor('cfgEstrictoSeg','estricto'),
-        finanzasCfg:        JSON.stringify(finCfgDesdeForm())
+        finanzasCfg:        JSON.stringify(finCfgDesdeForm()),
+        descMarcas:         JSON.stringify(descMarcasDesdeForm())
       };
     }
 
@@ -10368,16 +10430,18 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       return (a.costoEnvioNac===undefined || a.costoEnvioNac===null || a.costoEnvioNac==='') ? 21200 : Math.max(0, Math.round(toNum(a.costoEnvioNac)));
     }
     function rentabilidadCarrito(t){
-      var costo=0, sinCosto=0;
+      var costo=0, sinCosto=0, descM=0;
       CART.items.forEach(function(it){
         var cu=costoItem_(it), u=it.cantidad+(it.probFull?1:0)+(it.probHalf?1:0);
         if(!cu) sinCosto++; costo+=cu*u;
+        var pq=cu?descMarcaPct((findProduct(it.sku)||{}).marca, new Date()):0; if(pq>0) descM+=cu*u*pq/100;   // lo que la marca descuenta al comprarle
       });
-      var base=Math.max(0, t.subtotal-t.descuento), bruta=base-costo;
+      descM=Math.round(descM);
+      var base=Math.max(0, t.subtotal-t.descuento), bruta=base-costo+descM;
       var ciudad=String(($('cliCiudad')||{}).value||'').trim(), am=ciudad?esAreaMetro(ciudad):null;
       var envioReal = (ciudad && PGD.flete!=='ce') ? costoEnvio_(am?'am':'nac') : 0;   // contraentrega: el flete lo paga el cliente, no se resta el envío
       var neta=bruta+t.flete-envioReal, margen=base>0?Math.round(100*neta/base):0;
-      return { costo:costo, base:base, bruta:bruta, envioReal:envioReal, envioNeto:t.flete-envioReal, neta:neta, margen:margen, sinCosto:sinCosto, conCiudad:!!ciudad, am:am };
+      return { costo:costo, descM:descM, base:base, bruta:bruta, envioReal:envioReal, envioNeto:t.flete-envioReal, neta:neta, margen:margen, sinCosto:sinCosto, conCiudad:!!ciudad, am:am };
     }
     /* La ganancia es solo para el equipo: SIEMPRE arranca oculta (no se recuerda abierta), se muestra con el botón y se oculta sola a los 30 s,
        al abrir el módulo y al empezar un pedido nuevo. Oculta, no muestra cifras ni colores (ni siquiera si hay pérdida). */
@@ -10416,6 +10480,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       if(r.neta<0) notas.push('Con estas condiciones el pedido da pérdida: revisa descuento, precio o cobra el envío.');
       else if(r.margen<10) notas.push('Ganancia ajustada (menos del 10 %).');
       if(r.sinCosto) notas.push(r.sinCosto+(r.sinCosto===1?' producto no tiene':' productos no tienen')+' costo registrado: la ganancia real es menor.');
+      if(r.descM>0) notas.push('Incluye '+cop(r.descM)+' del descuento que te dan las marcas al comprarles.');
       $('rNota').textContent = notas.join(' ');
     }
     /* Con descuento, cada producto del pedido muestra su valor SIN descuento tachado y el valor con descuento (por marca: el % de su marca; si no, el % general). */
@@ -10995,21 +11060,24 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         (productos − descuento) − costo de lo entregado + flete cobrado − lo que cuesta el envío.
         Costo = el congelado al vender; si el pedido es viejo, el actual del catálogo (entonces es aproximada). */
     function gananciaPedido(o){
-      var costo=0, venta=0, sinCosto=0, aprox=0, uds=0, lineas=[];
+      var costo=0, venta=0, sinCosto=0, aprox=0, uds=0, lineas=[], descM=0, descMx={};
       (o.items||[]).forEach(function(it){
         var cant=Math.floor(toNum(it.cantidad)); if(!cant) return;
         var sub=(it.subtotal!=null&&it.subtotal!=='') ? toNum(it.subtotal) : cant*toNum(it.precio);
         var fijo=Math.round(toNum(it.costo)), actual=costoDe_(it.sku), cu=fijo>0?fijo:actual;
         if(!cu) sinCosto++; else if(!(fijo>0)) aprox++;
         venta+=sub; costo+=cu*cant; uds+=cant;
-        lineas.push({ nombre:it.nombre||it.sku, tono:it.tono||'', cant:cant, venta:sub, cu:cu, actual:actual, congelado:fijo>0 });
+        var mq=String(it.marca||(findProduct(it.sku)||{}).marca||'').trim(), pq=(cu&&mq)?descMarcaPct(mq,o.fecha):0, dm=pq>0?cu*cant*pq/100:0;   // descuento que la marca da al comprarle: ganancia extra
+        if(dm>0){ descM+=dm; descMx[mq]=(descMx[mq]||0)+dm; }
+        lineas.push({ nombre:it.nombre||it.sku, tono:it.tono||'', cant:cant, venta:sub, cu:cu, actual:actual, congelado:fijo>0, dm:dm });
       });
       var ceReg=(o.fleteCE && o.fleteCE.estado==='REGISTRADO') ? toNum(o.fleteCE.valor) : 0, cePend=!!(o.fleteCE && o.fleteCE.estado==='PENDIENTE');
       var desc=Math.max(0, toNum(o.descuento)-ceReg), flete=toNum(o.flete);   // el flete contraentrega registrado NO es descuento: es el gasto de envío real
       var ciudad=String((o.cliente&&o.cliente.ciudad)||'').trim();
       var am=esAreaMetro(ciudad), envio=o.fleteCE ? ceReg : costoEnvio_(am?'am':'nac');   // contraentrega: el flete lo paga el cliente (ya está descontado del pedido), no se resta el envío
-      var base=Math.max(0, venta-desc), bruta=base-costo, neta=bruta+flete-envio;
-      return { lineas:lineas, venta:venta, desc:desc, base:base, costo:costo, bruta:bruta, flete:flete, envio:envio, neta:neta,
+      descM=Math.round(descM);
+      var base=Math.max(0, venta-desc), bruta=base-costo+descM, neta=bruta+flete-envio;
+      return { descM:descM, netaSin:neta-descM, marcasDesc:Object.keys(descMx).map(function(k){ return { marca:k, valor:Math.round(descMx[k]) }; }), lineas:lineas, venta:venta, desc:desc, base:base, costo:costo, bruta:bruta, flete:flete, envio:envio, neta:neta,
                margen:base>0?Math.round(100*neta/base):0, sinCosto:sinCosto, aprox:aprox, sinCiudad:!ciudad, am:am, uds:uds, ce:(ceReg>0?'reg':(cePend?'pend':'')) };
     }
     function gananciaChipHTML(g){
@@ -11028,10 +11096,12 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         + f('Venta de productos', cop(g.venta))
         + (g.desc>0 ? f('Descuento', '− '+cop(g.desc)) : '')
         + f('Costo de lo entregado ('+g.uds+' un.)', '− '+cop(g.costo))
+        + (g.descM>0 ? f('Descuento que te dan las marcas ('+g.marcasDesc.map(function(x){ return safe(x.marca); }).join(', ')+')', '+ '+cop(g.descM)) : '')
         + f('Ganancia en productos', (g.bruta<0?'− ':'')+cop(Math.abs(g.bruta)))
         + f('Envío cobrado al cliente', '+ '+cop(g.flete))
         + (g.ce ? f(g.ce==='reg' ? 'Flete contraentrega (lo pagó el cliente y se le descontó)' : 'Flete contraentrega (por registrar)', g.ce==='reg' ? '− '+cop(g.envio) : '—') : f('Envío que te cuesta ('+(g.am?'área metropolitana':'nacional')+')', '− '+cop(g.envio)))
         + f('Ganancia neta · '+g.margen+'%', (g.neta<0?'− ':'')+cop(Math.abs(g.neta)), 'tot')
+        + (g.descM>0 ? f('Sin el descuento de las marcas sería', (g.netaSin<0?'− ':'')+cop(Math.abs(g.netaSin))) : '')
         + (notas.length?('<p class="hd-gan-nota">'+notas.join(' ')+'</p>'):'')
         + gananciaLineasHTML(g)
         + '</div>';
@@ -11041,7 +11111,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function gananciaLineasHTML(g){
       var L=g.lineas||[]; if(!L.length) return '';
       var dif=0, filas=L.map(function(l){
-        var gan=l.venta-l.cu*l.cant, cambio=l.congelado && l.actual>0 && l.actual!==l.cu;
+        var gan=l.venta-l.cu*l.cant+(l.dm||0), cambio=l.congelado && l.actual>0 && l.actual!==l.cu;
         if(cambio) dif+=(l.cu-l.actual)*l.cant;
         var nom=safe(l.nombre)+(l.tono?' · '+safe(l.tono):'')+(l.venta===0?' <em>(cortesía)</em>':'');
         return '<tr><td>'+nom+'</td><td>'+l.cant+'</td><td>'+cop(l.cu)+(cambio?' <b title="Hoy el catálogo dice '+cop(l.actual)+'">⚠ hoy '+cop(l.actual)+'</b>':(l.congelado?'':' <em title="Pedido sin costo guardado: se usó el del catálogo">≈</em>'))+'</td><td>'+cop(l.cu*l.cant)+'</td><td>'+(gan<0?'− ':'')+cop(Math.abs(gan))+'</td></tr>';
@@ -16644,11 +16714,14 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           +'<div class="rent-st-kpis">'
           +  '<div><small>Vendido</small><b>'+cop(Mo.venta-Mo.descuento)+'</b><small>'+Mo.pedidos+' pedidos</small></div>'
           +  '<div><small>Costo</small><b>'+cop(Mo.costo)+'</b><small>de productos</small></div>'
-          +  '<div class="'+(Mo.neta<0?'late':'ok')+'"><small>Ganancia neta</small><b>'+(Mo.neta<0?'− ':'')+cop(Math.abs(Mo.neta))+'</b><small>'+Mo.margenNeto+' %'
+          +  '<div class="'+(Mo.neta<0?'late':'ok')+'"><small>Ganancia neta'+(Mo.descMarca>0?' (con descuento de marcas)':'')+'</small><b>'+(Mo.neta<0?'− ':'')+cop(Math.abs(Mo.neta))+'</b><small>'+Mo.margenNeto+' %'
           +     (dlt!=null?(' · <span class="st-delta '+(dlt>=0?'up':'down')+'">'+(dlt>=0?'▲ +':'▼ ')+dlt+' pts</span>'):'')+'</small></div>'
           +'</div>'
           +(Mo.lineas>0?('<p class="rent-exacta">'+(Mo.sinCosto>0?('⚠ '+biPl(Mo.sinCosto,'línea','líneas')+' sin costo: la ganancia sale más alta de lo real. '):'')+'Costo exacto en '+Math.round(100*Mo.congeladas/Mo.lineas)+' % de las líneas del mes'+(Mo.congeladas<Mo.lineas?' (el resto usa el costo de hoy del catálogo)':'')+'.</p>'):'')
           +'<div class="rent-st-lineas">'
+          +  (Mo.descMarca>0?('<div><span>Ganancia neta SIN el descuento de las marcas</span><b>'+(Mo.netaSin<0?'− ':'')+cop(Math.abs(Mo.netaSin))+' · '+Mo.margenNetoSin+' %</b></div>'
+          +  '<div><span>Descuento que te dan las marcas (ganancia extra)</span><b>+ '+cop(Mo.descMarca)+'</b></div>'
+          +  (Mo.descPorMarca||[]).map(function(x){ return '<div class="rent-dm"><span>· '+safe(x.marca)+'</span><b>+ '+cop(x.valor)+'</b></div>'; }).join('')):'')
           +  '<div><span>Ganancia en productos (antes de envíos)</span><b>'+cop(Mo.bruta)+' · '+Mo.margenBruto+' %</b></div>'
           +  '<div><span>Fletes cobrados a clientes</span><b>+ '+cop(Mo.fleteCobrado)+'</b></div>'
           +  '<div><span>Lo que pagaste en envíos</span><b>− '+cop(Mo.envios)+'</b></div>'

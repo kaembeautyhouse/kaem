@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-09-70",
-  "servidor": "2026.10.94",
-  "fecha": "2026-12-09",
+  "app": "2026-12-11-71",
+  "servidor": "2026.10.95",
+  "fecha": "2026-12-11",
   "novedades": [
+    {
+      "titulo": "Descuento que dan las marcas",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "En Ajustes → Metas y costos puedes registrar el % de descuento que te da cada marca al comprarle (por ejemplo HI-ZIS 8 % desde el 1 de diciembre). Ese descuento se suma como ganancia extra a lo que vendas de esa marca desde esa fecha, en cada pedido y en Estadísticas, que ahora muestra la ganancia sin y con el descuento. Requiere pegar el servidor nuevo."
+    },
     {
       "titulo": "Remisión en una hoja y rótulo con cinta FRÁGIL",
       "icono": "rapido",
