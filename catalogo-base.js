@@ -132,7 +132,12 @@
   };
   /* Copiar texto al portapapeles (con respaldo si el navegador no deja) */
   KC.copiar = function(txt, btn, okTxt){
-    var ok = function(){ SON.tono(); KC.vibrar(8); if(btn){ var t = btn.innerHTML; btn.classList.add('ok'); btn.textContent = okTxt || '¡Copiado!'; setTimeout(function(){ btn.classList.remove('ok'); btn.innerHTML = t; }, 1600); } };
+    var ok = function(){ SON.tono(); KC.vibrar(8); if(btn){
+      // con dos toques seguidos se conserva el contenido ORIGINAL (no el «¡Copiado!») y solo corre un temporizador
+      if(btn._kcHtml === undefined) btn._kcHtml = btn.innerHTML; clearTimeout(btn._kcT);
+      btn.classList.add('ok'); btn.textContent = okTxt || '¡Copiado!';
+      btn._kcT = setTimeout(function(){ btn.classList.remove('ok'); btn.innerHTML = btn._kcHtml; delete btn._kcHtml; }, 1600);
+    } };
     try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok, function(){ window.prompt('Copia:', txt); }); return; } }catch(e){}
     window.prompt('Copia:', txt);
   };

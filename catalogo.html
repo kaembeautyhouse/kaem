@@ -42,6 +42,7 @@
   .nivel{display:inline-block;margin:6px 0 2px;padding:6px 14px;border-radius:999px;background:var(--gris);color:var(--espresso);font-size:13px;font-weight:500}
   .buscar{position:sticky;top:0;z-index:5;background:rgba(247,244,238,.78);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);padding:10px 0 4px}
   .buscar input{width:100%;font-size:16px;padding:13px 16px;border-radius:14px;border:0;background:var(--gris);outline:none;-webkit-appearance:none;transition:background .2s,box-shadow .2s}
+  .buscar input::-webkit-search-cancel-button{display:none}   /* ya está el × propio: sin esto salían dos */
   .buscar input:focus{background:#fff;box-shadow:0 0 0 3px rgba(184,107,83,.22)}
   .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
   @media (min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -165,7 +166,7 @@
   .tono-mas .n{display:inline-block;min-width:15px;margin-left:4px;padding:0 4px;border-radius:8px;background:var(--terracota);color:#fff;font-size:11px;text-align:center}
   .cerrar{width:44px;height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:center}
   /* Pie fijo con la acción principal (ficha rápida y bolsa) */
-  .qv-acc,.pie-env{position:sticky;bottom:0;z-index:2;margin:16px -16px 0;padding:12px 16px;background:rgba(247,244,238,.97);border-top:1px solid var(--arena)}
+  .qv-acc,.pie-env{position:sticky;bottom:0;z-index:2;margin:16px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(247,244,238,.97);border-top:1px solid var(--arena)}
   .pie-env .btn{margin-top:0!important}
   /* Miniatura en las líneas de la bolsa */
   .it img{flex:0 0 52px;width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--arena)}
@@ -342,12 +343,12 @@
   }
   function abrirInfo(gi){
     INFO_G=CAT.productos[gi]; if(!INFO_G) return;
-    pintarInfo(); $('hInfo').classList.add('on'); $('infoIn').scrollTop=0; SON.abrir(); vibrar(6);
+    pintarInfo(); $('hInfo').classList.add('on'); fijarFondo(true); $('infoIn').scrollTop=0; SON.abrir(); vibrar(6);
     try{ history.pushState({ info:1 }, ''); }catch(e){}
   }
   function cerrarInfo(desdeAtras){
     if(!$('hInfo').classList.contains('on')) return;
-    $('hInfo').classList.remove('on'); SON.cerrar(); INFO_G=null;
+    $('hInfo').classList.remove('on'); fijarFondo($('hoja').classList.contains('on')); SON.cerrar(); INFO_G=null;
     if(!desdeAtras){ try{ if(history.state && history.state.info) history.back(); }catch(e){} }
   }
   window.addEventListener('popstate', function(){ if($('hInfo').classList.contains('on')) cerrarInfo(true); else cerrarHoja(true); });

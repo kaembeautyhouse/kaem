@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-11-71';
+    const APP_VERSION = '2026-12-12-72';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -522,7 +522,7 @@
       // ——— Versión mínima del servidor que esta app necesita ———
       // La app y el servidor se publican por separado: si la app es nueva y el servidor sigue viejo,
       // algunas funciones fallarían con "Acción no reconocida". Se avisa una vez, con claridad.
-      var SRV_MINIMA = '2026.10.94', __avisoSrv = false;
+      var SRV_MINIMA = '2026.10.96', __avisoSrv = false;
       window.__kaemSrvMinima = SRV_MINIMA;
       function avisarServidorViejo(v) {
         window.__kaemSrvVersion = v;
@@ -2079,13 +2079,6 @@
     .pg-dia.late{background:var(--st-late-bg);border-color:var(--st-late-border)}
     .pg-dia.sel{box-shadow:0 0 0 2px var(--terracota)}
     .pg-cal-resumen{font-size:12px;color:var(--texto-suave);text-align:center;margin:10px 0 4px}
-    .pg-dia-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--blanco);border:1px solid var(--linea);
-                 border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13px}
-    .pg-dia-item .i{flex:1;min-width:0}
-    .pg-dia-item .i b{display:block;font-weight:600;color:var(--espresso);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .pg-dia-item .i small{font-size:11px;color:var(--texto-suave)}
-    .pg-dia-item.paid{background:rgba(143,160,142,.12)}
-    .pg-dia-item .car-btn{flex:0 0 auto;padding:8px 12px}
     .pg-hist-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:.5px solid rgba(44,33,30,.08);font-size:12.5px}
     .pg-hist-row:last-child{border-bottom:none}
     .pg-hist-row small{display:block;font-size:11px;color:var(--texto-suave);margin-top:1px}
@@ -2120,7 +2113,7 @@
     .pga-dia.hoy .pga-num{background:var(--espresso);color:var(--crema)}
     .pga-dia.late .pga-num{background:var(--st-late-bg);color:var(--st-late-text)}
     .pga-dia.late>.pga-cab b{color:var(--st-late-text)}
-    .pga-add{width:32px;height:32px;border-radius:50%;border:1px solid var(--linea);background:var(--blanco);color:var(--espresso);font-size:18px;line-height:1;cursor:pointer}
+    .pga-add{width:44px;height:44px;border-radius:50%;border:1px solid var(--linea);background:var(--blanco);color:var(--espresso);font-size:18px;line-height:1;cursor:pointer}
     .pga-it{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--blanco);border:1px solid var(--linea);border-radius:12px;padding:8px 10px 8px 12px;margin-top:8px}
     .pga-it.late{border-color:var(--st-late-border)}
     .pga-it.paid{background:rgba(143,160,142,.12)}
@@ -2464,7 +2457,7 @@
     .btn-solid:active,.btn-ghost:active,.icon-btn:active,.car-btn:active,.chip:active,.seg:active,.nav-item:active,
     .cat-banner:active,.car-recibos-btn:active,.op-card:active,.ab-recibo:active{transform:scale(.965)}
     /* Tarjetas con sombra suave y bordes continuos */
-    .card,.car-card,.al-card,.cart-row,.car-kpi,.cfg-sec,.catp-card,.pg-dia-item{
+    .card,.car-card,.al-card,.cart-row,.car-kpi,.cfg-sec,.catp-card{
       box-shadow:0 1px 2px rgba(44,33,30,.04),0 6px 20px rgba(44,33,30,.05)}
     :root.theme-dark .card,:root.theme-dark .car-card,:root.theme-dark .al-card,:root.theme-dark .cart-row,:root.theme-dark .car-kpi,
     :root.theme-dark .cfg-sec,:root.theme-dark .catp-card{box-shadow:0 1px 2px rgba(0,0,0,.3)}
@@ -4027,7 +4020,7 @@
       #nuevoTonoModal .sheet,#gsModal .sheet,#pgEditModal .sheet,#cpEditModal .sheet,#devolModal .sheet,#catRevModal .sheet,#cliValModal .sheet,#pgPagarModal .sheet,#entregaModal .sheet,#recibosModal .sheet,#catInboxModal .sheet,#skuLoteModal .sheet,#audModal .sheet,#invRevModal .sheet,#datosRevModal .sheet,#conexionModal .sheet{max-width:780px}
       /* Formularios largos (gastos y pagos): dos columnas para no tener que bajar tanto */
       #gsModal .sheet,#pgEditModal .sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-content:start;max-width:820px}
-      #gsModal .sheet > h3,#pgEditModal .sheet > h3,#gsModal .sheet > .modal-actions,#pgEditModal .sheet > .modal-actions,#gsModal .sheet > button,#pgEditModal .sheet > button,#pgResumen,#gsViaBox,#gsMercBox,#pgProvBox,#pgPrestBox,#pgCuotasBox,#gsModal .sheet > p,#pgEditModal .sheet > p{grid-column:1 / -1}
+      #gsModal .sheet > h3,#pgEditModal .sheet > h3,#gsModal .sheet > .modal-actions,#pgEditModal .sheet > .modal-actions,#gsModal .sheet > button,#pgEditModal .sheet > button,#pgResumen,#gsViaBox,#gsMercBox,#pgProvBox,#pgPrestBox,#pgCuotasBox,#gsModal .sheet > p,#pgEditModal .sheet > p,#pgClaseSeg,#pgMasDet{grid-column:1 / -1}
       #deleteModal .sheet,#operadorModal .sheet,#cliNivelModal .sheet,#qrModal .sheet,#skuModal .sheet,#cpInicialModal .sheet{max-width:520px}
     }
     @media (min-width:1500px){ #editModal .sheet{max-width:1080px} #nuevoTonoModal .sheet,#gsModal .sheet,#pgEditModal .sheet,#cpEditModal .sheet,#devolModal .sheet,#catRevModal .sheet{max-width:860px} }
@@ -5236,7 +5229,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         <h3 class="section-title">Condiciones del pedido</h3>
 
 <div class="field row-field pg-row" id="pgFleteRow"><label class="lbl inline">Flete / Envío</label><div class="segmented" id="pgFlete" role="group" aria-label="Flete / Envío"><button type="button" class="seg" data-v="gratis">Gratis</button><button type="button" class="seg" data-v="valor">Con valor</button><button type="button" class="seg" data-v="ce">Contraentrega</button></div></div>
-<p class="cfg-hint pg-ce-hint" id="pgCeHint" style="display:none"><svg class="ico-ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v9.5h-11z"/><path d="M13.5 10h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg> <b>Contraentrega</b> (solo crédito de Distribuidor o Mayorista, sin abono inicial): al cliente el flete le sale $0. Él paga la transportadora al recibir y ese valor se le descuenta de su total cuando nos pague. El valor lo registras al despachar (Historial → «Registrar flete»). Imprime el «Papel para la caja» para pegarlo por fuera.</p>
+<p class="cfg-hint pg-ce-hint" id="pgCeHint" style="display:none"><svg class="ico-ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v9.5h-11z"/><path d="M13.5 10h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg> <b>Contraentrega</b> (solo crédito de Distribuidor o Mayorista, sin abono inicial): al cliente el flete le sale $0. Él paga la transportadora al recibir y ese valor se le descuenta de su total cuando nos pague. El valor lo registras al despachar (Historial → «Registrar flete»).</p>
         <div class="field row-field" id="fleteRow" style="display:none">
           <label class="lbl inline" for="fleteInput">Valor del flete</label>
           <div class="cost-wrap cost-compact"><span class="sign">$</span><input id="fleteInput" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
@@ -5980,13 +5973,13 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           </div>
           <p class="cfg-hint" id="pgTipoHint"></p></div>
       </details>
+      <button class="btn-ghost pgf-otro" id="pgEditSaveOtro" type="button">Guardar y agregar otro</button>
+      <button class="btn-ghost pg-link-btn" id="pgVerHistBtn" type="button" style="display:none">Ver historial de pagos</button>
+      <button class="btn-ghost pg-archivar" id="pgArchivarBtn" type="button" style="display:none">Archivar — ya no aplica</button>
       <div class="modal-actions">
         <button class="btn-ghost" id="pgEditCancel" type="button">Cancelar</button>
         <button class="btn-solid" id="pgEditSave" type="button">Guardar</button>
       </div>
-      <button class="btn-ghost pgf-otro" id="pgEditSaveOtro" type="button">Guardar y agregar otro</button>
-      <button class="btn-ghost pg-link-btn" id="pgVerHistBtn" type="button" style="display:none">Ver historial de pagos</button>
-      <button class="btn-ghost pg-archivar" id="pgArchivarBtn" type="button" style="display:none">Archivar — ya no aplica</button>
     </div>
   </div>
 
@@ -6023,11 +6016,11 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       <h3 id="pgHistTitulo">Historial</h3>
       <p class="cfg-hint" id="pgHistSub"></p>
       <div id="pgHistList" style="margin-top:10px"></div>
+      <button class="btn-ghost pg-archivar" id="pgHistReactivar" type="button" style="display:none">Reactivar compromiso</button>
       <div class="modal-actions" style="margin-top:14px">
         <button class="btn-ghost" id="pgHistDeshacer" type="button">Deshacer último pago</button>
         <button class="btn-solid" id="pgHistCerrar" type="button">Cerrar</button>
       </div>
-      <button class="btn-ghost pg-archivar" id="pgHistReactivar" type="button" style="display:none">Reactivar compromiso</button>
     </div>
   </div>
 
@@ -7425,13 +7418,16 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     /* Descuentos que dan las marcas al comprarles: [{marca, pct, desde:'AAAA-MM-DD'}]. Cada uno vale desde su fecha; a una venta le rige el más reciente que ya había empezado.
        Es ganancia extra: baja el costo de lo vendido de esa marca (el costo guardado en el pedido no se toca). */
     function descMarcasReglas(){ var a=[]; try{ a=JSON.parse((AJUSTES&&AJUSTES.descMarcas)||'[]')||[]; }catch(e){ a=[]; } return Array.isArray(a)?a:[]; }
+    function descMarcaClave(m){ return String(marcaMostrada(m)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toUpperCase(); }
+    /** 'AAAA-MM-DD' de una fecha (Date, dd/mm/aaaa o aaaa-mm-dd); '' si está vacía o no se entiende (nunca se asume hoy). */
+    function descMarcaIso(v){ var d=kaemParseFecha(v), z=function(n){ return ('0'+n).slice(-2); }; return (d && !isNaN(d.getTime())) ? d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()) : ''; }
     function descMarcaPct(marca, fecha){
-      var mk=String(marca||'').trim().toUpperCase(); if(!mk) return 0;
-      var d=(fecha instanceof Date)?fecha:(kaemParseFecha(fecha)||new Date()), z=function(n){ return ('0'+n).slice(-2); };
-      var f=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()), mejor=null;
+      var mk=descMarcaClave(marca); if(!mk) return 0;
+      var f=descMarcaIso(fecha), mejor=null, mejorD=''; if(!f) return 0;
       descMarcasReglas().forEach(function(r){
-        if(String(r.marca||'').trim().toUpperCase()!==mk || String(r.desde||'')>f) return;
-        if(!mejor || String(r.desde||'')>=String(mejor.desde||'')) mejor=r;
+        var d=descMarcaIso(r.desde);
+        if(!d || d>f || descMarcaClave(r.marca)!==mk) return;
+        if(!mejor || d>=mejorD){ mejor=r; mejorD=d; }
       });
       return mejor ? (Number(mejor.pct)||0) : 0;
     }
@@ -7449,10 +7445,11 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           +'<button type="button" class="dm-x" aria-label="Quitar este descuento">×</button></div>';
       }).join('') : '<p class="cfg-hint">Aún no hay descuentos de marcas registrados.</p>';
     }
-    function descMarcasEditarDesde(){ DESC_EDIT=descMarcasReglas().map(function(r){ return { marca:String(r.marca||''), pct:Number(r.pct)||0, desde:String(r.desde||'') }; }); descMarcasPintar(); }
+    function descMarcasEditarDesde(){ DESC_EDIT=descMarcasReglas().map(function(r){ var p=Number(r.pct)||0; return { marca:String(r.marca||''), pct:p, previo:p, desde:String(r.desde||'') }; }); descMarcasPintar(); }
     function descMarcasDesdeForm(){
       var out=[]; DESC_EDIT.forEach(function(r){
-        var pct=Math.round((parseFloat(String(r.pct).replace(',','.'))||0)*100)/100;
+        var txt=String(r.pct==null?'':r.pct).trim().replace(',','.'), pct=Math.round(parseFloat(txt)*100)/100;
+        if(txt==='' && r.previo!==undefined) pct=r.previo;   // campo borrado: se conserva el que estaba (para terminarlo se escribe 0)
         if(!r.marca || !(pct>=0) || !r.desde) return;
         out.push({ marca:String(r.marca).trim(), pct:Math.min(60,pct), desde:r.desde });
       });
@@ -7600,13 +7597,16 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       cargarEstadoShopify();
       _cfgBase = null;
       var foto0 = cfgFoto_(); _cfgForm0 = JSON.stringify(recogerAjustes());
+      var desc0 = JSON.stringify(DESC_EDIT);
       google.script.run.withSuccessHandler(function(res){
         if(res&&(res.ok||res.success)&&res.ajustes){
           // Si la respuesta llega cuando ya se está editando, lo escrito se conserva (la base sigue siendo lo del servidor)
           var tocados = cfgFoto_().filter(function(x){ var a = foto0.filter(function(y){ return y.el===x.el; })[0]; return a && a.v !== x.v; });
           var waCampos = waCanonico(WA_EDIT), waTxt = waTextosCanonico(), waTocado = JSON.stringify([waCampos, waTxt]) !== JSON.stringify([JSON.parse(_cfgForm0).waCampos, JSON.parse(_cfgForm0).waTextos]);
+          var descTocado = JSON.stringify(DESC_EDIT) !== desc0 ? JSON.parse(JSON.stringify(DESC_EDIT)) : null;
           aplicarAjustesServidor_(res.ajustes); pintarAjustes(); actualizarTextoPlazoCredito(); _cfgBase = recogerAjustes(); _cfgForm0 = JSON.stringify(_cfgBase);
           if(waTocado){ waEditarDesde(waCampos, waTxt); pintarWaMensajes(); }
+          if(descTocado){ DESC_EDIT=descTocado; descMarcasPintar(); }   // lo que se estaba escribiendo en descuentos no se pisa
           tocados.forEach(function(x){
             if(x.el.classList.contains('seg')) x.el.classList.toggle('active', x.v);
             else if(x.el.type==='checkbox' || x.el.type==='radio') x.el.checked = x.v;
@@ -7737,7 +7737,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       var b=$('cfgSaveBtn'); b.disabled=true; b.textContent='Guardando…';
       var cerrar=function(){ b.disabled=false; b.textContent='Guardar'; $('configModal').classList.remove('show'); };
       google.script.run.withSuccessHandler(function(res){
-        if(res&&(res.ok||res.success)){ aplicar(); _cfgBase = Object.assign({}, _cfgBase, envio); cerrar(); actualizarTextoPlazoCredito(); haptic(15); beep('success'); toast('Ajustes guardados','success'); }
+        if(res&&(res.ok||res.success)){ aplicar(); _cfgBase = Object.assign({}, _cfgBase, envio); cerrar(); actualizarTextoPlazoCredito(); if('descMarcas' in envio){ try{ updateTotals(); }catch(eT){} try{ histFiltrar(); }catch(eH){} } haptic(15); beep('success'); toast('Ajustes guardados','success'); }
         else { b.disabled=false; b.textContent='Guardar'; toast((res&&res.message)||'No se guardó. Intenta de nuevo.','error'); }
       }).withFailureHandler(function(){
         b.disabled=false; b.textContent='Guardar'; toast('Sin conexión · no se guardó. Los ajustes son compartidos: intenta cuando haya señal.','error');
@@ -9933,6 +9933,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     var lastOrder = null;
     var orderCommitted = false;
     var editingRef = null;
+    var editingFecha = '';   // fecha del pedido que se edita: el descuento de las marcas se calcula con la de ese día
     var editingTs = '';   // TIMESTAMP del pedido al momento de cargarlo — detecta si alguien más lo tocó mientras se editaba
     var pendingDeleteRef = null;
     function saveLabelText(){ return editingRef ? 'Actualizar pedido' : 'Guardar pedido'; }
@@ -10075,7 +10076,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       CART.nivelTocado = (d.nivelTocado===undefined) ? true : !!d.nivelTocado; CART.nivelAuto = !!d.nivelAuto;
       if(d.pg) pgCopiar(d.pg); else pgInferir();
       if(edicion && d.editingRef){
-        editingRef=d.editingRef; editingTs=d.editingTs||''; pedState.remisionId=d.remisionId||null; PED_ERA_EDICION=true;
+        editingRef=d.editingRef; editingTs=d.editingTs||''; editingFecha=d.editingFecha||''; pedState.remisionId=d.remisionId||null; PED_ERA_EDICION=true;
         if(d.remisionId) $('pedId').textContent=d.remisionId;
       }
       renderCart();
@@ -10092,7 +10093,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       try{
         if(!pedTieneTrabajo()){ if(!_borrArranque) localStorage.removeItem(BORR_KEY); return; }
         var d = pedSnapshot(); d.ts = Date.now();
-        if(editingRef){ d.editingRef = editingRef; d.editingTs = editingTs; d.remisionId = pedState.remisionId || null; }
+        if(editingRef){ d.editingRef = editingRef; d.editingTs = editingTs; d.editingFecha = editingFecha; d.remisionId = pedState.remisionId || null; }
         localStorage.setItem(BORR_KEY, JSON.stringify(d));
       }catch(e){}
     }
@@ -10431,10 +10432,11 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     }
     function rentabilidadCarrito(t){
       var costo=0, sinCosto=0, descM=0;
+      var fDesc=(editingRef && kaemParseFecha(editingFecha)) || new Date();   // al editar manda la fecha del pedido
       CART.items.forEach(function(it){
         var cu=costoItem_(it), u=it.cantidad+(it.probFull?1:0)+(it.probHalf?1:0);
         if(!cu) sinCosto++; costo+=cu*u;
-        var pq=cu?descMarcaPct((findProduct(it.sku)||{}).marca, new Date()):0; if(pq>0) descM+=cu*u*pq/100;   // lo que la marca descuenta al comprarle
+        var pq=cu?descMarcaPct((findProduct(it.sku)||{}).marca||it.marca, fDesc):0; if(pq>0) descM+=cu*u*pq/100;   // lo que la marca descuenta al comprarle
       });
       descM=Math.round(descM);
       var base=Math.max(0, t.subtotal-t.descuento), bruta=base-costo+descM;
@@ -10788,7 +10790,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       beep('success'); haptic(30); flash();
       toast((editing?'Pedido actualizado · ':(online?'Pedido guardado · ':'Guardado offline · '))+p.remision+' · Total '+cop(p.total), online?'success':'info');
       // Queda abierto: si falta o sobra algo, se cambia aquí mismo y se ACTUALIZA este pedido (no se crea otro)
-      editingRef=p.clientRef; editingTs=p.ts||''; PED_ERA_EDICION=editing;
+      editingRef=p.clientRef; editingTs=p.ts||''; editingFecha=p.fecha||$('pedDate').textContent; PED_ERA_EDICION=editing;
       pedEstadoPintar();
     }
 
@@ -10950,6 +10952,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       setPago(o.metodoPago==='Crédito'?'Crédito':'Contado');
       editingRef=o.clientRef||o.remision||o.id;
       editingTs=o.ts||'';
+      editingFecha=o.fecha||'';
       pedState.remisionId=o.remision||o.id||null; pedState.draftId=null;
       $('pedId').textContent=pedState.remisionId||'REM-…'; $('pedDate').textContent=o.fecha||fmtDateNow();
       $('pedEditBadge').style.display='inline-block';
@@ -11068,7 +11071,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         if(!cu) sinCosto++; else if(!(fijo>0)) aprox++;
         venta+=sub; costo+=cu*cant; uds+=cant;
         var mq=String(it.marca||(findProduct(it.sku)||{}).marca||'').trim(), pq=(cu&&mq)?descMarcaPct(mq,o.fecha):0, dm=pq>0?cu*cant*pq/100:0;   // descuento que la marca da al comprarle: ganancia extra
-        if(dm>0){ descM+=dm; descMx[mq]=(descMx[mq]||0)+dm; }
+        if(dm>0){ var mk1=String(marcaMostrada(mq)||mq).toUpperCase(); descM+=dm; descMx[mk1]=(descMx[mk1]||0)+dm; }
         lineas.push({ nombre:it.nombre||it.sku, tono:it.tono||'', cant:cant, venta:sub, cu:cu, actual:actual, congelado:fijo>0, dm:dm });
       });
       var ceReg=(o.fleteCE && o.fleteCE.estado==='REGISTRADO') ? toNum(o.fleteCE.valor) : 0, cePend=!!(o.fleteCE && o.fleteCE.estado==='PENDIENTE');
@@ -12397,7 +12400,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         valores:function(d){ var n = CAT_NIVEL_INFO[d.nivel]; return { nivel:n.nombre, nivel_minusculas:n.nombre.toLowerCase(), link:d.url||'', minimo:waMinimoNivel(n), envio:waEnvioNivel(n), por_ref:waPorRef(n) }; },
         defecto:function(d, c){ return waTextoCatalogo(d.nivel, c, d.url); },
         plantilla:function(c){ var on = function(k){ return waOn('catalogo', k, c); }; return waUnir([ on('titulo')?'*Catálogo KAÉM · {nivel}*':'', [on('titulo')?'👇 *Toca aquí para entrar:*':'','{link}'],
-            on('pasos')?['1️⃣ Elige tus productos{por_ref}','2️⃣ Agrégalos a tu bolsa','3️⃣ Envía tu pedido y te confirmamos por WhatsApp']:'', [ on('minimo')?'{minimo}':'', on('envio')?'{envio}':'' ] ]); },
+            on('pasos')?['1️⃣ Elige tonos y cantidades{por_ref}','2️⃣ Envía tu pedido','3️⃣ Te confirmamos disponibilidad y pago']:'', [ on('minimo')?'{minimo}':'', on('envio')?'{envio}':'' ] ]); },
         muestra:{ nivel:'DISTRIB', url:'https://kaembeautyhouse.github.io/kaem/catalogo.html?k=…' } }
     };
     /** El mensaje listo para enviar: el texto propio (si lo hay) con sus variables, o el predeterminado de siempre. */
@@ -12420,7 +12423,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function waAbrir(telefono, texto){
       var crudo = String(telefono||'').replace(/\D/g,''), t = waNumero(telefono);
       if(crudo && !t){ try{ toast('El teléfono no parece un celular válido: elige el contacto en WhatsApp.','info'); }catch(e){} }
-      var txt = String(texto||'').replace(/️/g,'');   // sin el selector de variación: daña algunos emojis en WhatsApp de escritorio
+      var txt = String(texto||'').replace(/\uFE0F(?!\u20E3)/g,'');   // sin el selector de variación (daña algunos emojis en WhatsApp de escritorio), salvo en 1️⃣ 2️⃣ 3️⃣
       var base = 'https://api.whatsapp.com/send' + (t ? ('?phone='+t) : ''), url = base + (t?'&':'?') + 'text=' + encodeURIComponent(txt);
       // Un enlace larguísimo puede ser rechazado: el texto se copia y se abre el chat para pegarlo
       if(url.length > 6500){ copiarTexto(txt, function(){ toast('El mensaje es muy largo para el enlace: ya está copiado, pégalo en el chat.','info',5200); }); url = base; }
@@ -14169,8 +14172,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       if(!datos.monto){ toast('Escribe el monto.','error'); return; }
       if(!datos.proximoVenc){ toast('Elige la fecha de vencimiento.','error'); return; }
       if(PG.tipo==='CUOTAS' && !datos.cuotasTotal){ toast('Indica el total de cuotas.','error'); return; }
-      var b=$(otro===true?'pgEditSaveOtro':'pgEditSave'), txt0=b.textContent, libre=function(){ b.disabled=false; b.textContent=txt0; };
-      b.disabled=true; b.textContent='Guardando…';
+      if(PG.guardando) return;   // los dos botones de guardar comparten la misma petición
+      var bs=[$('pgEditSave'), $('pgEditSaveOtro')], b=$(otro===true?'pgEditSaveOtro':'pgEditSave'), txt0=b.textContent;
+      var libre=function(){ PG.guardando=false; bs.forEach(function(x){ x.disabled=false; }); b.textContent=txt0; };
+      PG.guardando=true; bs.forEach(function(x){ x.disabled=true; }); b.textContent='Guardando…';
       var nuevo=!PG.editId, clase=pgClaseDe(PG.catForm, PG.tipo);
       if(nuevo && clase){ try{ localStorage.setItem('kaem_pg_clase', clase); }catch(e){} }
       var enviar=function(url){
@@ -14196,11 +14201,13 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       }).withFailureHandler(function(){ if(window.confirm('Sin conexión al subir la factura.\n\n¿Guardar el pago SIN la factura?')){ enviar(PG.facturaUrl||''); } else libre(); })
         .subirFactura({ base64:PG.archivo.base64, nombre:PG.archivo.nombre, marca:datos.marca, fecha:pgHoy(), total:datos.monto, operador:datos.operador });
     }
-    function pgCambiarEstado(id, estado, cb){
+    function pgCambiarEstado(id, estado, cb, boton){
+      var soltar=ocupar_(boton); if(!soltar) return;
       google.script.run.withSuccessHandler(function(r){
+        soltar();
         if(r && r.ok){ toast(r.message,'success'); haptic(12); PG.ts=0; pgCargar(true); if(cb) cb(); }
         else toast((r&&r.message)||'No se pudo cambiar.','error');
-      }).withFailureHandler(function(){ toast('Sin conexión · no se completó. Intenta de nuevo cuando vuelva la señal.','error'); })
+      }).withFailureHandler(function(){ soltar(); toast('Sin conexión · no se completó. Intenta de nuevo cuando vuelva la señal.','error'); })
         .cambiarEstadoObligacion({ id:id, estado:estado, operador:String((AJUSTES&&AJUSTES.operador)||'').trim() });
     }
 
@@ -14306,23 +14313,25 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     $('pgEditSave').addEventListener('click', function(){ pgGuardar(false); });
     $('pgArchivarBtn').addEventListener('click', function(){
       if(!PG.editId) return;
-      if(!window.confirm('¿Archivar este compromiso? Deja de aparecer y de avisar, pero conserva su historial. Se puede reactivar desde "Archivo".')) return;
-      pgCambiarEstado(PG.editId, 'ARCHIVADO', function(){ $('pgEditModal').classList.remove('show'); });
+      if(!window.confirm('¿Archivar este compromiso? Deja de aparecer y de avisar, pero conserva su historial. Se puede reactivar desde «Ver archivados y saldados».')) return;
+      pgCambiarEstado(PG.editId, 'ARCHIVADO', function(){ $('pgEditModal').classList.remove('show'); }, $('pgArchivarBtn'));
     });
     $('pgPagarCancel').addEventListener('click', function(){ $('pgPagarModal').classList.remove('show'); });
     $('pgPagarSave').addEventListener('click', pgRegistrarPago);
     $('pgHistCerrar').addEventListener('click', function(){ $('pgHistModal').classList.remove('show'); });
     $('pgHistReactivar').addEventListener('click', function(){
-      pgCambiarEstado(PG.histId, 'ACTIVO', function(){ $('pgHistModal').classList.remove('show'); });
+      pgCambiarEstado(PG.histId, 'ACTIVO', function(){ $('pgHistModal').classList.remove('show'); }, $('pgHistReactivar'));
     });
     $('pgHistDeshacer').addEventListener('click', function(){
       var o=pgBuscar(PG.histId); if(!o || !(o.historial||[]).length) return;
       var u=o.historial[o.historial.length-1];
       if(!window.confirm('¿Deshacer el pago de '+cop(u.monto)+' del '+pgCorta(u.fecha)+'? El compromiso vuelve exactamente a como estaba antes de ese pago.')) return;
+      var soltar=ocupar_($('pgHistDeshacer')); if(!soltar) return;
       google.script.run.withSuccessHandler(function(r){
+        soltar();
         if(r && r.ok){ toast(r.message,'success'); $('pgHistModal').classList.remove('show'); PG.ts=0; pgCargar(true); }
         else toast((r&&r.message)||'No se pudo deshacer.','error');
-      }).withFailureHandler(function(){ toast('Sin conexión · no se completó. Intenta de nuevo cuando vuelva la señal.','error'); })
+      }).withFailureHandler(function(){ soltar(); toast('Sin conexión · no se completó. Intenta de nuevo cuando vuelva la señal.','error'); })
         .deshacerUltimoPagoObligacion({ id:o.id, operador:String((AJUSTES&&AJUSTES.operador)||'').trim() });
     });
     ['pgEditModal','pgPagarModal','pgHistModal'].forEach(function(id){
@@ -14332,7 +14341,11 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     $('pgArchivoBtn').addEventListener('click', function(){ PG.vista = PG.vista==='archivo' ? 'calendario' : 'archivo'; pgRender(); haptic(8); try{ $('screen-pagos').scrollIntoView({ block:'start' }); }catch(e){} });
     // «Ver ›» en la franja de vencidos: baja directo a lo vencido en la agenda
     $('pgVencBanda').addEventListener('click', function(){
-      var hoy=pgHoy(); if(PG.mes!==hoy.slice(0,7)){ PG.mes=hoy.slice(0,7); PG.diaSel=hoy; pgRender(); }
+      var hoy=pgHoy();
+      // si el filtro o la búsqueda ocultan algún vencido, se quitan antes de bajar
+      var tapa=PG.lista.some(function(o){ return o.estado==='ACTIVO' && pgDias(o.proximoVenc)<0 && !pgPasa(o); });
+      if(tapa){ PG.cat=''; PG.busqueda=''; $('pgSearch').value=''; }
+      if(tapa || PG.vista==='archivo' || PG.mes!==hoy.slice(0,7)){ PG.vista='calendario'; PG.mes=hoy.slice(0,7); PG.diaSel=hoy; pgRender(); }
       var g=$('pgGrupoLate'); if(g){ try{ g.scrollIntoView({ block:'start', behavior:'smooth' }); }catch(e){} } haptic(8);
     });
     $('pgSearch').addEventListener('input', function(){ PG.busqueda=this.value; pgRenderCal(); });
@@ -19162,7 +19175,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         +'.rot-firma{flex:none;display:flex;justify-content:space-between;align-items:center;gap:14px;background:#2C211E;border-bottom:3px solid #C9985F;padding:9px 20px;color:#F7F4EE;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
         +'.rot-logo img{height:50px;width:auto;display:block}.rot-logo b{font:600 22px Fraunces,Georgia,serif;color:#F7F4EE}'
         +'.rot-der{display:flex;align-items:center;gap:12px}.rot-der>b{font-size:25px;font-weight:700;line-height:1.1;letter-spacing:.02em}'
-        +'.rot-cinta{flex:none;display:flex;justify-content:center;align-items:center;gap:10px;background:#B86B53;color:#fff;font-size:15px;font-weight:700;letter-spacing:.2em;line-height:1;padding:8px 10px;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rot-cinta svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'
+        +'.rot-cinta{flex:none;display:flex;justify-content:center;align-items:center;gap:10px;background:#A04632;color:#fff;font-size:15px;font-weight:700;letter-spacing:.2em;line-height:1;padding:8px 10px;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rot-cinta svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'
         +'.rot-int{flex:1;min-height:0;padding:8px 24px 10px;display:flex;flex-direction:column}'
         +'.rot-cuerpo{flex:1;min-height:0;padding-top:2px;overflow:hidden}.rot-et{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#726559;margin-top:6px!important}'
         +'.rot-cuerpo p{overflow-wrap:anywhere}.rot-nombre{font-size:44px;font-weight:700;line-height:1.1;text-transform:uppercase}'

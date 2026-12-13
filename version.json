@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-11-71",
-  "servidor": "2026.10.95",
-  "fecha": "2026-12-11",
+  "app": "2026-12-12-72",
+  "servidor": "2026.10.96",
+  "fecha": "2026-12-12",
   "novedades": [
+    {
+      "titulo": "Pulido y correcciones",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "El descuento de las marcas ahora encuentra siempre la marca (con o sin tilde y en marcas con varias líneas) y al editar un pedido usa su fecha. En Pagos, los botones ya no quedan tapados ni se guarda dos veces. Los avisos al celular, los mensajes de WhatsApp con 1️⃣ 2️⃣ 3️⃣, los rótulos y los catálogos quedan corregidos. Requiere el servidor nuevo."
+    },
     {
       "titulo": "Descuento que dan las marcas",
       "icono": "rapido",
