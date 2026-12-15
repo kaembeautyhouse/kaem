@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-12-72';
+    const APP_VERSION = '2026-12-15-73';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -324,7 +324,7 @@
     })();
 
     // 1) URL /exec de tu implementacion de Apps Script (Web App · acceso: Cualquiera).
-    const API_URL = "https://script.google.com/macros/s/AKfycbxmXydJ_8gBqVZZ7rx8mCPZc5u80pyMj30o52I993rxdWotODEhTwwfEo05PNKf4OiiZA/exec";
+    const API_URL = "https://kaem-api.kaembeautyhouse.workers.dev";
 
     // 2) Shim transparente: google.script.run.withSuccessHandler(cb).withFailureHandler(cb).funcion(data)
     //    se traduce a un fetch POST hacia el backend. No requiere tocar el codigo de la app.
@@ -5804,7 +5804,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           <p class="cfg-hint" id="gsRelInfo"></p></div>
         <div class="field"><label class="lbl" for="gsFactura">Factura en PDF <span style="text-transform:none;letter-spacing:0;font-weight:400">(opcional)</span></label>
           <input id="gsFactura" type="file" accept="application/pdf,.pdf">
-          <p class="cfg-hint" id="gsFacturaInfo">Se guarda en tu Drive, en la carpeta «KAÉM · Facturas de compra». Máximo 6 MB.</p>
+          <p class="cfg-hint" id="gsFacturaInfo">Se guarda en la nube de KAÉM, junto al registro. Máximo 6 MB.</p>
           <p class="cfg-hint" id="gsFacturaVerBox" style="display:none"><a id="gsFacturaVer" href="#" target="_blank" rel="noopener">Ver la factura guardada</a></p></div>
       </div>
       <div class="cli-grid">
@@ -5955,7 +5955,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           <input id="pgNotas" type="text" autocomplete="off" placeholder="N° de cuenta, referencia, convenio… (opcional)"></div>
         <div class="field" id="pgFacturaBox"><label class="lbl" for="pgFactura">Factura en PDF <span style="text-transform:none;letter-spacing:0;font-weight:400">(opcional)</span></label>
           <input id="pgFactura" type="file" accept="application/pdf,.pdf">
-          <p class="cfg-hint" id="pgFacturaInfo">Se guarda en tu Drive, en la carpeta «KAÉM · Facturas de compra». Máximo 6 MB.</p>
+          <p class="cfg-hint" id="pgFacturaInfo">Se guarda en la nube de KAÉM, junto al registro. Máximo 6 MB.</p>
           <p class="cfg-hint" id="pgFacturaVerBox" style="display:none"><a id="pgFacturaVer" href="#" target="_blank" rel="noopener">Ver la factura guardada</a></p></div>
         <div class="field"><label class="lbl">Categoría</label>
           <div class="segmented segmented-3" id="pgCatSeg" role="group" aria-label="Categoría">
@@ -14083,8 +14083,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     }
     function pgFacturaPintar(){
       if(urlSegura_(PG.facturaUrl)){ $('pgFacturaVer').href=urlSegura_(PG.facturaUrl); $('pgFacturaVerBox').style.display='block'; } else $('pgFacturaVerBox').style.display='none';
-      $('pgFacturaInfo').textContent = PG.archivo ? ('📎 '+PG.archivo.nombre+' · '+Math.max(1,Math.round(PG.archivo.size/1024))+' KB · se guardará en tu Drive al tocar Guardar.')
-        : (PG.facturaUrl ? 'Ya hay una factura guardada. Si eliges otro PDF, reemplaza el enlace (el archivo anterior sigue en Drive).' : 'Se guarda en tu Drive, en la carpeta «KAÉM · Facturas de compra». Máximo 6 MB.');
+      $('pgFacturaInfo').textContent = PG.archivo ? ('📎 '+PG.archivo.nombre+' · '+Math.max(1,Math.round(PG.archivo.size/1024))+' KB · se guardará en la nube de KAÉM al tocar Guardar.')
+        : (PG.facturaUrl ? 'Ya hay una factura guardada. Si eliges otro PDF, reemplaza el enlace (el archivo anterior se conserva).' : 'Se guarda en la nube de KAÉM, junto al registro. Máximo 6 MB.');
     }
     /* Clase de pago: un toque arma categoría + tipo (Proveedor · Préstamo · Fijo · Otro) */
     var PG_PRE = { prov:{ cat:'Proveedores', tipo:'UNICO' }, prest:{ cat:'Préstamo', tipo:'CUOTAS' }, fijo:{ cat:'Personal', tipo:'RECURRENTE' }, otro:{ cat:'Personal', tipo:'UNICO' } };
@@ -14279,7 +14279,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       var fl=this.files && this.files[0]; PG.archivo=null;
       if(!fl){ pgFacturaPintar(); return; }
       if(!/pdf$/i.test(fl.name) && fl.type!=='application/pdf'){ toast('La factura debe ser un PDF.','error'); this.value=''; pgFacturaPintar(); return; }
-      if(fl.size>6*1024*1024){ toast('El PDF pesa más de 6 MB. Comprímelo o súbelo a mano a Drive.','error'); this.value=''; pgFacturaPintar(); return; }
+      if(fl.size>6*1024*1024){ toast('El PDF pesa más de 6 MB. Comprímelo e inténtalo de nuevo.','error'); this.value=''; pgFacturaPintar(); return; }
       pgLeerArchivo(fl, function(b64){ if(!b64){ toast('No se pudo leer el archivo.','error'); return; } PG.archivo={ nombre:fl.name, base64:b64, size:fl.size }; pgFacturaPintar(); });
     });
     $('pgDescPct').addEventListener('input', function(){ this.value=this.value.replace(/[^\d.,]/g,'').slice(0,5); if(parseFloat(this.value.replace(',','.'))>0) PG.sn='si'; pgCalcProv(); });
@@ -17075,8 +17075,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function gsFacturaPintar(){
       var ver=$('gsFacturaVerBox'), info=$('gsFacturaInfo');
       if(urlSegura_(GS.facturaUrl)){ $('gsFacturaVer').href=urlSegura_(GS.facturaUrl); ver.style.display='block'; } else ver.style.display='none';
-      info.textContent = GS.archivo ? ('📎 '+GS.archivo.nombre+' · '+Math.max(1,Math.round(GS.archivo.size/1024))+' KB · se guardará en tu Drive al tocar Guardar.')
-        : (GS.facturaUrl ? 'Ya hay una factura guardada. Si eliges otro PDF, reemplaza el enlace (el archivo anterior sigue en Drive).' : 'Se guarda en tu Drive, en la carpeta «KAÉM · Facturas de compra». Máximo 6 MB.');
+      info.textContent = GS.archivo ? ('📎 '+GS.archivo.nombre+' · '+Math.max(1,Math.round(GS.archivo.size/1024))+' KB · se guardará en la nube de KAÉM al tocar Guardar.')
+        : (GS.facturaUrl ? 'Ya hay una factura guardada. Si eliges otro PDF, reemplaza el enlace (el archivo anterior se conserva).' : 'Se guarda en la nube de KAÉM, junto al registro. Máximo 6 MB.');
     }
     function gsFin(msg){
       toast('✓ '+msg,'success'); beep('success'); haptic(15); $('gsModal').classList.remove('show'); window.__finTs=0; gsCargar(true);
@@ -17166,7 +17166,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         var fl=this.files && this.files[0]; GS.archivo=null;
         if(!fl){ gsFacturaPintar(); return; }
         if(!/pdf$/i.test(fl.name) && fl.type!=='application/pdf'){ toast('La factura debe ser un PDF.','error'); this.value=''; gsFacturaPintar(); return; }
-        if(fl.size>6*1024*1024){ toast('El PDF pesa más de 6 MB. Comprímelo o súbelo a mano a Drive.','error'); this.value=''; gsFacturaPintar(); return; }
+        if(fl.size>6*1024*1024){ toast('El PDF pesa más de 6 MB. Comprímelo e inténtalo de nuevo.','error'); this.value=''; gsFacturaPintar(); return; }
         gsLeerArchivo(fl, function(b64){ if(!b64){ toast('No se pudo leer el archivo.','error'); return; } GS.archivo={ nombre:fl.name, base64:b64, size:fl.size }; gsFacturaPintar(); });
       });
       $('gsDescOtro').addEventListener('input', function(){
@@ -19476,7 +19476,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function bexFotosHTML(o){
       if(bexSoloBodega() || !o || !o.fotosEmpaque) return '';
       var f; try{ f = JSON.parse(o.fotosEmpaque); }catch(e){ return ''; }
-      f = (f || []).filter(function(x){ return /^https:\/\/(drive|docs)\.google\.com\//.test(String(x.url||'')); });
+      f = (f || []).filter(function(x){ return /^https:\/\/((drive|docs)\.google\.com|kaem-api\.kaembeautyhouse\.workers\.dev\/archivo)\//.test(String(x.url||'')); });
       if(!f.length) return '';
       return '<div class="hd-original"><b>Fotos del empaque</b><small>'+f.map(function(x){ return '<a href="'+safe(x.url)+'" target="_blank" rel="noopener noreferrer">Foto '+safe(x.n)+'</a>'+(x.ts?' ('+safe(String(x.ts).slice(5,16))+')':''); }).join(' · ')+'</small></div>';
     }

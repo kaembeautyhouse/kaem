@@ -3,7 +3,7 @@
 (function(){
   'use strict';
   var KC = window.KC = {};
-  KC.API_URL = "https://script.google.com/macros/s/AKfycbxmXydJ_8gBqVZZ7rx8mCPZc5u80pyMj30o52I993rxdWotODEhTwwfEo05PNKf4OiiZA/exec";
+  KC.API_URL = "https://kaem-api.kaembeautyhouse.workers.dev";
   var $ = KC.$ = function(id){ return document.getElementById(id); };
   KC.cop = function(n){ return '$' + Math.round(n||0).toLocaleString('es-CO'); };
   var esc = KC.esc = function(v){ return String(v==null?'':v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };

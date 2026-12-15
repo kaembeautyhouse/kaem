@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-12-72",
-  "servidor": "2026.10.96",
-  "fecha": "2026-12-12",
+  "app": "2026-12-15-73",
+  "servidor": "2026.12.01-v2",
+  "fecha": "2026-12-15",
   "novedades": [
+    {
+      "titulo": "Servidor nuevo, más rápido",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "La app ahora trabaja con un servidor nuevo (Supabase y Cloudflare) en vez de Google Sheets. Todo debería responder bastante más rápido. Las facturas y fotos de empaque nuevas se guardan en ese servidor."
+    },
     {
       "titulo": "Pulido y correcciones",
       "icono": "rapido",
