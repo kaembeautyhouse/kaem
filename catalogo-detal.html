@@ -145,6 +145,7 @@
   .p-mk{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--suave)}
   .p-nom{margin:4px 0 8px;font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1}
   .p-fila{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .p-enlace{display:flex;justify-content:flex-start;margin:12px 0 2px}
   .p-precio{font-family:var(--sans);font-size:26px}
   .p-etq{font-size:12px;padding:5px 12px;border-radius:999px;background:rgba(143,160,142,.2);color:var(--salvia-txt)}
   .p-etq.pocas{background:rgba(184,107,83,.14);color:var(--terracota-txt)}
@@ -559,6 +560,18 @@
     else if(PASO==='datos' && HOJAS.some(function(h){ return h.id==='hBolsa'; })) pintarBolsa();
   }
   function abrirDesdeEnlace(){
+    // ?p=SKU (enlace directo copiado desde el catálogo): lleva a la tarjeta y abre el producto
+    var p = KC.SKU_ENLACE;
+    if(p && VAR[p]){
+      var g = VAR[p].g; KC.olvidarEnlace(); TONO_SEL[g.id] = p;
+      var pos = ORDEN_LISTA.indexOf(g);
+      if(pos >= MOSTRADOS){ MOSTRADOS = pos + 1; }
+      pintar(false);
+      var card = document.querySelector('.card[data-gi="'+g.i+'"]');
+      if(card){ try{ card.scrollIntoView({ block:'center' }); }catch(e){} }
+      setTimeout(function(){ abrirProducto(g.i, p); }, 300);
+      return;
+    }
     var m = /[#&]s=([^&]+)/.exec(location.hash || ''); if(!m) return;
     var s = decodeURIComponent(m[1]); if(VAR[s]) setTimeout(function(){ abrirProducto(VAR[s].g.i, s); }, 250);
   }
@@ -686,6 +699,7 @@
         }).join('')+'</div>':'')
       +'<div class="lbl"><span>Cantidad</span><b id="hpDisp"></b></div><div class="cant"><div class="paso"><button type="button" data-q="-1" aria-label="Menos">−</button><b id="hpQ">'+PROD.cant+'</b><button type="button" data-q="1" aria-label="Más">+</button></div>'
       +(enBolsa?'<span class="tn" id="hpEnBolsa" style="margin-left:10px;font-size:13px;color:var(--salvia-txt)">✓ '+enBolsa+(enBolsa===1?' unidad':' unidades')+' en tu bolsa</span>':'<span id="hpEnBolsa"></span>')+'</div>'
+      +'<div class="p-enlace">'+KC.botonEnlace(PROD.sku)+'</div>'
       +'<div class="ficha" id="ficha">'+(g.ficha?'<div class="cargando-ficha"><div style="width:70%"></div><div></div><div style="width:85%"></div></div>':'')+'</div>'
       +'<details class="garantias"><summary class="g-t">Envíos, pago y pedido</summary><div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span>Envío <b>gratis en Bucaramanga y área metropolitana'+(CAT.envio.amGratis?'':' desde '+cop(CAT.envio.localGratisDesde||0))+'</b> y al resto del país desde '+cop(CAT.envio.gratisDesde)+'. Si no llegas, flete fijo de '+cop(CAT.envio.tarifa)+'.</span></div>'
       +(KC.ofActiva()?'<div><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span><b>'+esc(KC.ofActiva().nombre||'Descuento')+': '+(KC.ofActiva().pct?KC.ofActiva().pct+'% de descuento':'descuentos por marca')+'</b>'+(KC.ofActiva().minimo>0?' en compras desde '+cop(KC.ofActiva().minimo):(KC.ofActiva().pct?' en toda la tienda':''))+(KC.ofPct(KC.ofRef(g,v))!==(KC.ofActiva().pct||0)?' · este producto lleva <b>'+(KC.ofPct(KC.ofRef(g,v))||'0')+'%</b>':'')+'.</span></div>':'')

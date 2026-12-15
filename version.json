@@ -1,8 +1,32 @@
 {
-  "app": "2026-12-16-77",
+  "app": "2026-12-16-78",
   "servidor": "2026.12.01-v2",
   "fecha": "2026-12-16",
   "novedades": [
+    {
+      "titulo": "Estadísticas con datos reales",
+      "icono": "precio",
+      "para": [
+        "equipo"
+      ],
+      "texto": "Ventas: elige Este mes, 90 días o Todo, mira la evolución de los últimos 6 meses y lo más importante del negocio. Rentabilidad: cuánto deja cada nivel de precio (Distribuidor, Mayorista, Detal). Inventario: el capital real en bodega por marca y la clasificación A · B · C · Sin ventas con filtro. Clientes: grupos VIP, Recurrentes y Nuevos, y la lista de quienes llevan más de 45 días sin comprar, con botón para escribirles."
+    },
+    {
+      "titulo": "Foto del producto desde la app",
+      "icono": "diseno",
+      "para": [
+        "equipo"
+      ],
+      "texto": "En Editar producto ahora está «Subir foto»: elige una foto del celular y queda guardada en la nube de KAÉM, ya reducida para que cargue rápido. La miniatura cambia al instante en Consultar, Pedidos y la vitrina. Al crear un producto nuevo, el aviso ofrece subirle la foto de una vez."
+    },
+    {
+      "titulo": "Enlace directo a cada producto",
+      "icono": "pedido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "En los catálogos, al abrir un producto aparece «Copiar enlace». Quien abra ese enlace llega directo a ese producto, sin buscarlo."
+    },
     {
       "titulo": "Estado y errores más claros",
       "icono": "rapido",

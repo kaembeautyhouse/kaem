@@ -139,3 +139,9 @@ html.bv-abierta,html.bv-abierta body{overflow:hidden}
 .sk{aspect-ratio:3/4.3;border-radius:20px;background:linear-gradient(90deg,var(--arena),#F1ECE3,var(--arena));background-size:220% 100%;animation:skBrillo 1.5s ease-in-out infinite}
 @keyframes skBrillo{0%{background-position:120% 0}100%{background-position:-120% 0}}
 @media(prefers-reduced-motion:reduce){.sk{animation:none}}
+/* Botón discreto «Copiar enlace» del producto (enlace directo ?k=…&p=SKU) */
+.btn-enlace{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border-radius:999px;background:transparent;border:1px solid var(--arena);color:var(--suave);font:inherit;font-size:13.5px;letter-spacing:.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s var(--ease-out),border-color .2s,color .2s}
+.btn-enlace svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){ .btn-enlace:hover{border-color:var(--piedra);color:var(--espresso)} }
+.btn-enlace:active{transform:scale(.96)}
+.btn-enlace .ok{color:var(--salvia-txt);font-weight:500}

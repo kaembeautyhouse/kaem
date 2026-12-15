@@ -120,7 +120,8 @@
     copiar: svgT('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'),
     lupa: svgT('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>'),
     x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-    info: svgT('<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6"/>')
+    info: svgT('<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6"/>'),
+    enlace: svgT('<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>')
   };
   /* Botón × para borrar la búsqueda (44×44). Se muestra solo cuando hay texto. */
   KC.limpiadorBusqueda = function(inputId){
@@ -147,6 +148,20 @@
   KC.sinTildes = function(t){ return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); };
   KC.pausa = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
   KC.CLAVE = (new URLSearchParams(location.search).get('k') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 40);
+  /* Enlace directo a un producto: ?k=CLAVE&p=SKU abre el catálogo en ese producto */
+  KC.SKU_ENLACE = String(new URLSearchParams(location.search).get('p') || '').trim().slice(0, 60);
+  KC.enlaceProducto = function(sku){ return location.origin + location.pathname + '?k=' + encodeURIComponent(KC.CLAVE) + '&p=' + encodeURIComponent(sku); };
+  /* Una vez abierto el producto del enlace, se quita «p» de la dirección (al recargar no se vuelve a abrir solo) */
+  KC.olvidarEnlace = function(){
+    if(!KC.SKU_ENLACE) return; KC.SKU_ENLACE = '';
+    try{ var u = new URL(location.href); u.searchParams.delete('p'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }catch(e){}
+  };
+  KC.botonEnlace = function(sku, clase){ return '<button type="button" class="'+(clase||'btn-enlace')+'" data-enlace="'+KC.esc(sku)+'" aria-label="Copiar el enlace directo a este producto">'+KC.ICO.enlace+'<span>Copiar enlace</span></button>'; };
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-enlace]'); if(!b) return;
+    e.preventDefault(); e.stopPropagation();
+    KC.copiar(KC.enlaceProducto(b.getAttribute('data-enlace')), b.querySelector('span') || b, '¡Enlace copiado!');
+  }, true);
 
   /* ——— Servidor (Apps Script): reintentos con espera; el pedido lleva llave para que NUNCA se duplique ——— */
   KC.api = function(action, data, idem){

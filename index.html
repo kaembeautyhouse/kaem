@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-16-77';
+    const APP_VERSION = '2026-12-16-78';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -2803,6 +2803,44 @@
     :root.theme-dark .bi-tab.on,:root.theme-dark .bi-fil .chip.on{background:#F2E9DF;color:#1C1714;border-color:#F2E9DF}
     @media (max-width:380px){ .bi-hero{flex-direction:column;align-items:stretch}.bi-gauge{flex:none;margin:0 auto}.bi-kpi b{font-size:19px} }
 
+
+    /* ═══ Estadísticas con datos reales (app 78): evolución, nivel de precio, capital y segmentos ═══ */
+    .st-per{margin:2px 0 12px}
+    .st-evo{margin-bottom:6px}
+    .st-evo-t small{color:var(--texto-suave);font-size:11px}
+    .st-evo-t .pos{color:var(--salvia-txt)} .st-evo-t .neg{color:var(--rojo-txt)}
+    .st-niv{display:grid;gap:8px;margin-bottom:6px}
+    .st-niv-c{background:var(--blanco);border:1px solid var(--linea);border-radius:14px;padding:11px 13px}
+    .st-niv-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+    .st-niv-t span{color:var(--texto-suave);font-size:12px}
+    .st-niv-c .inv-marca-bar{margin:7px 0 8px}
+    .st-niv-v{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--texto-suave)}
+    .st-niv-v b{color:var(--espresso);font-variant-numeric:tabular-nums} .st-niv-v b.late{color:var(--rojo-txt)}
+    .st-cap .st-cap-top{display:flex;flex-direction:column;gap:2px;margin:2px 2px 12px}
+    .st-cap .st-cap-top b{font-family:'Fraunces',serif;font-size:26px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+    .st-cap .st-cap-top span{color:var(--texto-suave);font-size:12.5px}
+    .st-cap .inv-marca{border:0;border-bottom:.5px solid var(--linea);border-radius:0;padding:8px 2px;margin:0}
+    .st-cap .inv-marca:last-of-type{border-bottom:0}
+    .st-cap .inv-marca-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+    .st-cap .inv-marca-top span{color:var(--texto-suave);font-size:12px;font-variant-numeric:tabular-nums}
+    .st-cap .inv-marca-bar{margin:6px 0 0}
+    .cli-segs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+    @media (min-width:700px){ .cli-segs{grid-template-columns:repeat(4,minmax(0,1fr))} }
+    .cli-seg{background:var(--blanco);border:1px solid var(--linea);border-radius:16px;padding:12px 13px;display:flex;flex-direction:column;gap:2px;min-width:0;border-top:3px solid var(--piedra,#C2B6A6)}
+    .cli-seg b{font-family:'Fraunces',serif;font-size:24px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+    .cli-seg span{font-weight:600;font-size:13.5px}
+    .cli-seg small{color:var(--texto-suave);font-size:11.5px;line-height:1.35}
+    .cli-seg-ok{border-top-color:var(--salvia-txt)} .cli-seg-bien{border-top-color:var(--terracota)} .cli-seg-late{border-top-color:var(--rojo-txt)}
+    /* Foto del producto en Editar producto (app 78) */
+    .ef-foto{display:flex;align-items:center;gap:12px;background:var(--blanco);border:1px solid var(--linea);border-radius:16px;padding:10px 12px;margin:0 0 14px}
+    .ef-foto-img{width:56px;height:56px;flex-shrink:0;border-radius:12px;background:var(--crema-2);overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
+    .ef-foto-img img{width:100%;height:100%;object-fit:cover;display:block}
+    .ef-foto-img img.ef-subiendo{opacity:.55;filter:saturate(.6)}
+    .ef-foto-img .fv-ico svg{width:24px;height:24px;stroke:var(--texto-suave);fill:none;stroke-width:1.6}
+    .ef-foto-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+    .ef-foto-txt b{font-size:14px} .ef-foto-txt small{color:var(--texto-suave);font-size:12px;line-height:1.35}
+    .ef-foto-btn{flex-shrink:0;min-height:40px;padding:0 14px;margin:0}
+    .ef-foto-btn:disabled{opacity:.6}
     /* ═══════════════════════════════════════════════════════════════════════
        HUB · panel de control central + barra única
        Soft Luxury / Atelier: neutros cálidos, bordes suaves, sombras difusas,
@@ -5362,6 +5400,12 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       <h3>Editar producto</h3>
       <p class="ssku" id="editSku"></p>
       <button class="btn-ghost" id="editSkuBtn" type="button" style="width:100%;margin:-4px 0 12px;min-height:40px">✎ Cambiar SKU (también en el historial)</button>
+      <div class="ef-foto" id="editFotoBox">
+        <div class="ef-foto-img" id="editFotoImg" aria-hidden="true"></div>
+        <div class="ef-foto-txt"><b>Foto del producto</b><small id="editFotoEstado">Se ve en Pedidos, la vitrina y los catálogos.</small></div>
+        <button class="btn-ghost ef-foto-btn" id="editFotoBtn" type="button">Subir foto</button>
+        <input id="editFotoInput" type="file" accept="image/*" hidden>
+      </div>
       <div class="ep-cols"><div class="ep-colA">
       <div class="field" id="fe-producto">
         <label class="lbl" for="editProducto">Nombre</label>
@@ -9439,7 +9483,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       beep('success'); haptic(20);
       if(res.creados!==undefined){
         // Alta con esquema de variantes (1 producto o N tonos)
-        toast(res.message||((res.creados)+' registro(s) guardado(s).'),'success'); shopOfrecerTrasRegistro(res);
+        toast(res.message||((res.creados)+' registro(s) guardado(s).'),'success'); if(!(AJUSTES&&AJUSTES.shopifyActivo)) fotoOfrecerTrasRegistro(res); shopOfrecerTrasRegistro(res);
       } else {
         toast((res.status==='created'?'Registrado · ':'Stock actualizado · ')+res.sku+' · Total '+res.stock,'success');
       }
@@ -9458,7 +9502,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     var editSkuKey='';
     function openEdit(sku, modoInicial){
       var p=findProduct(sku); if(!p){ toast('No se encontró ese producto. Actualiza el catálogo e intenta de nuevo.','error'); return; }
-      editSkuKey=p.sku; try{ shopReiniciar(); }catch(e){}
+      editSkuKey=p.sku; try{ shopReiniciar(); }catch(e){} try{ fotoEditPintar(p); }catch(e){}
       $('editSku').textContent='SKU · '+p.sku+(p.tono?('  ·  '+p.tono):'');
       $('editProducto').value=p.producto||''; $('editTono').value=p.tono||'';
       fillBrandSelect($('editMarca')); $('editMarca').value=p.marca||'';
@@ -15339,6 +15383,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
                    mensajes:WA_MSGS, mensaje:waMensaje, llenar:waLlenar, numero:waNumero },
       documentos:{ remision:descargarPDFRemision, enviar:enviarPDFCliente, recibo:function(id,i){ prepararRecibo(id, i==null?-1:i, generarReciboPago); } },
       ui:        { tab:switchTab, toast:toast, vibrar:haptic, beep:beep },
+      fotos:     { editar:openEdit, elegir:fotoElegir, ofrecer:fotoOfrecerTrasRegistro },
       packing:   { estado:PACK, cargar:packCargarPendientes, seleccionar:packSeleccionar,
                    procesar:packProcesar, resumen:packResumen, finalizar:packFinalizar,
                    sonido:packSonido, vibrar:packVibrar },
@@ -16475,21 +16520,6 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     }
 
     /* Gráfico de barras: historial (sólido) + proyección (claro, con rango) */
-    function biGraficoSemanas(hist, proy){
-      var W=340, H=150, base=122, top=14, n=hist.length+proy.length, bw=14, gap=(W-24-n*bw)/(n-1);
-      var mx=1; hist.forEach(function(x){ mx=Math.max(mx,x.ventas); }); proy.forEach(function(x){ mx=Math.max(mx,x.alto); });
-      var y=function(v){ return base-(base-top)*v/mx; }, s='<svg viewBox="0 0 '+W+' '+H+'" class="bi-chart" role="img" aria-label="Ventas por semana: historial y proyección">';
-      s+='<line class="bi-axis" x1="8" y1="'+base+'" x2="'+(W-8)+'" y2="'+base+'"/>';
-      var all=hist.map(function(x){ return {t:'h',d:x.desde,v:x.ventas}; }).concat(proy.map(function(x){ return {t:'p',d:x.desde,v:x.ventas,lo:x.bajo,hi:x.alto}; }));
-      all.forEach(function(b,i){
-        var x=12+i*(bw+gap), yy=y(b.v);
-        s+='<rect class="'+(b.t==='h'?'bi-bh':'bi-bp')+'" x="'+x.toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+bw+'" height="'+Math.max(1,base-yy).toFixed(1)+'" rx="3"/>';
-        if(b.t==='p'){ var cx=x+bw/2; s+='<line class="bi-whisk" x1="'+cx+'" y1="'+y(b.hi).toFixed(1)+'" x2="'+cx+'" y2="'+y(b.lo).toFixed(1)+'"/>'; }
-        if(i%4===0||i===hist.length) s+='<text class="bi-tx" x="'+(x+bw/2).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+safe(b.d)+'</text>';
-      });
-      var xs=12+hist.length*(bw+gap)-gap/2; s+='<line class="bi-hoy" x1="'+xs.toFixed(1)+'" y1="'+(top-6)+'" x2="'+xs.toFixed(1)+'" y2="'+base+'"/><text class="bi-tx" x="'+(xs+4).toFixed(1)+'" y="'+(top)+'">hoy →</text>';
-      return s+'</svg>';
-    }
     function biGraficoCaja(sem){
       var W=340, H=110, n=sem.length, bw=22, gap=(W-24-n*bw)/(n-1), mid=62, esc=0;
       sem.forEach(function(x){ esc=Math.max(esc,Math.abs(x.neto),Math.abs(x.acumulado)); }); esc=esc||1;
@@ -16502,29 +16532,82 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       });
       return s+'<polyline class="bi-linea" points="'+pts.join(' ')+'"/></svg>';
     }
+    /* ═══ VENTAS (datos reales del servidor: proyección del mes + obtenerEstadisticas: periodos, serie de 6 meses e insights) ═══ */
     function biVistaProy(d){
-      var P=d.proyeccion, M=P.mes, h='';
+      var P=(d&&d.proyeccion)||{}, M=P.mes||{}, h='';
+      var rest=Number(M.diasRestantes)||0;
       h+='<div class="bi-kpis">'
-        + biKpi('Vendido este mes', abrevCop(M.vendido), biPl(M.pedidos,'pedido','pedidos')+' · '+(M.diasRestantes===0?'último día':(M.diasRestantes===1?'falta 1 día':'faltan '+M.diasRestantes+' días')))
-        + biKpi('Cierre proyectado', abrevCop(M.cierre), 'Rango '+abrevCop(M.bajo)+' – '+abrevCop(M.alto))
+        + biKpi('Vendido este mes', abrevCop(Number(M.vendido)||0), biPl(Number(M.pedidos)||0,'pedido','pedidos')+' · '+(rest===0?'último día':(rest===1?'falta 1 día':'faltan '+rest+' días')))
+        + biKpi('Cierre proyectado', abrevCop(Number(M.cierre)||0), (M.bajo!=null&&M.alto!=null)?('Rango '+abrevCop(Number(M.bajo)||0)+' – '+abrevCop(Number(M.alto)||0)):'')
         +'</div>';
-      var V=ST_R&&ST_R.ventas;
-      if(V) h+='<div class="bi-kpis">'
-        + biKpi('Ticket promedio', cop(V.ticket), (V.pedidosMes||0)+' pedidos este mes')
-        + biKpi('Últimos 7 días', abrevCop(V.semana), V.semanaAnterior?('<span class="st-delta '+(V.variacionSemana>=0?'up':'down')+'">'+(V.variacionSemana>=0?'▲ +':'▼ ')+V.variacionSemana+' %</span> vs. semana anterior'):('hoy '+abrevCop(V.hoy)))
+      if(M.meta>0){ var pc=Math.min(100,Math.round(100*(Number(M.vendido)||0)/M.meta)), pp=Math.min(100,Number(M.metaPct)||0);
+        h+='<div class="st-meta"><div class="st-meta-top"><span>Proyección vs. meta</span><b>'+(Number(M.metaPct)||0)+' %</b></div><div class="st-meta-bar"><div class="st-meta-fill" style="width:'+pc+'%"></div><div class="st-meta-proy" style="left:'+pp+'%"></div></div>'
+          +'<div class="st-meta-sub"><span>Meta '+cop(M.meta)+'</span><span>'+((Number(M.cierre)||0)>=M.meta?'En camino de cumplirla':'Faltarían '+cop(M.meta-(Number(M.cierre)||0)))+'</span></div></div>'; }
+      h+= ST_R ? stVentasHtml(ST_R) : stEspera();
+      var hz=(P.horizontes||[]).filter(function(x){ return x && (x.estimado!=null || x.ventas!=null); });
+      if(hz.length) h+='<p class="st-sec-tit">Próximos 30, 60 y 90 días</p><div class="bi-hz">'+hz.map(function(x){
+        return '<div class="bi-hz-c"><span>'+safe(x.etiqueta||(x.dias+' días'))+'</span><b>'+abrevCop(Number(x.estimado!=null?x.estimado:x.ventas)||0)+'</b><small>Ventas estimadas</small></div>'; }).join('')+'</div>';
+      var T=P.tendencia||{}, et=String(T.etiqueta||''), mp=T.mensualPct!=null?T.mensualPct:null;
+      var chips=[];
+      if(et) chips.push('<span class="bi-chip '+(/alza/i.test(et)?'ok':(/baja/i.test(et)?'late':''))+'">Tendencia: '+safe(et)+(mp!=null?(' ('+(mp>=0?'+':'')+biDec(mp)+' % vs. mes anterior)'):'')+'</span>');
+      if(P.confianza) chips.push('<span class="bi-chip">Confianza: '+safe(P.confianza)+'</span>');
+      if(chips.length) h+='<div class="bi-chips">'+chips.join('')+'</div>';
+      if(d && d.supuestos && d.supuestos.length) h+='<details class="bi-sup"><summary>¿Cómo se calcula?</summary><ul>'+d.supuestos.map(function(x){ return '<li>'+safe(x)+'</li>'; }).join('')+'</ul></details>';
+      return h;
+    }
+    var ST_MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+    function stEtiquetaMes(x){ if(x.etiqueta) return x.etiqueta; var c=String(x.clave||x.mes||''); var m=+c.slice(5,7); return m?ST_MES[m-1]+' '+c.slice(2,4):c; }
+    function stVentasHtml(r){
+      var h='<div id="stRank">'+stRankHtml(r)+'</div>';
+      var S=(r.rentabilidad&&r.rentabilidad.serie)||[];
+      if(S.length){
+        var mx=Math.max.apply(null, S.map(function(x){ return Number(x.ventas)||0; }).concat([1]));
+        h+='<p class="st-sec-tit">Evolución · últimos 6 meses</p><div class="bi-card">'
+          +'<div class="rent-serie st-evo" role="img" aria-label="Ventas de los últimos 6 meses">'+S.map(function(x,i){
+            var v=Number(x.ventas)||0, hh=Math.max(3, Math.round(64*v/mx));
+            return '<div class="rs-col'+(i===S.length-1?' hoy':'')+'" title="'+safe(stEtiquetaMes(x))+': '+cop(v)+'"><span class="rs-v">'+(v?abrevCop(v):'')+'</span><span class="rs-bar" style="height:'+hh+'px"></span><span class="rs-m">'+safe(stEtiquetaMes(x).split(' ')[0])+'</span></div>';
+          }).join('')+'</div>'
+          +'<div class="bi-tabla st-evo-t"><div class="bi-tr bi-th"><span>Mes</span><span>Ventas</span><span>Ganancia</span><span>Margen</span></div>'
+          +S.slice().reverse().map(function(x){ var g=Number(x.ganancia)||0;
+            return '<div class="bi-tr"><span>'+safe(stEtiquetaMes(x))+'<small> · '+biPl(Number(x.pedidos)||0,'ped.','ped.')+'</small></span><span>'+abrevCop(Number(x.ventas)||0)+'</span><span class="'+(g<0?'neg':'pos')+'">'+abrevCop(g)+'</span><span>'+biDec(Number(x.margenPct)||0)+' %</span></div>'; }).join('')
+          +'</div></div>';
+      }
+      var I=(r.insights||[]).map(function(x){ return typeof x==='string' ? { texto:x } : (x||{}); }).filter(function(x){ return x.texto; });
+      if(I.length) h+='<p class="st-sec-tit">Lo más importante</p>'+I.slice(0,6).map(function(x){
+        var t=x.tipo==='urgente'?'urgente':(x.tipo==='alerta'?'alerta':(x.tipo==='bien'?'bien':'info'));
+        return '<div class="st-ins st-ins-'+t+'"><span class="ic" aria-hidden="true">'+({ urgente:'⚠️', alerta:'⏳', bien:'✅', info:'💡' })[t]+'</span><span>'+safe(x.texto)+'</span></div>'; }).join('');
+      return h;
+    }
+    var ST_PERIODO='mes', ST_R=null;
+    var ST_PER_TXT={ mes:'Este mes', d90:'90 días', todo:'Todo' };
+    /* Selector de periodo real (Este mes · 90 días · Todo): resumen, más vendidos y ventas por marca de ese periodo */
+    function stRankHtml(r){
+      var Ps=r.periodos||{}, P=Ps[ST_PERIODO]; if(!P) return '';
+      var h='<div class="st-chips st-per" role="tablist" aria-label="Periodo">'+['mes','d90','todo'].map(function(k){
+        return '<button type="button" role="tab" aria-selected="'+(k===ST_PERIODO)+'" class="st-chip'+(k===ST_PERIODO?' on':'')+'" data-per="'+k+'">'+ST_PER_TXT[k]+'</button>'; }).join('')+'</div>';
+      var gan=Number(P.ganancia)||0;
+      h+='<div class="bi-kpis">'
+        + biKpi('Ventas', abrevCop(Number(P.ventas)||0), biPl(Number(P.pedidos)||0,'pedido','pedidos'))
+        + biKpi('Ticket promedio', abrevCop(Number(P.ticket)||0), 'por pedido')
+        + biKpi('Ganancia', (gan<0?'− ':'')+abrevCop(Math.abs(gan)), 'Margen '+biDec(Number(P.margenPct)||0)+' %', gan<0?'late':'')
         +'</div>';
-      if(M.meta>0){ var pc=Math.min(100,Math.round(100*M.vendido/M.meta)), pp=Math.min(100,M.metaPct);
-        h+='<div class="st-meta"><div class="st-meta-top"><span>Proyección vs. meta</span><b>'+M.metaPct+' %</b></div><div class="st-meta-bar"><div class="st-meta-fill" style="width:'+pc+'%"></div><div class="st-meta-proy" style="left:'+pp+'%"></div></div>'
-          +'<div class="st-meta-sub"><span>Meta '+cop(M.meta)+'</span><span>'+(M.cierre>=M.meta?'En camino de cumplirla':'Faltarían '+cop(M.meta-M.cierre))+'</span></div></div>'; }
-      h+='<p class="st-sec-tit">Ventas por semana · últimas 8 y próximas 8</p><div class="bi-card">'+biGraficoSemanas(P.historial, P.semanas)
-        +'<p class="bi-leyenda"><i class="bi-sw h"></i> Real <i class="bi-sw p"></i> Proyectado <i class="bi-sw w"></i> Rango probable (80 %)</p></div>';
-      h+='<p class="st-sec-tit">Próximos 30, 60 y 90 días</p><div class="bi-hz">'+P.horizontes.map(function(x){
-        return '<div class="bi-hz-c"><span>'+x.dias+' días</span><b>'+abrevCop(x.ventas)+'</b><small>'+abrevCop(x.bajo)+' – '+abrevCop(x.alto)+'</small><em>Ganancia ≈ '+abrevCop(x.ganancia)+'</em></div>'; }).join('')+'</div>';
-      var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'], mejor=0, peor=0; P.estacionalidad.forEach(function(f,i){ if(f>P.estacionalidad[mejor]) mejor=i; if(f<P.estacionalidad[peor]) peor=i; });
-      h+='<div class="bi-chips"><span class="bi-chip '+(P.tendencia.etiqueta==='creciendo'?'ok':(P.tendencia.etiqueta==='cayendo'?'late':''))+'">Tendencia: '+P.tendencia.etiqueta+' ('+(P.tendencia.semanalPct>=0?'+':'')+P.tendencia.semanalPct+' % por semana)</span>'
-        +'<span class="bi-chip">Mejor día: '+DIAS[mejor]+'</span><span class="bi-chip">Día más flojo: '+DIAS[peor]+'</span><span class="bi-chip">Confianza: '+safe(P.confianza)+'</span></div>';
-      h+=ST_R ? ('<div id="stRank">'+stRankHtml(ST_R)+'</div>') : stEspera();
-      h+='<details class="bi-sup"><summary>¿Cómo se calcula?</summary><ul>'+d.supuestos.map(function(x){ return '<li>'+safe(x)+'</li>'; }).join('')+'</ul></details>';
+      var TP=P.topProductos||[];
+      if(TP.length){
+        h+='<p class="st-sec">Más vendidos</p>';
+        var max=Number(TP[0].unidades)||1;
+        TP.slice(0,10).forEach(function(p,i){
+          h+=stFila(i, p.producto||p.nombre||p.sku, (p.sku?p.sku:'')+(p.ventas!=null?(' · '+abrevCop(Number(p.ventas)||0)):''), biMil(p.unidades)+' un.', Math.round(((Number(p.unidades)||0)/max)*100));
+        });
+      } else h+='<p class="st-vacio">No hay ventas en este periodo.</p>';
+      var PM=P.porMarca||[];
+      if(PM.length){
+        h+='<p class="st-sec">Ventas por marca</p>';
+        var maxM=Number(PM[0].ventas)||1;
+        PM.slice(0,8).forEach(function(m,i){
+          var v=Number(m.ventas)||0, c=Number(m.costo)||0, mg=v>0?Math.round(1000*(v-c)/v)/10:null;
+          h+=stFila(i, m.marca, biMil(m.unidades)+' unidades'+(mg!=null&&c>0?(' · margen '+biDec(mg)+' %'):''), abrevCop(v), Math.round((v/maxM)*100));
+        });
+      }
       return h;
     }
     /* Proyección de caja a 8 semanas: entra (ventas + cartera) contra lo que sale (pagos y gastos corrientes). Con la caja calculada en Ajustes arranca del saldo real. */
@@ -16545,59 +16628,117 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       return h;
     }
     var BI_EST = { quiebre:['Agotado','late'], critico:['Se acaba','late'], bajo:['Bajo','soon'], exceso:['Exceso','soon'], dormido:['Dormido','dorm'], estrella:['Estrella','ok'], sano:['Sano','ok'], agotado:['Sin stock','dorm'] };
+    /* ABC: la del servidor si trae datos; si viene en cero, se calcula aquí con la ganancia de 90 días (A = 80 %, B = 15 %, C = 5 %) */
+    function biAbc(R){
+      var P=(R&&R.productos)||[], s=R&&R.abc||{}, num=function(v){ return typeof v==='object'&&v ? Number(v.n)||0 : Number(v)||0; };
+      var servidor = P.some(function(p){ return p.abc==='A'||p.abc==='B'||p.abc==='C'; }) && (num(s.A)+num(s.B)+num(s.C))>0;
+      var mapa={};
+      if(servidor) P.forEach(function(p){ mapa[p.sku]=p.abc||'sinVentas'; });
+      else {
+        var con=P.filter(function(p){ return (Number(p.ganancia90)||0)>0; }).sort(function(a,b){ return b.ganancia90-a.ganancia90; });
+        var tot=con.reduce(function(a,p){ return a+Number(p.ganancia90); },0), acc=0;
+        P.forEach(function(p){ mapa[p.sku]='sinVentas'; });
+        con.forEach(function(p){ acc+=Number(p.ganancia90); var pc=tot>0?acc/tot:1; mapa[p.sku]= pc<=0.8||acc===Number(p.ganancia90) ? 'A' : (pc<=0.95?'B':'C'); });
+      }
+      var n={ A:0, B:0, C:0, sinVentas:0 }; P.forEach(function(p){ n[mapa[p.sku]]++; });
+      return { de:function(p){ return mapa[p.sku]||'sinVentas'; }, n:n };
+    }
+    var BI_ABC_TXT={ A:'A', B:'B', C:'C', sinVentas:'Sin ventas' };
     function biVistaInv(d){
-      var R=d.rotacion, S=R.resumen, h='';
+      var R=(d&&d.rotacion)||{}, S=R.resumen||{}, P=R.productos||[], h='';
+      var gm=Number(S.gmroi)||0;
       h+='<div class="bi-kpis">'
-        + biKpi('Días de inventario', S.diasInventario==null?'—':S.diasInventario+' d', 'Rotas '+biDec(S.rotacionAnual)+' veces al año')
-        + biKpi('Retorno por $1 invertido', S.gmroi.toFixed(1).replace('.',',')+'×', 'Ganancia anual / capital en inventario')
-        + biKpi('Capital en inventario', abrevCop(S.capital), biMil(S.unidades)+' unidades')
-        + biKpi('Capital dormido', abrevCop(S.capitalDormido), S.dormidos+' ref. · '+S.pctDormido+' %', S.pctDormido>15?'soon':'')
+        + biKpi('Días de inventario', S.diasInventario?S.diasInventario+' d':'—', S.rotacionAnual?('Rotas '+biDec(S.rotacionAnual)+' veces al año'):'')
+        + biKpi('Retorno por $1 invertido', (Math.abs(gm)<0.05?'0':biDec(Math.round(gm*10)/10))+'×', 'Ganancia anual / capital en inventario')
+        + biKpi('Capital dormido', abrevCop(Number(S.capitalDormido)||0), (Number(S.dormidos)||0)+' ref. · '+(Number(S.pctDormido)||0)+' %', (Number(S.pctDormido)||0)>15?'soon':'')
         +'</div>';
-      var tg=R.abc.A.ganancia+R.abc.B.ganancia+R.abc.C.ganancia||1;
-      h+='<p class="st-sec-tit">Quién te da la ganancia (últimos 90 días)</p><div class="bi-card"><div class="bi-abc">'
-        +['A','B','C'].map(function(k){ return '<i class="abc-'+k+'" style="flex:'+Math.max(1,R.abc[k].ganancia)+'" title="Clase '+k+' · '+Math.round(100*R.abc[k].ganancia/tg)+' %">'+k+(100*R.abc[k].ganancia/tg>=9?(' · '+Math.round(100*R.abc[k].ganancia/tg)+' %'):'')+'</i>'; }).join('')+'</div>'
-        +'<p class="bi-nota"><b>A</b>: '+R.abc.A.n+' productos dejan el 80 % de la ganancia · <b>B</b>: '+R.abc.B.n+' el 15 % · <b>C</b>: '+R.abc.C.n+' el 5 % · <b>sin ventas</b>: '+R.abc.sinVentas+'. Nunca dejes que se agoten los A.</p></div>';
-      var cnt=function(f,k){ return (R.conteos && R.conteos[k]!=null) ? R.conteos[k] : R.productos.filter(f).length; };
-      var F={ reponer:function(p){ return p.estado==='quiebre'||p.estado==='critico'||p.estado==='bajo'; }, estrella:function(p){ return !!p.top; }, exceso:function(p){ return p.estado==='exceso'; }, dormido:function(p){ return p.estado==='dormido'; }, todos:function(){ return true; } };
-      var chips=[['reponer','Reponer'],['estrella','Estrellas'],['exceso','Exceso'],['dormido','Dormidos'],['todos','Todos']];
-      h+='<div class="bi-fil">'+chips.map(function(c){ return '<button type="button" class="chip'+(BI.filtro===c[0]?' on':'')+'" data-bifil="'+c[0]+'">'+c[1]+' <small>'+cnt(F[c[0]], c[0])+'</small></button>'; }).join('')+'</div>';
-      var lista=R.productos.filter(F[BI.filtro]||F.todos);
-      if(BI.filtro==='reponer' && S.reponerTotal>0) h+='<p class="bi-nota">Reponer lo que se acaba cuesta <b>'+cop(S.reponerTotal)+'</b> y protege <b>'+cop(S.riesgo30)+'</b> de ganancia de los próximos 30 días (cobertura objetivo '+S.coberturaObjetivo+' días + 7 de entrega).</p>';
+      h+= ST_R ? stInvMarcasHtml(ST_R, S) : stEspera();
+      // Clasificación ABC (últimos 90 días) con su filtro
+      var ABC=biAbc(R);
+      h+='<p class="st-sec-tit">Clasificación ABC · últimos 90 días</p><div class="bi-card"><div class="bi-abc">'
+        +['A','B','C'].map(function(k){ return '<i class="abc-'+k+'" style="flex:'+Math.max(1,ABC.n[k])+'">'+k+' · '+ABC.n[k]+'</i>'; }).join('')+'</div>'
+        +'<p class="bi-nota"><b>A</b>: dejan el 80 % de la ganancia · <b>B</b>: el siguiente 15 % · <b>C</b>: el último 5 % · <b>Sin ventas</b>: '+ABC.n.sinVentas+' en 90 días. Nunca dejes que se agoten los A.</p></div>';
+      var est=function(p){ return p.estado; };
+      var F={ reponer:function(p){ return est(p)==='quiebre'||est(p)==='critico'||est(p)==='bajo'; }, estrella:function(p){ return !!p.top; }, exceso:function(p){ return est(p)==='exceso'; }, dormido:function(p){ return est(p)==='dormido'; }, todos:function(){ return true; },
+              abcA:function(p){ return ABC.de(p)==='A'; }, abcB:function(p){ return ABC.de(p)==='B'; }, abcC:function(p){ return ABC.de(p)==='C'; }, abcS:function(p){ return ABC.de(p)==='sinVentas'; } };
+      if(!F[BI.filtro]) BI.filtro='reponer';
+      var cnt=function(k){ return (k.indexOf('abc')!==0 && R.conteos && R.conteos[k]!=null) ? R.conteos[k] : P.filter(F[k]).length; };
+      var chip=function(c){ return '<button type="button" class="chip'+(BI.filtro===c[0]?' on':'')+'" data-bifil="'+c[0]+'">'+c[1]+' <small>'+cnt(c[0])+'</small></button>'; };
+      h+='<div class="bi-fil" aria-label="Filtrar por clase">'+[['abcA','A'],['abcB','B'],['abcC','C'],['abcS','Sin ventas']].map(chip).join('')+'</div>';
+      h+='<div class="bi-fil" aria-label="Filtrar por estado">'+[['reponer','Reponer'],['estrella','Estrellas'],['exceso','Exceso'],['dormido','Dormidos'],['todos','Todos']].map(chip).join('')+'</div>';
+      var lista=P.filter(F[BI.filtro]);
+      if(BI.filtro==='reponer' && S.reponerTotal>0) h+='<p class="bi-nota">Reponer lo que se acaba cuesta <b>'+cop(S.reponerTotal)+'</b>'+(S.riesgo30>0?' y protege <b>'+cop(S.riesgo30)+'</b> de ganancia de los próximos 30 días':'')+'.</p>';
       if(BI.filtro==='dormido' && S.capitalDormido>0) h+='<p class="bi-nota">Hay <b>'+cop(S.capitalDormido)+'</b> parados. Sugerencia: combos con productos estrella, o un descuento de liquidación solo en estos.</p>';
-      if(BI.filtro==='exceso' && S.capitalExceso>0) h+='<p class="bi-nota">Tienes unos <b>'+cop(S.capitalExceso)+'</b> por encima de 90 días de ventas. No los repongas todavía.</p>';
-      h+= lista.length ? lista.map(function(p){
-        var e=BI_EST[p.estado]||['',''];
-        return '<div class="bi-prod"><div class="bi-prod-t"><b>'+safe(p.nombre)+'</b><span class="bi-badges"><span class="bi-badge '+e[1]+'">'+e[0]+'</span>'+(p.top && p.estado!=='estrella' ? '<span class="bi-badge ok">★ Estrella</span>' : '')+'</span></div>'
-          +'<div class="bi-prod-m"><span>'+safe(p.marca)+'</span><span>Clase '+p.clase+'</span><span>Stock '+p.disp+'</span><span>'+(p.cobertura==null?'sin ventas':'alcanza '+p.cobertura+' d')+'</span><span>Ganancia 90 d: '+abrevCop(p.ganancia90)+'</span>'+(p.margenPct!=null?'<span>Margen '+p.margenPct+' %</span>':'')+'</div>'
-          +(p.accion?'<p class="bi-prod-a">'+safe(p.accion)+(p.pedir>0?' <b>Pide '+p.pedir+' u. · '+cop(p.costoPedir)+'</b>':'')+'</p>':'')+'</div>';
+      h+= lista.length ? lista.slice(0,60).map(function(p){
+        var e=BI_EST[p.estado]||['',''], disp=p.disponible!=null?p.disponible:p.disp, cl=ABC.de(p), acc=String(p.accion||'');
+        return '<div class="bi-prod"><div class="bi-prod-t"><b>'+safe(p.nombre)+'</b><span class="bi-badges">'+(e[0]?'<span class="bi-badge '+e[1]+'">'+e[0]+'</span>':'')+(p.top && p.estado!=='estrella' ? '<span class="bi-badge ok">★ Estrella</span>' : '')+'</span></div>'
+          +'<div class="bi-prod-m"><span>'+safe(p.marca)+'</span><span>Clase '+BI_ABC_TXT[cl]+'</span><span>Stock '+(Number(disp)||0)+'</span><span>'+(p.cobertura==null?'sin ventas':'alcanza '+p.cobertura+' d')+'</span><span>Ganancia 90 d: '+abrevCop(Number(p.ganancia90)||0)+'</span>'+(p.margenPct!=null?'<span>Margen '+biDec(p.margenPct)+' %</span>':'')+'</div>'
+          +((acc && acc!=='Normal') || p.pedir>0 ?'<p class="bi-prod-a">'+safe(acc==='Normal'?'':acc)+(p.pedir>0?' <b>Pide '+p.pedir+' u. · '+cop(p.costoPedir||0)+'</b>':'')+'</p>':'')+'</div>';
       }).join('') : '<p class="bi-vacio">Nada en esta categoría. 👏</p>';
-      var totFil=(R.conteos && R.conteos[BI.filtro]!=null) ? R.conteos[BI.filtro] : lista.length;
-      if(totFil>lista.length) h+='<p class="bi-nota">Se muestran los '+lista.length+' más relevantes de '+totFil+'.</p>';
-      h+=ST_R ? stInvMarcasHtml(ST_R) : stEspera();
+      if(lista.length>60) h+='<p class="bi-nota">Se muestran los 60 más relevantes de '+lista.length+'.</p>';
       return h;
     }
-    var BI_SEG = { campeon:['Campeones','Compran seguido y reciente. Cuídalos y avísales primero de las novedades.','ok'], leal:['Leales','Vuelven con regularidad. Un detalle o beneficio los mantiene.','ok'],
-                   nuevo:['Nuevos','Primera compra reciente. Haz seguimiento para lograr la segunda.','bien'], riesgo:['En riesgo','Compraban seguido y se están alejando. Escríbeles esta semana.','late'],
-                   dormido:['Dormidos','Más de 90 días sin comprar. Una campaña de reactivación.','soon'], ocasional:['Ocasionales','Compran de vez en cuando.','dorm'] };
-    function biVistaRent(){ return ST_R ? ((ST_R.rentabilidad && ST_R.rentabilidad.mes) ? stRentHtml(ST_R) : '<p class="hist-empty">Aún no hay ventas suficientes para calcular la rentabilidad.</p>') : stEspera(); }
-    function biVistaCli(d){
-      var C=d.clientes, h='', mx=1; C.segmentos.forEach(function(s){ mx=Math.max(mx,s.n); });
-      h+='<div class="bi-kpis">'
-        + biKpi('Clientes', C.total, C.activos90+' compraron en 90 días')
-        + biKpi('Recompra', C.recompraPct+' %', 'Han comprado 2 veces o más')
-        + biKpi('Ticket promedio', abrevCop(C.ticket), C.pedidosPorCliente+' pedidos por cliente')
-        + biKpi('Concentración', C.top5Pct+' %', 'Lo que pesan tus 5 mejores', C.top1Pct>25?'soon':'')
-        +'</div>';
-      h+='<p class="st-sec-tit">Tus clientes por comportamiento</p><div class="bi-card">'+C.segmentos.filter(function(s){ return s.n>0; }).map(function(s){
-        var m=BI_SEG[s.clave]; return '<div class="bi-seg"><div class="bi-seg-t"><b>'+m[0]+'</b><span>'+s.n+(s.n===1?' cliente':' clientes')+' · '+abrevCop(s.valor180)+'</span></div><span class="bi-comp-b"><i class="bi-'+m[2]+'" style="width:'+Math.max(4,100*s.n/mx)+'%"></i></span><small>'+m[1]+'</small></div>'; }).join('')+'</div>';
-      if(C.enRiesgo.length){
-        h+='<p class="st-sec-tit">Clientes valiosos que se alejan</p><p class="bi-nota">Pueden dejar de aportarte unos <b>'+cop(C.ingresoMensualEnRiesgo)+'</b> al mes.</p>'
-          +C.enRiesgo.map(function(x,i){ return '<div class="bi-prod"><div class="bi-prod-t"><b>'+safe(x.nombre)+'</b><span class="bi-badge late">'+x.diasSinComprar+' días</span></div>'
-            +'<div class="bi-prod-m"><span>Compraba cada ~'+x.cadaDias+' días</span><span>'+x.compras180+' compras en 6 meses</span><span>Ticket '+abrevCop(x.ticket)+'</span></div>'
-            +'<button type="button" class="st-ins-acc" data-biwa="'+i+'">Escribirle por WhatsApp →</button></div>'; }).join('');
+    /* Capital real en bodega (al costo), total y por marca */
+    function stInvMarcasHtml(r, S){
+      var inv=r.inventario||{}, L=(r.inventarioPorMarca||[]).map(function(m){ return { marca:m.marca, skus:m.skus!=null?m.skus:m.referencias, unidades:Number(m.unidades)||0, capital:Number(m.capital!=null?m.capital:m.valorCosto)||0 }; });
+      var cap=Number(inv.capital!=null?inv.capital:inv.valorCosto)||L.reduce(function(a,m){ return a+m.capital; },0), h='';
+      h+='<p class="st-sec-tit">Capital real en bodega</p><div class="bi-card st-cap">'
+        +'<div class="st-cap-top"><b>'+cop(cap)+'</b><span>al costo · '+biMil(inv.unidades!=null?inv.unidades:(S&&S.unidades))+' unidades · '+biMil(inv.skus!=null?inv.skus:inv.referencias)+' referencias</span></div>';
+      if(L.length){
+        h+=L.slice(0,12).map(function(m){ var pc=cap>0?Math.round(1000*m.capital/cap)/10:0;
+          return '<div class="inv-marca"><div class="inv-marca-top"><b>'+safe(m.marca)+'</b><span>'+abrevCop(m.capital)+' · '+biDec(pc)+' % · '+biMil(m.unidades)+' un.'+(m.skus!=null?' · '+m.skus+' ref.':'')+'</span></div>'
+            +'<div class="inv-marca-bar"><i style="width:'+Math.min(100,pc)+'%"></i></div></div>'; }).join('');
+        if(L.length>12) h+='<p class="bi-nota">Y '+(L.length-12)+' marcas más (vienen en el CSV).</p>';
+        h+='<button type="button" class="btn-ghost" id="invMarcasCsv" style="width:100%;margin:8px 0 0">Descargar capital por marca (CSV)</button>';
       }
-      if(C.top.length) h+='<p class="st-sec-tit" style="margin-top:16px">Tus 5 mejores clientes · 6 meses</p>'+C.top.map(function(x,i){ return stFila(i, x.nombre, x.pedidos+' pedidos', abrevCop(x.valor180)+' · '+x.pct+' %', x.pct); }).join('');
-      if(C.top1Pct>25) h+='<p class="bi-nota late">Un solo cliente pesa el '+C.top1Pct+' % de tus ventas: es un riesgo si deja de comprar.</p>';
+      return h+'</div>';
+    }
+    function invMarcasCSV(){
+      var r=ST_R; if(!r||!r.inventarioPorMarca) return;
+      var esc=function(v){ var t=String(v==null?'':v); return /[",;\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t; };
+      var filas=[['MARCA','REFERENCIAS','UNIDADES','CAPITAL_AL_COSTO'].join(';')];
+      r.inventarioPorMarca.forEach(function(m){ filas.push([m.marca, m.skus!=null?m.skus:m.referencias, m.unidades, Math.round(Number(m.capital!=null?m.capital:m.valorCosto)||0)].map(esc).join(';')); });
+      var i=r.inventario||{}; filas.push(['TOTAL', i.skus!=null?i.skus:i.referencias, i.unidades, Math.round(Number(i.capital!=null?i.capital:i.valorCosto)||0)].map(esc).join(';'));
+      var blob=new Blob(['﻿'+filas.join('\r\n')],{type:'text/csv;charset=utf-8;'}), url=URL.createObjectURL(blob), a=document.createElement('a'), f=new Date(), dd=function(n){return (n<10?'0':'')+n;};
+      a.href=url; a.download='Capital_por_marca_KAEM_'+f.getFullYear()+dd(f.getMonth()+1)+dd(f.getDate())+'.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){ URL.revokeObjectURL(url); },1000);
+      toast('Capital por marca descargado','success'); haptic(15);
+    }
+    var BI_SEG2 = { 'VIP':['VIP','Compraron $2 M o más en 6 meses. Cuídalos y avísales primero de las novedades.','ok'],
+                    'Recurrentes':['Recurrentes','Ya compraron 2 veces o más. Un detalle o beneficio los mantiene.','ok'],
+                    'Nuevos':['Nuevos','Primera compra en los últimos 45 días. Haz seguimiento para lograr la segunda.','bien'],
+                    'En riesgo':['En riesgo','Compraban seguido y llevan más de 45 días sin comprar. Escríbeles esta semana.','late'] };
+    function biVistaRent(){ return ST_R ? stRentHtml(ST_R) : stEspera(); }
+    /* Teléfono de un cliente por su nombre (de Clientes o del historial de pedidos guardado en el equipo) */
+    function biTelCliente(nombre){
+      var k=fnorm(String(nombre||'')).trim(); if(!k) return '';
+      try{ var L=(typeof CLIENTES!=='undefined'&&CLIENTES.lista)||[]; for(var i=0;i<L.length;i++){ if(fnorm(String(L[i].nombre||'')).trim()===k && L[i].telefono) return String(L[i].telefono); } }catch(e){}
+      try{ var H=loadHistory(); for(var j=0;j<H.length;j++){ var c=H[j]&&H[j].cliente; if(c && c.telefono && fnorm(String(c.nombre||'')).trim()===k) return String(c.telefono); } }catch(e){}
+      return '';
+    }
+    function biVistaCli(d){
+      var C=(d&&d.clientes)||{}, h='';
+      h+='<div class="bi-kpis">'
+        + biKpi('Clientes', Number(C.total)||0, (Number(C.activos90)||0)+' compraron en 90 días')
+        + biKpi('Recompra', (Number(C.recompraPct)||0)+' %', 'Han comprado 2 veces o más')
+        + biKpi('Ticket promedio', abrevCop(Number(C.ticket)||0), (function(n){ return biDec(n)+(n===1?' pedido':' pedidos')+' por cliente'; })(Math.round((Number(C.pedidosPorCliente)||0)*10)/10))
+        + biKpi('Concentración', (Number(C.top5Pct)||0)+' %', 'Lo que pesan tus 5 mejores', (Number(C.top1Pct)||0)>25?'soon':'')
+        +'</div>';
+      var SG=(C.segmentos||[]).map(function(s){ return { nombre:s.nombre||s.clave, n:Number(s.cantidad!=null?s.cantidad:s.n)||0 }; }).filter(function(s){ return BI_SEG2[s.nombre]; });
+      if(SG.length) h+='<p class="st-sec-tit">Tus clientes por grupo</p><div class="cli-segs">'+SG.map(function(s){ var m=BI_SEG2[s.nombre];
+        return '<div class="cli-seg cli-seg-'+m[2]+'"><b>'+s.n+'</b><span>'+m[0]+'</span><small>'+m[1]+'</small></div>'; }).join('')+'</div>';
+      var R=C.enRiesgo||[];
+      h+='<p class="st-sec-tit">Clientes en riesgo · más de 45 días sin comprar</p>';
+      if(R.length){
+        if(C.ingresoMensualEnRiesgo>0) h+='<p class="bi-nota">Pueden dejar de aportarte unos <b>'+cop(C.ingresoMensualEnRiesgo)+'</b> al mes.</p>';
+        h+=R.map(function(x,i){ var tel=x.tel||biTelCliente(x.nombre);
+          return '<div class="bi-prod"><div class="bi-prod-t"><b>'+safe(x.nombre)+'</b><span class="bi-badge late">'+(Number(x.diasSinComprar)||0)+' días</span></div>'
+            +'<div class="bi-prod-m">'+(x.pedidos!=null?'<span>'+biPl(Number(x.pedidos)||0,'pedido','pedidos')+' en total</span>':'')+(x.valor180!=null?'<span>Compró '+abrevCop(Number(x.valor180)||0)+' en 6 meses</span>':'')+'</div>'
+            +(tel?'<button type="button" class="st-ins-acc" data-biwa="'+i+'">Escribirle por WhatsApp →</button>':'<button type="button" class="st-ins-acc" data-bicli="'+i+'">Buscarlo en Clientes →</button>')+'</div>'; }).join('');
+      } else h+='<p class="bi-vacio">Ningún cliente recurrente lleva más de 45 días sin comprar. 👏</p>';
+      var T=C.top||[];
+      if(T.length) h+='<p class="st-sec-tit" style="margin-top:16px">Tus 5 mejores clientes · 6 meses</p>'+T.map(function(x,i){ return stFila(i, x.nombre, biPl(Number(x.pedidos)||0,'pedido','pedidos'), abrevCop(Number(x.valor180)||0)+' · '+(Number(x.pct)||0)+' %', Number(x.pct)||0); }).join('');
+      if((Number(C.top1Pct)||0)>25) h+='<p class="bi-nota late">Un solo cliente pesa el '+C.top1Pct+' % de tus ventas: es un riesgo si deja de comprar.</p>';
       h+=biBloqueCredito(FIN.datos);
       return h;
     }
@@ -16624,8 +16765,11 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       if(t.closest('[data-biretry]')){ biCargar(false); finCargar(true); return; }
       if(t.closest('[data-bicfg]')){ $('statsModal').classList.remove('show'); abrirConfig(); setTimeout(function(){ cfgIrA('cfgFinSec'); }, 150); return; }
       var wa=t.closest('[data-biwa]');
-      if(wa && BI.datos){ var x=BI.datos.clientes.enRiesgo[parseInt(wa.getAttribute('data-biwa'),10)]; if(x){
-        waAbrir(x.tel, waMensaje('reactivar', x)); haptic(10); } return; }
+      if(wa && BI.datos){ var x=((BI.datos.clientes||{}).enRiesgo||[])[parseInt(wa.getAttribute('data-biwa'),10)]; if(x){
+        waAbrir(x.tel||biTelCliente(x.nombre), waMensaje('reactivar', x)); haptic(10); } return; }
+      var bc=t.closest('[data-bicli]');
+      if(bc && BI.datos){ var xc=((BI.datos.clientes||{}).enRiesgo||[])[parseInt(bc.getAttribute('data-bicli'),10)]; if(xc){
+        $('statsModal').classList.remove('show'); switchTab('clientes'); setTimeout(function(){ var q=$('cliSearch'); if(q){ q.value=xc.nombre; q.dispatchEvent(new Event('input',{ bubbles:true })); } },250); haptic(10); } return; }
       var ir=t.closest('[data-ir]'); if(ir){ $('statsModal').classList.remove('show'); var nav=$('nav-'+ir.getAttribute('data-ir')); if(nav) nav.click(); haptic(10); }
     });
     // Caja de hoy: se guarda en este equipo y recalcula el flujo
@@ -16636,47 +16780,6 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       BI.datos=null; biCargar(false);
     });
 
-    var ST_PERIODO='d90', ST_R=null;
-    var ST_PER_TXT={ mes:'Este mes', d90:'Últimos 90 días', todo:'Todo el historial' };
-    function stRankHtml(r){
-      var P=(r.periodos||{})[ST_PERIODO]; if(!P) return '';
-      var h='<p class="st-sec">Ventas por período</p><div class="st-chips">'+['mes','d90','todo'].map(function(k){
-        return '<button type="button" class="st-chip'+(k===ST_PERIODO?' on':'')+'" data-per="'+k+'">'+ST_PER_TXT[k]+'</button>'; }).join('')+'</div>';
-      if(P.topProductos && P.topProductos.length){
-        h+='<p class="st-sec">Más vendidos</p>';
-        var max=P.topProductos[0].unidades||1;
-        P.topProductos.forEach(function(p,i){
-          h+=stFila(i, p.nombre, p.marca+(p.stock!=null?(' · quedan '+p.stock):''), p.unidades+' un.', Math.round((p.unidades/max)*100));
-        });
-      } else h+='<p class="st-vacio">No hay ventas en este período.</p>';
-      if(P.topRentables && P.topRentables.length){
-        h+='<p class="st-sec">Los que más dejan</p>';
-        var maxU=P.topRentables[0].utilidad||1;
-        P.topRentables.slice(0,8).forEach(function(p,i){
-          h+=stFila(i, p.nombre, p.marca+(p.margenPct!=null?(' · margen '+p.margenPct+'%'):'')+' · '+p.unidades+' un.', cop(p.utilidad), Math.round((p.utilidad/maxU)*100));
-        });
-      }
-      if(P.porMarca && P.porMarca.length){
-        h+='<p class="st-sec">Ventas por marca</p>';
-        var maxM=P.porMarca[0].valor||1;
-        P.porMarca.slice(0,8).forEach(function(m,i){
-          h+=stFila(i, m.marca, biMil(m.unidades)+' unidades'+(m.margenPct!=null?(' · margen '+m.margenPct+'%'):''), cop(m.valor), Math.round((m.valor/maxM)*100));
-        });
-      }
-      return h;
-    }
-    function invMarcasCSV(){
-      var r=ST_R; if(!r||!r.inventarioPorMarca) return;
-      var esc=function(v){ var t=String(v==null?'':v); return /[",;\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t; };
-      var filas=[['MARCA','REFERENCIAS','UNIDADES','VALOR_COSTO','VALOR_DISTRIBUIDOR','VALOR_DETAL','MARGEN_DISTRIBUIDOR_REAL_%','MARGEN_DETAL_REAL_%','MARGEN_DISTRIBUIDOR_CONFIG_%','MARGEN_DETAL_CONFIG_%'].join(';')];
-      r.inventarioPorMarca.forEach(function(m){ var c=m.configurado||{};
-        filas.push([m.marca,m.referencias,m.unidades,m.valorCosto,m.valorDistribuidor,m.valorDetal,m.margenDistribuidorPct,m.margenDetalPct,c.distribuidor==null?'':c.distribuidor,c.detal==null?'':c.detal].map(esc).join(';')); });
-      var i=r.inventario||{}; filas.push(['TOTAL','',i.unidades,i.valorCosto,i.valorDistribuidor,i.valorVenta,i.margenDistribuidorPct,i.margenDetalPct,'',''].map(esc).join(';'));
-      var blob=new Blob(['\ufeff'+filas.join('\r\n')],{type:'text/csv;charset=utf-8;'}), url=URL.createObjectURL(blob), a=document.createElement('a'), f=new Date(), dd=function(n){return (n<10?'0':'')+n;};
-      a.href=url; a.download='Inventario_por_marca_KAEM_'+f.getFullYear()+dd(f.getMonth()+1)+dd(f.getDate())+'.csv';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){ URL.revokeObjectURL(url); },1000);
-      toast('Inventario por marca descargado','success'); haptic(15);
-    }
     /* Datos del detalle (obtenerEstadisticas): alimentan Ventas, Rentabilidad e Inventario. Ya no hay una página aparte
        con un segundo «asesor»: lo que era útil se repartió en la pestaña que le corresponde y lo repetido se quitó. */
     function pintarStats(r){
@@ -16687,89 +16790,52 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function stEspera(){ return ST_R === false ? '<p class="hist-empty">Sin conexión · no se pudieron calcular estos datos.<br><br><button class="btn-ghost" type="button" data-stretry="1" style="width:100%">Reintentar</button></p>' : esqueletoHtml(4); }
     /* Marcador mientras llegan los datos: mismo tamaño que las tarjetas, para que la pantalla no salte */
     function esqueletoHtml(n){ var h='<div class="esqueleto" role="status" aria-label="Cargando">'; for(var i=0;i<n;i++) h+='<i></i>'; return h+'</div>'; }
-    /* Rentabilidad: lo que de verdad queda después de costos y envíos */
+    /* Rentabilidad del mes (datos reales): lo que queda después de costos y envíos, por nivel de precio y su evolución */
     function stRentHtml(r){
-      var h = '';
-      // ——— RENTABILIDAD: lo que de verdad queda después de costos y envíos ———
-      var RN=r.rentabilidad;
-      if(RN && RN.mes){
-        var Mo=RN.mes, Ma=RN.mesAnt||{};
-        var dlt = (Ma.pedidos && Ma.margenNeto!=null) ? (Mo.margenNeto-Ma.margenNeto) : null;
-        h+='<p class="st-sec-tit">Rentabilidad del mes</p><div class="rent-st">'
-          +'<div class="rent-st-kpis">'
-          +  '<div><small>Vendido</small><b>'+cop(Mo.venta-Mo.descuento)+'</b><small>'+Mo.pedidos+' pedidos</small></div>'
-          +  '<div><small>Costo</small><b>'+cop(Mo.costo)+'</b><small>de productos</small></div>'
-          +  '<div class="'+(Mo.neta<0?'late':'ok')+'"><small>Ganancia neta'+(Mo.descMarca>0?' (con descuento de marcas)':'')+'</small><b>'+(Mo.neta<0?'− ':'')+cop(Math.abs(Mo.neta))+'</b><small>'+Mo.margenNeto+' %'
-          +     (dlt!=null?(' · <span class="st-delta '+(dlt>=0?'up':'down')+'">'+(dlt>=0?'▲ +':'▼ ')+dlt+' pts</span>'):'')+'</small></div>'
-          +'</div>'
-          +(Mo.lineas>0?('<p class="rent-exacta">'+(Mo.sinCosto>0?('⚠ '+biPl(Mo.sinCosto,'línea','líneas')+' sin costo: la ganancia sale más alta de lo real. '):'')+'Costo exacto en '+Math.round(100*Mo.congeladas/Mo.lineas)+' % de las líneas del mes'+(Mo.congeladas<Mo.lineas?' (el resto usa el costo de hoy del catálogo)':'')+'.</p>'):'')
-          +'<div class="rent-st-lineas">'
-          +  (Mo.descMarca>0?('<div><span>Ganancia neta SIN el descuento de las marcas</span><b>'+(Mo.netaSin<0?'− ':'')+cop(Math.abs(Mo.netaSin))+' · '+Mo.margenNetoSin+' %</b></div>'
-          +  '<div><span>Descuento que te dan las marcas (ganancia extra)</span><b>+ '+cop(Mo.descMarca)+'</b></div>'
-          +  (Mo.descPorMarca||[]).map(function(x){ return '<div class="rent-dm"><span>· '+safe(x.marca)+'</span><b>+ '+cop(x.valor)+'</b></div>'; }).join('')):'')
-          +  '<div><span>Ganancia en productos (antes de envíos)</span><b>'+cop(Mo.bruta)+' · '+Mo.margenBruto+' %</b></div>'
-          +  '<div><span>Fletes cobrados a clientes</span><b>+ '+cop(Mo.fleteCobrado)+'</b></div>'
-          +  '<div><span>Lo que pagaste en envíos</span><b>− '+cop(Mo.envios)+'</b></div>'
-          +  (Mo.enviosGratis&&Mo.enviosGratis.n?'<div><span>De eso, en '+Mo.enviosGratis.n+' envíos gratis</span><b>− '+cop(Mo.enviosGratis.costo)+'</b></div>':'')
-          +  '<div><span>Ganancia promedio por pedido</span><b>'+cop(Mo.gananciaPromedio)+'</b></div>'
-          +'</div>';
-        // Tendencia 6 meses (barras: ganancia neta)
-        if(RN.serie && RN.serie.length){
-          var mx=Math.max.apply(null, RN.serie.map(function(x){ return Math.abs(x.neta); }).concat([1]));
-          var MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-          h+='<div class="rent-serie" aria-label="Ganancia neta últimos 6 meses">'+RN.serie.map(function(x,i){
-            var hh=Math.max(3, Math.round(56*Math.abs(x.neta)/mx));
-            return '<div class="rs-col'+(i===RN.serie.length-1?' hoy':'')+(x.neta<0?' neg':'')+'" title="'+cop(x.neta)+'"><span class="rs-v">'+(x.neta?abrevCop(x.neta):'')+'</span>'
-              +'<span class="rs-bar" style="height:'+hh+'px"></span><span class="rs-m">'+MES[+x.mes.slice(5)-1]+'</span></div>';
-          }).join('')+'</div>';
-        }
-        // Por canal (90 días)
-        var nv=Object.keys(RN.porNivel||{}).filter(function(k){ return RN.porNivel[k].venta>0; }).sort(function(a,b){ return RN.porNivel[b].neta-RN.porNivel[a].neta; });
-        if(nv.length) h+='<p class="rent-st-sub">Por canal · últimos 90 días</p><div class="rent-st-lineas">'+nv.map(function(k){
-          var x=RN.porNivel[k]; return '<div><span>'+safe(k)+' · '+x.pedidos+' ped.</span><b>'+cop(x.neta)+' · '+x.margenNeto+' %</b></div>'; }).join('')+'</div>';
-        // Pedidos que menos dejaron
-        if(Mo.bajos && Mo.bajos.length) h+='<p class="rent-st-sub">Pedidos con ganancia baja este mes (menos del 10 %)</p><div class="rent-st-lineas">'+Mo.bajos.map(function(b){
-          return '<div><span>'+safe(b.remision)+' · '+safe(b.cliente)+'<small> · venta '+cop(b.venta)+(b.envio>0?' · envío asumido '+cop(b.envio):'')+'</small></span><b class="'+(b.neta<0?'late':'soon')+'">'+(b.neta<0?'− ':'')+cop(Math.abs(b.neta))+' · '+b.margen+' %</b></div>'; }).join('')+'</div>';
-        h+='<p class="rent-st-nota">Esta ganancia es antes de viáticos y operación (el resultado completo está en Dinero). Envío nacional calculado a '+cop(RN.costoEnvioNac)+' y entrega local a '+cop(RN.costoEnvioAm)+' (se ajusta en Ajustes → Metas y costos).'
-          +(RN.sinCosto?' '+RN.sinCosto+' líneas sin costo registrado.':'')+'</p></div>';
+      var RN=r.rentabilidad||{}, Mo=RN.mes, Ma=RN.mesAnt||{}, h='';
+      if(!Mo || !(Number(Mo.ventas)>0)) return '<p class="hist-empty">Aún no hay ventas este mes para calcular la rentabilidad.</p>';
+      var gan=Number(Mo.ganancia)||0, mg=Number(Mo.margenPct)||0, dlt=(Number(Ma.ventas)>0 && Ma.margenPct!=null) ? Math.round(10*(mg-Number(Ma.margenPct)))/10 : null;
+      h+='<p class="st-sec-tit">Rentabilidad del mes</p><div class="rent-st">'
+        +'<div class="rent-st-kpis">'
+        +  '<div><small>Vendido</small><b>'+cop(Mo.ventas)+'</b><small>sin fletes</small></div>'
+        +  '<div><small>Costo</small><b>'+cop(Mo.costo)+'</b><small>de productos</small></div>'
+        +  '<div class="'+(gan<0?'late':'ok')+'"><small>Ganancia</small><b>'+(gan<0?'− ':'')+cop(Math.abs(gan))+'</b><small>'+biDec(mg)+' %'
+        +     (dlt!=null?(' · <span class="st-delta '+(dlt>=0?'up':'down')+'">'+(dlt>=0?'▲ +':'▼ ')+biDec(dlt)+' pts</span>'):'')+'</small></div>'
+        +'</div>'
+        +(RN.sinCosto>0?'<p class="rent-exacta">⚠ '+biPl(RN.sinCosto,'línea','líneas')+' del mes sin costo registrado: la ganancia sale más alta de lo real.</p>':'')
+        +'<div class="rent-st-lineas">'
+        +  '<div><span>Ganancia en productos (antes de envíos)</span><b>'+cop((Number(Mo.ventas)||0)-(Number(Mo.costo)||0))+'</b></div>'
+        +  '<div><span>Fletes cobrados a clientes</span><b>+ '+cop(Mo.fleteCobrado||0)+'</b></div>'
+        +  '<div><span>Lo que pagaste en envíos</span><b>− '+cop(Mo.gastoEnvio||0)+'</b></div>'
+        +  (Number(Mo.fleteCE)>0?'<div><span>De eso, fletes contraentrega reembolsados</span><b>'+cop(Mo.fleteCE)+'</b></div>':'')
+        +  (Number(Ma.ventas)>0?'<div><span>Mes anterior</span><b>'+cop(Ma.ventas)+' · ganancia '+((Number(Ma.ganancia)||0)<0?'− ':'')+cop(Math.abs(Number(Ma.ganancia)||0))+' · '+biDec(Number(Ma.margenPct)||0)+' %</b></div>':'')
+        +'</div>';
+      // Por nivel de precio (este mes)
+      var NV=Array.isArray(RN.porNivel) ? RN.porNivel : Object.keys(RN.porNivel||{}).map(function(k){ var x=RN.porNivel[k]; return { nivel:k, pedidos:x.pedidos, ventas:x.venta, ganancia:x.neta, margenPct:x.margenNeto }; });
+      NV=NV.filter(function(x){ return Number(x.ventas)>0; });
+      if(NV.length){
+        var tot=NV.reduce(function(s,x){ return s+(Number(x.ventas)||0); },0)||1, ORD={ Distribuidor:0, Mayorista:1, Detal:2 };
+        NV.sort(function(a,b){ return (ORD[a.nivel]!=null?ORD[a.nivel]:9)-(ORD[b.nivel]!=null?ORD[b.nivel]:9); });
+        h+='<p class="rent-st-sub">Por nivel de precio · este mes</p><div class="st-niv">'+NV.map(function(x){
+          var g=Number(x.ganancia)||0, pct=Math.round(100*(Number(x.ventas)||0)/tot);
+          return '<div class="st-niv-c"><div class="st-niv-t"><b>'+safe(x.nivel)+'</b><span>'+biPl(Number(x.pedidos)||0,'pedido','pedidos')+' · '+pct+' % de las ventas</span></div>'
+            +'<div class="inv-marca-bar"><i style="width:'+pct+'%"></i></div>'
+            +'<div class="st-niv-v"><span>Vendido <b>'+abrevCop(Number(x.ventas)||0)+'</b></span><span>Ganancia <b class="'+(g<0?'late':'')+'">'+(g<0?'− ':'')+abrevCop(Math.abs(g))+'</b></span><span>Margen <b>'+biDec(Number(x.margenPct)||0)+' %</b></span></div></div>'; }).join('')+'</div>';
       }
-      return h || '<p class="hist-empty">Aún no hay ventas suficientes este mes para calcular la rentabilidad.</p>';
-    }
-    /* Inventario por marca, con sus márgenes */
-    /* Marca con varias líneas de margen (ESSENTIAL): el detalle de cada una */
-    function stLineasHtml(m){
-      if(!m.lineas || !m.lineas.length) return '';
-      return '<div class="inv-lineas">'+m.lineas.map(function(l){
-        var c=l.configurado||{};
-        return '<span><b>'+safe(l.linea)+'</b> · '+biMil(l.unidades)+' un. · margen detal '+(l.margenDetalPct!=null?l.margenDetalPct+'%':'—')+(c.detal?' <em>(config. '+c.detal+'%)</em>':'')+'</span>';
-      }).join('')+'</div>';
-    }
-    function stInvMarcasHtml(r){
-      var inv = r.inventario || {}, h = '';
-      // ——— Inventario por marca, con sus márgenes ———
-      if(r.inventarioPorMarca && r.inventarioPorMarca.length){
-        h+='<p class="st-sec">Inventario por marca</p>'
-          +'<p class="st-vacio">Valor de lo que hay en bodega, por marca. El margen <b>real</b> sale de comparar costo y precio; entre paréntesis, el configurado en Ajustes.</p>'
-          +'<div class="inv-tot"><b>Total</b> · costo <b>'+cop(inv.valorCosto)+'</b> · distribuidor <b>'+cop(inv.valorDistribuidor)+'</b> · detal <b>'+cop(inv.valorVenta)+'</b></div>';
-        r.inventarioPorMarca.forEach(function(m){
-          var cf=m.configurado;
-          var cfg=function(x){ return (cf && cf[x]!=null && cf[x]!==0) ? ' <em>(config. '+cf[x]+'%)</em>' : ''; };
-          h+='<div class="inv-marca"><div class="inv-marca-top"><b>'+safe(m.marca)+'</b><span>'+biMil(m.unidades)+' un. · '+m.referencias+' ref.'+(m.agotados?(' · '+biPl(m.agotados,'agotada','agotadas')):'')+' · '+biDec(m.pctDelCosto)+' % del capital</span></div>'
-            +'<div class="inv-marca-bar"><i style="width:'+Math.min(100,m.pctDelCosto)+'%"></i></div>'
-            +'<div class="inv-marca-vals"><div><small>Costo</small><b>'+cop(m.valorCosto)+'</b></div>'
-            +'<div><small>Distribuidor</small><b>'+cop(m.valorDistribuidor)+'</b></div>'
-            +'<div><small>Detal</small><b>'+cop(m.valorDetal)+'</b></div></div>'
-            +'<div class="inv-marca-mg">'
-            +(m.margenDistribuidorPct!=null?'<span>Margen distribuidor <b>'+m.margenDistribuidorPct+'%</b>'+cfg('distribuidor')+'</span>':'<span>Distribuidor: <b>sin precio</b></span>')
-            +(m.margenDetalPct!=null?'<span>Margen detal <b>'+m.margenDetalPct+'%</b>'+cfg('detal')+'</span>':'<span>Detal: <b>sin precio</b></span>')
-            +'<span>Ganancia potencial <b>'+(m.margenDistribuidorPct!=null?abrevCop(m.utilidadDistribuidor):'—')+'</b> <em>dist.</em> · <b>'+(m.margenDetalPct!=null?abrevCop(m.utilidadDetal):'—')+'</b> <em>detal</em></span>'
-            +(m.sinPrecioDist?'<span>⚠️ '+m.sinPrecioDist+' sin precio distribuidor</span>':'')+'</div>'+stLineasHtml(m)+'</div>';
-        });
-        h+='<button type="button" class="btn-ghost" id="invMarcasCsv" style="width:100%;margin:2px 0 8px">Descargar inventario por marca (CSV)</button>';
+      // Ganancia de los últimos 6 meses
+      var S=RN.serie||[];
+      if(S.length){
+        var mx=Math.max.apply(null, S.map(function(x){ return Math.abs(Number(x.ganancia!=null?x.ganancia:x.neta)||0); }).concat([1]));
+        h+='<p class="rent-st-sub">Ganancia · últimos 6 meses</p><div class="rent-serie" aria-label="Ganancia de los últimos 6 meses">'+S.map(function(x,i){
+          var g=Number(x.ganancia!=null?x.ganancia:x.neta)||0, hh=Math.max(3, Math.round(56*Math.abs(g)/mx));
+          return '<div class="rs-col'+(i===S.length-1?' hoy':'')+(g<0?' neg':'')+'" title="'+cop(g)+'"><span class="rs-v">'+(g?abrevCop(g):'')+'</span>'
+            +'<span class="rs-bar" style="height:'+hh+'px"></span><span class="rs-m">'+safe(stEtiquetaMes(x).split(' ')[0])+'</span></div>';
+        }).join('')+'</div>';
       }
+      h+='<p class="rent-st-nota">Ganancia = ventas − costo + fletes cobrados − envíos. Es antes de viáticos y operación (el resultado completo está en Dinero).'
+        +(RN.costoEnvioNac!=null?' Envío nacional calculado a '+cop(RN.costoEnvioNac)+' y entrega local a '+cop(RN.costoEnvioAm||0)+'.':'')+'</p></div>';
       return h;
     }
-
     $('statsBtn').addEventListener('click', function(){ haptic(12); abrirStats(); });
     $('statsClose').addEventListener('click', function(){ $('statsModal').classList.remove('show'); });
     $('statsModal').addEventListener('click', function(e){ if(e.target===this) this.classList.remove('show'); });
@@ -18228,6 +18294,85 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       if($('fotoModal').classList.contains('show')) fotoCerrar();
       else if($('galModal').classList.contains('show')) galCerrar();
     });
+
+    /* ——— Subir foto del producto a la nube de KAÉM (R2) ———
+       Se reduce en el equipo (máx. 1000 px, JPG) para que suba rápido y no pese, y la miniatura cambia al instante en toda la app. */
+    var FOTO_SUBIR = { sku:'', subiendo:false };
+    function fotoEditPintar(p){
+      var box=$('editFotoImg'); if(!box) return;
+      var u=fotoUrl(p, 160);
+      box.innerHTML = u ? '<img src="'+safe(u)+'" alt="" decoding="async" onerror="this.remove()">' : '<span class="fv-ico">'+ICO_FOTO+'</span>';
+      $('editFotoBtn').textContent = u ? 'Cambiar foto' : 'Subir foto';
+      $('editFotoEstado').textContent = u ? 'Se ve en Pedidos, la vitrina y los catálogos.' : 'Aún no tiene foto.';
+    }
+    function fotoReducir(file, max){
+      return new Promise(function(res, rej){
+        var fr=new FileReader();
+        fr.onerror=function(){ rej(new Error('No se pudo leer la imagen.')); };
+        fr.onload=function(){
+          var im=new Image();
+          im.onerror=function(){ rej(new Error('Ese archivo no parece una imagen (usa JPG, PNG o WebP).')); };
+          im.onload=function(){
+            var k=Math.min(1, (max||1000)/Math.max(im.width, im.height)), c=document.createElement('canvas');
+            c.width=Math.max(1,Math.round(im.width*k)); c.height=Math.max(1,Math.round(im.height*k));
+            var g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height);
+            var url=c.toDataURL('image/jpeg', 0.85);
+            if(url.length > 1900000) url=c.toDataURL('image/jpeg', 0.7);   // el servidor acepta hasta 1.5 MB
+            res({ base64:url.split(',')[1], mime:'image/jpeg', vista:url });
+          };
+          im.src=fr.result;
+        };
+        fr.readAsDataURL(file);
+      });
+    }
+    /* Elegir foto para un SKU (desde Editar o desde el aviso al crear un producto) */
+    function fotoElegir(sku){
+      if(FOTO_SUBIR.subiendo){ toast('Espera: todavía se está subiendo la foto anterior.','info'); return; }
+      FOTO_SUBIR.sku=String(sku||''); var inp=$('editFotoInput'); inp.value=''; inp.click();
+    }
+    function fotoAplicar(sku, foto){
+      var p=findProduct(sku); if(!p || !foto) return;
+      p.foto=foto;
+      try{ saveCache(STATE.products); }catch(e){}
+      try{ if(editSkuKey===p.sku) fotoEditPintar(p); }catch(e){}
+      try{ renderConsult(); }catch(e){}
+      try{ renderCart(); }catch(e){}
+      try{ if($('galModal').classList.contains('show')) galPintar(); }catch(e){}
+    }
+    $('editFotoBtn').addEventListener('click', function(){ haptic(8); fotoElegir(editSkuKey); });
+    $('editFotoInput').addEventListener('change', function(e){
+      var file=e.target.files && e.target.files[0], sku=FOTO_SUBIR.sku; if(!file || !sku) return;
+      FOTO_SUBIR.subiendo=true;
+      var btn=$('editFotoBtn'), est=$('editFotoEstado'), box=$('editFotoImg'), enEdit=(editSkuKey===sku && $('editModal').classList.contains('show'));
+      if(enEdit){ btn.disabled=true; btn.textContent='Subiendo…'; est.textContent='Preparando la foto…'; }
+      var fin=function(){ FOTO_SUBIR.subiendo=false; btn.disabled=false; };
+      fotoReducir(file, 1000).then(function(f){
+        if(enEdit){ box.innerHTML='<img src="'+f.vista+'" alt="" class="ef-subiendo">'; est.textContent='Subiendo a la nube de KAÉM…'; }
+        google.script.run.withSuccessHandler(function(r){
+          fin();
+          if(!r || r.ok===false || r.success===false){
+            toast((r&&r.message)||'No se pudo subir la foto. Intenta de nuevo.','error');
+            var p0=findProduct(sku); if(p0 && enEdit) fotoEditPintar(p0); return;
+          }
+          fotoAplicar(sku, r.foto || r.url);
+          toast(r.message || 'Foto del producto guardada.','success'); haptic(15);
+        }).withFailureHandler(function(err){
+          fin(); var p1=findProduct(sku); if(p1 && enEdit) fotoEditPintar(p1);
+          toast('No se pudo subir la foto: '+((err&&err.message)||'sin conexión')+'. Intenta de nuevo.','error');
+        }).subirFotoProducto({ sku:sku, base64:f.base64, mime:f.mime, operador:String((AJUSTES&&AJUSTES.operador)||'') });
+      }).catch(function(err){
+        fin(); var p2=findProduct(sku); if(p2 && enEdit) fotoEditPintar(p2);
+        toast((err&&err.message)||'No se pudo preparar la foto.','error');
+      });
+    });
+    /* Después de crear un producto nuevo: ofrecer subirle la foto de una vez */
+    function fotoOfrecerTrasRegistro(res){
+      try{
+        if(!res || !res.variantes || !res.variantes.length) return;
+        var sku=res.variantes[0].skuInterno || res.variantes[0].sku; if(!sku) return;
+        toast((res.message||'Producto guardado')+' · ¿Le subes la foto?','success',9000,{ accion:'Subir foto', fn:function(){ fotoElegir(sku); } });
+      }catch(e){}
+    }
     /* ═══════ CREAR EN SHOPIFY · panel dentro de «Editar producto» ═══════
        El producto se registra en la App y de aquí se manda a Shopify como BORRADOR (nombre, SKU, tonos, precio, proveedor, stock) con la foto
        tomada o elegida en el celular. Es opcional y no toca nada de la App: si falla, solo avisa. El servidor revisa los permisos del token. */
