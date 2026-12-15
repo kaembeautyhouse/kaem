@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-16-76",
+  "app": "2026-12-16-77",
   "servidor": "2026.12.01-v2",
   "fecha": "2026-12-16",
   "novedades": [
+    {
+      "titulo": "Estado y errores más claros",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "La píldora de arriba dice solo lo que importa: «Al día» con la hora, «Actualizando…», «Sin señal» o cuántos pedidos faltan por subir. Al tocarla se actualizan los datos al momento. Los errores ahora duran más en pantalla, traen una línea con el detalle técnico y un botón «Copiar detalle» para enviárnoslo. Se quitó el informe de velocidad y los textos del servidor anterior."
+    },
     {
       "titulo": "PDF y recibos en iPhone",
       "icono": "rapido",

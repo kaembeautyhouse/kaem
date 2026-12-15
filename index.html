@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-16-76';
+    const APP_VERSION = '2026-12-16-77';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -343,34 +343,32 @@
       window.kaemLed = function (estado, titulo) {
         try { if (estado === 'sync') document.documentElement.setAttribute('data-sync', '1'); else document.documentElement.removeAttribute('data-sync'); } catch (eSy) {}   // línea fina arriba mientras el servidor trabaja
         var l = document.getElementById('statusLed'), et = document.getElementById('statusTxt');
-        var txt = titulo || ({ ok: 'Conectado · todo al día', sync: 'Sincronizando…', off: 'Sin conexión · mostrando lo guardado' }[estado] || '');
+        var txt = titulo || ({ ok: 'Al día', sync: 'Actualizando…', off: (navigator.onLine === false ? 'Sin señal · mostrando lo guardado' : 'El servidor no responde · la app reintenta sola') }[estado] || '');
         window.__kaemLedInfo = { estado: estado, titulo: txt };
         if (l) { l.setAttribute('data-state', estado); l.title = txt; }
         if (et) {
           if (__ledFade) { clearTimeout(__ledFade); __ledFade = null; }
-          // Con internet pero sin respuesta del servidor NO es "sin conexión": decirlo así confundía
-          var corto = titulo || ({ sync: 'Actualizando…', off: (navigator.onLine === false ? 'Sin internet' : 'Servidor sin respuesta · reintentando') }[estado] || '');
-          var pend = estado === 'ok' ? pendientesOffline() : 0;
-          if (estado === 'ok') {
-            corto = pend ? (pend + ' sin enviar') : (__ledPrev === 'off' ? 'De nuevo en línea ✓' : 'Al día ✓');
-            if (pend) { window.__kaemLedInfo.titulo = 'Conectado · ' + pend + (pend === 1 ? ' pedido guardado sin señal' : ' pedidos guardados sin señal') + ' — se envían al tocar Sincronizar en Pedidos'; }
-          }
-          // En verde se queda visible con la hora de la última actualización (dentro de la píldora)
+          // Cuatro estados claros: Al día · hora | Actualizando… | Sin señal (o sin respuesta) | N por subir (pedidos guardados sin señal)
+          var pend = pendientesOffline(), corto;
           if (estado === 'ok') {
             window.__kaemUltimaSync = new Date();
             var hh = window.__kaemUltimaSync, h12 = hh.getHours() % 12 || 12;
             var hora = h12 + ':' + (hh.getMinutes() < 10 ? '0' : '') + hh.getMinutes() + (hh.getHours() < 12 ? ' a. m.' : ' p. m.');
-            if (!pend) corto = (__ledPrev === 'off' ? 'De nuevo en línea · ' : 'Al día · ') + hora;
+            corto = pend ? (pend + ' por subir') : ('Al día · ' + hora);
+            window.__kaemLedInfo.titulo = pend ? ('Conectado · ' + pend + (pend === 1 ? ' pedido guardado sin señal' : ' pedidos guardados sin señal') + ' por subir (se envían al tocar Sincronizar en Pedidos)') : ('Al día · última sincronización ' + hora);
+          } else if (estado === 'sync') {
+            corto = 'Actualizando…';
+          } else {
+            corto = navigator.onLine === false ? 'Sin señal' : 'Sin respuesta';
+            if (!titulo) window.__kaemLedInfo.titulo = navigator.onLine === false ? 'Sin señal · mostrando lo guardado en este equipo' : 'El servidor no responde · la app reintenta sola';
+            if (pend) corto += ' · ' + pend + ' por subir';
           }
-          // Celular: versión corta para que quepa en la píldora (el detalle completo sale al tocarla)
-          if (window.innerWidth < 700) corto = String(corto)
-            .replace(/^(?:Al día|En línea) · /, '').replace(/^Esperando al servidor…$/, 'Esperando…').replace(/^Servidor sin respuesta.*$/, 'Sin respuesta')
-            .replace(/^De nuevo en línea · /, 'En línea · ').replace(/ [ap]\. m\.$/, '').replace(/^Reconectando… \((\d) de (\d)\)$/, 'Reintento $1/$2')
-            .replace(/^Falta autorizar.*$/, 'Falta permiso').replace(/^Despertando servidor…$/, 'Despertando…');
+          // Celular: sin la parte «a. m./p. m.» para que quepa (el detalle completo sale al tocarla)
+          if (window.innerWidth < 700) corto = String(corto).replace(/^Al día · /, 'Al día ').replace(/ [ap]\. m\.$/, '');
           et.textContent = corto;
           et.className = 'led-txt ' + estado + (pend ? ' pend' : '');
           var pill = document.getElementById('statusPill');
-          if (pill) pill.setAttribute('data-state', estado + (pend ? '-pend' : ''));
+          if (pill) pill.setAttribute('data-state', estado + (pend && estado === 'ok' ? '-pend' : ''));
         }
         __ledPrev = estado;
       };
@@ -423,8 +421,7 @@
       }
 
       // ——— Salud del servidor ———
-      // Una sola petición fallida (Google a veces entrega "No se pudo abrir el archivo" aunque
-      // el servidor terminó bien) ya no pinta la píldora de rojo. Se hace una prueba directa
+      // Una sola petición fallida ya no pinta la píldora de rojo. Se hace una prueba directa
       // (ping, sin fila ni PIN): si responde, la píldora sigue verde; si no, queda roja y se
       // reintenta sola con espera creciente hasta reconectar.
       var __salud = { corriendo: false, timer: null, espera: 5000, caido: false };
@@ -457,11 +454,11 @@
         return uno().then(function (a) { return uno().then(function (b) { return { a: a, b: b }; }); });
       };
       function comprobarSalud() {
-        if (navigator.onLine === false) { window.kaemLed('off', 'Sin internet'); return; }
+        if (navigator.onLine === false) { window.kaemLed('off', 'Sin señal · mostrando lo guardado'); return; }
         if (__salud.corriendo) return;
         __salud.corriendo = true;
         if (__salud.timer) { clearTimeout(__salud.timer); __salud.timer = null; }
-        if (!__salud.caido) window.kaemLed('sync', 'Comprobando conexión…');
+        if (!__salud.caido) window.kaemLed('sync', 'Comprobando la conexión…');
         sondear(25000).then(function (r) {
           __salud.corriendo = false;
           if (r.ok) {
@@ -474,8 +471,8 @@
           }
           __salud.caido = true; __salud.intentos = (__salud.intentos || 0) + 1;
           if (__puerta.estado !== 'cerrada') { __puerta.estado = 'cerrada'; __puerta.desde = Date.now(); try { window.dispatchEvent(new Event('kaem-puerta')); } catch (e) {} }
-          window.__kaemUltimoError = { hora: new Date().toLocaleTimeString('es-CO'), accion: 'prueba directa', texto: r.texto };
-          window.kaemLed('off', navigator.onLine === false ? 'Sin internet' : (__salud.intentos <= 4 ? 'Despertando servidor…' : 'Servidor sin respuesta · reintentando'));
+          anotarErrorGlobal('ping', r.texto);
+          window.kaemLed('off', navigator.onLine === false ? 'Sin señal · mostrando lo guardado' : 'El servidor no responde · la app reintenta sola');
           if (document.visibilityState === 'visible') {
             __salud.timer = setTimeout(comprobarSalud, __salud.espera);
             __salud.espera = Math.min(30000, Math.round(__salud.espera * 1.6));
@@ -484,7 +481,7 @@
       }
       window.kaemComprobarSalud = comprobarSalud;
       window.addEventListener('online',  function () { __salud.espera = 5000; comprobarSalud(); });
-      window.addEventListener('offline', function () { window.kaemLed('off', 'Sin internet'); });
+      window.addEventListener('offline', function () { window.kaemLed('off', 'Sin señal · mostrando lo guardado'); });
       // Al volver a la app (iOS/Android cortan las conexiones en segundo plano) se comprueba
       // en silencio. Reemplaza al antiguo "ping cada 4 min" que sumaba ejecuciones sin necesidad.
       var __ocultaDesde = 0;
@@ -533,29 +530,6 @@
         setTimeout(mostrar, 2500);
       }
 
-      // ——— RENDIMIENTO EN ESTE EQUIPO ———
-      // Cada petición al servidor anota cuánto tardó de punta a punta (red + arranque en frío de Google + ejecución). Solo se guarda en este equipo
-      // (localStorage) y se ve en Ajustes → Versión y mantenimiento → «Velocidad en este equipo». No viaja a ningún lado.
-      window.__kaemRend = (function () {
-        var K = 'kaem_rend', MAX_ACC = 60;
-        function leer() { try { return JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) { return {}; } }
-        function guardar(o) { try { localStorage.setItem(K, JSON.stringify(o)); } catch (e) {} }
-        return {
-          medir: function (accion, ms, ok) {
-            try {
-              if (!accion || !(ms >= 0)) return;
-              var o = leer(), a = o[accion] || (o[accion] = { n: 0, ms: 0, max: 0, lentas: 0, err: 0, ult: [] });
-              if (ok === false) { a.err += 1; guardar(o); return; }
-              a.n += 1; a.ms += ms; if (ms > a.max) a.max = ms; if (ms >= 3000) a.lentas += 1; a.ult.push(Math.round(ms)); if (a.ult.length > 20) a.ult.shift();
-              var ks = Object.keys(o); if (ks.length > MAX_ACC) ks.sort(function (x, y) { return o[x].ms - o[y].ms; }).slice(0, ks.length - MAX_ACC).forEach(function (k) { delete o[k]; });
-              guardar(o);
-            } catch (e) {}
-          },
-          leer: leer,
-          reiniciar: function () { try { localStorage.removeItem(K); } catch (e) {} }
-        };
-      })();
-
       var SOLO_LECTURA = {
         getInitialData:1, listProducts:1, estadoFaltantes:1, listarFaltantes:1, estadoPush:1, listarEmpacadosHoy:1, obtenerHistorial:1, listarPedidosPendientes:1, obtenerAjustes:1, obtenerCarteraPendiente:1,
         estadoColaSync:1, getNextRemision:1, ping:1, exportarGanchos:1, estadoPin:1, estadoRespaldo:1, estadoCatalogo:1, opcionesOferta:1,
@@ -570,17 +544,11 @@
       var LOTE_OK = true, LOTE_MAX = 6;
 
       // ——— Fila de peticiones ———
-      // Al abrir, la app lanzaba 8 lecturas a la vez contra un Apps Script frío; las que
-      // tardaban se cortaban y se relanzaban mientras el servidor seguía trabajando, y todo
-      // se amontonaba ("Reconectando… 3 de 3"). Ahora: máximo 2 LECTURAS en paralelo, en
-      // orden. Escrituras y PIN no hacen fila: salen de inmediato (alguien está esperando).
-      // POCAS peticiones a la vez: cada una que la app suelta sigue ejecutándose en el servidor, y Google
-      // limita las ejecuciones simultáneas por cuenta. Superar ese límite hace que rechace TODO ("sin respuesta").
-      var __cola = [], __enVuelo = [], MAX_LECTURAS_SIMULT = 2, TOPE_MS = 80000, __lecturasVivas = {};
+      // Lecturas en orden, hasta 4 a la vez (el servidor responde en milisegundos); las idénticas se acoplan.
+      // Escrituras y PIN no hacen fila: salen de inmediato (alguien está esperando).
+      var __cola = [], __enVuelo = [], MAX_LECTURAS_SIMULT = 4, TOPE_MS = 45000, __lecturasVivas = {};
       /* ═══ PUERTA DEL SERVIDOR · acceso inteligente ═══
-         Apps Script tarda en despertar (arranque en frío) y, si llegan varias peticiones a la vez, cada una arranca SU PROPIO
-         contenedor: todo se pone más lento y Google acaba rechazando ("sin respuesta"). Y cada petición que la app abandona
-         por tardar sigue ejecutándose en el servidor. Por eso:
+         Si el servidor deja de responder no se le siguen mandando peticiones a ciegas. Por eso:
            · 'fria'   (recién abierta la app): sale UNA sola petición, la exploradora; las demás esperan a que responda.
            · 'abierta' (el servidor respondió): flujo normal, ordenado y escalonado.
            · 'cerrada' (2 fallos seguidos): NO se manda nada más salvo un sondeo liviano (ping) con espera creciente;
@@ -663,9 +631,8 @@
       var __bombeoProgramado = false;
 
       // ——— LOTES DE LECTURA ———
-      // Cada ejecución de Apps Script cuesta 1-3 s solo en arrancar. Si hay varias lecturas esperando turno,
-      // se mandan JUNTAS en una sola ejecución ('lote') y cada respuesta vuelve a su dueño. Si el servidor es
-      // viejo y no conoce 'lote', se desactiva y todo sigue como antes, una por una.
+      // Si hay varias lecturas esperando turno, se mandan JUNTAS en una sola petición ('lote') y cada respuesta
+      // vuelve a su dueño. Si el servidor no conociera 'lote', se desactiva y todo sigue una por una.
       function crearLote(grupo) {
         var lote = { action: 'lote', fondo: grupo.every(function (g) { return g.fondo; }), inicio: 0, hecho: false, grupo: grupo };
         var cerrar = function () {
@@ -751,6 +718,11 @@
         if (mov.length) { __cola = mov.concat(__cola); __bombear(); }
       };
 
+      /** Último error del servidor: lo usan la línea técnica de los avisos de error y la ventana de estado. */
+      function anotarErrorGlobal(accion, texto) {
+        window.__kaemUltimoError = { t: Date.now(), hora: new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }), accion: String(accion || ''), texto: String(texto == null ? '' : texto).replace(/\s+/g, ' ').slice(0, 220) };
+      }
+      window.kaemAnotarError = anotarErrorGlobal;
       function ejecutarBackend_(action, data, onSuccess, onFailure) {
         if (!API_URL) {
           console.error('API_URL no configurada.');
@@ -760,13 +732,14 @@
         }
         // Sin señal de verdad: no tiene caso esperar el timeout completo.
         if (navigator.onLine === false) {
-          window.kaemLed('off', 'Sin conexión');
+          window.kaemLed('off', 'Sin señal · mostrando lo guardado');
+          anotarErrorGlobal(action, 'Sin señal en este equipo');
           if (onFailure) { try { onFailure(new Error('Sin conexión a internet')); } catch (e) {} }
           return;
         }
         var esLectura = !!SOLO_LECTURA[action];
         // ESCRITURAS IDEMPOTENTES: cada escritura lleva una llave única que se repite en
-        // todos sus reintentos. Si Google ejecutó la primera y solo se perdió la respuesta,
+        // todos sus reintentos. Si el servidor ejecutó la primera y solo se perdió la respuesta,
         // el servidor devuelve el resultado guardado en vez de registrar dos veces.
         // Solo se reintenta si el servidor ya soporta la llave (versión ≥ 2026.09.29).
         // LLAVE PEGAJOSA: si una escritura termina en duda (se cortó la red o no llegó respuesta), la llave
@@ -800,17 +773,14 @@
         };
         var puedeReintentarEscritura = function () { return window.__kaemSrvIdem === true; };
         var maxIntentos = function () { return auxiliar ? 1 : (esLectura ? 3 : (puedeReintentarEscritura() ? 3 : 1)); };
-        var TIMEOUT_MS = esLectura ? 50000 : 30000, esperasEnCurso = 0;      // un arranque en frío puede tardar 20-40 s: no se abandona antes de tiempo
+        var TIMEOUT_MS = 30000, esperasEnCurso = 0;      // lo normal es menos de 1 s; Shopify o un respaldo pueden tardar más
         ledIni(esLectura ? 'Actualizando…' : 'Guardando…');
-        var t0Rend = Date.now();
         var avisoLento = setTimeout(function () {
           if (deFondo) return;
-          window.kaemLed('sync', 'Esperando al servidor…');
-          if (!esLectura && typeof toast === 'function') toast('Sigue guardando… el primer uso del día tarda un poco más. No cierres la app.', 'info');
-        }, 7000);
-        var anotarError = function (texto) {
-          window.__kaemUltimoError = { hora: new Date().toLocaleTimeString('es-CO'), accion: action, texto: String(texto).slice(0, 220) };
-        };
+          window.kaemLed('sync', 'Actualizando…');
+          if (!esLectura && typeof toast === 'function') toast('Sigue guardando… No cierres la app.', 'info');
+        }, 6000);
+        var anotarError = function (texto) { anotarErrorGlobal(action, texto); };
 
         function intentar(n) {
           var abortado = false, estadoHttp = 0;
@@ -830,20 +800,13 @@
               var parsed;
               try { parsed = JSON.parse(txt); }
               catch (e) {
-                // Página de Google en vez de datos ("No se pudo abrir el archivo", cuota, 5xx…)
+                // Respuesta que no es JSON (error 5xx, página de error de la red…)
                 var limpio = '';
                 try {
                   limpio = String(txt).replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
                   anotarError((estadoHttp && estadoHttp !== 200 ? 'HTTP ' + estadoHttp + ' · ' : '') + limpio);
                   console.error('Respuesta no válida del servidor (' + action + '):', limpio.slice(0, 500));
                 } catch (e3) {}
-                if (/authoriz|autoriza/i.test(String(txt).slice(0, 4000))) {
-                  clearTimeout(avisoLento); __ledArranque = false; if (!deFondo) __ledPend = Math.max(0, __ledPend - 1); if (!esLectura) kEscFin(action);
-                  window.kaemLed('off', 'El servidor pide un permiso');
-                  if (typeof toast === 'function') toast('El servidor pidió una autorización y no respondió con datos. Intenta de nuevo en un momento.', 'error');
-                  if (onFailure) onFailure(new Error('Autorización pendiente en el servidor'));
-                  return;
-                }
                 return reintentar(n, new Error('Respuesta no valida del servidor'));
               }
               if (parsed && parsed._srv) { window.__kaemSrvIdem = parsed._srv >= '2026.09.29'; avisarServidorViejo(parsed._srv); }
@@ -858,13 +821,13 @@
               __ledArranque = false;
               __salud.caido = false;
               ledFinal(true);
-              try { window.__kaemRend.medir(action, Date.now() - t0Rend, true); } catch (eR) {}
               if (huella && !(parsed && parsed.enCurso)) idemSoltar(huella);   // respuesta definitiva: la llave ya cumplió
               if (parsed && parsed.pinRequerido) {
                 if (window.kaemPedirPin) window.kaemPedirPin();
                 if (onFailure) onFailure(new Error('PIN requerido'));
                 return;
               }
+              if (parsed && (parsed.ok === false || parsed.success === false) && !parsed.rolRestringido) anotarError(parsed.message || parsed.error || 'El servidor respondió ok:false');
               if (onSuccess) onSuccess(parsed);
             })
             .catch(function (err) {
@@ -872,7 +835,7 @@
               var e2 = abortado ? new Error('El servidor tardó demasiado en responder') : err;
               if (abortado && e2) e2.porTiempo = true;
               // Antes estos errores (bloqueados por CORS) no dejaban rastro en la píldora
-              anotarError(abortado ? ('Sin respuesta en ' + (TIMEOUT_MS / 1000) + ' s') : ('Sin respuesta legible de Google (' + ((err && err.message) || err) + ')'));
+              anotarError(abortado ? ('Sin respuesta en ' + (TIMEOUT_MS / 1000) + ' s') : ('Sin respuesta del servidor (' + ((err && err.message) || err) + ')'));
               reintentar(n, e2);
             });
         }
@@ -884,7 +847,7 @@
           var permitido = esLectura ? !porTiempo : puedeReintentarEscritura();
           if (n < maxIntentos() && permitido && navigator.onLine !== false) {
             console.warn('Reintento ' + (n + 1) + '/' + maxIntentos() + ' de ' + action + ': ' + (err && err.message));
-            if (!deFondo) window.kaemLed('sync', 'Reconectando… (' + (n + 1) + ' de ' + maxIntentos() + ')');
+            if (!deFondo) window.kaemLed('sync', 'Actualizando…');
             var espera = 700 * n + Math.floor(Math.random() * 400);   // ~0,7 s · ~1,4 s (con dispersión)
             setTimeout(function () { intentar(n + 1); }, espera);
             return;
@@ -3472,6 +3435,9 @@
     .toast .t-txt b{font-size:14.5px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
     .toast .t-txt small{font-size:13px;line-height:1.4;color:var(--texto-suave);overflow-wrap:anywhere}
     .toast .t-acc{align-self:flex-start;margin-top:6px;min-height:36px;padding:0 14px;border:1px solid var(--tl);border-radius:99px;background:var(--blanco);color:var(--tt);font:600 13px 'Jost',sans-serif;cursor:pointer}
+    .toast .t-tec{display:block;margin-top:6px;font:500 11px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--tt);opacity:.72;word-break:break-word;white-space:normal;-webkit-user-select:text;user-select:text}
+    .toast .t-copiar{margin-left:0}
+    .toast .t-acc + .t-copiar{margin-left:6px}
     .toast .t-x{flex:0 0 36px;width:36px;height:36px;margin-top:-2px;border:0;border-radius:50%;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--texto-suave);position:relative}
     .toast .t-x::after{content:'';position:absolute;inset:-4px}
     .toast .t-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
@@ -4502,18 +4468,6 @@
 @media (max-width:480px){.of-add-3{grid-template-columns:1fr 64px}.of-add-3 select:first-child{grid-column:1 / -1}.of-add-3 .btn-ghost{grid-column:1 / -1}}
 #cfgOfLetra{width:100%;border-radius:12px;border:1px solid var(--linea,#d9d0c3);padding:10px;font:inherit;background:var(--blanco,#fff);color:inherit;resize:vertical}
 #cfgOfDesde,#cfgOfHasta{min-width:0;width:100%}
-/* Uso de Google (Apps Script) */
-.uso-panel{font-size:13.5px;line-height:1.4}
-.uso-msg{margin:0 0 10px;padding:9px 12px;border-radius:12px;background:rgba(143,160,142,.18);font-weight:500}
-.uso-msg.atencion{background:rgba(214,160,60,.2)}.uso-msg.alto{background:rgba(169,75,54,.18)}
-.uso-fila{margin:10px 0}
-.uso-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:5px}.uso-top span{color:var(--texto-suave,#6B5B52);font-size:12.5px;text-align:right}
-.uso-bar{height:10px;border-radius:999px;background:rgba(44,33,30,.1);overflow:hidden}
-.uso-bar i{display:block;height:100%;border-radius:999px;background:var(--salvia-txt,#5E7160);transition:width .5s var(--ease,ease)}
-.uso-bar.atencion i{background:#C98B1F}.uso-bar.alto i{background:#A94B36}
-.uso-sub{margin:14px 0 4px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--texto-suave,#6B5B52)}
-.uso-lista{list-style:none;margin:0;padding:0}.uso-lista li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--linea,#e4dccf);font-size:12.5px}.uso-lista span{color:var(--texto-suave,#6B5B52);text-align:right}
-@media (prefers-reduced-motion:reduce){.uso-bar i{transition:none}}
 /* Celular y tablet: los campos siempre a 16 px, así el iPhone no hace zoom al tocarlos */
 @media (hover:none) and (pointer:coarse){ input,select,textarea{font-size:16px !important}
   /* Los campos que ya son GRANDES (16 px o más no provocan zoom) conservan su tamaño */
@@ -6499,7 +6453,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         <button class="btn-ghost" id="cfgRevPreciosBtn" type="button" style="width:100%">Revisar que los precios sigan a su línea</button>
         <div id="cfgRevPrecios" aria-live="polite"></div>
         <div id="cfgUnificarWrap" style="display:none;margin-top:12px">
-          <button class="btn-ghost" id="cfgUnificarBtn" type="button" style="width:100%">Poner el nombre de las líneas en toda la hoja</button>
+          <button class="btn-ghost" id="cfgUnificarBtn" type="button" style="width:100%">Poner el nombre de las líneas en todos los productos</button>
           <p class="cfg-hint">Cambia, por ejemplo, «SAN ANGEL IMP #1» por «San Angel #1» en la tabla de marcas, en todos los productos y en Pagos y Gastos. Los precios no se mueven: la app lo comprueba y, si alguno cambiara, lo deshace todo.</p>
         </div>
       </div>
@@ -6724,14 +6678,6 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       <button class="btn-solid" id="cfgVerBtn" type="button" style="width:100%">Buscar actualización</button>
       <p class="cfg-hint">Cuando hay una versión nueva la app te lo avisa sola con las novedades. Este botón lo revisa ya.</p>
 
-      <p class="cfg-sub">Velocidad en este equipo</p>
-      <div class="uso-panel" id="velPanel">Aún no hay mediciones: se llenan solas mientras usas la App.</div>
-      <div class="cfg-2col" style="margin-top:8px">
-        <button class="btn-ghost" id="cfgVelBtn" type="button">Ver velocidad</button>
-        <button class="btn-ghost" id="cfgVelReset" type="button">Empezar de cero</button>
-      </div>
-      <button class="btn-solid" id="cfgVelCopiar" type="button" style="width:100%;margin-top:8px">Copiar datos para enviar</button>
-      <p class="cfg-hint">Mide cuánto tarda cada consulta o guardado <b>de punta a punta</b> en ESTE celular (internet + servidor). Se ordena por el tiempo total que te hizo esperar. Una acción con promedio alto o con muchas «lentas» (más de 3 s) es la que conviene mejorar. Solo se guarda en este equipo.</p>
       <p class="cfg-sub">Revisiones</p>
       <div class="cfg-2col">
         <button class="btn-ghost" id="cfgConexionBtn" type="button">Probar conexión completa</button>
@@ -6970,7 +6916,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     window.kaemIco = ico;
     function trimStr(v){ return String(v==null?'':v).trim(); }
     function toNum(v){ if(typeof v==='number') return isFinite(v)?v:0; var n=parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,'')); return isFinite(n)?n:0; }
-    // Mapeo tolerante: acepta claves normalizadas o crudas de la hoja, con .trim() en nombres y valores
+    // Mapeo tolerante: acepta claves normalizadas o crudas del servidor, con .trim() en nombres y valores
     function normalizeProduct(raw){
       raw = raw || {};
       var map={};
@@ -7063,7 +7009,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     /* ——————— arranque · CACHÉ PRIMERO ——————— */
     // La app pinta INMEDIATAMENTE con lo último guardado y consulta el servidor en
     // segundo plano. Antes esperaba la respuesta antes de mostrar nada, y por eso
-    // se sentía lenta al volver a entrar (Apps Script tarda 1-3 s en despertar).
+    // se sentía lenta al volver a entrar.
     var _bootPintado = false, _pedidosListos = false;
 
     try{ if(/[?&]r=\d+/.test(location.search) && history.replaceState) history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
@@ -7129,9 +7075,9 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function enFondo(fn){ window.__kaemFondo=true; try{ fn(); } finally { window.__kaemFondo=false; } }
     /* ═══ AUTOCARGA DE MÓDULOS ═══
        La app trae sola Packing, Cartera, Pagos y Alertas (y Pedidos) sin que nadie toque las pestañas:
-       · ESCALONADO: cada 2,5 s se lanzan hasta 2 módulos (el motor los junta en UNA ejecución de Apps Script),
-         en segundo plano y detrás de lo que la persona esté haciendo. Nunca todo a la vez.
-       · SE AUTORREPARA: si un módulo no llegó (servidor frío, red lenta, cuota) se reintenta solo con espera
+       · ESCALONADO: cada 1,2 s se lanzan hasta 3 módulos (el motor los junta en UNA sola petición),
+         en segundo plano y detrás de lo que la persona esté haciendo.
+       · SE AUTORREPARA: si un módulo no llegó (red lenta o sin respuesta) se reintenta solo con espera
          creciente (4 s → 8 s → … hasta 60 s). Antes la precarga corría UNA vez y, si fallaba, había que tocar la pestaña.
        · AL VOLVER a la app tras más de 3 minutos, se renueva todo, también escalonado.
        Un módulo cuenta como cargado si el servidor respondió bien o si su copia guardada seguía fresca. */
@@ -7156,7 +7102,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         if(document.hidden || navigator.onLine === false) return;
         if(window.__kaemPuerta && window.__kaemPuerta().estado !== 'abierta') return;       // con el servidor sin responder no se pide nada: espera a que se abra la puerta
         var ahora = Date.now(), lanzados = 0;
-        for(var i = 0; i < MODS.length && lanzados < 2; i++){
+        for(var i = 0; i < MODS.length && lanzados < 3; i++){
           var m = MODS[i];
           if(window.KAEM_ROL==='bodega' && m.n!=='Packing') continue;   // Bodega solo trabaja en Empaque: lo demás el servidor se lo niega
           if(cargado(m) || ahora < m.proximo) continue;
@@ -7183,7 +7129,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       window.addEventListener('kaem-reconectado', function(){ MODS.forEach(function(m){ m.proximo = 0; }); });
       window.addEventListener('online', function(){ MODS.forEach(function(m){ m.proximo = 0; }); });
       return {
-        iniciar:function(){ if(activa) return; activa = true; setInterval(tick, 2500); setTimeout(tick, 400); },
+        iniciar:function(){ if(activa) return; activa = true; setInterval(tick, 1200); setTimeout(tick, 300); },
         estado:function(){ return MODS.map(function(m){ return m.n+': '+(cargado(m)?'listo':('pendiente · intento '+m.intentos)); }); },
         renovar:renovarTodo
       };
@@ -7192,11 +7138,9 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function precargarModulos(conDatos){
       if(_precargaConDatos) return;
       if(conDatos) _precargaConDatos = true;
-      setTimeout(function(){ AUTOCARGA.iniciar(); }, 1200);
+      setTimeout(function(){ AUTOCARGA.iniciar(); }, 600);
     }
-    // Ya no hay "ping" periódico: sumaba ejecuciones en Apps Script sin evitar los arranques
-    // en frío. La memoria del servidor (despertador) cubre la carga inicial, y al volver a la
-    // app se comprueba la conexión en silencio (ver comprobarSalud en el motor).
+    // No hay "ping" periódico: al volver a la app se comprueba la conexión en silencio (ver comprobarSalud en el motor).
     function onBootInterno(data){
       if(data){
         STATE.brands = (data.brands&&data.brands.length)?data.brands:FALLBACK_BRANDS;
@@ -7339,15 +7283,17 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
          Antes eran dos a la vez, una de ellas la más pesada, y al pulsar dos veces se amontonaban hasta 4.
        · Si el servidor no responde, se sondea ya mismo y la app reintenta sola; no hace falta volver a pulsar. */
     var _refrescando = false;
-    $('brandRefresh').addEventListener('click', function(){
-      if(_refrescando){ toast('Ya se está actualizando… un momento.','info'); return; }
+    /** Actualiza todo. silencioso: sin aviso de éxito (la píldora y la ventana de estado ya lo dicen). */
+    function refrescarTodo_(silencioso){
+      if(_refrescando){ if(!silencioso) toast('Ya se está actualizando… un momento.','info'); return; }
+      if(window.KAEM_ROL==='bodega'){ try{ AUTOCARGA.renovar(); }catch(e){} return; }   // Bodega no pide el catálogo completo
       _refrescando = true;
       var b=$('brandRefresh'); b.classList.add('spin-on'); b.disabled=true; haptic(10);
       if(window.kaemLed) window.kaemLed('sync','Sincronizando…');
       if(window.kaemReconectarYa) window.kaemReconectarYa();
       var fin=function(ok, msg){
         _refrescando=false; setTimeout(function(){ b.classList.remove('spin-on'); b.disabled=false; },300);
-        toast(msg || (ok?'Datos actualizados desde KAEM_BASE_APP':'El servidor no respondió. Se conserva lo que ya tenías y la app reintenta sola.'), ok?'success':'error');
+        if(!(ok && silencioso)) toast(msg || (ok?'Datos al día ✓':'El servidor no respondió. Se conserva lo que ya tenías y la app reintenta sola.'), ok?'success':'error');
         if(!ok) programarReintentoCarga();
       };
       google.script.run.withSuccessHandler(function(res){
@@ -7362,7 +7308,9 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           fin(true);
         } else fin(false, (res && res.message) ? ('No se pudo actualizar: '+res.message) : null);
       }).withFailureHandler(function(){ fin(false); }).refrescarTodo();
-    });
+    }
+    window.kaemRefrescar = refrescarTodo_;
+    $('brandRefresh').addEventListener('click', function(){ refrescarTodo_(false); });
     // El punto de color no dice nada por sí solo en un celular (no hay hover que
     // muestre el "title") — al tocarlo, se ve el estado real en un aviso normal.
     /* ——————— CONFIGURACIÓN ——————— */
@@ -8021,7 +7969,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     $('cfgSkuLoteBtn').addEventListener('click', function(){ SKU_LOTE.listo=false; $('skuLoteInfo').style.display='none'; $('skuLoteBtn').textContent='Revisar los cambios'; $('skuLoteBtn').disabled=false; $('skuLoteModal').classList.add('show'); });
     $('skuLoteTxt').addEventListener('input', function(){ SKU_LOTE.listo=false; $('skuLoteBtn').textContent='Revisar los cambios'; $('skuLoteInfo').style.display='none'; });
     var SKU_TANDA=40;
-    /** Se parte en tandas para no pasar el tiempo que da Google; si hay cadenas o intercambios, va todo junto. */
+    /** Se parte en tandas para que cada petición sea corta; si hay cadenas o intercambios, va todo junto. */
     function skuLoteTandas(pares){
       var viejos={}; pares.forEach(function(p){ viejos[p.de]=1; });
       if(pares.some(function(p){ return p.a!==p.de && viejos[p.a]; })) return [pares];
@@ -8080,7 +8028,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         if(i>=3){
           var prom=lat.length?Math.round(lat.reduce(function(a,b){return a+b;},0)/lat.length):0;
           filas.push({ nivel: fallos===3?'error':(fallos||prom>4000?'aviso':'ok'), nombre:'Velocidad del servidor',
-            detalle: lat.length ? ('Respondió '+lat.length+' de 3 veces · promedio '+prom+' ms'+(prom>4000?' (lento)':'')) : 'No respondió.' });
+            detalle: lat.length ? ('Respondió '+lat.length+' de 3 veces · promedio '+prom+' ms'+(prom>1500?' (lento)':'')) : 'No respondió.' });
           pintar(); return escritura();
         }
         window.kaemSondear(15000).then(function(r){ if(r.ok) lat.push(r.ms); else fallos++; $('conSub').textContent='Midiendo… '+(i+1)+' de 3'; ping(i+1); });
@@ -8157,7 +8105,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         var por={}; (r.problemas||[]).forEach(function(p){ (por[p.tipo]=por[p.tipo]||[]).push(p); });
         var h=Object.keys(por).map(function(t){
           return '<p class="lbl" style="margin:12px 0 4px">'+safe(t)+' ('+(r.tipos&&r.tipos[t]||por[t].length)+')</p>'
-            +por[t].slice(0,40).map(function(p){ return '<div class="aud-item"><b>'+safe(p.ref||p.hoja)+'</b><small>'+safe(p.hoja)+' · fila '+p.fila+' · '+safe(p.columna)+(p.valor!==''?' · «'+safe(p.valor)+'»':'')+'</small>'
+            +por[t].slice(0,40).map(function(p){ return '<div class="aud-item"><b>'+safe(p.ref||p.hoja)+'</b><small>'+safe(p.hoja)+' · registro '+p.fila+' · '+safe(p.columna)+(p.valor!==''?' · «'+safe(p.valor)+'»':'')+'</small>'
               +(p.ayuda?'<div class="accion">'+safe(p.ayuda)+'</div>':'')+'</div>'; }).join('');
         }).join('');
         if(r.recortado) h+='<p class="cfg-hint">…hay más; arregla estos y vuelve a revisar.</p>';
@@ -8699,7 +8647,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     $('cfgMarcaSel').addEventListener('change', function(){ haptic(8); CFG_LINEA_NUEVA=false; aplicarModoMarca(); });
     $('cfgLineaSel').addEventListener('change', function(){ haptic(8); CFG_LINEA_NUEVA=($('cfgLineaSel').value==='__nueva'); aplicarModoMarca(); });
     $('cfgAddLineaBtn').addEventListener('click', function(){ haptic(8); CFG_LINEA_NUEVA=true; aplicarModoMarca(); $('cfgLineaNombre').focus(); });
-    /* ——— Revisar precios y poner el nombre de cada línea en toda la hoja ——— */
+    /* ——— Revisar precios y poner el nombre de cada línea en todos los productos ——— */
     function nombresPorUnificar(){
       var L=STATE.lineas||{}, n=0;
       Object.keys(L).forEach(function(v){
@@ -8713,7 +8661,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     }
     function pintarHerramientasLineas(){ var w=$('cfgUnificarWrap'); if(w) w.style.display=nombresPorUnificar()?'block':'none'; }
     function revPreciosHtml(r){
-      var h='<p class="cfg-hint" style="margin-top:10px"><b>'+safe(r.message)+'</b><br>Fórmula de la hoja: '+safe(r.formula)+'.</p>';
+      var h='<p class="cfg-hint" style="margin-top:10px"><b>'+safe(r.message)+'</b><br>Fórmula: '+safe(r.formula)+'.</p>';
       (r.grupos||[]).forEach(function(g){
         h+='<div class="rev-grupo"><b>'+safe(g.marca)+'</b>';
         g.lineas.forEach(function(l){
@@ -8927,7 +8875,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         ? (MODO_CLIENTE ? (list.length+(list.length===1?' producto':' productos')) : ((list.length===STATE.products.length?list.length:(list.length+' de '+STATE.products.length))+(STATE.products.length===1?' producto · ':' productos · ')+totUnid.toLocaleString('es-CO')+' unidades'))
         : 'Sin productos registrados';
       if(!list.length){
-        c.innerHTML='<div class="empty"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><div>'+(STATE.products.length?'Ningún producto coincide con la búsqueda.':(sinCatalogoAun_()?'⏳ Conectando con el servidor de Google… Si estuvo inactivo puede tardar hasta un minuto. La app lo intenta sola: no hace falta tocar nada.':'Registra tu primer producto en la pestaña Registrar.'))+'</div></div>';
+        c.innerHTML='<div class="empty"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><div>'+(STATE.products.length?'Ningún producto coincide con la búsqueda.':(sinCatalogoAun_()?'⏳ Cargando el catálogo… La app lo intenta sola: no hace falta tocar nada.':'Registra tu primer producto en la pestaña Registrar.'))+'</div></div>';
         return;
       }
       // Se pintan de a CONSULT.paso tarjetas (con 700+ productos, pintarlas todas en cada tecla era lo más lento de la app); al llegar al final se agregan más solas
@@ -10630,8 +10578,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       else { rem='REM-'+pad3(peekRem()); }
       p.remision=rem; p.id=rem;                 // número oficial para PDF/WhatsApp
       if(ORDER_FORZAR_CUPO){ p.forzarCupo=true; ORDER_FORZAR_CUPO=false; }
-      // Si se edita un pedido que YA está en la hoja → updateOrder. Si nunca se sincronizó → sigue siendo createOrder.
-      // Si lo pendiente es una EDICIÓN de un pedido que ya está en la hoja (hecha sin señal), sigue siendo edición: si se volvía «create» se duplicaba el pedido
+      // Si se edita un pedido que YA está en el servidor → updateOrder. Si nunca se sincronizó → sigue siendo createOrder.
+      // Si lo pendiente es una EDICIÓN de un pedido que ya está en el servidor (hecha sin señal), sigue siendo edición: si se volvía «create» se duplicaba el pedido
       var esEdicion = !!editingRef, pendOp = esEdicion ? (loadPending().filter(function(x){ return x.clientRef===editingRef; })[0]||{})._op : null;
       var sinSincronizar = esEdicion && isPendingRef(editingRef) && pendOp!=='update';
       p._op = (esEdicion && !sinSincronizar) ? 'update' : 'create';
@@ -11000,11 +10948,11 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         id:        String(o.backendId || o.remision || o.id || '').trim()
       };
 
-      // Ya está en la hoja si se sincronizó alguna vez (tiene número del servidor) o si lo pendiente es solo una EDICIÓN:
+      // Ya está en el servidor si se sincronizó alguna vez (tiene número del servidor) o si lo pendiente es solo una EDICIÓN:
       // antes, editar sin conexión y luego anular lo borraba solo del dispositivo y el pedido seguía vivo en el servidor.
       var pendDel = loadPending().filter(function(x){ return x.clientRef===payload.clientRef; })[0];
       var enServidor = o.synced === true || !!o.backendId || !!(pendDel && pendDel._op === 'update');
-      // Nunca llegó a la hoja → basta con borrarlo del dispositivo
+      // Nunca llegó al servidor → basta con borrarlo del dispositivo
       if(!enServidor){ finishOrderDelete(payload.clientRef, 'Remisión anulada'); return; }
       if(navigator.onLine===false){ toast('Sin conexión · conéctate para anular la remisión y devolver el stock.','error'); beep('error'); return; }
 
@@ -11121,7 +11069,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         +'<div class="hist-detail" style="display:none">'+det+ajusteEmpaqueHTML(o)+fseOriginalHTML(o)+bexFotosHTML(o)+(function(){ try{ return gananciaDetalleHTML(gananciaPedido(o)); }catch(e){ return ''; } })()+'</div>'
         +'</div>';
     }
-    // Historial unificado: KAEM_BASE_APP es la fuente de verdad.
+    // Historial unificado: el servidor es la fuente de verdad.
     // localStorage actúa solo como caché de lectura offline y cola invisible de envío.
     function mergeOrders(nube, cola){
       var vistos={}, out=[];
@@ -11230,14 +11178,14 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       // Nunca decir "no hay pedidos" cuando en realidad no se pudo consultar:
       // sería engañoso y hace parecer que la información depende del dispositivo.
       list.innerHTML = fallo
-        ? '<p class="hist-empty">No se pudo consultar KAEM_BASE_APP.<br><br>'
+        ? '<p class="hist-empty">No se pudo consultar el historial de pedidos.<br><br>'
           + '<button class="btn-ghost" id="histRetry" type="button" style="width:100%">Reintentar</button></p>'
         : '<p class="hist-empty">Todavía no hay pedidos. Cuando guardes el primero aparecerá aquí.</p>';
       var rb=$('histRetry'); if(rb) rb.addEventListener('click', renderHistory);
     }
     function openHistory(){ switchTab('historial'); }
     function onEnterHistorial(){ renderHistory(); }
-    // Purga de la cola local todo lo que ya existe en la hoja (evita pedidos fantasma)
+    // Purga de la cola local todo lo que ya existe en el servidor (evita pedidos fantasma)
     function purgarColaSincronizada(nube){
       var q=loadPending(); if(!q.length) return;
       var refs={}, rems={};
@@ -11245,15 +11193,15 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         if(o.clientRef) refs[String(o.clientRef).trim()]=1;
         if(o.remision)  rems[String(o.remision).trim().toUpperCase()]=1;
       });
-      // Solo salen de la cola los pedidos NUEVOS que ya aparecen en la hoja (por su clientRef). Una EDICIÓN pendiente no se purga:
-      // el pedido siempre está en la hoja y se perdía el cambio. Tampoco basta el número de remisión (uno provisional puede coincidir).
+      // Solo salen de la cola los pedidos NUEVOS que ya aparecen en el servidor (por su clientRef). Una EDICIÓN pendiente no se purga:
+      // el pedido siempre está en el servidor y se perdía el cambio. Tampoco basta el número de remisión (uno provisional puede coincidir).
       var limpia=q.filter(function(o){
         return !(o._op!=='update' && refs[String(o.clientRef||'').trim()]);
       });
       if(limpia.length!==q.length){ savePending(limpia); renderPending(); }
     }
 
-    // KAEM_BASE_APP es la única fuente de verdad: lo que llega del backend SOBRESCRIBE la memoria local.
+    // El servidor es la única fuente de verdad: lo que llega del backend SOBRESCRIBE la memoria local.
     function renderHistory(){
       if(!HIST_VIEW.length) $('historyList').innerHTML='<div class="skel-list dos" aria-busy="true" aria-label="Cargando el historial">'+'<div class="skel-card"></div>'.repeat(4)+'</div>';
       if(navigator.onLine===false){ paintHistory(mergeOrders(loadHistory(), loadPending())); return; }
@@ -15306,11 +15254,21 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
        Tarjeta con icono de color, la frase principal en negrita, barra de tiempo, botón para cerrar y, si se quiere, un botón de acción.
        Se pausan al pasar el cursor o al tocarlos, y se descartan deslizando. toast(mensaje, 'success'|'error'|'info', ms, { accion:'Deshacer', fn:function(){} }) */
     var TOAST_ICO = { success:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', error:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/>', info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/>' };
+    /** «createOrder · PIN incorrecto · app 76 · srv 2026.12.01-v2 · 10:42»: solo si hubo un error del servidor en los últimos 8 s. */
+    function toastLineaTecnica_(){
+      var ue=window.__kaemUltimoError; if(!ue || !ue.t || Date.now()-ue.t>8000) return '';
+      var app='app '+String(typeof APP_VERSION!=='undefined'?APP_VERSION:'').split('-').pop(), srv='srv '+(window.__kaemSrvVersion||'—');
+      return [ue.accion, ue.texto, app, srv, ue.hora].filter(Boolean).join(' · ').slice(0, 300);
+    }
     function toast(msg,type,durMs,opts){
       var wrap=$('toastWrap'); if(!wrap) return;
       type=type||'success'; msg=String(msg==null?'':msg); opts=opts||{};
       // Duración según el largo: un aviso largo e importante no alcanzaba a leerse en 3,2 s fijos. Los errores duran un poco más.
       var dur=durMs || Math.min(9000, 2600 + msg.length*45 + (type==='error'?1500:0));
+      // Errores: duran mínimo 15 s (se pausan al tocarlos) y, si vienen de una llamada al servidor de hace un momento, llevan una
+      // línea técnica discreta (acción · detalle · versiones · hora) lista para pantallazo, más «Copiar detalle».
+      var tec='';
+      if(type==='error'){ dur=Math.max(dur, 15000); tec=toastLineaTecnica_(); }
       var cerrar=function(t){ if(t.__cerrado) return; t.__cerrado=1; if(t.__t) clearTimeout(t.__t); t.classList.add('hide'); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },240); };
       var vivos=Array.prototype.filter.call(wrap.querySelectorAll('.toast'), function(t){ return !t.__cerrado; });
       // El mismo aviso ya está en pantalla (ej. varios módulos sin conexión al arrancar): no se repite, solo se reinicia su tiempo.
@@ -15325,7 +15283,9 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       el.className='toast '+type; el.__msg=msg; el.__grupo=opts.grupo||''; el.setAttribute('role', type==='error'?'alert':'status');
       el.innerHTML='<span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24">'+(TOAST_ICO[type]||TOAST_ICO.info)+'</svg></span>'
         +'<span class="t-txt"><b>'+safe(titulo)+'</b>'+(detalle?'<small>'+safe(detalle)+'</small>':'')
-        +(opts.accion?'<button type="button" class="t-acc">'+safe(opts.accion)+'</button>':'')+'</span>'
+        +(tec?'<code class="t-tec">'+safe(tec)+'</code>':'')
+        +(opts.accion?'<button type="button" class="t-acc">'+safe(opts.accion)+'</button>':'')
+        +(tec?'<button type="button" class="t-acc t-copiar">Copiar detalle</button>':'')+'</span>'
         +'<button type="button" class="t-x" aria-label="Cerrar aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
         +'<span class="t-tp" aria-hidden="true"><i></i></span>';
       var barra=el.querySelector('.t-tp i'), restante=dur, inicio=0;
@@ -15335,7 +15295,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       el.__reiniciar=function(ms){ clearTimeout(el.__t); arrancar(ms); };
       el.addEventListener('mouseenter', pausar); el.addEventListener('mouseleave', seguir);
       el.querySelector('.t-x').addEventListener('click', function(e){ e.stopPropagation(); cerrar(el); });
-      var acc=el.querySelector('.t-acc'); if(acc) acc.addEventListener('click', function(e){ e.stopPropagation(); cerrar(el); try{ if(opts.fn) opts.fn(); }catch(er){} });
+      var cop=el.querySelector('.t-copiar'); if(cop) cop.addEventListener('click', function(e){ e.stopPropagation(); pausar();
+        var txt=msg+'\n'+tec; var listo=function(){ cop.textContent='Copiado ✓'; };
+        try{ navigator.clipboard.writeText(txt).then(listo, function(){ window.prompt('Copia este detalle:', txt); }); }catch(er){ window.prompt('Copia este detalle:', txt); } });
+      var acc=el.querySelector('.t-acc:not(.t-copiar)'); if(acc) acc.addEventListener('click', function(e){ e.stopPropagation(); cerrar(el); try{ if(opts.fn) opts.fn(); }catch(er){} });
       // deslizar a un lado (o hacia arriba) lo descarta; mientras se arrastra, el tiempo se detiene
       var x0=null, y0=0, dx=0, dy=0;
       el.addEventListener('pointerdown', function(e){ if(e.target.closest && e.target.closest('button')) return; x0=e.clientX; y0=e.clientY; dx=0; dy=0; pausar(); try{ el.setPointerCapture(e.pointerId); }catch(er){} });
@@ -17416,7 +17379,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
        HUB · panel de control central
        Solo LEE lo que la app ya tiene en memoria (STATE, PACK, CARTERA, PG, ALERTAS,
        CATPED, historial local): no hace ninguna petición nueva al servidor, así que
-       la conexión, la fila de peticiones y la velocidad quedan exactamente como estaban.
+       la conexión y la fila de peticiones quedan exactamente como estaban.
        ═══════════════════════════════════════════════════════════════════════ */
     var HUB = { pushed:false, timer:null, hover:'', datos:null, listo:false };
     var HUB_I = {
@@ -17831,7 +17794,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       CFG_ACTUAL = i;
       CFG_SEC.forEach(function(s, k){ s.el.classList.toggle('on', k===i); s.btn.classList.toggle('on', k===i); s.btn.setAttribute('aria-current', k===i ? 'true' : 'false'); });
       var h = cfgHoja(); if(h){ h.classList.add('cfg-en-sec'); h.scrollTop = 0; }
-      // Aviso a la sección que se muestra (Avisos, Uso de Google…): cargan sus datos aquí. Antes esperaban el «toggle» de
+      // Aviso a la sección que se muestra (Avisos, Respaldo…): cargan sus datos aquí. Antes esperaban el «toggle» de
       // su <details>, que nunca llega porque todas las secciones quedan abiertas de entrada.
       try{ CFG_SEC[i].el.dispatchEvent(new CustomEvent('cfg-abierta')); }catch(e){}
     }
@@ -18905,60 +18868,6 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         return;
       }
     });
-    /* ═══════ VELOCIDAD EN ESTE EQUIPO · cuánto tarda cada petición, de punta a punta, e informe para copiar ═══════ */
-    function usoMin(seg){ var m=(Number(seg)||0)/60; return (m<10 ? m.toFixed(1) : String(Math.round(m))).replace('.',','); }
-    function usoNum(n){ return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
-    /* Velocidad medida en ESTE equipo (cada petición, de punta a punta) */
-    function velPintar(){
-      var box=$('velPanel'); if(!box) return;
-      var o={}; try{ o=window.__kaemRend.leer(); }catch(e){}
-      var ks=Object.keys(o).filter(function(k){ return o[k].n>0; }).sort(function(a,b){ return o[b].ms-o[a].ms; }).slice(0,10);
-      if(!ks.length){ box.textContent='Aún no hay mediciones: se llenan solas mientras usas la App.'; return; }
-      var tot=0, lentas=0, n=0; Object.keys(o).forEach(function(k){ tot+=o[k].ms; n+=o[k].n; lentas+=o[k].lentas; });
-      var s=function(ms){ return (ms/1000).toFixed(1).replace('.',',')+' s'; };
-      box.innerHTML='<p class="uso-msg '+(lentas/Math.max(1,n)>0.1?'atencion':'ok')+'">'+usoNum(n)+' peticiones · '+s(tot/Math.max(1,n))+' en promedio · '+usoNum(lentas)+' tardaron más de 3 s'+(n?' ('+Math.round(100*lentas/n)+' %)':'')+'.</p>'
-        +'<ul class="uso-lista">'+ks.map(function(k){ var a=o[k], u=a.ult||[]; var ultimas=u.length?u.slice(-3).map(function(x){ return s(x); }).join(' · '):''; return '<li><b>'+safe(k)+'</b><span>'+usoNum(a.n)+' veces · prom. '+s(a.ms/a.n)+' · peor '+s(a.max)+(a.lentas?' · '+a.lentas+' lentas':'')+(a.err?' · '+a.err+' fallas':'')+'</span></li>'; }).join('')+'</ul>';
-    }
-    /* Informe en texto para copiar y pegar: velocidad de este equipo. Sin datos de clientes ni de pedidos. */
-    function usoInforme(){
-      var o={}; try{ o=window.__kaemRend.leer(); }catch(e){}
-      var s=function(ms){ return (ms/1000).toFixed(1).replace('.',',')+' s'; }, L=[];
-      var ua=String(navigator.userAgent||'').replace(/\s+/g,' ').slice(0,160);
-      L.push('INFORME DE VELOCIDAD KAÉM · '+new Date().toLocaleString('es-CO'));
-      L.push('App '+APP_VERSION+' · servidor '+(window.__kaemSrvVersion||'—')+' · rol '+(window.KAEM_ROL||'equipo')+' · pantalla '+window.innerWidth+'x'+window.innerHeight+' · '+(navigator.onLine===false?'sin conexión':'con conexión'));
-      L.push('Equipo: '+ua);
-      var ks=Object.keys(o).filter(function(k){ return o[k].n>0; }).sort(function(a,b){ return o[b].ms-o[a].ms; });
-      var n=0, tot=0, len=0; ks.forEach(function(k){ n+=o[k].n; tot+=o[k].ms; len+=o[k].lentas; });
-      L.push(''); L.push('— EN ESTE EQUIPO (de punta a punta) —');
-      L.push(n ? (n+' peticiones · promedio '+s(tot/n)+' · '+len+' tardaron más de 3 s ('+Math.round(100*len/n)+' %)') : 'Sin mediciones todavía.');
-      ks.forEach(function(k){ var a=o[k]; L.push(k+' | veces '+a.n+' | prom '+s(a.ms/a.n)+' | peor '+s(a.max)+' | lentas(>3s) '+a.lentas+' | fallas '+(a.err||0)+' | últimas: '+(a.ult||[]).slice(-6).map(function(x){ return (x/1000).toFixed(1); }).join(', ')); });
-      return L.join('\n');
-    }
-    function usoCopiarTexto(txt){
-      return new Promise(function(res){
-        var viejo=function(){ try{ var t=document.createElement('textarea'); t.value=txt; t.setAttribute('readonly',''); t.style.cssText='position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(t); t.select(); t.setSelectionRange(0,txt.length); var ok=document.execCommand('copy'); t.remove(); res(!!ok); }catch(e){ res(false); } };
-        try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ res(true); }, viejo); return; } }catch(e){}
-        viejo();
-      });
-    }
-    $('cfgVelCopiar').addEventListener('click', function(){
-      haptic(8); var b=$('cfgVelCopiar'), t0=b.textContent; b.disabled=true; b.textContent='Preparando…';
-      var fin=function(){
-        var txt=usoInforme();
-        usoCopiarTexto(txt).then(function(ok){
-          b.disabled=false; b.textContent=t0;
-          if(ok) toast('Copiado ✓ pégalo en el chat','success');
-          else { window.prompt('No se pudo copiar solo. Copia este texto:', txt); }
-        });
-      };
-      fin();
-    });
-    $('cfgVelBtn').addEventListener('click', function(){ haptic(8); velPintar(); });
-    $('cfgVelReset').addEventListener('click', function(){ haptic(8); try{ window.__kaemRend.reiniciar(); }catch(e){} velPintar(); toast('Velocidad medida desde cero ✓','success'); });
-    (function(){ var d=$('velPanel').closest('details'); if(!d) return; var abrir=function(){ velPintar(); };
-      d.addEventListener('toggle', function(){ if(d.open && $('configModal').classList.contains('show')) abrir(); });
-      d.addEventListener('cfg-abierta', abrir); })();
-    window.KAEM.uso = { velocidad:velPintar, informe:usoInforme };
     /* ═══════ FLETE CONTRAENTREGA ═══════
        Se despacha sin cobrar el flete: el cliente lo paga a la transportadora al recibir y ese valor se descuenta de lo que debe a KAÉM.
        · Al montar el pedido: «Flete / Envío → Contraentrega» (al cliente le sale $0).
@@ -19452,7 +19361,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function saludPintar(){
       var info=window.__kaemLedInfo||{ estado:'sync', titulo:'Conectando…' }, est=info.estado;
       var led=$('slLed'); led.className='sl-led '+(est==='ok'?'ok':(est==='off'?'off':''));
-      $('slTitulo').textContent=est==='ok'?'Todo en orden':(est==='off'?'Hay un problema de conexión':'Sincronizando…');
+      $('slTitulo').textContent=est==='ok'?'Al día':(est==='off'?(navigator.onLine===false?'Sin señal':'El servidor no responde'):'Actualizando…');
       $('slSub').textContent=info.titulo||'';
       var f=[], u=window.__kaemUltimaSync, onl=navigator.onLine!==false;
       f.push(saludFila(est==='ok'?'':(est==='off'?'error':'aviso'), 'Estado', info.titulo||'—'));
@@ -19460,15 +19369,14 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       f.push(saludFila(onl?'':'error', 'Internet', onl?'Con conexión':'Este equipo no tiene conexión'));
       var pu=null; try{ pu=window.__kaemPuerta?window.__kaemPuerta():null; }catch(e){}
       var cerrada=!!(pu && pu.estado==='cerrada');
-      f.push(saludFila(cerrada?'aviso':'', 'Servidor', (cerrada?'Despertando o saturado: la app reintenta sola. ':'Responde. ')+(SAL.prueba||'')));
+      f.push(saludFila(cerrada?'aviso':'', 'Servidor', (cerrada?'Sin respuesta: la app reintenta sola. ':'Responde. ')+(SAL.prueba||'')));
       var sv=window.__kaemSrvVersion||'—';
       f.push(saludFila(window.__kaemSrvViejo?'error':'', 'Versiones', 'App '+APP_VERSION+' · servidor '+sv+(window.__kaemSrvViejo?' (desactualizado: falta publicar el servidor nuevo)':'')));
       var pend=0; try{ pend=loadPending().length; }catch(e){}
-      f.push(saludFila(pend?'aviso':'', 'En este equipo', (window.KAEM_ROL==='bodega' ? '' : (STATE.products||[]).length+' productos en caché · ')+(pend?hubPlural(pend,'pedido sin enviar','pedidos sin enviar'):'sin pedidos pendientes')));
-      var cola=null; try{ cola=window.__kaemCola?window.__kaemCola():null; }catch(e){}
-      if(cola) f.push(saludFila('', 'Fila de peticiones', (cola.enCurso.length?('En curso: '+cola.enCurso.join(', ')):'Libre')+(cola.espera?(' · '+cola.espera+' en espera'):'')));
+      f.push(saludFila(pend?'aviso':'', 'Pendientes por subir', pend?hubPlural(pend,'pedido guardado sin señal','pedidos guardados sin señal'):'Ninguno'));
+      if(window.KAEM_ROL!=='bodega') f.push(saludFila('', 'En este equipo', (STATE.products||[]).length+' productos guardados'));
       var ue=window.__kaemUltimoError;
-      f.push(saludFila(ue?'aviso':'', 'Último error', ue?(ue.hora+' · '+ue.accion+': '+ue.texto):'Ninguno'));
+      f.push(saludFila(ue?'aviso':'', 'Último error', ue?(ue.hora+' · '+ue.accion+(ue.texto?': '+ue.texto:'')):'Ninguno'));
       var h=f.join(''); if($('slGrid').getAttribute('data-sig')!==h){ $('slGrid').innerHTML=h; $('slGrid').setAttribute('data-sig', h); }
     }
     function abrirSalud(){ var bod=window.KAEM_ROL==='bodega'; $('slConex').style.display=bod?'none':''; $('slInv').style.display=bod?'none':'';   /* Bodega no revisa conexión ni inventario */
@@ -19495,13 +19403,13 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
                       : 'Abre el menú del navegador (⋮ o ⋯) y elige «Instalar aplicación» o «Añadir a pantalla de inicio».', 'info', 9000);
     });
     $('slNov').addEventListener('click', function(){ cerrarSalud(); if(window.kaemNovedades) window.kaemNovedades(); });
-    $('statusPill').addEventListener('click', function(){ haptic(8); abrirSalud(); });
+    $('statusPill').addEventListener('click', function(){ haptic(8); abrirSalud(); try{ if(window.kaemReconectarYa) window.kaemReconectarYa(); if(window.kaemRefrescar) window.kaemRefrescar(true); }catch(e){} });
     $('slCerrar').addEventListener('click', cerrarSalud);
     $('saludModal').addEventListener('click', function(e){ if(e.target===this) cerrarSalud(); });
     $('slProbar').addEventListener('click', function(){
       var b=$('slProbar'); if(!window.kaemSondear) return; b.disabled=true; b.textContent='Probando…'; SAL.prueba='Probando…'; saludPintar();
       window.kaemSondear(12000).then(function(r){
-        SAL.prueba = r.ok ? ('Prueba directa: '+(r.ms/1000).toFixed(1).replace('.',',')+' s · versión '+r.version) : ('Prueba directa sin respuesta ('+r.texto+')');
+        SAL.prueba = r.ok ? ('Prueba directa: '+(r.ms<1000?r.ms+' ms':(r.ms/1000).toFixed(1).replace('.',',')+' s')+' · versión '+r.version) : ('Prueba directa sin respuesta ('+r.texto+')');
         b.disabled=false; b.textContent='Probar servidor'; saludPintar();
       });
     });
