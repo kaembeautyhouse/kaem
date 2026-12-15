@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-15-75",
+  "app": "2026-12-16-76",
   "servidor": "2026.12.01-v2",
-  "fecha": "2026-12-15",
+  "fecha": "2026-12-16",
   "novedades": [
+    {
+      "titulo": "PDF y recibos en iPhone",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "En iPhone (Safari o la app instalada) la remisión y los recibos ahora se pueden guardar y compartir: aparece una ventana con «Compartir o guardar» (WhatsApp, Archivos o Fotos). Los recibos se ven en la ventana y se pueden guardar manteniendo presionada la imagen. Si el PDF va para un cliente, el mensaje se copia con un botón aparte."
+    },
     {
       "titulo": "Respaldo diario de los datos",
       "icono": "rapido",

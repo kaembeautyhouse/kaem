@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-15-75';
+    const APP_VERSION = '2026-12-16-76';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -6137,9 +6137,11 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
   <div class="modal" id="entregaModal" role="dialog" aria-modal="true" aria-labelledby="entregaTitulo">
     <div class="sheet">
       <h3 id="entregaTitulo">Archivo listo</h3>
-      <p class="cfg-hint">Tu teléfono pide un toque nuevo para guardar o compartir. Elige una opción:</p>
+      <p class="cfg-hint" id="entregaHint">Tu teléfono pide un toque nuevo para guardar o compartir. Elige una opción:</p>
+      <div id="entregaPrevia" style="display:none;margin:6px 0 4px;text-align:center"><img id="entregaPreviaImg" alt="" style="max-width:100%;max-height:42vh;border-radius:10px;-webkit-touch-callout:default;user-select:auto"></div>
       <button type="button" class="btn-solid" id="entregaCompartir" style="width:100%;min-height:48px;margin-top:6px">Compartir o guardar</button>
       <button type="button" class="btn-solid" id="entregaChat" style="width:100%;min-height:48px;margin-top:8px;display:none">Abrir chat del cliente con el mensaje</button>
+      <button type="button" class="btn-ghost" id="entregaCopiar" style="width:100%;min-height:44px;margin-top:8px;display:none">Copiar mensaje para WhatsApp</button>
       <a class="btn-ghost shop-link" id="entregaAbrir" href="#" target="_blank" rel="noopener">Abrir</a>
       <a class="btn-ghost shop-link" id="entregaDescargar" href="#" download>Descargar</a>
       <button type="button" class="btn-ghost" id="entregaCerrar" style="width:100%;min-height:44px">Cerrar</button>
@@ -12062,8 +12064,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
 
     /* ═══════ ENTREGA DEL ARCHIVO (PDF o imagen) ═══════
        En computador: descarga directa. En celular: se abre la hoja de compartir (WhatsApp, Archivos, AirPrint…).
-       iPhone/Safari exige un toque reciente para compartir y bloquea las descargas automáticas: si el aviso expiró mientras se
-       armaba el archivo, aparece una ventana con un botón (toque nuevo) para Compartir/Guardar, más «Abrir» y «Descargar». */
+       iPhone/iPad (Safari y app instalada) exige un toque reciente para compartir y bloquea las descargas: como el archivo se arma
+       de forma asíncrona, en iOS siempre aparece una ventana con «Compartir o guardar» (toque nuevo), vista previa si es imagen, «Abrir» y «Descargar». */
     /** Nombre de archivo legible: RV-126_Diana_Bolivar.pdf (sin tildes ni signos, para que WhatsApp y el equipo lo reconozcan). */
     function nombreDoc_(prefijo, id, cliente, ext){
       var slug = String(cliente || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 ]+/g, ' ').trim().split(/\s+/).filter(Boolean).slice(0, 4)
@@ -12072,34 +12074,54 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     }
     function esIOS_(){ return /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
     function esMovil_(){ return /iP(hone|ad|od)|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
-    var ENTREGA = { blob:null, file:null, nombre:'', titulo:'', url:'', texto:'', tel:'', chat:false };
+    var ENTREGA = { blob:null, file:null, nombre:'', titulo:'', url:'', datos:'', texto:'', tel:'', chat:false, ios:false };
+    /** MIME explícito según la extensión: iOS no comparte un File sin tipo (canShare responde false). */
+    function mimeDe_(nombre, blob){
+      if (/\.pdf$/i.test(nombre)) return 'application/pdf';
+      if (/\.png$/i.test(nombre)) return 'image/png';
+      if (/\.jpe?g$/i.test(nombre)) return 'image/jpeg';
+      return (blob && blob.type) || 'application/octet-stream';
+    }
+    function puedeCompartir_(file){ try{ return !!(file && navigator.share && navigator.canShare && navigator.canShare({ files:[file] })); }catch(e){ return false; } }
+    function aDatos_(blob){ return new Promise(function(res){ try{ var fr = new FileReader(); fr.onload = function(){ res(String(fr.result || '')); }; fr.onerror = function(){ res(''); }; fr.readAsDataURL(blob); }catch(e){ res(''); } }); }
     function entregaCerrar_(){ $('entregaModal').classList.remove('show'); }
     function entregaMostrar_(){
+      var esImg = /^image\//.test(ENTREGA.file ? ENTREGA.file.type : '');
       $('entregaTitulo').textContent = ENTREGA.titulo;
       var ab = $('entregaAbrir'), de = $('entregaDescargar'); ab.href = ENTREGA.url; de.href = ENTREGA.url; de.setAttribute('download', ENTREGA.nombre);
-      $('entregaCompartir').style.display = ENTREGA.file && navigator.share && navigator.canShare && navigator.canShare({ files:[ENTREGA.file] }) ? '' : 'none';
+      $('entregaCompartir').style.display = puedeCompartir_(ENTREGA.file) ? '' : 'none';
       $('entregaChat').style.display = ENTREGA.chat ? '' : 'none';
+      // iPhone: el mensaje de WhatsApp no viaja junto al archivo (rompe la hoja de compartir): se copia aparte
+      $('entregaCopiar').style.display = ENTREGA.ios && ENTREGA.texto ? '' : 'none';
+      // Vista previa del recibo (PNG): en iPhone se mantiene presionada → «Guardar en Fotos»
+      var pv = $('entregaPrevia'), img = $('entregaPreviaImg');
+      if (esImg && ENTREGA.datos){ img.src = ENTREGA.datos; img.alt = ENTREGA.titulo; pv.style.display = ''; }
+      else { img.removeAttribute('src'); pv.style.display = 'none'; }
+      $('entregaHint').textContent = ENTREGA.ios
+        ? (esImg ? 'Toca «Compartir o guardar» para enviarla o guardarla en Fotos, o mantén presionada la imagen → Guardar en Fotos.' : 'Toca «Compartir o guardar» para enviarlo por WhatsApp o guardarlo en Archivos.')
+        : 'Tu teléfono pide un toque nuevo para guardar o compartir. Elige una opción:';
       $('entregaModal').classList.add('show');
     }
     async function entregarArchivo_(blob, nombre, titulo, opc){
       opc = opc || {};
-      var file = null; try{ file = new File([blob], nombre, { type:blob.type }); }catch(e){}
+      var tipo = mimeDe_(nombre, blob);
+      if (blob && blob.type !== tipo){ try{ blob = new Blob([blob], { type:tipo }); }catch(e){} }
+      var file = null; try{ file = new File([blob], nombre, { type:tipo }); }catch(e){}
       try{ if (ENTREGA.url) URL.revokeObjectURL(ENTREGA.url); }catch(e){}
-      ENTREGA = { blob:blob, file:file, nombre:nombre, titulo:titulo, url:URL.createObjectURL(blob), texto:opc.texto || '', tel:opc.telefono || '', chat:!!opc.enviar };
-      var puede = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files:[file] }));
+      var ios = esIOS_();
+      ENTREGA = { blob:blob, file:file, nombre:nombre, titulo:titulo, url:URL.createObjectURL(blob), datos:'', texto:opc.texto || '', tel:opc.telefono || '', chat:!!opc.enviar, ios:ios };
+      var puede = puedeCompartir_(file);
       var descargar = function(){ var a = document.createElement('a'); a.href = ENTREGA.url; a.download = nombre; document.body.appendChild(a); a.click(); document.body.removeChild(a); };
+      // iPhone / iPad (Safari o app instalada): el archivo se armó de forma asíncrona y el toque ya venció, así que
+      // NO se intenta compartir aquí (iOS lo rechaza) ni descargar (lo ignora): se abre la ventana con botones de toque nuevo.
+      if (ios){
+        if (/^image\//.test(tipo)) ENTREGA.datos = await aDatos_(blob);
+        entregaMostrar_(); return;
+      }
       // «WhatsApp» de un pedido: se abre el chat del cliente (con su número) con el saludo y el resumen ya escritos, y el PDF queda descargado
-      // para adjuntarlo con el clip 📎 → Documento (WhatsApp no deja adjuntar archivos desde un enlace). En iPhone, que bloquea la descarga
-      // automática, se ofrece la hoja de compartir (PDF) o el chat con el mensaje.
+      // para adjuntarlo con el clip 📎 → Documento (WhatsApp no deja adjuntar archivos desde un enlace).
       if (opc.enviar){
         var chat = function(){ try{ waAbrir(opc.telefono, opc.texto || ''); }catch(eW){} };
-        if (esIOS_()){
-          if (puede){
-            try{ await navigator.share({ files:[file], title:titulo, text:opc.texto || '' }); toast('Listo','success'); return; }
-            catch(e){ if (e && e.name === 'AbortError') return; }
-          }
-          entregaMostrar_(); return;
-        }
         descargar();
         toast('PDF descargado (' + nombre + '). En el chat, toca el clip 📎 → Documento y elígelo para enviarlo junto al mensaje.', 'success', 14000);
         setTimeout(chat, esMovil_() ? 900 : 400);
@@ -12111,20 +12133,47 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         toast(titulo + ' descargado','success', puede ? 9000 : undefined, puede ? { accion:'Compartir', fn:function(){ navigator.share({ files:[file], title:titulo }).catch(function(){}); } } : undefined);
         return;
       }
-      // iPhone / iPad: Safari bloquea la descarga automática → hoja de compartir (Guardar en Archivos, WhatsApp, Imprimir) o ventana con botones
+      // Otros celulares: hoja de compartir o ventana con botones
       if (puede){
         try{ await navigator.share({ files:[file], title:titulo }); toast('Listo','success'); return; }
-        catch(e){ if (e && e.name === 'AbortError') return; }   // se venció el toque: se ofrece el botón
+        catch(e){ if (e && e.name === 'AbortError') return; }
       }
       entregaMostrar_();
     }
+    /** Hoja nativa con el archivo. En iPhone SOLO con files (title/text rompen la hoja y el envío a WhatsApp). */
+    function entregaCompartir_(){
+      if (!ENTREGA.file) return Promise.reject(new Error('sin archivo'));
+      var datos = ENTREGA.ios ? { files:[ENTREGA.file] } : { files:[ENTREGA.file], title:ENTREGA.titulo, text:ENTREGA.texto || '' };
+      return navigator.share(datos);
+    }
     $('entregaCerrar').addEventListener('click', entregaCerrar_);
     $('entregaChat').addEventListener('click', function(){ try{ waAbrir(ENTREGA.tel, ENTREGA.texto); }catch(e){} entregaCerrar_(); });
+    $('entregaCopiar').addEventListener('click', function(){
+      var t = ENTREGA.texto || ''; if (!t) return;
+      var hecho = function(){ toast('Mensaje copiado. Pégalo en el chat del cliente.','success'); };
+      try{ navigator.clipboard.writeText(t).then(hecho, function(){ toast('No se pudo copiar el mensaje.','error'); }); }
+      catch(e){ toast('No se pudo copiar el mensaje.','error'); }
+    });
     $('entregaModal').addEventListener('click', function(e){ if (e.target === this) entregaCerrar_(); });
     $('entregaCompartir').addEventListener('click', function(){
       if (!ENTREGA.file) return;
-      navigator.share({ files:[ENTREGA.file], title:ENTREGA.titulo, text:ENTREGA.texto || '' }).then(function(){ entregaCerrar_(); toast('Listo','success'); }).catch(function(e){ if (!e || e.name !== 'AbortError') toast('No se pudo abrir compartir. Usa «Abrir» o «Descargar».','error'); });
+      entregaCompartir_().then(function(){ if (!ENTREGA.chat) entregaCerrar_(); toast('Listo','success'); }).catch(function(e){ if (!e || e.name !== 'AbortError') toast('No se pudo abrir compartir. Usa «Abrir» o «Descargar».','error'); });
     });
+    // iPhone: «Descargar» con <a download> no hace nada en la app instalada → se usa la hoja nativa (Guardar en Archivos / Guardar imagen)
+    $('entregaDescargar').addEventListener('click', function(e){
+      if (!ENTREGA.ios) return;
+      e.preventDefault();
+      if (puedeCompartir_(ENTREGA.file)){
+        entregaCompartir_().then(function(){ toast('Listo','success'); }).catch(function(er){ if (!er || er.name !== 'AbortError') entregaAbrirIOS_(); });
+      } else entregaAbrirIOS_();
+    });
+    // iPhone: «Abrir» en una ventana aparte para que no quede atrapado dentro de la app instalada
+    function entregaAbrirIOS_(){
+      var w = null; try{ w = window.open(ENTREGA.url, '_blank'); }catch(e){}
+      if (!w && ENTREGA.datos){ try{ w = window.open(ENTREGA.datos, '_blank'); }catch(e){} }
+      if (!w) toast('No se pudo abrir. Toca «Compartir o guardar».','error');
+    }
+    $('entregaAbrir').addEventListener('click', function(e){ if (!ENTREGA.ios) return; e.preventDefault(); entregaAbrirIOS_(); });
 
     /* ═══════ PLANTILLAS DE WHATSAPP · campos elegibles desde Ajustes ═══════
        Cada mensaje conserva su texto de siempre (sirve de guía) y en Ajustes se
