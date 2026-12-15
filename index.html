@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-15-74';
+    const APP_VERSION = '2026-12-15-75';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -386,7 +386,7 @@
         guardarObligacion: 'Guardando el pago', registrarPagoObligacion: 'Registrando el pago', deshacerUltimoPagoObligacion: 'Deshaciendo el pago', cambiarEstadoObligacion: 'Actualizando el pago',
         guardarGasto: 'Guardando el gasto', anularGasto: 'Anulando el gasto', subirFactura: 'Subiendo la factura', guardarCupo: 'Guardando el cupo', asignarCuposIniciales: 'Asignando los cupos',
         resolverPedidoCatalogo: 'Resolviendo el pedido del catálogo', corregirInventario: 'Corrigiendo el inventario', cambiarSku: 'Cambiando el código del producto',
-        configurarCatalogo: 'Guardando el catálogo', actualizarFotosCatalogo: 'Actualizando las fotos', cerrarOtrasSesiones: 'Cerrando las otras sesiones', unificarNombresLineas: 'Ordenando los nombres', organizarBase: 'Ordenando la base'
+        configurarCatalogo: 'Guardando el catálogo', actualizarFotosCatalogo: 'Actualizando las fotos', cerrarOtrasSesiones: 'Cerrando las otras sesiones', respaldarAhora: 'Haciendo el respaldo', unificarNombresLineas: 'Ordenando los nombres', organizarBase: 'Ordenando la base'
       };
       var __escPend = 0, __escTimer = null, __escSeguro = null, __escAccion = '', __escMostrado = false;
       function kEscCerrar() {
@@ -558,7 +558,7 @@
 
       var SOLO_LECTURA = {
         getInitialData:1, listProducts:1, estadoFaltantes:1, listarFaltantes:1, estadoPush:1, listarEmpacadosHoy:1, obtenerHistorial:1, listarPedidosPendientes:1, obtenerAjustes:1, obtenerCarteraPendiente:1,
-        estadoColaSync:1, getNextRemision:1, ping:1, exportarGanchos:1, estadoPin:1, estadoCatalogo:1, opcionesOferta:1,
+        estadoColaSync:1, getNextRemision:1, ping:1, exportarGanchos:1, estadoPin:1, estadoRespaldo:1, estadoCatalogo:1, opcionesOferta:1,
         obtenerAlertas:1, obtenerEstadisticas:1, obtenerBI:1, sugerenciaReposicion:1, obtenerClientes:1,
         listarClientes:1, obtenerAbonos:1, obtenerPagosRecientes:1, obtenerAuditoria:1, obtenerPedido:1,
         listarUbicacionesShopify:1, listarObligaciones:1, listarPedidosCatalogo:1, obtenerDevoluciones:1, estadoSesiones:1,
@@ -6665,7 +6665,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         </div>
       </details>
       <details class="cfg-sec">
-        <summary><span><b>Seguridad</b><small>PIN de acceso y perfil Bodega</small></span></summary>
+        <summary><span><b>Seguridad y respaldo</b><small>PIN de acceso, perfil Bodega y copias diarias</small></span></summary>
         <div class="cfg-sec-body">
       <p class="lbl" style="margin:0 0 6px">PIN de acceso</p>
       <p class="seg-estado" id="cfgPinEstado">—</p>
@@ -6696,6 +6696,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       <p class="cfg-hint">Antes de tocar «Pedido listo», Bodega marca cada punto. Sirve para no olvidar la remisión, el sellado o el rótulo.</p>
       <p class="cfg-hint">Con indicativo y sin signos (Colombia: 57 + celular). Se usan en los botones de WhatsApp de Bodega y en «Avisar a Bodega». Se guardan con el botón Guardar de Ajustes.</p>
       <p class="cfg-hint">Bodega entra con su propio PIN y solo ve Empaque: los pedidos por preparar, con los datos del cliente y la remisión. No ve costos, ganancia, cartera ni finanzas. Para crearlo o cambiarlo se pide el PIN del equipo.</p>
+      <p class="lbl" style="margin:18px 0 6px">Respaldo de la base de datos</p>
+      <p class="seg-estado" id="cfgRespEstado">Consultando…</p>
+      <button class="btn-ghost" id="cfgRespAhora" type="button" style="width:100%">Respaldar ahora</button>
+      <p class="cfg-hint">Cada noche a las 2 a. m. se guarda una copia completa de los datos en la nube de KAÉM. Se conservan los últimos 30 días.</p>
         </div>
       </details>
       <details class="cfg-sec">
@@ -7570,7 +7574,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function abrirConfig(){
       pintarAjustes(); $('configModal').classList.add('show'); haptic(10);
       try{ cfgShellReset(); }catch(e){}
-      pintarSeguridad(); cargarCatalogoCfg(); pintarVersiones();
+      pintarSeguridad(); try{ if(window.KAEM_ROL!=='bodega') pintarRespaldo(); }catch(e){} cargarCatalogoCfg(); pintarVersiones();
       cargarEstadoShopify();
       _cfgBase = null;
       var foto0 = cfgFoto_(); _cfgForm0 = JSON.stringify(recogerAjustes());
@@ -15919,6 +15923,26 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         else toast((r&&r.message)||'No se pudo cerrar las sesiones.','error');
       }).withFailureHandler(function(){ b.disabled=false; toast('Sin conexión · no se cerraron las sesiones.','error'); })
         .cerrarOtrasSesiones({ conservar:propio, operador:String((AJUSTES&&AJUSTES.operador)||'').trim() });
+    });
+    function pintarRespaldo(){
+      var el=$('cfgRespEstado'); if(!el) return;
+      google.script.run.withSuccessHandler(function(r){
+        if(!r || !r.ok){ el.textContent=(r&&r.message)||'No se pudo consultar el respaldo.'; return; }
+        var u=r.ultimo, kb=u&&u.bytes ? Math.max(1,Math.round(u.bytes/1024))+' KB' : '';
+        el.innerHTML = (u && u.fecha ? 'Último respaldo: <b>'+safe(u.fecha)+'</b>'+(u.filas!=null?' · '+safe(u.filas)+' registros':'')+(kb?' · '+kb:'') : 'Aún no hay respaldos.')
+          + '<br>Automático: <b>'+(r.automatico?'todos los días, 2 a. m.':'no activado')+'</b>'
+          + (r.copiasEnR2!=null ? ' · <b>'+safe(r.copiasEnR2)+'</b> '+(Number(r.copiasEnR2)===1?'copia guardada':'copias guardadas') : '');
+      }).withFailureHandler(function(){ el.textContent='Sin conexión · no se pudo consultar el respaldo.'; }).estadoRespaldo();
+    }
+    window.pintarRespaldo = pintarRespaldo;
+    $('cfgRespAhora').addEventListener('click', function(){
+      var soltar=ocupar_($('cfgRespAhora')); if(!soltar) return;
+      var b=$('cfgRespAhora'), t0=b.textContent; b.textContent='Respaldando…';
+      google.script.run.withSuccessHandler(function(r){
+        soltar(); b.textContent=t0;
+        toast((r&&r.message)||'No se pudo crear el respaldo.', r&&r.ok?'success':'error'); if(r&&r.ok) beep('success');
+        pintarRespaldo();
+      }).withFailureHandler(function(){ soltar(); b.textContent=t0; toast('Sin conexión · no se creó el respaldo.','error'); }).respaldarAhora({ operador:String((AJUSTES&&AJUSTES.operador)||'').trim() });
     });
     $('cfgPinCrear').addEventListener('click', function(){ lockAbrir('crear'); });
     $('cfgPinCambiar').addEventListener('click', function(){ lockAbrir('cambiar'); });

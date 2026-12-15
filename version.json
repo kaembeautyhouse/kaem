@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-15-74",
+  "app": "2026-12-15-75",
   "servidor": "2026.12.01-v2",
   "fecha": "2026-12-15",
   "novedades": [
+    {
+      "titulo": "Respaldo diario de los datos",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "Cada noche a las 2 a. m. se guarda una copia completa de los datos en la nube de KAÉM (se conservan 30 días). En Ajustes → Seguridad y respaldo se ve el último y se puede hacer uno al momento."
+    },
     {
       "titulo": "Ajustes sin lo del sistema viejo",
       "icono": "rapido",
