@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-16-78';
+    const APP_VERSION = '2026-12-16-79';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -16640,8 +16640,11 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         P.forEach(function(p){ mapa[p.sku]='sinVentas'; });
         con.forEach(function(p){ acc+=Number(p.ganancia90); var pc=tot>0?acc/tot:1; mapa[p.sku]= pc<=0.8||acc===Number(p.ganancia90) ? 'A' : (pc<=0.95?'B':'C'); });
       }
-      var n={ A:0, B:0, C:0, sinVentas:0 }; P.forEach(function(p){ n[mapa[p.sku]]++; });
-      return { de:function(p){ return mapa[p.sku]||'sinVentas'; }, n:n };
+      // Los conteos son de TODO el inventario: el servidor los manda completos (la lista de productos puede venir recortada)
+      var n={ A:0, B:0, C:0, sinVentas:0 };
+      if(servidor) n={ A:num(s.A), B:num(s.B), C:num(s.C), sinVentas:num(s.sinVentas) };
+      else P.forEach(function(p){ n[mapa[p.sku]]++; });
+      return { de:function(p){ return mapa[p.sku]||'sinVentas'; }, n:n, servidor:servidor };
     }
     var BI_ABC_TXT={ A:'A', B:'B', C:'C', sinVentas:'Sin ventas' };
     function biVistaInv(d){
@@ -16662,7 +16665,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       var F={ reponer:function(p){ return est(p)==='quiebre'||est(p)==='critico'||est(p)==='bajo'; }, estrella:function(p){ return !!p.top; }, exceso:function(p){ return est(p)==='exceso'; }, dormido:function(p){ return est(p)==='dormido'; }, todos:function(){ return true; },
               abcA:function(p){ return ABC.de(p)==='A'; }, abcB:function(p){ return ABC.de(p)==='B'; }, abcC:function(p){ return ABC.de(p)==='C'; }, abcS:function(p){ return ABC.de(p)==='sinVentas'; } };
       if(!F[BI.filtro]) BI.filtro='reponer';
-      var cnt=function(k){ return (k.indexOf('abc')!==0 && R.conteos && R.conteos[k]!=null) ? R.conteos[k] : P.filter(F[k]).length; };
+      var ABC_K={ abcA:'A', abcB:'B', abcC:'C', abcS:'sinVentas' };
+      var cnt=function(k){ if(ABC_K[k]) return ABC.n[ABC_K[k]]; return (R.conteos && R.conteos[k]!=null) ? R.conteos[k] : P.filter(F[k]).length; };
       var chip=function(c){ return '<button type="button" class="chip'+(BI.filtro===c[0]?' on':'')+'" data-bifil="'+c[0]+'">'+c[1]+' <small>'+cnt(c[0])+'</small></button>'; };
       h+='<div class="bi-fil" aria-label="Filtrar por clase">'+[['abcA','A'],['abcB','B'],['abcC','C'],['abcS','Sin ventas']].map(chip).join('')+'</div>';
       h+='<div class="bi-fil" aria-label="Filtrar por estado">'+[['reponer','Reponer'],['estrella','Estrellas'],['exceso','Exceso'],['dormido','Dormidos'],['todos','Todos']].map(chip).join('')+'</div>';
@@ -16675,7 +16679,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
           +'<div class="bi-prod-m"><span>'+safe(p.marca)+'</span><span>Clase '+BI_ABC_TXT[cl]+'</span><span>Stock '+(Number(disp)||0)+'</span><span>'+(p.cobertura==null?'sin ventas':'alcanza '+p.cobertura+' d')+'</span><span>Ganancia 90 d: '+abrevCop(Number(p.ganancia90)||0)+'</span>'+(p.margenPct!=null?'<span>Margen '+biDec(p.margenPct)+' %</span>':'')+'</div>'
           +((acc && acc!=='Normal') || p.pedir>0 ?'<p class="bi-prod-a">'+safe(acc==='Normal'?'':acc)+(p.pedir>0?' <b>Pide '+p.pedir+' u. · '+cop(p.costoPedir||0)+'</b>':'')+'</p>':'')+'</div>';
       }).join('') : '<p class="bi-vacio">Nada en esta categoría. 👏</p>';
-      if(lista.length>60) h+='<p class="bi-nota">Se muestran los 60 más relevantes de '+lista.length+'.</p>';
+      var totalFil = ABC_K[BI.filtro] ? ABC.n[ABC_K[BI.filtro]] : lista.length;
+      if(Math.min(lista.length,60) < totalFil) h+='<p class="bi-nota">Se muestran los '+Math.min(lista.length,60)+' con más ganancia de '+totalFil+'.</p>';
       return h;
     }
     /* Capital real en bodega (al costo), total y por marca */

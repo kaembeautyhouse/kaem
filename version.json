@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-16-78",
+  "app": "2026-12-16-79",
   "servidor": "2026.12.01-v2",
   "fecha": "2026-12-16",
   "novedades": [
+    {
+      "titulo": "Clasificación ABC completa",
+      "icono": "bodega",
+      "para": [
+        "equipo"
+      ],
+      "texto": "En Estadísticas → Inventario, la clasificación A · B · C · Sin ventas ahora cuenta todo el inventario, y los filtros B, C y Sin ventas muestran sus productos."
+    },
     {
       "titulo": "Estadísticas con datos reales",
       "icono": "precio",
