@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-15-73",
+  "app": "2026-12-15-74",
   "servidor": "2026.12.01-v2",
   "fecha": "2026-12-15",
   "novedades": [
+    {
+      "titulo": "Ajustes sin lo del sistema viejo",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "Se quitaron de Ajustes los respaldos en Drive, el uso de Google, «Ordenar la base de datos» y «Activar automática» de Shopify, que eran del servidor anterior. Los avisos ya no mandan a Apps Script."
+    },
     {
       "titulo": "Servidor nuevo, más rápido",
       "icono": "rapido",
