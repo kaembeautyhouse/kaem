@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-16-79';
+    const APP_VERSION = '2026-12-17-80';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -12081,7 +12081,10 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       var esImg = /^image\//.test(ENTREGA.file ? ENTREGA.file.type : '');
       $('entregaTitulo').textContent = ENTREGA.titulo;
       var ab = $('entregaAbrir'), de = $('entregaDescargar'); ab.href = ENTREGA.url; de.href = ENTREGA.url; de.setAttribute('download', ENTREGA.nombre);
-      $('entregaCompartir').style.display = puedeCompartir_(ENTREGA.file) ? '' : 'none';
+      // Recibo en celular: el botón principal siempre está («Compartir / Guardar»): comparte si se puede, si no descarga
+      var imgMovil = esImg && esMovil_();
+      $('entregaCompartir').textContent = imgMovil ? 'Compartir / Guardar' : 'Compartir o guardar';
+      $('entregaCompartir').style.display = (imgMovil || puedeCompartir_(ENTREGA.file)) ? '' : 'none';
       $('entregaChat').style.display = ENTREGA.chat ? '' : 'none';
       // iPhone: el mensaje de WhatsApp no viaja junto al archivo (rompe la hoja de compartir): se copia aparte
       $('entregaCopiar').style.display = ENTREGA.ios && ENTREGA.texto ? '' : 'none';
@@ -12090,8 +12093,8 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       if (esImg && ENTREGA.datos){ img.src = ENTREGA.datos; img.alt = ENTREGA.titulo; pv.style.display = ''; }
       else { img.removeAttribute('src'); pv.style.display = 'none'; }
       $('entregaHint').textContent = ENTREGA.ios
-        ? (esImg ? 'Toca «Compartir o guardar» para enviarla o guardarla en Fotos, o mantén presionada la imagen → Guardar en Fotos.' : 'Toca «Compartir o guardar» para enviarlo por WhatsApp o guardarlo en Archivos.')
-        : 'Tu teléfono pide un toque nuevo para guardar o compartir. Elige una opción:';
+        ? (esImg ? 'Toca «Compartir / Guardar» para enviarla o guardarla en Fotos, o mantén presionada la imagen → Guardar en Fotos.' : 'Toca «Compartir o guardar» para enviarlo por WhatsApp o guardarlo en Archivos.')
+        : (esImg && esMovil_() ? 'Tu recibo está listo. Toca «Compartir / Guardar» para enviarlo al cliente o guardarlo en el teléfono.' : 'Tu teléfono pide un toque nuevo para guardar o compartir. Elige una opción:');
       $('entregaModal').classList.add('show');
     }
     async function entregarArchivo_(blob, nombre, titulo, opc){
@@ -12108,6 +12111,12 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       // NO se intenta compartir aquí (iOS lo rechaza) ni descargar (lo ignora): se abre la ventana con botones de toque nuevo.
       if (ios){
         if (/^image\//.test(tipo)) ENTREGA.datos = await aDatos_(blob);
+        entregaMostrar_(); return;
+      }
+      // Imagen (recibo PNG) en cualquier celular: tras el servidor + html2canvas el toque ya venció y Android/Chrome bloquea
+      // la descarga automática. Se muestra la ventana con el recibo y «Compartir / Guardar», que corre con un toque nuevo.
+      if (/^image\//.test(tipo) && esMovil_()){
+        ENTREGA.datos = await aDatos_(blob);
         entregaMostrar_(); return;
       }
       // «WhatsApp» de un pedido: se abre el chat del cliente (con su número) con el saludo y el resumen ya escritos, y el PDF queda descargado
@@ -12149,6 +12158,11 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     $('entregaModal').addEventListener('click', function(e){ if (e.target === this) entregaCerrar_(); });
     $('entregaCompartir').addEventListener('click', function(){
       if (!ENTREGA.file) return;
+      // Sin hoja de compartir (algunos Android / navegadores): con este toque nuevo la descarga sí se permite
+      if (!puedeCompartir_(ENTREGA.file)){
+        var a = document.createElement('a'); a.href = ENTREGA.url; a.download = ENTREGA.nombre; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        toast(ENTREGA.titulo + ' guardado en Descargas','success'); return;
+      }
       entregaCompartir_().then(function(){ if (!ENTREGA.chat) entregaCerrar_(); toast('Listo','success'); }).catch(function(e){ if (!e || e.name !== 'AbortError') toast('No se pudo abrir compartir. Usa «Abrir» o «Descargar».','error'); });
     });
     // iPhone: «Descargar» con <a download> no hace nada en la app instalada → se usa la hoja nativa (Guardar en Archivos / Guardar imagen)

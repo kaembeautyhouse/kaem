@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-16-79",
+  "app": "2026-12-17-80",
   "servidor": "2026.12.01-v2",
-  "fecha": "2026-12-16",
+  "fecha": "2026-12-17",
   "novedades": [
+    {
+      "titulo": "Recibos en celular",
+      "icono": "celular",
+      "para": [
+        "equipo"
+      ],
+      "texto": "En el celular, al generar un recibo de pago ahora aparece la imagen del recibo con el botón «Compartir / Guardar»: con un toque lo mandas al cliente o lo guardas en el teléfono. Antes algunos celulares bloqueaban la descarga."
+    },
     {
       "titulo": "Clasificación ABC completa",
       "icono": "bodega",
