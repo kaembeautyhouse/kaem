@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Seguridad: solo se habla con el servidor de KAÉM; fotos de Shopify y fuentes. Nada de scripts externos. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://cdn.shopify.com https://*.shopify.com https://*.shopifycdn.com; connect-src https://script.google.com https://script.googleusercontent.com https://kaem-api.kaembeautyhouse.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://cdn.shopify.com https://*.shopify.com https://*.shopifycdn.com https://api.kaembeautyhouse.com https://kaem-api.kaembeautyhouse.workers.dev; connect-src https://script.google.com https://script.googleusercontent.com https://api.kaembeautyhouse.com https://kaem-api.kaembeautyhouse.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F7F4EE">
@@ -253,7 +253,8 @@
     if(!CAT.envio) CAT.envio = { gratisDesde: 0, amGratis:false, tarifa:15000, ciudadesAM:[] };
     r.productos.forEach(function(g){ g.nombre = KC.titulo(g.nombre); g.variantes.forEach(function(v){ VAR[v.sku] = { g:g, v:v }; }); });
     var c = leer(K_CAR) || {}; CARRITO = {};
-    Object.keys(c).forEach(function(s){ if(VAR[s] && c[s]>0){ var t=topeDe(s); if(t>=CAT.minPorRef) CARRITO[s]=Math.min(c[s], t); } });
+    Object.keys(c).forEach(function(s){ if(VAR[s] && c[s]>0){ var t=topeDe(s); if(t>=CAT.minPorRef) CARRITO[s]=Math.max(CAT.minPorRef, Math.min(c[s], t)); } });
+    guardar(K_CAR, CARRITO);
     $('nivel').textContent = 'Catálogo ' + r.nivel;
     KC.ofFijar(r.oferta || null);
     KC.ofVencio = function(){ pintar(false); pintarBarra(true); if($('cuentas')) pintarCuentas(); };
@@ -296,10 +297,13 @@
     return principal+'<div class="rapido">'+RAPIDOS.map(function(n){ return '<button type="button" class="'+(alTope?'tope':'')+'" data-sumar="'+n+'" data-s="'+esc(sel)+'" aria-label="Agregar '+n+' unidades">+'+n+'</button>'; }).join('')+'</div>';
   }
   function pintar(animar){
-    var q=FILTRO.q.trim().toLowerCase(), h='', n=0;
+    var palabras=KC.sinTildes(FILTRO.q).trim().split(/\s+/).filter(Boolean), h='', n=0;
     CAT.productos.forEach(function(g, gi){
       if(FILTRO.marca && g.marca!==FILTRO.marca) return;
-      if(q && (g.nombre+' '+g.marca+' '+(g.tipo||'')+' '+g.variantes.map(function(v){return v.tono;}).join(' ')).toLowerCase().indexOf(q)<0) return;
+      if(palabras.length){
+        var txt=KC.sinTildes(g.nombre+' '+g.marca+' '+(g.tipo||'')+' '+g.variantes.map(function(v){return v.tono;}).join(' '));
+        if(!palabras.every(function(p){ return txt.indexOf(p)>=0; })) return;
+      }
       var sel = TONO_SEL[g.id] && VAR[TONO_SEL[g.id]] ? TONO_SEL[g.id] : g.variantes[0].sku;
       var v = VAR[sel].v, foto = v.foto || g.foto;
       var vis = g.variantes, resto = [];
@@ -432,7 +436,7 @@
       +'<div class="tot"><span>Total</span><b>'+cop(t.total)+'</b></div>';
     var pista=$('pistaEnvio');
     if(pista){
-      if(t.flete && t.faltaEnvio) pista.textContent='💡 Agrega '+cop(t.faltaEnvio)+' más y el envío te sale gratis.';
+      if(t.flete && t.faltaEnvio) pista.textContent='💡 Agrega '+cop(t.faltaEnvio)+' más para envío gratis a todo el país.'+(CAT.envio.amGratis?' (En Bucaramanga y área metropolitana es gratis.)':'');
       else if(t.flete && CAT.envio.amGratis) pista.textContent='💡 En Bucaramanga, Floridablanca, Girón y Piedecuesta el envío es gratis.';
       else pista.textContent='';
     }

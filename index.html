@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-17-80';
+    const APP_VERSION = '2026-12-22-81';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -9891,6 +9891,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     var lastOrder = null;
     var orderCommitted = false;
     var editingRef = null;
+    var NUEVO_CLIENT_REF = '';   // estable entre reintentos del mismo pedido nuevo (evita duplicados en red lenta)
     var editingFecha = '';   // fecha del pedido que se edita: el descuento de las marcas se calcula con la de ese día
     var editingTs = '';   // TIMESTAMP del pedido al momento de cargarlo — detecta si alguien más lo tocó mientras se editaba
     var pendingDeleteRef = null;
@@ -10020,7 +10021,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     }
     /** Pone un «retrato» en pantalla. edicion=true conserva que se estaba EDITANDO un pedido ya guardado. */
     function pedAplicarSnapshot(d, edicion){
-      editingRef=null; editingTs=''; orderCommitted=false; lastOrder=null; PED_ERA_EDICION=false; pedState.remisionId=null;
+      editingRef=null; NUEVO_CLIENT_REF=''; editingTs=''; orderCommitted=false; lastOrder=null; PED_ERA_EDICION=false; pedState.remisionId=null;
       if(!(edicion && d.editingRef)) setDraftId();
       setActionsEnabled(false);
       $('orderSaveBtn').disabled=false; $('orderSaveLabel').textContent=saveLabelText();
@@ -10301,15 +10302,15 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     }
     function getFlete(){ if(PGD.flete==='gratis' || PGD.flete==='ce') return 0; var d=String($('fleteInput').value).replace(/[^0-9]/g,''); return d?parseInt(d,10):0; }
 
-    // ═══ POLÍTICA DE ENVÍO (fija · manual v5.1) — misma regla que el catálogo y el servidor ═══
-    //   Área Metropolitana (Bucaramanga, Floridablanca, Girón, Piedecuesta): Detal, Mayorista y Distribuidor SIEMPRE gratis;
+    // ═══ POLÍTICA DE ENVÍO (reglas oficiales KAÉM) — misma regla que el catálogo y el servidor ═══
+    //   Área Metropolitana (Bucaramanga, Floridablanca, Girón, Piedecuesta): Detal gratis desde $100.000;
     //   Mayorista y Distribuidor SIEMPRE gratis (mensajería propia KAÉM).
-    //   Resto de Santander y del país: Detal y Mayorista gratis desde $200.000; Distribuidor desde $750.000.
+    //   Resto de Santander y del país: Detal gratis desde $200.000; Mayorista desde $300.000; Distribuidor desde $750.000.
     //   Si no alcanza: $15.000 (tarifa plena). Se evalúa sobre el subtotal de PRODUCTOS.
     var ENVIO_POLITICA = {
       tarifa: 15000,
-      Detal:        { am: 0,      nacional: 200000 },
-      Mayorista:    { am: 0,      nacional: 200000 },
+      Detal:        { am: 100000, nacional: 200000 },
+      Mayorista:    { am: 0,      nacional: 300000 },
       Distribuidor: { am: 0,      nacional: 750000 }
     };
     function esAreaMetro(ciudad){
@@ -10338,7 +10339,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         ? 'Según política: '+safe(f.texto)+'<button type="button" id="fletePolBtn">Aplicar</button>'
         : 'Según política: '+safe(f.texto);
     }
-    function getAbono(){ var d=String($('abonoInput').value).replace(/[^0-9]/g,''); return d?parseInt(d,10):0; }
+    function getAbono(){ if(typeof PGD!=='undefined' && PGD.abono==='no') return 0; var d=String($('abonoInput').value).replace(/[^0-9]/g,''); return d?parseInt(d,10):0; }
     // El % se toma del campo del pedido; si nunca se ha tocado, hereda el
     // "Descuento por defecto" de Ajustes. Se aplica SOBRE EL SUBTOTAL DE
     // PRODUCTOS, nunca sobre el flete (no se regala el envío por descuento).
@@ -10556,12 +10557,13 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         var cu=costoItem_(it);   // costo del momento (si el pedido ya existía, el que tenía al venderse): la rentabilidad histórica no cambia si después sube
         var dm=descMarcaDe(it), dmo=dm>0?dm:undefined;   // descuento por marca: el % viaja en la línea
         var omx = marcaRango(it);   // orden en que se tocó la marca de esta línea al montar el pedido
-        items.push({ sku:it.sku, nombre:it.nombre, marca:it.marca, om:omx, cantidad:it.cantidad, precio:it.precio, subtotal:it.precio*it.cantidad, costo:cu, descPct:dmo });
+        items.push({ sku:it.sku, nombre:it.nombre, marca:it.marca, om:omx, cantidad:it.cantidad, precio:it.precio, subtotal:it.precio*it.cantidad, costo:cu, descPct:dmo, dm:dmo>0?true:undefined });
         if(it.probFull){ items.push({ sku:it.sku, nombre:it.nombre, marca:it.marca, om:omx, cantidad:1, precio:0, subtotal:0, esProbador:'full', costo:cu }); }
-        if(it.probHalf){ var mp=Math.round(it.precio/2); items.push({ sku:it.sku, nombre:it.nombre, marca:it.marca, om:omx, cantidad:1, precio:mp, subtotal:mp, esProbador:'half', costo:cu, descPct:dmo }); }
+        if(it.probHalf){ var mp=Math.round(it.precio/2); items.push({ sku:it.sku, nombre:it.nombre, marca:it.marca, om:omx, cantidad:1, precio:mp, subtotal:mp, esProbador:'half', costo:cu, descPct:dmo, dm:dmo>0?true:undefined }); }
       });
+      var refEstable = editingRef || NUEVO_CLIENT_REF || (NUEVO_CLIENT_REF = 'ord_'+Date.now()+'_'+Math.floor(Math.random()*1000000));
       return {
-        clientRef:'ord_'+Date.now()+'_'+Math.floor(Math.random()*1000000),
+        clientRef:refEstable,
         fecha: fmtDateNow(), cliente:cliente, items:items, nivel:CART.nivel,
         subtotal:t.subtotal, descuento:t.descuento, descuentoPct:t.descuentoPct,
         flete:t.flete, total:t.total, metodoPago:CART.metodo,
@@ -10748,7 +10750,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       beep('success'); haptic(30); flash();
       toast((editing?'Pedido actualizado · ':(online?'Pedido guardado · ':'Guardado offline · '))+p.remision+' · Total '+cop(p.total), online?'success':'info');
       // Queda abierto: si falta o sobra algo, se cambia aquí mismo y se ACTUALIZA este pedido (no se crea otro)
-      editingRef=p.clientRef; editingTs=p.ts||''; editingFecha=p.fecha||$('pedDate').textContent; PED_ERA_EDICION=editing;
+      editingRef=p.clientRef; NUEVO_CLIENT_REF=''; editingTs=p.ts||''; editingFecha=p.fecha||$('pedDate').textContent; PED_ERA_EDICION=editing;
       pedEstadoPintar();
     }
 
@@ -10876,7 +10878,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       $('cliNombre').value=cli.nombre||''; $('clientNit').value=cli.nit||''; $('cliTel').value=cli.telefono||'';
       $('cliDir').value=cli.direccion||''; $('cliCiudad').value=cli.ciudad||''; $('orderNotes').value=o.notas||''; bodFormPoner(!!o.urgente, o.notaBodega||'');
       $('fleteInput').value=(Number(o.flete)||0)?String(Number(o.flete)||0):''; FLETE_MANUAL=true;
-      $('abonoInput').value=(Number(o.abono)||0)?String(Number(o.abono)||0):'';
+      $('abonoInput').value=(o.metodoPago==='Crédito' && Number(o.abono)>0)?String(Number(o.abono)):'';
       // El % guardado del pedido manda sobre el default de Ajustes; si el pedido
       // es viejo y no lo trae, se deduce del monto descontado que sí quedó guardado.
       var pctGuardado = (o.descuentoPct!=null) ? Number(o.descuentoPct)
@@ -10908,7 +10910,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       if(PGD.descModo==='marca') $('descInput').value='';
       CART.marcaOrden = marcasEnOrden(o.items||[]);
       setPago(o.metodoPago==='Crédito'?'Crédito':'Contado');
-      editingRef=o.clientRef||o.remision||o.id;
+      editingRef=o.clientRef||o.remision||o.id; NUEVO_CLIENT_REF='';
       editingTs=o.ts||'';
       editingFecha=o.fecha||'';
       pedState.remisionId=o.remision||o.id||null; pedState.draftId=null;
@@ -10965,7 +10967,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     }
     function finishOrderDelete(ref, msg){
       removeFromHistory(ref); removePendingByRef(ref);
-      if(editingRef===ref){ editingRef=null; newOrder(); }
+      if(editingRef===ref){ editingRef=null; NUEVO_CLIENT_REF=''; newOrder(); }
       // Si el pedido anulado era el que se estaba alistando en Packing, se limpia
       // esa pantalla también — si no, el selector seguiría mostrando algo que ya no existe.
       if(typeof PACK!=='undefined' && PACK.pedido && packRef()===ref){
@@ -11713,7 +11715,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         cb({
           idRemision: id, cliente: r.cliente||(c?c.cliente:'')||'', telefono: r.telefono||(c?c.telefono:'')||'', nit: r.nit||'',
           fecha: kaemFmtFecha(actual.fecha) || actual.fecha || '',
-          metodo: actual.metodo || '', monto: actual.monto, montoTotal: (actual.total != null ? actual.total : r.total),
+          metodo: actual.metodo || '', monto: actual.monto, montoTotal: (actual.total != null && Number(actual.total) > 0 ? actual.total : r.total),
           saldoRestante: (actual.saldoDespues!=null) ? actual.saldoDespues : r.saldo,
           esTotal: (actual.saldoDespues!=null ? actual.saldoDespues<=0 : r.saldo<=0),
           operador: actual.operador || '',
@@ -11895,7 +11897,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
       R.condTxt = R.credito ? ('Crédito ' + plazoRem + ' días · Vence ' + (R.vence || '—')) : 'Contado';
       R.condL1 = R.credito ? ('Crédito ' + plazoRem + ' días') : 'Contado'; R.condL2 = R.credito ? ('Vence ' + (R.vence || '—')) : '';
       R.nivel = String(kaemFirst(d.nivel, d.nivelPrecio, 'Detal')).trim() || 'Detal';
-      R.whatsapp = remEsDetalOMayor_(R.nivel) ? '318 130 5060' : '311 207 9880';
+      R.whatsapp = String(R.nivel || '').trim().toUpperCase() === 'DETAL' ? '318 130 5060' : '311 207 9880';
       R.politica = remEsDetalOMayor_(R.nivel) ? POLITICA_PDF_DETAL : POLITICA_PDF;
       R.entrega = '';   // ninguna fecha de entrega se imprime (son datos internos de empaque y cartera)
       R.notas = notasParaCliente(String(kaemFirst(d.notas, d.notes, d.observaciones, '')).trim());
@@ -12585,7 +12587,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
 
     // ——— Nuevo pedido ———
     function newOrder(silencio){
-      CART.items=[]; CART.marcaOrden=[]; CART.fleteCERegistrado=false; lastOrder=null; orderCommitted=false; editingRef=null; editingTs=''; pedState.catalogoId=null; PED_ERA_EDICION=false;
+      CART.items=[]; CART.marcaOrden=[]; CART.fleteCERegistrado=false; lastOrder=null; orderCommitted=false; editingRef=null; NUEVO_CLIENT_REF=''; editingTs=''; pedState.catalogoId=null; PED_ERA_EDICION=false;
       try{ pedBorradorBorrar(); cartSugOcultar(); }catch(eB){}
       $('pedEditBadge').style.display='none';
       $('cliNombre').value=''; $('clientNit').value=''; $('cliTel').value=''; $('cliDir').value=''; $('cliCiudad').value=''; try{ if(window.cliExisteOcultar) window.cliExisteOcultar(); }catch(e){}
@@ -15622,7 +15624,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
         google.script.run.withSuccessHandler(function(r){
           LOCK.ocupado=false;
           if(r && r.ok){
-            try{ localStorage.setItem('kaem_pin_token', r.token||''); sessionStorage.setItem('kaem_desbloqueado','1'); }catch(e){}
+            try{ if(r.token) localStorage.setItem('kaem_pin_token', r.token); sessionStorage.setItem('kaem_desbloqueado','1'); }catch(e){}
             lockGuardarLocal(v);
             try{ localStorage.setItem('kaem_pin_activo','1'); }catch(e){}
             LOCK.configurado=true; lockCerrar(); toast(r.message,'success'); beep('success'); pintarSeguridad();
@@ -19515,7 +19517,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     function bexFotosHTML(o){
       if(bexSoloBodega() || !o || !o.fotosEmpaque) return '';
       var f; try{ f = JSON.parse(o.fotosEmpaque); }catch(e){ return ''; }
-      f = (f || []).filter(function(x){ return /^https:\/\/((drive|docs)\.google\.com|kaem-api\.kaembeautyhouse\.workers\.dev\/archivo)\//.test(String(x.url||'')); });
+      f = (f || []).filter(function(x){ return /^https:\/\/((drive|docs)\.google\.com|(api\.kaembeautyhouse\.com|kaem-api\.kaembeautyhouse\.workers\.dev)\/archivo)\//.test(String(x.url||'')); });
       if(!f.length) return '';
       return '<div class="hd-original"><b>Fotos del empaque</b><small>'+f.map(function(x){ return '<a href="'+safe(x.url)+'" target="_blank" rel="noopener noreferrer">Foto '+safe(x.n)+'</a>'+(x.ts?' ('+safe(String(x.ts).slice(5,16))+')':''); }).join(' · ')+'</small></div>';
     }

@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-17-80",
+  "app": "2026-12-22-81",
   "servidor": "2026.12.01-v2",
-  "fecha": "2026-12-17",
+  "fecha": "2026-12-22",
   "novedades": [
+    {
+      "titulo": "Puesta a punto para ruta viajera",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "Los fletes sugeridos ya coinciden con las reglas oficiales (Detal gratis desde $100.000 BGA/AM y $200.000 nacional; Mayorista desde $300.000; Distribuidor desde $750.000). Pasar un pedido de Contado a Crédito ya no arrastra un abono oculto. Los reintentos con mala señal no duplican pedidos, los PDFs sin señal conservan el logo y el QR de Nu, las remisiones Mayorista llevan el WhatsApp 311 207 9880, los recibos migrados muestran el total real, las fotos de empaque con dominio nuevo cargan bien y los catálogos ya muestran fotos subidas desde la app y buscan sin tildes."
+    },
     {
       "titulo": "Recibos en celular",
       "icono": "celular",

@@ -4,12 +4,22 @@
    · Librerías con versión fija (CDN) y fuentes: se guardan la primera vez y se reutilizan.
    · NUNCA intercepta el servidor (Apps Script), Shopify, WhatsApp ni el catálogo público.
    Para desactivarlo en un equipo: abrir la app con  #reset  al final de la dirección. */
-var VERSION = 'kaem-app-v3';
+var VERSION = 'kaem-app-v4';
 var APP = './index.html';
+var ASSETS_APP = ['./index.html', './logo.png', './logo%20recibo.png', './QR-Nu.jpg', './TAN-Pearl-Regular.woff2'];
+var BASE_PATH = new URL('./', self.location.href).pathname;
+var LOCAL_ASSETS = [
+  BASE_PATH + 'logo.png',
+  BASE_PATH + 'logo%20recibo.png',
+  BASE_PATH + 'QR-Nu.jpg',
+  BASE_PATH + 'TAN-Pearl-Regular.woff2'
+];
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
-  e.waitUntil(caches.open(VERSION).then(function (c) { return c.add(APP); }).catch(function () {}));
+  e.waitUntil(caches.open(VERSION).then(function (c) {
+    return Promise.all(ASSETS_APP.map(function (u) { return c.add(u).catch(function () {}); }));
+  }).catch(function () {}));
 });
 
 self.addEventListener('activate', function (e) {
@@ -29,6 +39,9 @@ function esLaApp(req, url) {
 function esLibreriaFija(url) {
   return url.hostname === 'cdn.jsdelivr.net' || url.hostname === 'cdnjs.cloudflare.com' ||
          url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
+}
+function esAssetApp(url) {
+  return url.origin === self.location.origin && LOCAL_ASSETS.indexOf(url.pathname) >= 0;
 }
 
 /* ——— Avisos (notificaciones push de Firebase) ———
@@ -83,6 +96,16 @@ self.addEventListener('fetch', function (e) {
       }).catch(function () {
         clearTimeout(reloj);
         deCache().then(function (r) { if (!listo) { listo = true; resolve(r || Response.error()); } });
+      });
+    }));
+    return;
+  }
+
+  if (esAssetApp(url)) {
+    e.respondWith(caches.match(req, { ignoreVary: true }).then(function (r) {
+      return r || fetch(req).then(function (resp) {
+        if (resp && resp.ok) { var copia = resp.clone(); caches.open(VERSION).then(function (c) { c.put(req, copia); }); }
+        return resp;
       });
     }));
     return;
