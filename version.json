@@ -1,8 +1,18 @@
 {
-  "app": "2026-12-23-84",
+  "app": "2026-12-24-85",
   "servidor": "2026.12.01-v2",
-  "fecha": "2026-12-23",
+  "fecha": "2026-12-24",
   "novedades": [
+    {
+      "titulo": "Botones de rótulos más grandes",
+      "icono": "envio",
+      "para": [
+        "equipo",
+        "bodega"
+      ],
+      "texto": "En Rótulos de envío, los botones − y + son más grandes y fáciles de tocar en el celular.",
+      "textoBodega": "Los botones − y + de Rótulos de envío son más grandes y fáciles de tocar."
+    },
     {
       "titulo": "Varios rótulos para un mismo pedido",
       "icono": "envio",
