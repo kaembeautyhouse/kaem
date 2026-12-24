@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-22-81';
+    const APP_VERSION = '2026-12-23-82';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -12240,7 +12240,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     var CAT_NIVEL_INFO = {
       DETAL:   { nombre:'Detal',        minimo:0,      porRef:1, nacional:200000 },
       DISTRIB: { nombre:'Distribuidor', minimo:250000, porRef:2, nacional:750000 },
-      MAYOR:   { nombre:'Mayorista',    minimo:150000, porRef:1, nacional:200000 }
+      MAYOR:   { nombre:'Mayorista',    minimo:150000, porRef:1, nacional:300000 }
     };
     function waEnvioNivel(n){ if(n.local) return '🏙️ Envío gratis en Bucaramanga y área metropolitana desde '+cop(n.local)+'\n🚚 A todo el país gratis desde '+cop(n.nacional)+' · si no, '+cop(ENVIO_POLITICA.tarifa); return '🏙️ Envío gratis en Bucaramanga y su área metropolitana\n🚚 Resto del país: gratis desde '+cop(n.nacional)+' · si no, '+cop(ENVIO_POLITICA.tarifa); }
     function waMinimoNivel(n){ if(!n.minimo) return '🛒 Sin pedido mínimo · desde 1 unidad'; return '🛒 Pedido mínimo '+cop(n.minimo)+(n.porRef>1?(' · mínimo '+n.porRef+' unidades por referencia'):''); }

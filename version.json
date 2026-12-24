@@ -1,8 +1,16 @@
 {
-  "app": "2026-12-22-81",
+  "app": "2026-12-23-82",
   "servidor": "2026.12.01-v2",
-  "fecha": "2026-12-22",
+  "fecha": "2026-12-23",
   "novedades": [
+    {
+      "titulo": "Envío gratis Mayorista",
+      "icono": "rapido",
+      "para": [
+        "equipo"
+      ],
+      "texto": "El mensaje para compartir el catálogo Mayorista ya dice envío gratis desde $300.000, que es la regla oficial."
+    },
     {
       "titulo": "Puesta a punto para ruta viajera",
       "icono": "rapido",
