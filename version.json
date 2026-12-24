@@ -1,15 +1,15 @@
 {
-  "app": "2026-12-23-82",
+  "app": "2026-12-23-83",
   "servidor": "2026.12.01-v2",
   "fecha": "2026-12-23",
   "novedades": [
     {
-      "titulo": "Envío gratis Mayorista",
+      "titulo": "Envío gratis en los mensajes",
       "icono": "rapido",
       "para": [
         "equipo"
       ],
-      "texto": "El mensaje para compartir el catálogo Mayorista ya dice envío gratis desde $300.000, que es la regla oficial."
+      "texto": "Los mensajes para compartir los catálogos ya dicen las reglas oficiales: Mayorista, envío gratis desde $300.000; Detal, desde $100.000 en Bucaramanga y área metropolitana y desde $200.000 en el resto del país."
     },
     {
       "titulo": "Puesta a punto para ruta viajera",

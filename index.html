@@ -50,7 +50,7 @@
     // ——— Versión de la app. SUBE ESTE NÚMERO en cada publicación a GitHub Pages ———
     // El comprobador de abajo lo usa para detectar que hay una versión más nueva
     // y recargar solo, sin que nadie tenga que limpiar la caché del navegador.
-    const APP_VERSION = '2026-12-23-82';
+    const APP_VERSION = '2026-12-23-83';
 
     // ——— RED DE SEGURIDAD DEL ARRANQUE ———
     // Si un error corta el script antes de registrar los botones, la app queda
@@ -12238,7 +12238,7 @@ html[data-rol="bodega"] #screen-packing #bodFaltBtn{display:none !important}
     }
     function waLlavesTexto(){ return llavesPagoActuales().map(function(l){ return '• '+l.banco+': '+l.valor; }).join('\n'); }
     var CAT_NIVEL_INFO = {
-      DETAL:   { nombre:'Detal',        minimo:0,      porRef:1, nacional:200000 },
+      DETAL:   { nombre:'Detal',        minimo:0,      porRef:1, local:100000, nacional:200000 },
       DISTRIB: { nombre:'Distribuidor', minimo:250000, porRef:2, nacional:750000 },
       MAYOR:   { nombre:'Mayorista',    minimo:150000, porRef:1, nacional:300000 }
     };
