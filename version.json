@@ -1,8 +1,18 @@
 {
-  "app": "2026-12-23-83",
+  "app": "2026-12-23-84",
   "servidor": "2026.12.01-v2",
   "fecha": "2026-12-23",
   "novedades": [
+    {
+      "titulo": "Varios rótulos para un mismo pedido",
+      "icono": "envio",
+      "para": [
+        "equipo",
+        "bodega"
+      ],
+      "texto": "En Rótulos de envío ahora puedes elegir cuántas cajas / rótulos imprimir para un mismo cliente con los botones − y + (hasta 10). Cuando imprimes 2 o más del mismo pedido, cada rótulo sale marcado automáticamente como CAJA 1 DE 2, CAJA 2 DE 2…",
+      "textoBodega": "Al marcar un pedido en Rótulos de envío aparecen los botones − y + para sacar 2 o más rótulos del mismo cliente en la misma hoja, numerados CAJA 1 DE 2, CAJA 2 DE 2…"
+    },
     {
       "titulo": "Envío gratis en los mensajes",
       "icono": "rapido",
